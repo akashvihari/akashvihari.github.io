@@ -2,10 +2,8 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8">
-  <!-- పూర్తి స్క్రీన్ ఫిట్ + వేళ్లతో జూమ్ ఇన్ / జూమ్ అవుట్ చేసుకునే సదుపాయం -->
-  <meta name="viewport" content="width=1024, initial-scale=0.38, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes">
-  <title>Mana Seva Hub • మన సేవ (S.Kota • VZM • Vizag • Araku)</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mana Seva Hub • Prakash (@hipraka)</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -14,12 +12,12 @@
           colors: {
             'royal-emerald': '#064E3B',
             'emerald-deep': '#022C22',
-            'warm-ivory': '#F8F5EE',
-            'saffron-gold': '#F59E0B',
-            'rose-pink': '#BE185D',
             'emerald-tint': '#D1FAE5',
+            'saffron-gold': '#F59E0B',
             'saffron-tint': '#FEF3C7',
+            'rose-pink': '#BE185D',
             'rose-tint': '#FCE7F3',
+            'warm-ivory': '#F8F5EE',
             'ticker-bg': '#091E18',
           },
           fontFamily: {
@@ -31,986 +29,1274 @@
       }
     };
   </script>
-
   <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-
   <style>
-    .material-symbols-outlined {
-      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
-      vertical-align: middle; overflow: hidden;
-    }
-    body {
-      font-family: "Instrument Sans", "Noto Sans Telugu", sans-serif;
-      background-color: #F8F5EE;
-      color: #111C18;
-      margin: 0; padding: 0;
-    }
-    @keyframes ticker-scroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-ticker {
-      display: flex;
-      width: max-content;
-      animation: ticker-scroll 34s linear infinite;
-    }
+    body { font-family: "Instrument Sans", "Noto Sans Telugu", sans-serif; overflow-x: hidden; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    @keyframes ticker-scroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .animate-ticker { display: flex; width: max-content; animation: ticker-scroll 28s linear infinite; }
     .animate-ticker:hover { animation-play-state: paused; }
+    @keyframes eq-bounce { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+    .eq-bar { transform-origin: bottom; animation: eq-bounce 0.8s ease-in-out infinite; }
+    .paused .eq-bar { animation-play-state: paused; transform: scaleY(0.4); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
+<body class="bg-warm-ivory text-[#111C18] antialiased w-full">
+  <div id="app-root" class="min-h-screen w-full bg-warm-ivory relative overflow-x-hidden">
 
-<body class="bg-warm-ivory text-[#111C18] antialiased">
-
-  <!-- ఫుల్-విడ్త్ కంటైనర్ (3-కాలమ్ కార్డులు & ఫుల్-లెంగ్త్ సెక్షన్ల కోసం) -->
-  <div class="w-full max-w-[1280px] mx-auto bg-warm-ivory min-h-screen shadow-2xl">
-
-    <!-- ===================================================================== -->
-    <!-- 1. లైవ్ తెలుగు న్యూస్ & వెదర్ / మార్కెట్ స్క్రోలింగ్ బార్ (LIVE UPDATES) -->
-    <!-- ===================================================================== -->
-    <div class="bg-ticker-bg text-white border-b border-saffron-gold/40 overflow-hidden py-2.5 px-4 flex items-center gap-3">
-      <span class="shrink-0 px-3 py-0.5 rounded bg-red-600 text-white text-xs font-extrabold tracking-wider animate-pulse">
-        🔴 LIVE UPDATES
-      </span>
-      <div class="overflow-hidden flex-1">
-        <div class="animate-ticker items-center gap-8 text-sm font-semibold">
-          <div class="flex items-center gap-6 whitespace-nowrap">
-            <span class="text-saffron-gold">⛈️ వెదర్ అలర్ట్: బంగాళాఖాతంలో 'అక్వాన్' తుపాను ప్రభావం — ఉత్తరాంధ్ర, విజయనగరం &amp; విశాఖ జిల్లాల్లో వర్ష సూచన</span>
-            <span class="text-white/40">•</span>
-            <span class="text-emerald-300">💼 లోకల్ జాబ్స్: S.Kota, కిల్తాంపాలెం &amp; విజయనగరంలో లోన్ ఆఫీసర్, సైట్ సెక్యూరిటీ, Tally అకౌంటెంట్ ఉద్యోగాలు</span>
-            <span class="text-white/40">•</span>
-            <span class="text-saffron-gold">🚂 రైలు అప్‌డేట్: విశాఖ - కిరండూల్ ప్యాసింజర్ (58501) ఉదయం 07:55 కి S.Kota చేరుకుంటుంది</span>
-            <span class="text-white/40">•</span>
-            <span class="text-white">💰 22K GOLD: ₹7,140/g • టమాటా: ₹28/kg • ఉల్లి: ₹42/kg</span>
-          </div>
-          <!-- స్క్రోలింగ్ కంటిన్యూ అవ్వడానికి డూప్లికేట్ -->
-          <div class="flex items-center gap-6 whitespace-nowrap" aria-hidden="true">
-            <span class="text-saffron-gold">⛈️ వెదర్ అలర్ట్: బంగాళాఖాతంలో 'అక్వాన్' తుపాను ప్రభావం — ఉత్తరాంధ్ర, విజయనగరం &amp; విశాఖ జిల్లాల్లో వర్ష సూచన</span>
-            <span class="text-white/40">•</span>
-            <span class="text-emerald-300">💼 లోకల్ జాబ్స్: S.Kota, కిల్తాంపాలెం &amp; విజయనగరంలో లోన్ ఆఫీసర్, సైట్ సెక్యూరిటీ, Tally అకౌంటెంట్ ఉద్యోగాలు</span>
-            <span class="text-white/40">•</span>
-            <span class="text-saffron-gold">🚂 రైలు అప్‌డేట్: విశాఖ - కిరండూల్ ప్యాసింజర్ (58501) ఉదయం 07:55 కి S.Kota చేరుకుంటుంది</span>
-            <span class="text-white/40">•</span>
-            <span class="text-white">💰 22K GOLD: ₹7,140/g • టమాటా: ₹28/kg • ఉల్లి: ₹42/kg</span>
-          </div>
+    <!-- ========================================================================
+         1. TOP LIVE UPDATES & WEBSITE SERVICES TICKER (Weather / S.Kota / Services)
+         ======================================================================== -->
+    <div class="w-full bg-ticker-bg text-warm-ivory border-b border-saffron-gold/30 overflow-hidden py-1.5 px-3 sm:px-6 lg:px-10">
+      <div class="animate-ticker items-center gap-6 font-mono text-[11px] sm:text-xs">
+        <div class="flex items-center gap-4 whitespace-nowrap">
+          <span class="text-saffron-gold font-bold">🌤️ S.KOTA &amp; VIZAG LIVE: 29°C • ALL ONLINE SERVICES ACTIVE</span>
+          <span>•</span>
+          <span class="text-emerald-tint">📄 NO BIOMETRIC NEEDED: SCHEMES, HALL TICKETS, PAN, VOTER, PVC AADHAAR, TICKETS</span>
+          <span>•</span>
+          <span class="text-saffron-gold">🏍️ 15–20 KM RIDE (₹5/KM) • 6 KM FOOD, VEG &amp; PARCEL DROP (8985240287)</span>
+        </div>
+        <div class="flex items-center gap-4 whitespace-nowrap" aria-hidden="true">
+          <span class="text-saffron-gold font-bold">🌤️ S.KOTA &amp; VIZAG LIVE: 29°C • ALL ONLINE SERVICES ACTIVE</span>
+          <span>•</span>
+          <span class="text-emerald-tint">📄 NO BIOMETRIC NEEDED: SCHEMES, HALL TICKETS, PAN, VOTER, PVC AADHAAR, TICKETS</span>
+          <span>•</span>
+          <span class="text-saffron-gold">🏍️ 15–20 KM RIDE (₹5/KM) • 6 KM FOOD, VEG &amp; PARCEL DROP (8985240287)</span>
         </div>
       </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 2. హెడర్, మ్యూజిక్ / భక్తి FM ప్లేయర్ & ఊర్ల ఫిల్టర్స్ (HEADER + SONGS)  -->
-    <!-- ===================================================================== -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-6 py-3.5 flex flex-col gap-3 shadow-sm">
-      <div class="flex items-center justify-between gap-4">
-        <!-- ప్రొఫైల్ & టైటిల్ -->
-        <div class="flex items-center gap-3">
-          <button id="open-drawer-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-royal-emerald text-white font-bold text-sm hover:bg-emerald-deep">
-            <span class="material-symbols-outlined text-[20px]">menu</span>
-            <span>Menu</span>
-          </button>
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdh7SD36NTmq5YQ3IOBx_M90da8CHn0B1MO0E3HyuJ0hTiEt2skwCOSmkCwNU6ASwjYC_4NPkycDNwRkh0URky138TXfg0bLGePNEtx4_dvvoZ-v5mS2f4qKoIjUsiSjv3RIix6BXVyRSrGHIAyEhXk2ij3NJ3j3P85OcCk5Bd40aD1uimxLM0pSABh8DfSkp1le5IBHI6T39tqomhbsK8bUASOodMPJ63vYmrud-TPPFHfeLwH7rO" alt="Prakash" class="w-12 h-12 rounded-full object-cover object-top ring-2 ring-saffron-gold">
-          <div>
-            <h1 class="font-headline text-xl font-bold text-royal-emerald leading-tight">Mana Seva Hub • మన సేవ (@hipraka)</h1>
-            <p class="text-xs font-semibold text-gray-500">Boddavara • Kiltampalem • Thatipudi • S.Kota • VZM • Vizag • Araku</p>
-          </div>
-        </div>
-
-        <!-- 🎵 LIVE SONGS & DEVOTIONAL AUDIO PLAYER (ఇక్కడే పాటలు వినవచ్చు!) -->
-        <div class="flex items-center gap-3 bg-emerald-deep text-white px-4 py-2 rounded-full border border-saffron-gold/50 shadow-md">
-          <button id="audio-play-btn" type="button" onclick="toggleAudioPlay()" class="w-9 h-9 rounded-full bg-saffron-gold text-black flex items-center justify-center font-bold shadow hover:scale-105 transition">
-            <span id="audio-play-icon" class="material-symbols-outlined text-[22px]">play_arrow</span>
-          </button>
-          <div class="min-w-[180px] max-w-[220px]">
-            <p id="audio-title" class="text-xs font-bold text-saffron-gold truncate">🎵 Telugu FM &amp; Devotional</p>
-            <p id="audio-status" class="text-[11px] text-emerald-200 truncate">Click Play to Listen Live</p>
-          </div>
-          <button type="button" onclick="nextAudioStation()" title="Next Station / Song" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
-            <span class="material-symbols-outlined text-[18px]">skip_next</span>
-          </button>
-          <a href="https://www.youtube.com/results?search_query=Telugu+Latest+Hit+Songs+Jukebox" target="_blank" class="px-3 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold flex items-center gap-1">
-            <span>▶ YouTube</span>
-          </a>
-        </div>
-
-        <!-- డైరెక్ట్ కాల్ & వాట్సాప్ -->
+    <!-- ========================================================================
+         2. TOP BAR (Paper Sketch: Menu | Prakash @hipraka | Music 3-List | YT | Call | WA | Admin)
+         ======================================================================== -->
+    <header class="sticky top-0 z-30 w-full bg-warm-ivory/95 backdrop-blur-md border-b border-[#D5CEC0] px-3 sm:px-6 lg:px-10 py-2 flex flex-col gap-2">
+      <div class="w-full flex flex-wrap items-center justify-between gap-2">
+        <!-- Left: Menu + Profile -->
         <div class="flex items-center gap-2">
-          <a href="tel:+918985000000" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-royal-emerald text-white text-xs font-bold">
-            <span class="material-symbols-outlined text-[16px]">call</span>
-            <span>Call</span>
+          <button id="open-drawer-btn" type="button" aria-label="మెనూ" class="w-9 h-9 rounded-full bg-royal-emerald text-white flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-lg">menu</span>
+          </button>
+          <div class="w-9 h-9 rounded-full bg-saffron-gold text-[#1C1917] font-headline font-bold flex items-center justify-center text-base shrink-0">P</div>
+          <div>
+            <h1 class="font-headline text-sm sm:text-lg font-bold text-royal-emerald leading-tight">Mana Seva Hub</h1>
+            <p class="text-[10px] sm:text-xs text-[#475550] font-semibold">Prakash (@hipraka) • 8985240287</p>
+          </div>
+        </div>
+
+        <!-- Center/Right: 3-Music List + YouTube + Call + WhatsApp + Admin Lock -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="fm-box" class="paused flex items-center gap-1 bg-ticker-bg text-white px-2.5 py-1 rounded-full border border-saffron-gold/40">
+            <div class="flex items-end gap-0.5 h-3 w-3">
+              <span class="eq-bar w-0.5 h-full bg-saffron-gold"></span>
+              <span class="eq-bar w-0.5 h-3/4 bg-emerald-tint"></span>
+              <span class="eq-bar w-0.5 h-full bg-saffron-gold"></span>
+            </div>
+            <select id="fm-select" aria-label="Telugu FM" class="bg-transparent border-0 text-[11px] font-bold text-saffron-gold py-0 pl-1 pr-5 focus:ring-0">
+              <option value="0" class="text-black">1. Love FM</option>
+              <option value="1" class="text-black">2. Tollywood</option>
+              <option value="2" class="text-black">3. Mass Beats</option>
+            </select>
+            <button id="fm-play" type="button" class="px-2 py-0.5 rounded-full bg-saffron-gold text-[#1C1917] text-[10px] font-bold">Play</button>
+            <audio id="telugu-fm-audio" preload="none" crossorigin="anonymous"></audio>
+          </div>
+
+          <a href="https://www.youtube.com/@hipraka" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-full bg-[#DC2626] text-white text-[11px] font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs">smart_display</span>
+            <span class="hidden sm:inline">YouTube</span>
           </a>
-          <a href="https://wa.me/918985000000?text=Hi%20Prakash%20Mana%20Seva%20Hub" target="_blank" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-green-600 text-white text-xs font-bold">
-            <span class="material-symbols-outlined text-[16px]">chat</span>
-            <span>WhatsApp</span>
+          <a href="tel:+918985240287" aria-label="Call" class="w-8 h-8 rounded-full bg-royal-emerald text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-sm">call</span>
           </a>
+          <a href="https://wa.me/918985240287" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#15803D] text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-sm">chat</span>
+          </a>
+          <button id="admin-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-saffron-tint border border-saffron-gold text-[#78350F] text-[11px] font-bold flex items-center gap-1">
+            <span id="admin-lock-icon" class="material-symbols-outlined text-xs">lock</span>
+            <span id="admin-status-text">Admin</span>
+          </button>
         </div>
       </div>
 
-      <!-- గ్లోబల్ సెర్చ్ బార్ -->
-      <div class="relative">
-        <span class="material-symbols-outlined text-[20px] text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
-        <input id="global-search" type="search" placeholder="వెతకండి: Jobs, Bike Rider ₹5/km, Mechanic, Tea, Medical, Rooms, Araku, Train, Secret Wall..." class="w-full pl-11 pr-4 py-2 rounded-full bg-gray-50 border border-gray-300 text-sm focus:border-royal-emerald focus:ring-1 focus:ring-royal-emerald">
-      </div>
-
-      <!-- ఊర్ల వారీగా ఫిల్టర్ బటన్లు -->
-      <div id="area-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button data-area="All" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold shadow-sm">All Areas</button>
-        <button data-area="Boddavara" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Boddavara</button>
-        <button data-area="Kiltampalem" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Kiltampalem</button>
-        <button data-area="Thatipudi" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Thatipudi</button>
-        <button data-area="Kasipatnam" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Kasipatnam</button>
-        <button data-area="S.Kota" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 S.Kota</button>
-        <button data-area="VZM" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Vizianagaram</button>
-        <button data-area="Araku" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Araku</button>
-        <button data-area="Visakhapatnam" type="button" class="area-pill shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-300 text-gray-700 text-xs font-bold hover:bg-emerald-tint">📍 Visakhapatnam</button>
+      <!-- Search + 15-20 KM Area Filter Bar -->
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
+        <div class="relative lg:col-span-5">
+          <span class="material-symbols-outlined text-base text-[#475550] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="global-search" type="search" placeholder="వెతకండి: Hall Ticket, PAN, Pension, Bike, Veg, Parcel, Jobs, Movies..." class="w-full pl-9 pr-3 py-1.5 rounded-full bg-white border border-[#D5CEC0] text-xs focus:border-royal-emerald focus:ring-1 focus:ring-royal-emerald">
+        </div>
+        <div id="area-filters" class="lg:col-span-7 flex items-center lg:justify-end gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[10px] font-bold text-royal-emerald shrink-0">📍 15–20 KM Zone:</span>
+          <button data-area="All" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-royal-emerald text-white text-[11px] font-bold">All</button>
+          <button data-area="Boddavara" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">Boddavara</button>
+          <button data-area="Kiltampalem" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">Kiltampalem</button>
+          <button data-area="Thatipudi" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">Thatipudi</button>
+          <button data-area="S.Kota" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">S.Kota</button>
+          <button data-area="VZM" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">VZM</button>
+          <button data-area="Vizag" type="button" class="area-pill shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-[#D5CEC0] text-[11px] font-semibold">Vizag</button>
+        </div>
       </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- 3. SOS & LIVE GPS EMERGENCY BANNER                                    -->
-    <!-- ===================================================================== -->
-    <div class="px-6 pt-5">
-      <div class="rounded-2xl bg-gradient-to-r from-red-800 via-red-700 to-red-800 text-white px-5 py-3.5 shadow-md flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded bg-white text-red-700 font-extrabold text-xs">SOS</span>
-          <div>
-            <h2 class="font-headline text-base font-bold">Stuck on Road or Need Fast Delivery / Bike Drop?</h2>
-            <p class="text-xs text-red-100">Send your exact Google Maps GPS location to WhatsApp in 1 tap!</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <button id="btn-live-gps" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-bold shadow">
-            <span class="material-symbols-outlined text-[16px]">my_location</span>
-            <span>Send My Live GPS Location</span>
-          </button>
-          <a href="tel:+918985000000" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-red-800 text-xs font-extrabold shadow hover:bg-gray-100">
-            <span class="material-symbols-outlined text-[16px]">call</span>
-            <span>Emergency Call (8985000000)</span>
-          </a>
-        </div>
-      </div>
-    </div>
+    <!-- ========================================================================
+         MAIN AUTO-GRID (100% Full Width Responsive: 1 Col Mobile -> 2 Tablet -> 3 Laptop)
+         ======================================================================== -->
+    <main class="w-full px-3.5 sm:px-6 lg:px-10 py-4 pb-24 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
 
-    <!-- మెయిన్ కంటెంట్ -->
-    <main class="px-6 py-6 flex flex-col gap-8">
-
-      <!-- ===================================================================== -->
-      <!-- 4. LOCAL & GOVT JOBS HUB + DIRECT APPLY (ఉద్యోగాల సమాచారం & అప్లై)    -->
-      <!-- ===================================================================== -->
-      <section id="jobs-hub" class="rounded-2xl bg-white border-2 border-royal-emerald/30 p-5 shadow-md">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="font-headline text-xl font-bold text-royal-emerald flex items-center gap-2">
-              <span>💼 Local Jobs &amp; Career Hub (S.Kota • Kiltampalem • VZM • Vizag)</span>
-            </h2>
-            <p class="text-xs text-gray-600">డిగ్రీ, ఇంటర్, 10th, ITI అర్హతలతో లోకల్ ఉద్యోగాలు — నేరుగా ఇక్కడే Apply చేయండి!</p>
-          </div>
-          <button type="button" onclick="togglePostJobForm()" class="px-4 py-2 rounded-full bg-saffron-gold text-black text-xs font-extrabold shadow hover:opacity-90">
-            ➕ Post a Job Vacancy
-          </button>
-        </div>
-
-        <!-- కొత్త ఉద్యోగం పోస్ట్ చేసే ఫామ్ -->
-        <form id="post-job-form" style="display: none;" onsubmit="addNewJob(event)" class="mb-4 p-4 rounded-xl bg-saffron-tint/50 border border-saffron-gold grid grid-cols-4 gap-2.5">
-          <input id="job-title-in" type="text" required placeholder="ఉద్యోగం పేరు (ఉదా: Tally / Site Guard)" class="rounded-lg border-gray-300 text-xs">
-          <input id="job-loc-in" type="text" required placeholder="లొకేషన్ (ఉదా: S.Kota / Kiltampalem)" class="rounded-lg border-gray-300 text-xs">
-          <input id="job-sal-in" type="text" required placeholder="జీతం (ఉదా: ₹15,000/month)" class="rounded-lg border-gray-300 text-xs">
-          <button type="submit" class="rounded-lg bg-royal-emerald text-white text-xs font-bold">✅ Add Job</button>
-        </form>
-
-        <!-- 3-కాలమ్ జాబ్ కార్డ్స్ -->
-        <div id="jobs-grid" class="grid grid-cols-3 gap-4">
-          <!-- జాబ్స్ జావాస్క్రిప్ట్ ద్వారా ఇక్కడ లోడ్ అవుతాయి -->
-        </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- 5. ALL VILLAGE SERVICES & POCKET GUIDE (3-COLUMN FULL CARDS)          -->
-      <!-- ===================================================================== -->
-      <section id="local-guide">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="font-headline text-xl font-bold text-royal-emerald">🛠️ All Local Services &amp; Area Pocket Guide</h2>
-            <p class="text-xs text-gray-600">Mechanic, Electrician, Plumber, Tea/Tiffin, Cloths, Wines, 24/7 Medical &amp; Rooms with Google Maps</p>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-tint text-royal-emerald text-xs font-bold">All Services Active</span>
-        </div>
-
-        <div class="grid grid-cols-3 gap-4">
-
-          <!-- సర్వీస్ 1: Highway Mechanic -->
-          <article data-area-tag="Kasipatnam" data-search="highway bike car mechanic shed puncture breakdown kasipatnam" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80" alt="Mechanic" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-bold">Kasipatnam / S.Kota</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">Highway Bike &amp; Car Mechanic Shed</h3>
-                <p class="text-xs text-gray-600 mt-1">Puncture, chain, battery jumpstart &amp; highway breakdown help.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">🗺️ Free Map</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">⚡ On-Spot: ₹100</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="https://www.google.com/maps/search/Mechanic+Kasipatnam+Srungavarapukota" target="_blank" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center hover:bg-gray-50">📍 Google Maps</a>
-              <a href="https://wa.me/918985000000?text=Need%20Bike/Car%20Mechanic%20Help" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">📞 Get Contact</a>
-            </div>
-          </article>
-
-          <!-- సర్వీస్ 2: Electrician, Plumber & Solar Technician -->
-          <article data-area-tag="Boddavara" data-search="electrician plumber house wiring motor repair boddavara kiltampalem" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Electrician" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-royal-emerald text-white text-[11px] font-bold">Boddavara • Kiltampalem</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">Electrician, Plumber &amp; Motor Repair</h3>
-                <p class="text-xs text-gray-600 mt-1">House wiring, inverter, water motor, tap &amp; pipe fitting service.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">🏠 Home Visit</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">💰 Starts ₹150</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="tel:+918985000000" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center">📞 Direct Call</a>
-              <a href="https://wa.me/918985000000?text=Need%20Electrician/Plumber%20Service" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">⚡ Book Service</a>
-            </div>
-          </article>
-
-          <!-- సర్వీస్ 3: Best Tea Time & Tiffin Point -->
-          <article data-area-tag="Thatipudi" data-search="best tea time tiffin point ginger dum tea samosa thatipudi" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Tea" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-bold">Thatipudi</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">Best Tea Time &amp; Tiffin Point</h3>
-                <p class="text-xs text-gray-600 mt-1">Thatipudi Reservoir Road • Ginger Dum Tea, samosa &amp; hot tiffins.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">📍 Free Location</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">🛵 Delivery: ₹30</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="https://www.google.com/maps/search/Thatipudi+Reservoir" target="_blank" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center">📍 Google Maps</a>
-              <a href="https://wa.me/918985000000?text=Order%20Tiffin/Tea%20Parcel" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">☕ Order / Info</a>
-            </div>
-          </article>
-
-          <!-- సర్వీస్ 4: Best Cloths & Family Readymades -->
-          <article data-area-tag="S.Kota" data-search="best cloths family readymades sarees kids garments skota" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Cloth Shop" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-bold">S.Kota</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">Best Cloths &amp; Family Readymades</h3>
-                <p class="text-xs text-gray-600 mt-1">S.Kota Main Road • Daily wear, festival sarees &amp; kids garments.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">🏬 Shop Guide</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">🏷️ Discount Deal</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="https://www.google.com/maps/search/Cloth+Shops+Srungavarapukota" target="_blank" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center">📍 Google Maps</a>
-              <a href="https://wa.me/918985000000?text=Ask%20Cloth%20Shop%20Details" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">👕 Ask Details</a>
-            </div>
-          </article>
-
-          <!-- సర్వీస్ 5: 24/7 Medical & First-Aid Pharmacy -->
-          <article data-area-tag="Araku" data-search="24/7 medical first aid pharmacy emergency medicines araku skota" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" alt="Medical" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-bold">S.Kota &amp; Araku</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">24/7 Medical &amp; Urgent Medicine Drop</h3>
-                <p class="text-xs text-gray-600 mt-1">Emergency medicines, pain relief &amp; doorstep pharmacy delivery.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">🏥 24/7 Info</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">💊 Pickup: ₹40</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="https://www.google.com/maps/search/Medical+Pharmacy+Srungavarapukota" target="_blank" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center">📍 Google Maps</a>
-              <a href="https://wa.me/918985000000?text=Urgent%20Medicine%20Delivery" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">📞 Contact Now</a>
-            </div>
-          </article>
-
-          <!-- సర్వీస్ 6: Budget Rooms, Water Cans & Party Essentials -->
-          <article data-area-tag="Araku" data-search="budget rooms tent stay lodges water can wines beverages araku vizag" class="catalog-card rounded-2xl bg-white border border-gray-200 overflow-hidden shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="relative h-36">
-                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Rooms" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-red-700 text-white text-[11px] font-bold">Vizag &amp; Araku</span>
-              </div>
-              <div class="p-4">
-                <h3 class="font-headline text-base font-bold text-gray-900">Budget Rooms, Tent Stay &amp; Water Cans</h3>
-                <p class="text-xs text-gray-600 mt-1">Clean rooms for families/bachelors, 20L water cans &amp; beverages guide.</p>
-                <div class="grid grid-cols-2 gap-2 mt-3 text-[11px] font-bold">
-                  <span class="px-2 py-1.5 rounded bg-gray-100 text-gray-700 text-center">💧 20L Can ₹30</span>
-                  <span class="px-2 py-1.5 rounded bg-saffron-tint text-amber-900 text-center">🛏️ Rooms ₹799+</span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 grid grid-cols-2 gap-2">
-              <a href="https://www.google.com/maps/search/Resorts+and+Lodges+Araku" target="_blank" class="py-2 px-3 rounded-lg border border-gray-300 text-gray-800 text-xs font-bold text-center">📍 Google Maps</a>
-              <a href="https://wa.me/918985000000?text=Check%20Rooms%20or%20Water%20Can%20Delivery" target="_blank" class="py-2 px-3 rounded-lg bg-royal-emerald text-white text-xs font-bold text-center">🏨 Check Now</a>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ===================================================================== -->
-      <!-- 6. ❤️ 100% SECRET LOVE & COMMUNITY BOARD (FULL-LENGTH WIDE SECTION)    -->
-      <!-- ===================================================================== -->
-      <section id="whisper-wall" class="w-full rounded-2xl bg-gradient-to-br from-rose-pink via-[#9D174D] to-[#831843] text-white p-6 shadow-xl flex flex-col gap-4">
+      <!-- ======================================================================
+           SECTION 1: 100% SECRET LOVE WALL (Plain Text + Lock & Unlock Only)
+           ====================================================================== -->
+      <section id="whisper-wall" class="h-full min-w-0 rounded-2xl bg-gradient-to-br from-rose-pink to-[#831843] text-white p-4 shadow-md flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="font-headline text-2xl font-bold flex items-center gap-2">
-              <span>❤️ 100% Secret Love &amp; Open Confession Board (Full-Width Wall)</span>
-            </h2>
-            <p class="text-xs text-rose-100 mt-0.5">
-              🛡️ <strong>100% Secret &amp; Anonymous:</strong> వందలాది మంది వాడే ఈ వాల్‌లో మీ పేరు, ఫోన్ నంబర్ ఎక్కడా కనిపించవు. మీకు నచ్చిన <strong>సొంత 4-అంకెల PIN</strong> పెట్టి మెసేజ్ లేదా ఫోటో పోస్ట్ చేయండి (24 గం|| తర్వాత ఆటోమేటిక్‌గా డిలీట్ అవుతుంది).
-            </p>
+            <h2 class="font-headline text-base sm:text-lg font-bold">❤️ 100% Secret Love Wall</h2>
+            <p class="text-[11px] text-rose-tint">Plain Text Only • Lock &amp; Unlock PIN • Safe &amp; Free</p>
           </div>
-          <span id="whisper-unread-badge" style="display: none;" class="px-4 py-1.5 rounded-full bg-saffron-gold text-black text-xs font-extrabold animate-pulse shadow-lg">
-            🔔 1 New Secret
-          </span>
+          <span id="whisper-count-badge" class="px-2.5 py-0.5 rounded-full bg-saffron-gold text-[#1C1917] font-mono text-[11px] font-bold">2 Live</span>
         </div>
 
-        <!-- ఫుల్-లెంగ్త్ పోస్ట్ ఫామ్ -->
-        <form id="whisper-form" class="rounded-xl bg-white/10 backdrop-blur-sm border border-white/25 p-4 grid grid-cols-12 gap-3 items-center">
-          <div class="col-span-5">
-            <input id="whisper-text" type="text" placeholder="మీ 100% సీక్రెట్ మెసేజ్ లేదా క్రష్ నోట్ ఇక్కడ రాయండి..." class="w-full rounded-lg bg-white text-gray-900 text-xs px-3.5 py-2.5 border-0">
+        <form id="whisper-form" class="rounded-xl bg-white/10 border border-white/20 p-2.5 flex flex-col gap-1.5">
+          <textarea id="whisper-text" rows="2" placeholder="మీ సీక్రెట్ ప్రేమ / క్రష్ మెసేజ్ రాయండి..." class="w-full rounded-lg bg-white text-[#111C18] border-0 text-xs p-2"></textarea>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="whisper-location" type="text" placeholder="క్లూ (Boddavara / S.Kota)" class="w-full min-w-0 rounded-lg bg-white text-[#111C18] border-0 text-xs px-2 py-1">
+            <input id="whisper-pin" type="password" maxlength="6" placeholder="Lock PIN (Optional)" class="w-full min-w-0 rounded-lg bg-white text-[#111C18] border-0 font-mono text-xs px-2 py-1">
           </div>
-          <div class="col-span-2">
-            <input id="whisper-location" type="text" placeholder="ఊరు / క్లూ (S.Kota)" class="w-full rounded-lg bg-white text-gray-900 text-xs px-3 py-2.5 border-0">
-          </div>
-          <div class="col-span-2">
-            <input id="whisper-pin" type="text" maxlength="4" inputmode="numeric" placeholder="మీ 4-Digit PIN" class="w-full rounded-lg bg-white text-gray-900 font-mono text-xs px-3 py-2.5 border-0">
-          </div>
-          <div class="col-span-3 flex items-center gap-2">
-            <label class="cursor-pointer flex-1 py-2.5 px-2 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold text-center">
-              📷 Photo
-              <input type="file" id="whisper-photo-input" accept="image/*" class="hidden" onchange="handleWhisperPhoto(event)">
-            </label>
-            <button type="submit" class="flex-1 py-2.5 px-3 rounded-lg bg-saffron-gold text-black font-extrabold text-xs shadow">
-              🔒 Post Secret
-            </button>
-          </div>
+          <button type="submit" class="w-full py-1.5 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">Post Secret Love</button>
         </form>
 
-        <!-- ఫోటో ప్రివ్యూ -->
-        <div id="whisper-photo-preview-box" style="display: none;" class="relative w-48">
-          <img id="whisper-photo-preview" src="" class="w-full h-24 object-cover rounded-lg border-2 border-white">
-          <button type="button" onclick="clearWhisperPhoto()" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs w-6 h-6 rounded-full font-bold">✕</button>
-        </div>
-
-        <!-- ఫుల్-లెంగ్త్ 3-కాలమ్ విస్పర్ గ్రిడ్ (చాలా మంది పోస్టులు స్పష్టంగా కనిపించడానికి) -->
-        <div id="whisper-feed" class="grid grid-cols-3 gap-3 max-h-96 overflow-y-auto pr-1"></div>
+        <div id="whisper-feed" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1"></div>
       </section>
 
-      <!-- ===================================================================== -->
-      <!-- 7. 🏍️ ₹5/KM BIKE RIDERS & 🚂 TRAIN TIMINGS & 🧮 CALCULATORS           -->
-      <!-- ===================================================================== -->
-      <section class="grid grid-cols-3 gap-5">
-
-        <!-- కాలమ్ 1: ₹5/KM Bike Drop & Self-Registration -->
-        <div id="bike-drop" class="rounded-2xl bg-white border-2 border-saffron-gold/60 p-4 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h2 class="font-headline text-base font-bold text-royal-emerald">🏍️ ₹5/KM Bike Riders</h2>
-              <span id="bike-fare-badge" class="px-3 py-0.5 rounded-full bg-royal-emerald text-white font-mono text-sm font-bold">₹35</span>
-            </div>
-
-            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
-              <span>దూరం (Distance):</span>
-              <span id="bike-km-label" class="font-mono text-royal-emerald">5 km</span>
-            </div>
-            <input id="bike-km-range" type="range" min="1" max="40" value="5" class="w-full accent-royal-emerald cursor-pointer mb-2">
-
-            <div class="grid grid-cols-2 gap-1.5 mb-2">
-              <input id="cust-location" type="text" placeholder="మీ ఊరు (Boddavara)" class="rounded-lg border-gray-300 text-xs px-2.5 py-1.5">
-              <input id="cust-mobile" type="tel" maxlength="10" placeholder="మీ ఫోన్ నంబర్" class="rounded-lg border-gray-300 text-xs px-2.5 py-1.5 font-mono">
-            </div>
-
-            <button type="button" onclick="showNearbyRiders()" class="w-full py-2 rounded-full bg-royal-emerald text-white text-xs font-bold shadow">
-              📞 దగ్గర్లోని Rider నంబర్ చూడండి
-            </button>
-
-            <div id="nearby-riders-box" style="display: none;" class="mt-2.5 pt-2 border-t flex flex-col gap-1.5 max-h-48 overflow-y-auto">
-              <div id="riders-list-container" class="flex flex-col gap-1.5"></div>
-            </div>
+      <!-- ======================================================================
+           SECTION 2: 60-SEC LIVE CHAT & MIDDLE FOCUS QUOTE
+           ====================================================================== -->
+      <section id="live-flash-chat" class="h-full min-w-0 rounded-2xl bg-gradient-to-br from-ticker-bg via-emerald-deep to-royal-emerald text-white p-4 shadow-md border border-saffron-gold/40 flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-1">
+          <div class="min-w-0">
+            <h2 class="font-headline text-base sm:text-lg font-bold text-saffron-gold truncate">⏱️ 60-Sec Live Chat &amp; Motivation</h2>
+            <p class="text-[11px] text-emerald-tint truncate">Send నొక్కగానే 60 సెకన్ల టైమర్ మొదలై మాయమవుతుంది!</p>
           </div>
-
-          <!-- కొత్త రైడర్ జాయినింగ్ -->
-          <div class="pt-2 border-t">
-            <button type="button" onclick="toggleRiderRegForm()" class="w-full py-1.5 rounded-lg bg-saffron-tint text-amber-950 text-xs font-bold">
-              ➕ మీకు బైక్ ఉందా? Rider గా చేరండి
-            </button>
-            <form id="rider-reg-form" style="display: none;" onsubmit="registerNewRider(event)" class="mt-2 flex flex-col gap-1.5">
-              <input id="reg-rider-name" type="text" required placeholder="మీ పేరు" class="rounded border-gray-300 text-xs py-1">
-              <input id="reg-rider-area" type="text" required placeholder="మీ ఊరు" class="rounded border-gray-300 text-xs py-1">
-              <input id="reg-rider-phone" type="tel" maxlength="10" required placeholder="మొబైల్ నంబర్" class="rounded border-gray-300 text-xs py-1 font-mono">
-              <button type="submit" class="py-1.5 rounded bg-royal-emerald text-white text-xs font-bold">✅ Save Rider</button>
-            </form>
-          </div>
+          <button id="next-quote-btn" type="button" class="shrink-0 px-2.5 py-0.5 rounded-full bg-saffron-gold text-[#1C1917] text-[11px] font-bold">Next Quote</button>
         </div>
 
-        <!-- కాలమ్ 2: 🚂 Live Train Timings (S.Kota • Vizag • Araku) -->
-        <div id="train-timings" class="rounded-2xl bg-white border border-gray-200 p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <!-- Middle Focus Quote -->
+        <div class="rounded-xl bg-white/10 border border-saffron-gold/30 p-2.5 text-xs text-emerald-tint">
+          <span class="text-saffron-gold font-bold">⚡ Focus Quote: </span>
+          <span id="mot-quote-text">“ఈరోజు నువ్వు పడే కష్టమే రేపు నీ విజయానికి పునాది — Never Give Up!”</span>
+        </div>
+
+        <div id="flash-chat-feed" class="flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-1">
+          <p class="text-[11px] text-emerald-tint/70 text-center py-2">ఇక్కడ రాసే మెసేజ్ 60 సెకన్లు మాత్రమే కనిపిస్తుంది...</p>
+        </div>
+
+        <form id="flash-chat-form" class="w-full flex items-center gap-1.5">
+          <input id="flash-chat-input" type="text" required placeholder="1-Min లైవ్ మెసేజ్ రాయండి..." class="flex-1 min-w-0 rounded-full bg-white text-[#111C18] border-0 text-xs px-3 py-1.5">
+          <button type="submit" class="shrink-0 px-3.5 py-1.5 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold shadow">Send 60s</button>
+        </form>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 3: 6 KM FOOD, DAILY VEGETABLES & ONLINE PARCEL SERVICE
+           ====================================================================== -->
+      <section id="party-delivery" class="h-full min-w-0 rounded-2xl bg-gradient-to-br from-saffron-tint to-white border border-saffron-gold p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-1">
           <div>
-            <h2 class="font-headline text-base font-bold text-royal-emerald mb-2.5">🚂 Train Timings (S.Kota Route)</h2>
-            <div class="flex flex-col gap-2 text-xs">
-              <div class="p-2 rounded-lg bg-gray-50 border flex justify-between items-center">
-                <div>
-                  <p class="font-bold">58501 • Vizag - Kirandul</p>
-                  <p class="text-[10px] text-gray-500">Vizag → S.Kota → Araku</p>
-                </div>
-                <span class="font-mono font-bold text-royal-emerald">07:55 AM</span>
-              </div>
-              <div class="p-2 rounded-lg bg-gray-50 border flex justify-between items-center">
-                <div>
-                  <p class="font-bold">08551 • Vistadome Exp</p>
-                  <p class="text-[10px] text-gray-500">Vizag → S.Kota → Araku</p>
-                </div>
-                <span class="font-mono font-bold text-royal-emerald">08:05 AM</span>
-              </div>
-              <div class="p-2 rounded-lg bg-gray-50 border flex justify-between items-center">
-                <div>
-                  <p class="font-bold">58502 • Kirandul - Vizag</p>
-                  <p class="text-[10px] text-gray-500">Araku → S.Kota → Vizag</p>
-                </div>
-                <span class="font-mono font-bold text-royal-emerald">05:40 PM</span>
-              </div>
-              <div class="p-2 rounded-lg bg-gray-50 border flex justify-between items-center">
-                <div>
-                  <p class="font-bold">18514 • Night Express</p>
-                  <p class="text-[10px] text-gray-500">Araku → S.Kota → Vizag</p>
-                </div>
-                <span class="font-mono font-bold text-royal-emerald">01:35 AM</span>
-              </div>
-            </div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-[#78350F]">🛵 6 KM Food, Veg &amp; Parcel Drop</h2>
+            <p class="text-[11px] text-[#475550]">Daily కూరగాయలు, ఫుడ్ &amp; అడ్వాన్స్ పార్శిల్ సదుపాయం</p>
           </div>
-          <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" class="w-full py-2 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">
-            🔍 Live Train Status (NTES)
+          <button id="post-delivery-btn" type="button" class="px-2.5 py-1 rounded-full bg-royal-emerald text-white text-[10px] font-bold">+ Admin</button>
+        </div>
+
+        <div id="delivery-items-list" class="grid grid-cols-1 gap-1.5"></div>
+
+        <!-- Online Parcel Service (ఎవరైనా రైస్ బ్యాగ్/పార్శిల్ ముందే బుక్ చేసుకునే బాక్స్) -->
+        <div class="rounded-xl bg-emerald-tint/60 border border-royal-emerald/30 p-2.5 flex flex-col gap-1.5">
+          <span class="text-xs font-bold text-royal-emerald">📦 Online Parcel &amp; Daily Veg Advance Booking:</span>
+          <p class="text-[11px] text-[#111C18]">ఎవరైనా ఇంటికి రైస్ బ్యాగ్, కిరాణా లేదా కూరగాయల పార్శిల్ తెప్పించుకోవాలంటే ముందే ఇక్కడ బుక్ చేయండి:</p>
+          <div class="flex items-center gap-1.5">
+            <input id="parcel-note" type="text" placeholder="ఉదా: 25kg Rice Bag / Daily Veg / Parcel..." class="flex-1 min-w-0 rounded-lg border border-royal-emerald/30 bg-white px-2.5 py-1 text-xs">
+            <button id="send-parcel-btn" type="button" class="shrink-0 px-3 py-1 rounded-full bg-royal-emerald text-white text-xs font-bold">Book Parcel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 4 (FULL WIDTH): PRAKASH ONLINE SERVICES HUB (NO BIOMETRIC NEEDED)
+           (School Pillalu • Youth/Job Seekers • Pedavallu/Raitulu • Bills & Tickets)
+           ====================================================================== -->
+      <section id="online-services" class="col-span-1 md:col-span-2 xl:col-span-3 rounded-2xl bg-white border-2 border-royal-emerald/40 p-4 sm:p-5 shadow-md flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-base sm:text-xl font-bold text-royal-emerald">💻 Prakash Online Services (MeeSeva అవసరం లేని అన్ని పనులు)</h2>
+            <p class="text-xs text-[#475550]">మీ Documents WhatsApp లో పంపితే చాలు — Application &amp; Receipt PDF మళ్లీ WhatsApp లో పంపుతాము!</p>
+          </div>
+          <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20Naaku%20Online%20Service%20kavali" target="_blank" class="px-4 py-1.5 rounded-full bg-[#15803D] text-white text-xs font-bold flex items-center gap-1">
+            <span>📲 Send Documents on WhatsApp</span>
           </a>
         </div>
 
-        <!-- కాలమ్ 3: 🧮 Village Calculators (నూటికి వడ్డీ & Land) -->
-        <div id="calculators" class="rounded-2xl bg-white border border-gray-200 p-4 shadow-sm flex flex-col justify-between gap-2.5">
-          <div>
-            <h2 class="font-headline text-base font-bold text-royal-emerald mb-2">🧮 నూటికి వడ్డీ &amp; Land Calc</h2>
-            <div class="flex gap-1 p-1 rounded-full bg-gray-100 mb-2">
-              <button data-calc="vaddi" type="button" class="calc-tab flex-1 py-1 rounded-full bg-royal-emerald text-white text-[11px] font-bold">వడ్డీ</button>
-              <button data-calc="land" type="button" class="calc-tab flex-1 py-1 rounded-full text-gray-600 text-[11px] font-bold">Land</button>
-              <button data-calc="emi" type="button" class="calc-tab flex-1 py-1 rounded-full text-gray-600 text-[11px] font-bold">EMI</button>
+        <!-- 4 Clean Service Columns (Auto-Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- 1. School Pillala Services -->
+          <div class="rounded-xl bg-saffron-tint/45 border border-saffron-gold/50 p-3 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-[#78350F] mb-1.5">🎒 1. School Pillala Services</h3>
+              <ul class="text-[11px] sm:text-xs space-y-1 text-[#111C18]">
+                <li>• <strong>Entrance Apps:</strong> Navodaya (JNVST), Sainik, Model &amp; Gurukulam</li>
+                <li>• <strong>Hall Tickets &amp; Results:</strong> 10th (SSC), Inter &amp; Marks Memo PDF</li>
+                <li>• <strong>Student ID:</strong> APAAR ID (ABC ID) Creation &amp; Download</li>
+                <li>• <strong>Schemes Status:</strong> NSP / Jnanabhumi &amp; Talliki Vandanam Check</li>
+                <li>• <strong>School Projects:</strong> Info collect చేసి PDF Typing</li>
+              </ul>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 mb-2">
-              <div>
-                <label id="calc-lbl-1" class="block text-[10px] font-bold text-gray-500">అసలు (₹)</label>
-                <input id="calc-in-1" type="number" value="50000" class="w-full rounded border-gray-300 text-xs px-2 py-1 font-mono">
-              </div>
-              <div>
-                <label id="calc-lbl-2" class="block text-[10px] font-bold text-gray-500">వడ్డీ (₹/100)</label>
-                <input id="calc-in-2" type="number" step="0.1" value="2" class="w-full rounded border-gray-300 text-xs px-2 py-1 font-mono">
-              </div>
-              <div>
-                <label id="calc-lbl-3" class="block text-[10px] font-bold text-gray-500">నెలలు</label>
-                <input id="calc-in-3" type="number" value="12" class="w-full rounded border-gray-300 text-xs px-2 py-1 font-mono">
-              </div>
-            </div>
-            <p id="calc-output" class="p-2 rounded-lg bg-emerald-tint/50 font-mono text-xs font-bold text-royal-emerald text-center">
-              వడ్డీ: ₹12,000 • మొత్తం: ₹62,000
-            </p>
+            <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20School%20Student%20Online%20Service%20kavali:" target="_blank" class="w-full py-1.5 rounded-full bg-[#78350F] text-white text-xs font-bold text-center">Order School Service</a>
           </div>
-          <button id="calc-whatsapp-btn" type="button" class="w-full py-2 rounded-full bg-green-600 text-white text-xs font-bold">
-            📲 Share Result on WhatsApp
-          </button>
+
+          <!-- 2. Youth & Job Seekers -->
+          <div class="rounded-xl bg-emerald-tint/45 border border-royal-emerald/30 p-3 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-royal-emerald mb-1.5">🎓 2. Youth &amp; Job Seekers</h3>
+              <ul class="text-[11px] sm:text-xs space-y-1 text-[#111C18]">
+                <li>• <strong>Job Applications:</strong> SSC, RRB Railway, Police, Bank, Postal &amp; Private</li>
+                <li>• <strong>Exam Support:</strong> Admit Cards, Scorecards &amp; Answer Key Check</li>
+                <li>• <strong>Photo &amp; Sign Resize:</strong> Exact 20KB – 50KB size మార్చి ఇవ్వడం</li>
+                <li>• <strong>Resume / Bio-Data:</strong> ఉద్యోగాలకు Neat Resume PDF తయారీ</li>
+                <li>• <strong>Admissions:</strong> Degree / Diploma / ITI Counselling Options</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20Job%20Application%20/%20Resume%20Service%20kavali:" target="_blank" class="w-full py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply Job / Resume</a>
+          </div>
+
+          <!-- 3. Pedavallu, Raitulu & Cards -->
+          <div class="rounded-xl bg-rose-tint/45 border border-rose-pink/30 p-3 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-[#831843] mb-1.5">🌾 3. Pedavallu, Raitulu &amp; Cards</h3>
+              <ul class="text-[11px] sm:text-xs space-y-1 text-[#111C18]">
+                <li>• <strong>Govt Schemes:</strong> NTR Bharosa Pension, Annadata Sukhibhava, Deepam, Rice Card Status</li>
+                <li>• <strong>Bank-Aadhaar (NPCI):</strong> ఏ బ్యాంక్ లింక్ అయిందో 1 నిమిషంలో చెక్</li>
+                <li>• <strong>Raitulu:</strong> PM Kisan Status &amp; Meebhoomi Adangal / 1B PDF</li>
+                <li>• <strong>Cards:</strong> PVC Plastic Aadhaar Order, Address Update, New PAN / e-PAN, Voter ID &amp; ABHA Health Card</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20Scheme%20Status%20/%20PAN%20/%20Aadhaar%20Card%20Service%20kavali:" target="_blank" class="w-full py-1.5 rounded-full bg-rose-pink text-white text-xs font-bold text-center">Check Status / Cards</a>
+          </div>
+
+          <!-- 4. Bills, Chalans & Tickets -->
+          <div class="rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-3 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-[#111C18] mb-1.5">🎫 4. Bills, Chalans &amp; Tickets</h3>
+              <ul class="text-[11px] sm:text-xs space-y-1 text-[#111C18]">
+                <li>• <strong>Bills &amp; Recharge:</strong> Current Bill, Gas Cylinder Booking, Mobile &amp; DTH (+₹2 Fee)</li>
+                <li>• <strong>Traffic Chalans:</strong> Bike / Auto Challans check &amp; online payment</li>
+                <li>• <strong>Travel Tickets:</strong> Train (IRCTC), Bus (APSRTC / RedBus) &amp; Tirupati (TTD) Darshan Tickets</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20Bill%20/%20Ticket%20/%20Recharge%20Service%20kavali:" target="_blank" class="w-full py-1.5 rounded-full bg-ticker-bg text-white text-xs font-bold text-center">Book Ticket / Pay Bill</a>
+          </div>
         </div>
 
+        <!-- Important Clarity Note (As requested!) -->
+        <div class="rounded-xl bg-emerald-tint/65 border border-royal-emerald/30 p-2.5 text-xs text-royal-emerald font-semibold">
+          📌 <strong>Note:</strong> Biometric (fingerprint) అవసరం లేని అన్ని online applications, status checks, card downloads, bill payments మరియు ticket bookings ఇక్కడ చేయబడును. మీ documents WhatsApp లో పంపితే చాలు, receipt PDF మళ్లీ WhatsApp లో పంపిస్తాము.
+        </div>
       </section>
 
+      <!-- ======================================================================
+           SECTION 5 (FULL WIDTH): RAPIDO-STYLE EASY RIDE (15–20 KM) + LIVE GPS + RIDER JOIN
+           ====================================================================== -->
+      <section id="bike-drop" class="col-span-1 md:col-span-2 xl:col-span-3 rounded-2xl bg-white border border-[#D5CEC0] p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">🏍️ Rapido-Style Easy Ride (15–20 KM Local • Bike ₹5/km • Auto • Car)</h2>
+            <p class="text-xs text-[#475550]">అడ్వాన్స్ &amp; ఎమర్జెన్సీ ట్రాన్స్‌పోర్ట్ (Like Thatipudi / S.Kota / Boddavara) • ఎవరైనా ఫ్రీగా రైడర్‌గా చేరవచ్చు</p>
+          </div>
+          <button id="open-rider-reg-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">+ Join as Rider (Free)</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
+          <div class="rounded-xl bg-emerald-tint/45 border border-royal-emerald/20 p-3 flex flex-col justify-between gap-2">
+            <span class="text-xs font-bold text-royal-emerald">1. వాహనం &amp; దూరం (1–25 KM) ఎంచుకోండి</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-vehicle="bike" data-rate="5" data-base="10" type="button" class="vehicle-tab py-2 rounded-xl bg-royal-emerald text-white text-xs font-bold">🏍️ Bike<br>₹5/km</button>
+              <button data-vehicle="auto" data-rate="12" data-base="20" type="button" class="vehicle-tab py-2 rounded-xl bg-white text-[#111C18] border border-[#D5CEC0] text-xs font-bold">🛺 Auto<br>₹12/km</button>
+              <button data-vehicle="car" data-rate="18" data-base="50" type="button" class="vehicle-tab py-2 rounded-xl bg-white text-[#111C18] border border-[#D5CEC0] text-xs font-bold">🚗 Car<br>₹18/km</button>
+            </div>
+            <div class="flex items-center justify-between font-mono text-xs sm:text-sm">
+              <span>దూరం: <strong id="bike-km-label" class="text-royal-emerald">5 km</strong></span>
+              <span>ఛార్జ్: <strong id="bike-fare-badge" class="px-2.5 py-0.5 rounded-full bg-royal-emerald text-white">₹35</strong></span>
+            </div>
+            <input id="bike-km-range" type="range" min="1" max="25" value="5" class="w-full accent-royal-emerald">
+          </div>
+
+          <div class="rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-3 flex flex-col justify-between gap-2">
+            <span class="text-xs font-bold text-royal-emerald">2. మీ ఊరు &amp; Live GPS ఇవ్వండి</span>
+            <div class="flex gap-1.5">
+              <input id="cust-location" type="text" placeholder="మీ ఊరు (ఉదా: Boddavara)" class="flex-1 min-w-0 rounded-lg border border-[#D5CEC0] bg-white px-2.5 py-1.5 text-xs">
+              <button id="ride-gps-btn" type="button" class="px-3 py-1.5 rounded-lg bg-royal-emerald text-white text-xs font-bold shrink-0">📍 Live GPS</button>
+            </div>
+            <input id="cust-mobile" type="tel" maxlength="10" placeholder="మీ 10-అంకెల ఫోన్ నంబర్" class="w-full rounded-lg border border-[#D5CEC0] bg-white px-2.5 py-1.5 font-mono text-xs">
+            <p class="text-[11px] text-[#475550]">Emergency / Advance బుకింగ్ కోసం Live GPS నొక్కండి.</p>
+          </div>
+
+          <div class="rounded-xl bg-saffron-tint/45 border border-saffron-gold p-3 flex flex-col justify-between gap-2">
+            <span class="text-xs font-bold text-[#78350F]">3. రైడర్‌కు కాల్ లేదా WhatsApp బుకింగ్</span>
+            <button id="unlock-rider-btn" type="button" class="w-full py-2 rounded-full bg-royal-emerald text-white text-xs font-bold">🔓 Show Rider Number</button>
+            <button id="mediator-book-btn" type="button" class="w-full py-2 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">📲 Send Ride + GPS on WhatsApp</button>
+            <div id="unlocked-rider-box" hidden class="rounded-lg bg-white border border-[#15803D] p-2 flex items-center justify-between">
+              <div>
+                <p id="rider-found-name" class="text-xs font-bold text-[#15803D]">Prakash (Bike)</p>
+                <p id="rider-found-phone" class="font-mono text-xs">8985240287</p>
+              </div>
+              <a id="rider-call-link" href="tel:+918985240287" class="px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-bold">Call</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 6A: OLX BUY/SELL (Anyone Can Post + Expiry + Price Estimator • Free Service)
+           ====================================================================== -->
+      <section id="olx-business" class="col-span-1 md:col-span-2 xl:col-span-2 h-full min-w-0 rounded-2xl bg-white border border-[#D5CEC0] p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">🛒 OLX Buy/Sell (Bikes • Books • Scrap) — Free Service</h2>
+            <p class="text-[11px] text-[#475550]">ఎవరైనా ఫోటో లింక్, ధర &amp; ఎక్స్‌పైరీ డేట్‌తో పోస్ట్ చేయవచ్చు (This Service is Free!)</p>
+          </div>
+          <button id="open-public-olx-btn" type="button" class="px-3 py-1 rounded-full bg-royal-emerald text-white text-xs font-bold">+ Post Item (Free)</button>
+        </div>
+
+        <!-- Old Bike/Book Price Estimator -->
+        <div class="rounded-xl bg-saffron-tint/45 border border-saffron-gold/50 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-[#78350F]">💡 ధర తెలియదా? (Price Estimator):</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input id="est-orig-price" type="number" placeholder="కొన్న ధర ₹" class="w-28 rounded-lg border border-[#D5CEC0] bg-white px-2 py-1 font-mono text-xs">
+            <input id="est-years" type="number" placeholder="ఎన్ని ఏళ్లు?" class="w-24 rounded-lg border border-[#D5CEC0] bg-white px-2 py-1 font-mono text-xs">
+            <button id="calc-est-btn" type="button" class="px-2.5 py-1 rounded-full bg-royal-emerald text-white text-[11px] font-bold">Check</button>
+            <span id="est-result" class="font-mono font-bold text-royal-emerald"></span>
+          </div>
+        </div>
+
+        <div id="olx-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 6B: TOURISM AUTO-GRID + POPUP GALLERY
+           ====================================================================== -->
+      <section id="marketplace" class="h-full min-w-0 rounded-2xl bg-white border border-[#D5CEC0] p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">🏞️ Tourism Auto-Grid &amp; Popups</h2>
+            <p class="text-[11px] text-[#475550]">ఏ ప్లేస్ నొక్కినా పాప్-అప్ గ్యాలరీ &amp; లొకేషన్ వివరాలు వస్తాయి</p>
+          </div>
+          <button id="post-tour-media-btn" type="button" class="px-2.5 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-[10px] font-bold">+ Admin Media</button>
+        </div>
+        <div id="tourism-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 7A: KIDS & ADULT GAMES + EDUCATION (1–10th, Aptitude, Reasoning) + CALCULATORS
+           ====================================================================== -->
+      <section id="games-study" class="h-full min-w-0 rounded-2xl bg-white border border-[#D5CEC0] p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">🧩 Games, Education (1–10th) &amp; Calculators</h2>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-full bg-[#F1ECE1]">
+          <button type="button" class="study-tab py-1 rounded-full bg-royal-emerald text-white text-[11px] font-bold" data-stab="kids">Kids Game</button>
+          <button type="button" class="study-tab py-1 rounded-full text-[#475550] text-[11px] font-semibold" data-stab="puzzle">Puzzle</button>
+          <button type="button" class="study-tab py-1 rounded-full text-[#475550] text-[11px] font-semibold" data-stab="gk">1–10th/GK</button>
+          <button type="button" class="study-tab py-1 rounded-full text-[#475550] text-[11px] font-semibold" data-stab="maths">Aptitude</button>
+        </div>
+
+        <div id="stab-panel-kids" style="display:flex" class="rounded-xl bg-rose-tint/45 border border-rose-pink/30 p-2.5 flex-col items-center gap-1.5">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-bold text-[#831843]">🍎 Kids Game: ఒకే బొమ్మలను జత చేయండి</span>
+            <button id="reset-kids-btn" type="button" class="px-2 py-0.5 rounded-full bg-rose-pink text-white text-[10px] font-bold">Restart</button>
+          </div>
+          <div id="kids-board" class="grid grid-cols-4 gap-1.5 w-full max-w-xs"></div>
+          <p id="kids-status" class="text-xs font-bold text-rose-pink">Matches: 0 / 6</p>
+        </div>
+
+        <div id="stab-panel-puzzle" style="display:none" class="rounded-xl bg-saffron-tint/50 border border-saffron-gold p-2.5 flex-col items-center gap-1.5">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-bold text-[#78350F]">🧠 Adult Puzzle: 1–8 వరుసలో అమర్చండి</span>
+            <button id="shuffle-puzzle-btn" type="button" class="px-2 py-0.5 rounded-full bg-saffron-gold text-[#1C1917] text-[10px] font-bold">New</button>
+          </div>
+          <div id="puzzle-board" class="grid grid-cols-3 gap-1 w-36 h-36 bg-ticker-bg p-1 rounded-xl"></div>
+          <p id="puzzle-status" class="text-xs font-bold text-royal-emerald">Moves: 0</p>
+        </div>
+
+        <div id="stab-panel-quiz" style="display:none" class="rounded-xl bg-emerald-tint/45 border border-royal-emerald/20 p-2.5 flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span id="quiz-category-badge" class="text-[10px] font-bold text-royal-emerald">1–10th &amp; GK</span>
+            <button id="next-quiz-btn" type="button" class="px-2 py-0.5 rounded-full bg-royal-emerald text-white text-[10px] font-bold">Next</button>
+          </div>
+          <p id="quiz-q-text" class="text-xs font-bold"></p>
+          <div id="quiz-options-grid" class="grid grid-cols-2 gap-1"></div>
+          <p id="quiz-feedback" class="text-[11px] font-bold"></p>
+        </div>
+
+        <!-- Village Calculators -->
+        <div class="rounded-xl bg-[#F1ECE1] p-2.5 flex flex-col gap-1.5">
+          <div class="flex gap-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-calc="vaddi" class="calc-tab px-2 py-0.5 rounded-full bg-royal-emerald text-white text-[10px] font-bold">వడ్డీ</button>
+            <button type="button" data-calc="land" class="calc-tab px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold">Land Cents</button>
+            <button type="button" data-calc="gst" class="calc-tab px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold">GST</button>
+            <button type="button" data-calc="emi" class="calc-tab px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold">EMI</button>
+            <button type="button" data-calc="age" class="calc-tab px-2 py-0.5 rounded-full bg-white text-[10px] font-semibold">Age</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1">
+            <input id="calc-in-1" type="number" value="50000" class="rounded border border-[#D5CEC0] bg-white px-2 py-1 font-mono text-xs">
+            <input id="calc-in-2" type="number" step="0.1" value="2" class="rounded border border-[#D5CEC0] bg-white px-2 py-1 font-mono text-xs">
+            <input id="calc-in-3" type="number" value="12" class="rounded border border-[#D5CEC0] bg-white px-2 py-1 font-mono text-xs">
+          </div>
+          <p id="calc-output" class="font-mono text-xs font-bold text-royal-emerald">వడ్డీ: ₹12,000 • మొత్తం: ₹62,000</p>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 7B: LIVE TELUGU NEWS, BUS TIMINGS & ASK PRAKASH
+           ====================================================================== -->
+      <section id="news-bus" class="col-span-1 xl:col-span-2 h-full min-w-0 rounded-2xl bg-white border border-[#D5CEC0] p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">📰 Live Telugu News &amp; APSRTC Bus</h2>
+            <button id="refresh-news-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[11px] font-bold">Refresh</button>
+          </div>
+          <div id="live-news-list" class="max-h-28 overflow-y-auto flex flex-col gap-1 text-xs"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+          <div class="font-mono text-xs flex flex-col gap-1">
+            <div class="flex justify-between p-1.5 bg-[#F1ECE1] rounded"><span>S.Kota → Vizag</span><span>06:30 AM</span></div>
+            <div class="flex justify-between p-1.5 bg-[#F1ECE1] rounded"><span>Boddavara → S.Kota</span><span>08:00 AM</span></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" class="py-2 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">APSRTC Live GPS</a>
+            <a href="https://bieap.apcfss.in/" target="_blank" rel="noopener noreferrer" class="py-2 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold text-center">Exam Results</a>
+          </div>
+        </div>
+
+        <!-- Ask Prakash Query Box -->
+        <div class="rounded-xl bg-emerald-tint/45 border border-royal-emerald/25 p-2.5 flex flex-col gap-1.5">
+          <span class="text-xs font-bold text-royal-emerald">💬 Ask Prakash • మీ ప్రశ్న / సందేహం అడగండి:</span>
+          <form id="query-form" class="flex flex-wrap sm:flex-nowrap gap-1.5">
+            <input id="q-name" type="text" required placeholder="పేరు &amp; ఊరు" class="w-full sm:w-36 rounded-lg border border-[#D5CEC0] bg-white px-2 py-1 text-xs">
+            <input id="q-text" type="text" required placeholder="మీ ప్రశ్న రాయండి..." class="flex-1 min-w-0 rounded-lg border border-[#D5CEC0] bg-white px-2 py-1 text-xs">
+            <button type="submit" class="px-3 py-1 rounded-full bg-royal-emerald text-white text-xs font-bold shrink-0">Ask</button>
+          </form>
+          <div id="queries-feed" class="flex flex-col gap-1 max-h-16 overflow-y-auto text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 8A: MARRIAGE BUREAU (6 Small Cards • Anyone Can Post • Admin Lock Delete)
+           ====================================================================== -->
+      <section id="marriage-hub" class="col-span-1 md:col-span-2 xl:col-span-2 rounded-2xl bg-gradient-to-br from-rose-tint/50 to-white border border-rose-pink/30 p-4 shadow-sm flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-[#831843]">💍 Mana Marriage Bureau (వధూవరుల వివరాలు)</h2>
+            <p class="text-[11px] text-[#475550]">ఎవరైనా ఫోటో, విద్యార్హత &amp; ఫోన్ నంబర్‌తో ప్రొఫైల్ యాడ్ చేయవచ్చు • Admin Lock తో మాత్రమే తొలగించగలరు</p>
+          </div>
+          <button id="open-marriage-post-btn" type="button" class="px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-bold">+ Add Profile (Free)</button>
+        </div>
+        <!-- 6 Small Cards Grid -->
+        <div id="marriage-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 8B: MOVIE LIST & MOVIE REQUEST BOX (Anyone Can Ask / Post)
+           ====================================================================== -->
+      <section id="movies-hub" class="h-full min-w-0 rounded-2xl bg-ticker-bg text-white border border-saffron-gold/40 p-4 shadow-sm flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-saffron-gold">🎬 Movies List &amp; Request</h2>
+            <p class="text-[11px] text-emerald-tint">ఏ సినిమా కావాలన్నా ఇక్కడ అడగండి!</p>
+          </div>
+          <button id="open-movie-post-btn" type="button" class="px-2.5 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-[10px] font-bold">+ Add / Ask Movie</button>
+        </div>
+        <div id="movies-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-36 overflow-y-auto"></div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 9 (BOTTOM FULL WIDTH): LOCAL JOBS & INTERVIEWS (3 Cards + Scroll)
+           ====================================================================== -->
+      <section id="jobs-hub" class="col-span-1 md:col-span-2 xl:col-span-3 rounded-2xl bg-white border-2 border-royal-emerald/40 p-4 shadow-md flex flex-col gap-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-base sm:text-lg font-bold text-royal-emerald">💼 Local Jobs &amp; Interviews (S.Kota • Kiltampalem • VZM • Vizag)</h2>
+            <p class="text-xs text-[#475550]">గడువు ముగిసిన జాబ్స్ ఆటోమేటిక్‌గా తొలగించబడతాయి • ఎవరైనా జాబ్ వేకెన్సీ పోస్ట్ చేయవచ్చు</p>
+          </div>
+          <button id="open-job-post-btn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">+ Post Job / Vacancy</button>
+        </div>
+        <div id="jobs-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1"></div>
+      </section>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- 8. JOB APPLY POPUP MODAL (ఉద్యోగానికి అప్లై చేసే పాప్-అప్)               -->
-    <!-- ===================================================================== -->
-    <dialog id="job-apply-modal" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl border border-gray-200 backdrop:bg-black/60">
-      <div class="flex justify-between items-center border-b pb-3 mb-3">
+    <!-- బాటమ్ నావిగేషన్ డాక్ -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-lg rounded-full bg-emerald-deep/95 backdrop-blur-md text-white border border-saffron-gold/30 px-4 py-1.5 shadow-xl flex items-center justify-around">
+      <a href="#online-services" class="flex flex-col items-center text-saffron-gold"><span class="material-symbols-outlined text-lg">support_agent</span><span class="text-[10px]">Services</span></a>
+      <a href="#live-flash-chat" class="flex flex-col items-center text-rose-tint"><span class="material-symbols-outlined text-lg">timer</span><span class="text-[10px]">60s Chat</span></a>
+      <a href="#bike-drop" class="flex flex-col items-center text-white"><span class="material-symbols-outlined text-lg">two_wheeler</span><span class="text-[10px]">Ride ₹5</span></a>
+      <a href="#marriage-hub" class="flex flex-col items-center text-rose-tint"><span class="material-symbols-outlined text-lg">diversity_1</span><span class="text-[10px]">Marriage</span></a>
+      <a href="#jobs-hub" class="flex flex-col items-center text-emerald-tint"><span class="material-symbols-outlined text-lg">work</span><span class="text-[10px]">Jobs</span></a>
+    </nav>
+
+    <!-- ========================================================================
+         MODALS (Tourism, Rider Join, Public Post for OLX/Marriage/Movie/Job)
+         ======================================================================== -->
+    <dialog id="tourism-modal" class="w-[calc(100%-24px)] max-w-lg rounded-2xl bg-white text-[#111C18] border border-[#D5CEC0] p-0 shadow-2xl backdrop:bg-emerald-deep/80">
+      <header class="flex items-center justify-between p-3.5 border-b border-[#D5CEC0]">
         <div>
-          <h3 id="ja-title" class="font-headline text-base font-bold text-royal-emerald">Apply for Job</h3>
-          <p id="ja-sub" class="text-xs text-gray-500"></p>
+          <h2 id="tmodal-title" class="font-headline text-base font-bold text-royal-emerald">Tourism Gallery</h2>
+          <p id="tmodal-sub" class="text-xs text-[#475550]">Locations &amp; Live Media</p>
         </div>
-        <button type="button" onclick="document.getElementById('job-apply-modal').close()" class="w-8 h-8 rounded-full bg-gray-100 font-bold">✕</button>
+        <button type="button" onclick="document.getElementById('tourism-modal').close()" class="w-8 h-8 rounded-full bg-[#F1ECE1] flex items-center justify-center"><span class="material-symbols-outlined text-base">close</span></button>
+      </header>
+      <div class="p-3.5 flex flex-col gap-2.5">
+        <div id="tmodal-gallery" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+        <p id="tmodal-desc" class="text-xs bg-emerald-tint/45 p-2 rounded-xl text-royal-emerald font-semibold"></p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="tmodal-cust-name" type="text" placeholder="మీ పేరు" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1 text-xs">
+          <button id="tmodal-book-btn" type="button" class="py-1 rounded-full bg-royal-emerald text-white text-xs font-bold">Book on WhatsApp</button>
+        </div>
       </div>
-      <form onsubmit="submitJobApplication(event)" class="flex flex-col gap-2.5">
-        <input id="ja-name" type="text" required placeholder="మీ పూర్తి పేరు (Full Name)" class="rounded-lg border-gray-300 text-xs">
-        <input id="ja-village" type="text" required placeholder="మీ ఊరు (Boddavara / S.Kota / VZM)" class="rounded-lg border-gray-300 text-xs">
-        <input id="ja-qual" type="text" required placeholder="చదువు / అర్హత (B.Com / Inter / 10th / ITI)" class="rounded-lg border-gray-300 text-xs">
-        <input id="ja-phone" type="tel" maxlength="10" required placeholder="మీ మొబైల్ నంబర్ (10 Digits)" class="rounded-lg border-gray-300 text-xs font-mono">
-        <button type="submit" class="w-full py-2.5 rounded-full bg-royal-emerald text-white text-xs font-bold mt-1">
-          📲 Submit &amp; Send Resume via WhatsApp
-        </button>
+    </dialog>
+
+    <dialog id="rider-join-modal" class="w-[calc(100%-24px)] max-w-md rounded-2xl bg-white text-[#111C18] border border-[#D5CEC0] p-4 shadow-2xl backdrop:bg-emerald-deep/80">
+      <header class="flex items-center justify-between mb-2.5">
+        <h2 class="font-headline text-base font-bold text-royal-emerald">🏍️ Join as Rider / Driver (Free)</h2>
+        <button type="button" onclick="document.getElementById('rider-join-modal').close()" class="w-8 h-8 rounded-full bg-[#F1ECE1] flex items-center justify-center"><span class="material-symbols-outlined text-base">close</span></button>
+      </header>
+      <form id="rider-join-form" class="flex flex-col gap-2">
+        <input id="rj-name" type="text" required placeholder="మీ పేరు (Name)" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <select id="rj-type" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+          <option value="bike">🏍️ Bike Rider (₹5/km)</option>
+          <option value="auto">🛺 Auto Driver (₹12/km)</option>
+          <option value="car">🚗 Car / Cab (₹18/km)</option>
+        </select>
+        <input id="rj-area" type="text" required placeholder="మీ ఏరియా (Boddavara / S.Kota / Thatipudi)" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <input id="rj-phone" type="tel" required maxlength="10" placeholder="మీ 10-అంకెల మొబైల్ నంబర్" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 font-mono text-xs">
+        <button type="submit" class="w-full py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">Add My Number (Free)</button>
       </form>
     </dialog>
 
-    <!-- సైడ్ మెనూ డ్రాయర్ -->
-    <dialog id="nav-drawer" class="w-72 m-0 min-h-screen bg-white p-5 shadow-2xl border-r border-gray-200 backdrop:bg-black/50">
-      <div class="flex justify-between items-center mb-5">
-        <h2 class="font-headline text-lg font-bold text-royal-emerald">Mana Seva Hub</h2>
-        <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-gray-100 font-bold">✕</button>
-      </div>
-      <nav class="flex flex-col gap-2 text-sm font-bold">
-        <a href="#jobs-hub" class="drawer-link p-2.5 rounded-lg hover:bg-emerald-tint">💼 Local Jobs &amp; Apply</a>
-        <a href="#local-guide" class="drawer-link p-2.5 rounded-lg hover:bg-emerald-tint">🛠️ All Village Services &amp; Maps</a>
-        <a href="#whisper-wall" class="drawer-link p-2.5 rounded-lg hover:bg-rose-tint text-rose-pink">❤️ 100% Secret Love Wall</a>
-        <a href="#bike-drop" class="drawer-link p-2.5 rounded-lg hover:bg-emerald-tint">🏍️ ₹5/KM Bike Riders</a>
-        <a href="#train-timings" class="drawer-link p-2.5 rounded-lg hover:bg-emerald-tint">🚂 Live Train Timings</a>
-        <a href="#calculators" class="drawer-link p-2.5 rounded-lg hover:bg-emerald-tint">🧮 నూటికి వడ్డీ &amp; Land Calc</a>
+    <!-- Universal Post Modal (OLX / Marriage / Movie / Job / Admin) -->
+    <dialog id="universal-post-modal" class="w-[calc(100%-24px)] max-w-md rounded-2xl bg-white text-[#111C18] border border-[#D5CEC0] p-4 shadow-2xl backdrop:bg-emerald-deep/80">
+      <header class="flex items-center justify-between mb-2.5">
+        <h2 id="up-modal-title" class="font-headline text-base font-bold text-royal-emerald">Post Details</h2>
+        <button type="button" onclick="document.getElementById('universal-post-modal').close()" class="w-8 h-8 rounded-full bg-[#F1ECE1] flex items-center justify-center"><span class="material-symbols-outlined text-base">close</span></button>
+      </header>
+      <form id="universal-post-form" class="flex flex-col gap-2">
+        <input id="up-f1" type="text" required placeholder="పేరు / టైటిల్" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <input id="up-f2" type="text" required placeholder="వివరాలు / ధర / విద్యార్హత / జీతం" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <input id="up-f3" type="text" required placeholder="ఏరియా / ఫోన్ నంబర్" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <input id="up-img" type="url" placeholder="Photo / Movie Link (Optional)" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1.5 text-xs">
+        <label id="up-exp-label" class="text-[11px] font-bold text-[#475550]">గడువు తేదీ (Expiry Date):</label>
+        <input id="up-expiry" type="date" class="rounded-lg border border-[#D5CEC0] px-2.5 py-1 font-mono text-xs">
+        <button type="submit" class="w-full py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">Publish Now</button>
+      </form>
+    </dialog>
+
+    <dialog id="nav-drawer" class="w-72 m-0 min-h-screen rounded-r-2xl bg-warm-ivory p-4 shadow-2xl backdrop:bg-emerald-deep/60">
+      <header class="flex items-center justify-between mb-3">
+        <h2 class="font-headline text-base font-bold text-royal-emerald">Mana Seva Menu</h2>
+        <button id="close-drawer-btn" type="button" class="w-8 h-8 rounded-full bg-[#F1ECE1] flex items-center justify-center"><span class="material-symbols-outlined text-base">close</span></button>
+      </header>
+      <nav class="flex flex-col gap-1 text-xs font-semibold">
+        <a href="#whisper-wall" class="drawer-link p-2 rounded-lg hover:bg-rose-tint">❤️ 100% Secret Love Wall</a>
+        <a href="#live-flash-chat" class="drawer-link p-2 rounded-lg hover:bg-saffron-tint">⏱️ 60-Sec Live Chat &amp; Motivation</a>
+        <a href="#party-delivery" class="drawer-link p-2 rounded-lg hover:bg-saffron-tint">🛵 6KM Food, Veg &amp; Parcel Drop</a>
+        <a href="#online-services" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">💻 Prakash Online Services (No Biometric)</a>
+        <a href="#bike-drop" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">🏍️ 15–20 KM Ride &amp; Join Rider</a>
+        <a href="#olx-business" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">🛒 OLX Buy/Sell (Free Service)</a>
+        <a href="#marketplace" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">🏞️ Tourism Auto-Grid</a>
+        <a href="#games-study" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">🧩 Games, 1–10th Study &amp; Calculators</a>
+        <a href="#marriage-hub" class="drawer-link p-2 rounded-lg hover:bg-rose-tint">💍 Marriage Bureau (6 Cards)</a>
+        <a href="#movies-hub" class="drawer-link p-2 rounded-lg hover:bg-saffron-tint">🎬 Movies List &amp; Request</a>
+        <a href="#jobs-hub" class="drawer-link p-2 rounded-lg hover:bg-emerald-tint">💼 Local Jobs &amp; Interviews</a>
       </nav>
     </dialog>
 
-    <div id="app-toast" style="display: none;" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-emerald-deep text-white border border-saffron-gold text-xs font-bold shadow-xl"></div>
+    <div id="app-toast" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-emerald-deep text-white border border-saffron-gold shadow-lg text-xs font-bold whitespace-nowrap"></div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 9. జావాస్క్రిప్ట్ (SONGS AUDIO, JOBS APPLY, BIKE RIDERS, SECRET WALL)  -->
-  <!-- ===================================================================== -->
+  <!-- ==========================================================================
+       ADMIN PASSWORD SETTINGS: ADMIN_PIN = "1430"
+       ========================================================================== -->
   <script>
-    const MASTER_SECRET_PIN = "8985";
-    const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
-    let selectedWhisperPhoto = "";
+    (function () {
+      const OWNER_PHONE = "918985240287";
+      const ADMIN_PIN = "1430";
+      let isAdminUnlocked = false;
 
-    function showToast(msg) {
-      const t = document.getElementById('app-toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2800);
-    }
-
-    // Drawer
-    const drawer = document.getElementById('nav-drawer');
-    document.getElementById('open-drawer-btn').addEventListener('click', () => drawer.showModal());
-    document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.close());
-    document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => drawer.close()));
-
-    // =========================================================================
-    // 🎵 1. MULTI-BACKUP LIVE AUDIO & DEVOTIONAL PLAYER (నిజంగా ప్లే అవుతుంది!)
-    // =========================================================================
-    const audioStations = [
-      { name: "🕉️ Shiva Tandava & Devotional Radio", url: "https://stream.zeno.fm/0r0xa792kwzuv" },
-      { name: "🎵 Telugu Melodies & Hits FM", url: "https://stream.zeno.fm/f3wvbbqmdg8uv" },
-      { name: "🎶 Relaxing Instrumental & Folk", url: "https://stream.zeno.fm/0r0xa792kwzuv" }
-    ];
-    let stationIdx = 0;
-    const bgAudio = new Audio();
-    let isAudioPlaying = false;
-
-    function toggleAudioPlay() {
-      const icon = document.getElementById('audio-play-icon');
-      const status = document.getElementById('audio-status');
-      const title = document.getElementById('audio-title');
-
-      if (!isAudioPlaying) {
-        bgAudio.src = audioStations[stationIdx].url;
-        title.textContent = audioStations[stationIdx].name;
-        status.textContent = "⏳ Connecting Live Stream...";
-        bgAudio.play().then(() => {
-          isAudioPlaying = true;
-          icon.textContent = "pause";
-          status.textContent = "🔊 Playing Live Now";
-          showToast("🎵 " + audioStations[stationIdx].name + " Playing!");
-        }).catch(() => {
-          status.textContent = "⚠️ Tap YouTube button for Video Songs";
-          showToast("లైవ్ స్ట్రీమ్ బిజీగా ఉంది — పక్కనే ఉన్న YouTube నొక్కండి!");
-        });
-      } else {
-        bgAudio.pause();
-        isAudioPlaying = false;
-        icon.textContent = "play_arrow";
-        status.textContent = "⏸ Paused";
+      const memStore = {};
+      function getStore(key, fallback) {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+        catch (e) { return memStore[key] || fallback; }
       }
-    }
-
-    function nextAudioStation() {
-      stationIdx = (stationIdx + 1) % audioStations.length;
-      isAudioPlaying = false;
-      toggleAudioPlay();
-    }
-
-    // =========================================================================
-    // 💼 2. LOCAL & GOVT JOBS HUB + DIRECT APPLY
-    // =========================================================================
-    const defaultJobs = [
-      { id: 1, title: "Site Security Guard (12-Hr Shift)", loc: "Kiltampalem • Thatipudi", sal: "₹14,000 - ₹16,500/mo", qual: "10th / Inter • Immediate Joining" },
-      { id: 2, title: "Trainee Loan Officer (Keertana Finserv)", loc: "Srungavarapukota (S.Kota)", sal: "₹16,000 + Incentives", qual: "Inter / Degree • Bike Must" },
-      { id: 3, title: "Tally & GST Billing Accountant", loc: "Vizianagaram • Visakhapatnam", sal: "₹18,000 - ₹22,000/mo", qual: "B.Com + Tally & Excel" },
-      { id: 4, title: "Warehouse Loading & Scanner Staff", loc: "Visakhapatnam (Auto Nagar)", sal: "₹15,500/mo + PF/ESI", qual: "10th / Inter • Day & Night" },
-      { id: 5, title: "ITI Electrician & Solar Technician", loc: "S.Kota • Vizianagaram", sal: "₹17,000/mo", qual: "ITI Electrician / Wireman" },
-      { id: 6, title: "RRB NTPC & SSC CHSL Free Study Alert", loc: "Online / S.Kota Library", sal: "Central Govt Post", qual: "12th / Degree • Apply Online" }
-    ];
-
-    function getJobs() {
-      const saved = JSON.parse(localStorage.getItem('manaseva_jobs') || '[]');
-      return [...saved, ...defaultJobs];
-    }
-
-    function renderJobs() {
-      const grid = document.getElementById('jobs-grid');
-      grid.innerHTML = "";
-      getJobs().forEach(j => {
-        grid.innerHTML += `
-          <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-col justify-between gap-2 hover:border-royal-emerald transition">
-            <div>
-              <div class="flex justify-between items-start gap-2">
-                <h3 class="font-headline text-sm font-bold text-gray-900">${j.title}</h3>
-                <span class="shrink-0 px-2 py-0.5 rounded bg-emerald-tint text-royal-emerald text-[10px] font-bold">OPEN</span>
-              </div>
-              <p class="text-xs text-royal-emerald font-semibold mt-1">📍 ${j.loc}</p>
-              <p class="text-xs font-mono font-bold text-amber-800 mt-0.5">💰 ${j.sal}</p>
-              <p class="text-[11px] text-gray-500 mt-0.5">🎓 ${j.qual}</p>
-            </div>
-            <button type="button" onclick="openJobApplyModal('${j.title}', '${j.loc}')" class="w-full py-2 rounded-lg bg-royal-emerald hover:bg-emerald-deep text-white text-xs font-bold mt-1">
-              📝 Apply Now (1-Click)
-            </button>
-          </div>
-        `;
-      });
-    }
-
-    function togglePostJobForm() {
-      const f = document.getElementById('post-job-form');
-      f.style.display = f.style.display === 'none' ? 'grid' : 'none';
-    }
-
-    function addNewJob(e) {
-      e.preventDefault();
-      const title = document.getElementById('job-title-in').value.trim();
-      const loc = document.getElementById('job-loc-in').value.trim();
-      const sal = document.getElementById('job-sal-in').value.trim();
-      const saved = JSON.parse(localStorage.getItem('manaseva_jobs') || '[]');
-      saved.unshift({ id: Date.now(), title, loc, sal, qual: "Local Vacancy • Direct Apply" });
-      localStorage.setItem('manaseva_jobs', JSON.stringify(saved));
-      e.target.reset();
-      document.getElementById('post-job-form').style.display = 'none';
-      renderJobs();
-      showToast("✅ కొత్త ఉద్యోగ సమాచారం యాడ్ అయింది!");
-    }
-
-    function openJobApplyModal(title, loc) {
-      document.getElementById('ja-title').textContent = title;
-      document.getElementById('ja-sub').textContent = "Location: " + loc;
-      document.getElementById('job-apply-modal').showModal();
-    }
-
-    function submitJobApplication(e) {
-      e.preventDefault();
-      const job = document.getElementById('ja-title').textContent;
-      const name = document.getElementById('ja-name').value.trim();
-      const village = document.getElementById('ja-village').value.trim();
-      const qual = document.getElementById('ja-qual').value.trim();
-      const phone = document.getElementById('ja-phone').value.trim();
-
-      const msg = `నమస్కారం, Mana Seva Hub ద్వారా ఉద్యోగానికి అప్లై చేస్తున్నాను:\n💼 పోస్ట్: ${job}\n👤 పేరు: ${name}\n📍 ఊరు: ${village}\n🎓 అర్హత: ${qual}\n📞 ఫోన్: ${phone}`;
-      window.open(`https://wa.me/918985000000?text=${encodeURIComponent(msg)}`, '_blank');
-      document.getElementById('job-apply-modal').close();
-      showToast("📲 మీ జాబ్ అప్లికేషన్ వాట్సాప్‌కు పంపబడింది!");
-    }
-
-    // =========================================================================
-    // ❤️ 3. 100% SECRET LOVE WALL (FULL-LENGTH BOARD)
-    // =========================================================================
-    function handleWhisperPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 450;
-          const scale = MAX_WIDTH / img.width;
-          canvas.width = MAX_WIDTH;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          selectedWhisperPhoto = canvas.toDataURL('image/jpeg', 0.7);
-          document.getElementById('whisper-photo-preview').src = selectedWhisperPhoto;
-          document.getElementById('whisper-photo-preview-box').style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearWhisperPhoto() {
-      selectedWhisperPhoto = "";
-      document.getElementById('whisper-photo-input').value = "";
-      document.getElementById('whisper-photo-preview-box').style.display = 'none';
-    }
-
-    function getWhispers() {
-      let list = JSON.parse(localStorage.getItem('manaseva_whispers_v4') || '[]');
-      const now = Date.now();
-      list = list.filter(w => (now - w.timestamp) < TWENTY_FOUR_HOURS);
-      if (list.length === 0) {
-        list = [
-          { id: 101, text: "ఉదయం బొడ్డవార బస్సులో నీ నవ్వు చూస్తే రోజంతా ఎంతో హ్యాపీగా ఉంటుంది... — 100% Secret ❤️", loc: "Boddavara", pin: "1430", photo: "", timestamp: now - 180000, isRead: false },
-          { id: 102, text: "తాటిపూడి డ్యామ్ దగ్గర సాయంత్రం గాలి, నీ మాటలు ఎప్పటికీ మర్చిపోలేను!", loc: "Thatipudi", pin: "", photo: "", timestamp: now - 600000, isRead: true }
-        ];
+      function setStore(key, val) {
+        memStore[key] = val;
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
-      localStorage.setItem('manaseva_whispers_v4', JSON.stringify(list));
-      return list;
-    }
 
-    function renderWhispers() {
-      const list = getWhispers();
-      const feed = document.getElementById('whisper-feed');
-      feed.innerHTML = "";
-      let unreadCount = 0;
+      const toastEl = document.getElementById('app-toast');
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg; toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
 
-      list.forEach(w => {
-        if (!w.isRead) unreadCount++;
-        const mins = Math.max(1, Math.floor((Date.now() - w.timestamp) / 60000));
-        const timeStr = mins < 60 ? `${mins}m ago` : `${Math.floor(mins/60)}h ago`;
-        const isLocked = w.pin && w.pin.length > 0 && !w.unlocked;
+      function filterExpired(items) {
+        const today = new Date().toISOString().split('T')[0];
+        return items.filter(item => !item.expiry || item.expiry >= today);
+      }
 
-        const art = document.createElement('article');
-        art.className = "rounded-xl bg-white text-gray-900 p-3.5 flex flex-col justify-between gap-2 shadow";
-
-        if (isLocked) {
-          art.innerHTML = `
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-rose-pink">🔒 100% Secret • ${w.loc}</span>
-              <span class="text-[11px] text-gray-500">${timeStr}</span>
-            </div>
-            <p class="text-xs text-gray-400 blur-sm select-none">ఇది 100% సీక్రెట్ మెసేజ్ &amp; ఫోటో. PIN కొట్టి చూడండి.</p>
-            <div class="flex items-center gap-1.5 pt-1">
-              <input type="password" maxlength="4" inputmode="numeric" placeholder="PIN (Demo: 1430)" id="pin-in-${w.id}" class="w-32 rounded-full border border-rose-pink/40 px-3 py-1 font-mono text-xs">
-              <button type="button" onclick="unlockSingleWhisper(${w.id})" class="px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-bold">🔓 Unlock</button>
-            </div>
-          `;
+      /* 1. ADMIN LOCK */
+      document.getElementById('admin-toggle-btn').addEventListener('click', () => {
+        if (isAdminUnlocked) {
+          isAdminUnlocked = false;
+          document.getElementById('admin-lock-icon').textContent = 'lock';
+          document.getElementById('admin-status-text').textContent = 'Admin';
+          renderAllDynamicLists();
+          showToast('Admin Mode Locked');
         } else {
-          const photoHtml = w.photo ? `<img src="${w.photo}" class="w-full max-h-40 object-cover rounded-lg mt-1 border">` : "";
-          const relockBtn = w.pin ? `<button type="button" onclick="relockSingleWhisper(${w.id})" class="text-[10px] bg-rose-tint text-rose-pink px-2 py-0.5 rounded-full font-bold">🔒 Lock</button>` : "";
-          art.innerHTML = `
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-rose-pink">🛡️ 100% Secret • ${w.loc}</span>
-              <div class="flex items-center gap-1.5">
-                ${relockBtn}
-                <span class="text-[10px] text-blue-600 font-bold">✓✓ Seen</span>
+          const entered = prompt('మీ Admin Password ఎంటర్ చేయండి:');
+          if (entered === ADMIN_PIN) {
+            isAdminUnlocked = true;
+            document.getElementById('admin-lock-icon').textContent = 'lock_open';
+            document.getElementById('admin-status-text').textContent = 'Admin ON';
+            renderAllDynamicLists();
+            showToast('Admin ON! ఇప్పుడు మీరు Delete / Manage చేయవచ్చు.');
+          } else if (entered !== null) showToast('తప్పు పాస్‌వర్డ్!');
+        }
+      });
+
+      /* 2. DRAWER & MUSIC 3-LIST */
+      const drawer = document.getElementById('nav-drawer');
+      document.getElementById('open-drawer-btn').addEventListener('click', () => drawer.showModal());
+      document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.close());
+      document.querySelectorAll('.drawer-link').forEach(a => a.addEventListener('click', () => drawer.close()));
+
+      const fmStations = [
+        'https://stream.zeno.fm/0r0xa792kwzuv',
+        'https://stream.zeno.fm/4d272295908tv',
+        'https://stream.zeno.fm/f3wvbbqmdg8uv'
+      ];
+      let isFmPlaying = false;
+      const fmAudio = document.getElementById('telugu-fm-audio');
+      const fmBox = document.getElementById('fm-box');
+      const fmSelect = document.getElementById('fm-select');
+      const fmPlayBtn = document.getElementById('fm-play');
+
+      function startFm() {
+        fmAudio.src = fmStations[Number(fmSelect.value)];
+        fmAudio.play().then(() => {
+          isFmPlaying = true; fmBox.classList.remove('paused'); fmPlayBtn.textContent = 'Pause';
+        }).catch(() => showToast('నెట్ స్లోగా ఉంది — YouTube బటన్ నొక్కండి'));
+      }
+      fmSelect.addEventListener('change', () => { if (isFmPlaying) startFm(); });
+      fmPlayBtn.addEventListener('click', () => {
+        if (isFmPlaying) { fmAudio.pause(); isFmPlaying = false; fmBox.classList.add('paused'); fmPlayBtn.textContent = 'Play'; }
+        else startFm();
+      });
+
+      /* 3. 100% SECRET LOVE WALL (Plain Text + Lock & Unlock) */
+      const DEFAULT_WHISPERS = [
+        { loc: 'Boddavara Bus Stop', pin: '1430', text: 'ప్రతిరోజూ ఉదయం 7:30 బొడ్డవార బస్సులో నువ్వు నవ్వుతూ కనిపిస్తే ఆ రోజంతా నాకు పండగే!' },
+        { loc: 'Thatipudi Dam', pin: '', text: 'నువ్వు నవ్వితే తాటిపూడి జలాశయం కంటే అందంగా ఉంటుంది — Happy Day!' }
+      ];
+      function renderWhispers() {
+        const list = getStore('msh_whispers_v8', DEFAULT_WHISPERS);
+        document.getElementById('whisper-count-badge').textContent = list.length + ' Live';
+        const feed = document.getElementById('whisper-feed');
+        feed.innerHTML = '';
+        list.forEach((w, idx) => {
+          const art = document.createElement('article');
+          art.className = 'rounded-lg bg-white text-[#111C18] p-2 flex flex-col gap-1';
+          const delBtn = isAdminUnlocked ? `<button type="button" onclick="deleteWhisper(${idx})" class="text-[10px] text-red-600 underline">Delete</button>` : '';
+          if (w.pin) {
+            art.innerHTML = `<div class="flex justify-between text-[11px] font-bold text-rose-pink"><span>🔒 Locked • ${w.loc}</span>${delBtn}</div><p class="w-body text-xs text-[#475550] blur-sm select-none">PIN తో లాక్ చేయబడింది...</p><div class="w-row flex gap-1 pt-0.5"><input type="password" maxlength="6" placeholder="PIN (1430)" class="w-in w-24 rounded-full border border-rose-pink/30 px-2 py-0.5 font-mono text-xs"><button type="button" class="w-btn px-2.5 py-0.5 rounded-full bg-rose-pink text-white text-[10px] font-bold">Unlock</button></div>`;
+            art.querySelector('.w-btn').onclick = () => {
+              if (art.querySelector('.w-in').value === w.pin) {
+                const b = art.querySelector('.w-body'); b.textContent = w.text;
+                b.classList.remove('blur-sm', 'select-none', 'text-[#475550]'); b.classList.add('text-rose-pink', 'font-bold');
+                art.querySelector('.w-row').remove();
+              } else showToast('తప్పు PIN కోడ్!');
+            };
+          } else {
+            art.innerHTML = `<div class="flex justify-between text-[11px] font-bold text-rose-pink"><span>❤️ Clue • ${w.loc}</span>${delBtn}</div><p class="text-xs">${w.text}</p>`;
+          }
+          feed.appendChild(art);
+        });
+      }
+      window.deleteWhisper = function (idx) {
+        const list = getStore('msh_whispers_v8', DEFAULT_WHISPERS); list.splice(idx, 1); setStore('msh_whispers_v8', list); renderWhispers();
+      };
+      document.getElementById('whisper-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const text = document.getElementById('whisper-text').value.trim();
+        const loc = document.getElementById('whisper-location').value.trim() || 'S.Kota';
+        const pin = document.getElementById('whisper-pin').value.trim();
+        if (!text) return showToast('మెసేజ్ రాయండి!');
+        const list = getStore('msh_whispers_v8', DEFAULT_WHISPERS); list.unshift({ loc, pin, text }); setStore('msh_whispers_v8', list); renderWhispers();
+        e.target.reset(); showToast('100% Secret Love పోస్ట్ అయింది!');
+      });
+
+      /* 4. 60-SEC LIVE CHAT & FOCUS QUOTE */
+      const motQuotes = [
+        '“ఈరోజు నువ్వు పడే కష్టమే రేపు నీ విజయానికి పునాది — Never Give Up!”',
+        '“నీ కష్టాన్ని ఎవరూ చూడకపోయినా పర్లేదు — ప్రతిరోజూ 1% మెరుగవుతూ వెళ్ళు!”',
+        '“సముద్రం అంత కష్టం ఎదురైనా, నీ ఆత్మవిశ్వాసం అనే ఓడ మునగనంత వరకు నువ్వు ఓడిపోవు!”'
+      ];
+      let qMotIdx = 0;
+      document.getElementById('next-quote-btn').addEventListener('click', () => {
+        qMotIdx = (qMotIdx + 1) % motQuotes.length;
+        document.getElementById('mot-quote-text').textContent = motQuotes[qMotIdx];
+      });
+
+      let flashMessages = [];
+      function renderFlashChat() {
+        const now = Date.now();
+        flashMessages = flashMessages.filter(m => m.expiresAt > now);
+        const feed = document.getElementById('flash-chat-feed');
+        if (!flashMessages.length) {
+          feed.innerHTML = `<p class="text-[11px] text-emerald-tint/70 text-center py-2">ఇక్కడ రాసే మెసేజ్ 60 సెకన్లు మాత్రమే కనిపిస్తుంది...</p>`;
+          return;
+        }
+        feed.innerHTML = flashMessages.map((m, idx) => {
+          const secsLeft = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+          return `
+            <div class="rounded-lg bg-white text-[#111C18] px-2.5 py-1.5 flex items-center justify-between gap-2 text-xs">
+              <span class="break-words min-w-0">${m.text}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-tint text-rose-pink font-mono text-[10px] font-bold">${secsLeft}s</span>
+                ${isAdminUnlocked ? `<button type="button" onclick="deleteFlashMsg(${idx})" class="text-[10px] text-red-600 underline">Del</button>` : ''}
               </div>
             </div>
-            ${w.text ? `<p class="text-xs text-gray-800 leading-relaxed">${w.text}</p>` : ""}
-            ${photoHtml}
           `;
-        }
-        feed.appendChild(art);
+        }).join('');
+      }
+      window.deleteFlashMsg = function (idx) { flashMessages.splice(idx, 1); renderFlashChat(); };
+      document.getElementById('flash-chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('flash-chat-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        flashMessages.unshift({ text: txt, expiresAt: Date.now() + 60000 });
+        inp.value = '';
+        renderFlashChat();
+        showToast('⏱️ 60 సెకన్ల టైమర్ స్టార్ట్ అయింది!');
       });
+      setInterval(renderFlashChat, 1000);
 
-      const badge = document.getElementById('whisper-unread-badge');
-      if (unreadCount > 0) {
-        badge.textContent = `🔔 ${unreadCount} New Secret`;
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
-    }
-
-    function unlockSingleWhisper(id) {
-      const val = document.getElementById(`pin-in-${id}`).value.trim();
-      let list = getWhispers();
-      const idx = list.findIndex(w => w.id === id);
-      if (idx !== -1 && (val === list[idx].pin || val === MASTER_SECRET_PIN)) {
-        list[idx].unlocked = true;
-        list[idx].isRead = true;
-        localStorage.setItem('manaseva_whispers_v4', JSON.stringify(list));
-        renderWhispers();
-        showToast('🔓 100% Secret Whisper అన్‌లాక్ అయింది!');
-      } else {
-        showToast('❌ తప్పు PIN! సరైన 4-అంకెల కోడ్ ఎంటర్ చేయండి.');
-      }
-    }
-
-    function relockSingleWhisper(id) {
-      let list = getWhispers();
-      const idx = list.findIndex(w => w.id === id);
-      if (idx !== -1) {
-        list[idx].unlocked = false;
-        localStorage.setItem('manaseva_whispers_v4', JSON.stringify(list));
-        renderWhispers();
-      }
-    }
-
-    document.getElementById('whisper-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = document.getElementById('whisper-text').value.trim();
-      const loc = document.getElementById('whisper-location').value.trim() || 'S.Kota';
-      const pin = document.getElementById('whisper-pin').value.trim();
-      if (!text && !selectedWhisperPhoto) return showToast('మెసేజ్ రాయండి లేదా ఫోటో జతచేయండి!');
-
-      let list = getWhispers();
-      list.unshift({
-        id: Date.now(), text, loc, pin,
-        photo: selectedWhisperPhoto,
-        timestamp: Date.now(),
-        isRead: pin ? false : true,
-        unlocked: false
-      });
-      localStorage.setItem('manaseva_whispers_v4', JSON.stringify(list));
-      e.target.reset();
-      clearWhisperPhoto();
-      renderWhispers();
-      showToast('🛡️ మీ 100% Secret పోస్ట్ యాడ్ అయింది!');
-    });
-
-    // =========================================================================
-    // 🏍️ 4. ₹5/KM BIKE RIDERS & SELF-REGISTRATION
-    // =========================================================================
-    const kmRange = document.getElementById('bike-km-range');
-    function updateBikeFare() {
-      const km = Number(kmRange.value);
-      document.getElementById('bike-km-label').textContent = km + ' km';
-      document.getElementById('bike-fare-badge').textContent = '₹' + (10 + (km * 5));
-    }
-    kmRange.addEventListener('input', updateBikeFare);
-
-    const defaultRiders = [
-      { name: "Prakash (Lead Coordinator)", area: "Boddavara • Kiltampalem", phone: "918985000000" },
-      { name: "Ravi Kumar", area: "S.Kota Junction", phone: "919848011111" },
-      { name: "Suresh", area: "Thatipudi • Kasipatnam", phone: "919848022222" }
-    ];
-
-    function toggleRiderRegForm() {
-      const f = document.getElementById('rider-reg-form');
-      f.style.display = f.style.display === 'none' ? 'flex' : 'none';
-    }
-
-    function registerNewRider(e) {
-      e.preventDefault();
-      const name = document.getElementById('reg-rider-name').value.trim();
-      const area = document.getElementById('reg-rider-area').value.trim();
-      let phone = document.getElementById('reg-rider-phone').value.trim().replace(/\D/g, '');
-      if (phone.length === 10) phone = "91" + phone;
-      const saved = JSON.parse(localStorage.getItem('manaseva_riders') || '[]');
-      saved.unshift({ name, area, phone });
-      localStorage.setItem('manaseva_riders', JSON.stringify(saved));
-      e.target.reset();
-      document.getElementById('rider-reg-form').style.display = 'none';
-      showToast('🎉 మీ పేరు Rider లిస్ట్‌లో యాడ్ అయింది!');
-      showNearbyRiders();
-    }
-
-    function showNearbyRiders() {
-      const box = document.getElementById('nearby-riders-box');
-      const container = document.getElementById('riders-list-container');
-      const custLoc = document.getElementById('cust-location').value.trim();
-      const custMob = document.getElementById('cust-mobile').value.trim();
-      const fare = document.getElementById('bike-fare-badge').textContent;
-      const saved = JSON.parse(localStorage.getItem('manaseva_riders') || '[]');
-      const riders = [...saved, ...defaultRiders];
-
-      container.innerHTML = "";
-      riders.forEach(r => {
-        const waMsg = `నమస్కారం ${r.name}, ₹5/KM బైక్ రైడ్ కావాలి.\n📍 పికప్: ${custLoc || 'My Location'}\n💰 ఛార్జ్: ${fare}\n📞 నా నంబర్: ${custMob}`;
-        container.innerHTML += `
-          <div class="p-2 rounded-lg bg-gray-50 border flex items-center justify-between gap-2 text-xs">
-            <div>
-              <p class="font-bold">${r.name}</p>
-              <p class="text-[10px] text-royal-emerald">📍 ${r.area} • 📞 ${r.phone.slice(-10)}</p>
+      /* 5. 6 KM FOOD, DAILY VEGETABLES & PARCEL SERVICE */
+      const DEFAULT_DELIVERY = [
+        { icon: '🥬', title: 'Daily Fresh Vegetables & Greens', price: 'Market Rate + ₹20 Drop', area: 'Boddavara / S.Kota', expiry: '2027-12-31' },
+        { icon: '🍗', title: 'Chicken Dum Biryani / Fry', price: '₹150 + ₹30 Drop', area: 'S.Kota / Kiltampalem', expiry: '2027-12-31' },
+        { icon: '💧', title: '20L Water Can & Groceries', price: '₹35 • Urgent Drop', area: '6 KM Radius', expiry: '2027-12-31' }
+      ];
+      function renderDelivery() {
+        let items = filterExpired(getStore('msh_delivery_v8', DEFAULT_DELIVERY));
+        setStore('msh_delivery_v8', items);
+        document.getElementById('delivery-items-list').innerHTML = items.map((it, idx) => `
+          <div data-area-tag="${it.area}" class="filterable-item p-2 rounded-xl bg-white border border-saffron-gold/50 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-saffron-tint flex items-center justify-center text-lg shrink-0">${it.icon || '📦'}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${it.title}</p>
+                <p class="font-mono text-[11px] text-royal-emerald truncate">${it.price} • ${it.area}</p>
+              </div>
             </div>
-            <div class="flex gap-1">
-              <a href="tel:+${r.phone}" class="px-2 py-1 rounded bg-royal-emerald text-white text-[10px] font-bold">Call</a>
-              <a href="https://wa.me/${r.phone}?text=${encodeURIComponent(waMsg)}" target="_blank" class="px-2 py-1 rounded bg-green-600 text-white text-[10px] font-bold">WA</a>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isAdminUnlocked ? `<button type="button" onclick="deleteDelivery(${idx})" class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Del</button>` : ''}
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Hi Prakash, Order: ' + it.title)}" target="_blank" class="px-2.5 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-[11px] font-bold">Order</a>
             </div>
           </div>
-        `;
-      });
-      box.style.display = 'flex';
-    }
-
-    // =========================================================================
-    // 🧮 5. CALCULATORS & SEARCH / AREA FILTERS
-    // =========================================================================
-    let activeCalc = 'vaddi';
-    const in1 = document.getElementById('calc-in-1'), in2 = document.getElementById('calc-in-2'), in3 = document.getElementById('calc-in-3');
-    function computeCalc() {
-      const a = Number(in1.value) || 0, b = Number(in2.value) || 0, c = Number(in3.value) || 0;
-      const out = document.getElementById('calc-output');
-      if (activeCalc === 'vaddi') {
-        const interest = Math.round((a / 100) * b * c);
-        out.textContent = `వడ్డీ: ₹${interest.toLocaleString('en-IN')} • మొత్తం: ₹${(a + interest).toLocaleString('en-IN')}`;
-      } else if (activeCalc === 'land') {
-        out.textContent = `${(a / 100).toFixed(2)} Acres • ${Math.round(a * 48.4).toLocaleString('en-IN')} Sq.Yds`;
-      } else if (activeCalc === 'emi') {
-        const r = (b / 12) / 100;
-        const emi = r === 0 ? (c ? a / c : 0) : (a * r * Math.pow(1 + r, c)) / (Math.pow(1 + r, c) - 1);
-        out.textContent = `Monthly EMI: ₹${Math.round(emi).toLocaleString('en-IN')}`;
+        `).join('');
       }
-    }
-    document.querySelectorAll('.calc-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.calc-tab').forEach(t => { t.classList.remove('bg-royal-emerald', 'text-white'); t.classList.add('text-gray-600'); });
-        tab.classList.add('bg-royal-emerald', 'text-white'); tab.classList.remove('text-gray-600');
-        activeCalc = tab.dataset.calc;
-        if (activeCalc === 'vaddi') { document.getElementById('calc-lbl-1').textContent = 'అసలు (₹)'; document.getElementById('calc-lbl-2').textContent = 'వడ్డీ'; in1.value = 50000; in2.value = 2; in3.value = 12; }
-        if (activeCalc === 'land') { document.getElementById('calc-lbl-1').textContent = 'సెంట్లు'; document.getElementById('calc-lbl-2').textContent = 'రేటు'; in1.value = 50; in2.value = 1; in3.value = 1; }
-        if (activeCalc === 'emi') { document.getElementById('calc-lbl-1').textContent = 'లోన్ (₹)'; document.getElementById('calc-lbl-2').textContent = 'వడ్డీ %'; in1.value = 100000; in2.value = 12; in3.value = 24; }
-        computeCalc();
+      window.deleteDelivery = function (idx) {
+        const items = getStore('msh_delivery_v8', DEFAULT_DELIVERY); items.splice(idx, 1); setStore('msh_delivery_v8', items); renderDelivery();
+      };
+      document.getElementById('send-parcel-btn').addEventListener('click', () => {
+        const note = document.getElementById('parcel-note').value.trim();
+        if (!note) return showToast('మీకు ఏ పార్శిల్ కావాలో రాయండి!');
+        window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('📦 Advance Parcel / Veg Booking:\n' + note)}`, '_blank');
       });
-    });
-    [in1, in2, in3].forEach(el => el.addEventListener('input', computeCalc));
-    document.getElementById('calc-whatsapp-btn').addEventListener('click', () => {
-      window.open(`https://wa.me/?text=${encodeURIComponent('Mana Seva Calculator: ' + document.getElementById('calc-output').textContent)}`, '_blank');
-    });
 
-    // Live GPS
-    document.getElementById('btn-live-gps').addEventListener('click', () => {
-      if (navigator.geolocation) {
+      /* 6. RAPIDO-STYLE RIDE (15–20 KM) + LIVE GPS */
+      const DEFAULT_RIDERS = [
+        { name: 'Prakash', type: 'bike', area: 'Boddavara', phone: '8985240287' },
+        { name: 'Raju', type: 'bike', area: 'S.Kota', phone: '9848011223' },
+        { name: 'Kiran Auto', type: 'auto', area: 'Thatipudi', phone: '9848033445' },
+        { name: 'Suresh Cab', type: 'car', area: 'VZM', phone: '9848044556' }
+      ];
+      let RIDER_LIST = getStore('msh_riders_v8', DEFAULT_RIDERS);
+      let vehRate = 5, vehBase = 10, vehName = 'bike', customerGpsLink = '';
+
+      document.querySelectorAll('.vehicle-tab').forEach(t => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.vehicle-tab').forEach(b => { b.classList.remove('bg-royal-emerald', 'text-white'); b.classList.add('bg-white', 'text-[#111C18]', 'border'); });
+          t.classList.add('bg-royal-emerald', 'text-white'); t.classList.remove('bg-white', 'text-[#111C18]', 'border');
+          vehRate = Number(t.dataset.rate); vehBase = Number(t.dataset.base); vehName = t.dataset.vehicle;
+          calcRide();
+        });
+      });
+      function calcRide() {
+        const km = Number(document.getElementById('bike-km-range').value);
+        document.getElementById('bike-km-label').textContent = km + ' km';
+        document.getElementById('bike-fare-badge').textContent = '₹' + (vehBase + km * vehRate);
+      }
+      document.getElementById('bike-km-range').addEventListener('input', calcRide);
+
+      document.getElementById('ride-gps-btn').addEventListener('click', () => {
+        if (!navigator.geolocation) return showToast('GPS సపోర్ట్ లేదు');
+        showToast('Live GPS తీసుకుంటోంది...');
         navigator.geolocation.getCurrentPosition(pos => {
-          const link = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-          window.open(`https://wa.me/918985000000?text=${encodeURIComponent('SOS / Live Location: ' + link)}`, '_blank');
-        }, () => showToast('దయచేసి GPS ఆన్ చేయండి!'));
+          customerGpsLink = `https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+          document.getElementById('cust-location').value = 'Live GPS Attached ✅';
+          showToast('Live GPS సిద్ధంగా ఉంది!');
+        }, () => showToast('ఫోన్లో Location ఆన్ చేయండి'));
+      });
+
+      document.getElementById('unlock-rider-btn').addEventListener('click', () => {
+        const loc = document.getElementById('cust-location').value.trim();
+        const mob = document.getElementById('cust-mobile').value.trim();
+        if (!loc || mob.length < 10) return showToast('మీ ఊరు & 10-అంకెల ఫోన్ నంబర్ ఇవ్వండి!');
+        const match = RIDER_LIST.find(r => r.type === vehName) || RIDER_LIST[0];
+        document.getElementById('rider-found-name').textContent = `${match.name} (${match.type.toUpperCase()} • ${match.area})`;
+        document.getElementById('rider-found-phone').textContent = match.phone;
+        document.getElementById('rider-call-link').href = 'tel:+91' + match.phone;
+        document.getElementById('unlocked-rider-box').hidden = false;
+      });
+
+      document.getElementById('mediator-book-btn').addEventListener('click', () => {
+        const loc = document.getElementById('cust-location').value.trim() || 'Boddavara';
+        const km = document.getElementById('bike-km-range').value;
+        const gpsTxt = customerGpsLink ? `\nGPS: ${customerGpsLink}` : '';
+        window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Hi Prakash, ${vehName.toUpperCase()} Ride (${km} km) from ${loc}${gpsTxt}`)}`, '_blank');
+      });
+
+      document.getElementById('open-rider-reg-btn').addEventListener('click', () => document.getElementById('rider-join-modal').showModal());
+      document.getElementById('rider-join-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('rj-name').value.trim();
+        const type = document.getElementById('rj-type').value;
+        const area = document.getElementById('rj-area').value.trim();
+        const phone = document.getElementById('rj-phone').value.trim();
+        RIDER_LIST.unshift({ name, type, area, phone });
+        setStore('msh_riders_v8', RIDER_LIST);
+        document.getElementById('rider-join-modal').close();
+        e.target.reset();
+        showToast(`🎉 ${name} గారు రైడర్ లిస్ట్‌లో చేరారు!`);
+      });
+
+      /* 7. OLX BUY/SELL (Free Service + Anyone Post + Expiry) */
+      document.getElementById('calc-est-btn').addEventListener('click', () => {
+        const orig = Number(document.getElementById('est-orig-price').value) || 0;
+        const yrs = Number(document.getElementById('est-years').value) || 1;
+        if (orig <= 0) return showToast('కొన్న ధర ఎంటర్ చేయండి!');
+        const suggested = Math.max(Math.round(orig * Math.pow(0.82, yrs)), Math.round(orig * 0.25));
+        document.getElementById('est-result').textContent = `Best Price: ₹${suggested.toLocaleString('en-IN')}`;
+      });
+
+      const DEFAULT_OLX = [
+        { title: 'RRB / SSC / ITI Books Set', price: '₹350', area: 'S.Kota', img: '', expiry: '2027-12-31' },
+        { title: 'Hero Passion Plus (2021)', price: '₹42,000', area: 'Boddavara', img: '', expiry: '2027-12-31' },
+        { title: 'Old Iron / Scrap / Home Items', price: 'Best Rate', area: 'Kiltampalem', img: '', expiry: '2027-12-31' }
+      ];
+      function renderOlx() {
+        let items = filterExpired(getStore('msh_olx_v8', DEFAULT_OLX));
+        setStore('msh_olx_v8', items);
+        document.getElementById('olx-grid').innerHTML = items.map((it, idx) => `
+          <article data-area-tag="${it.area}" class="filterable-item rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-2.5 flex flex-col justify-between gap-1.5">
+            <div>
+              ${it.img ? `<img src="${it.img}" alt="${it.title}" class="w-full h-24 object-cover rounded-lg mb-1.5">` : ''}
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-tint text-royal-emerald text-[9px] font-bold">FREE LISTING</span>
+                ${isAdminUnlocked ? `<button type="button" onclick="deleteOlx(${idx})" class="text-[10px] text-red-600 font-bold underline">Sold/Del</button>` : ''}
+              </div>
+              <h3 class="text-xs font-bold mt-1">${it.title}</h3>
+              <p class="font-mono text-xs text-royal-emerald">${it.price} • ${it.area}</p>
+            </div>
+            <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Hi Prakash, OLX Item: ' + it.title)}" target="_blank" class="w-full py-1 rounded-full bg-royal-emerald text-white text-[11px] font-bold text-center">Contact Seller</a>
+          </article>
+        `).join('');
       }
-    });
+      window.deleteOlx = function (idx) {
+        const items = getStore('msh_olx_v8', DEFAULT_OLX); items.splice(idx, 1); setStore('msh_olx_v8', items); renderOlx();
+      };
 
-    // Search & Filter
-    let currentArea = 'All';
-    document.getElementById('global-search').addEventListener('input', (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll('.catalog-card').forEach(card => {
-        const areaOk = currentArea === 'All' || card.dataset.areaTag === currentArea;
-        const searchOk = !q || card.dataset.search.includes(q);
-        card.style.display = (areaOk && searchOk) ? 'flex' : 'none';
-      });
-    });
-    document.querySelectorAll('.area-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.area-pill').forEach(p => { p.classList.remove('bg-royal-emerald', 'text-white'); p.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700'); });
-        pill.classList.add('bg-royal-emerald', 'text-white'); pill.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700');
-        currentArea = pill.dataset.area;
-        document.getElementById('global-search').dispatchEvent(new Event('input'));
-      });
-    });
+      /* 8. TOURISM AUTO-GRID + POPUPS */
+      function makeSafeSvg(title, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="320" cy="50" r="28" fill="#FDE68A" opacity="0.85"/><path d="M0 160 L120 75 L230 145 L310 85 L400 160 L400 200 L0 200 Z" fill="#022C22" opacity="0.7"/><text x="16" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="bold">${title}</text></svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderJobs();
-      renderWhispers();
-      updateBikeFare();
-    });
+      const DEFAULT_TOURS = [
+        { name: 'Zone 1: Araku • Lambasingi • Vanjangi', price: '₹1,499+', area: 'Araku', spots: ['Araku Valley', 'Borra Caves', 'Lambasingi', 'Vanjangi'], desc: 'ఉదయం 5 AM పికప్ • బొర్రా గుహలు, కాఫీ మ్యూజియం, లంబసింగి, వంజంగి క్లౌడ్స్.', c1: '#064E3B', c2: '#10B981', media: [] },
+        { name: 'Zone 2: Thatipudi • Tyda • Vizag Coast', price: '₹999+', area: 'Thatipudi', spots: ['Thatipudi Dam', 'Tyda Jungle', 'RK Beach', 'Kailasagiri'], desc: 'బొడ్డవార & S.Kota నుండి 20 నిమిషాల లోకల్ పిక్నిక్ & వైజాగ్ బీచ్ టూర్.', c1: '#0F766E', c2: '#F59E0B', media: [] }
+      ];
+      function renderTourism() {
+        const tours = getStore('msh_tours_v8', DEFAULT_TOURS);
+        document.getElementById('tourism-cards-grid').innerHTML = tours.map((t, idx) => `
+          <article data-area-tag="${t.area}" class="filterable-item rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-2.5 flex flex-col justify-between gap-2">
+            <div>
+              <img src="${makeSafeSvg(t.name.split(':')[0], t.c1, t.c2)}" alt="${t.name}" class="w-full h-20 object-cover rounded-lg mb-1">
+              <h3 class="text-xs font-bold text-[#111C18]">${t.name}</h3>
+              <p class="font-mono text-xs text-royal-emerald font-bold">${t.price}</p>
+              <div class="flex flex-wrap gap-1 mt-1">
+                ${t.spots.map(s => `<button type="button" onclick="openTourismPopup(${idx}, '${s}')" class="px-1.5 py-0.5 rounded bg-white border border-royal-emerald/30 text-[10px] font-semibold text-royal-emerald hover:bg-emerald-tint">📍 ${s}</button>`).join('')}
+              </div>
+            </div>
+            <button type="button" onclick="openTourismPopup(${idx})" class="w-full py-1 rounded-full bg-royal-emerald text-white text-[11px] font-bold">Open Popup Gallery</button>
+          </article>
+        `).join('');
+      }
+      window.openTourismPopup = function (idx, spotName) {
+        const tours = getStore('msh_tours_v8', DEFAULT_TOURS);
+        const t = tours[idx];
+        document.getElementById('tmodal-title').textContent = spotName ? `${spotName} (${t.name.split(':')[0]})` : t.name;
+        document.getElementById('tmodal-sub').textContent = `${t.area} • ${t.price}`;
+        document.getElementById('tmodal-desc').textContent = t.desc;
+        const slides = t.spots.map((s, i) => makeSafeSvg(s, i % 2 === 0 ? t.c1 : '#B45309', i % 2 === 0 ? t.c2 : '#F59E0B'));
+        let html = (t.media || []).map(url =>
+          (url.includes('youtube.com') || url.includes('youtu.be'))
+            ? `<a href="${url}" target="_blank" class="w-36 h-24 shrink-0 rounded-lg bg-ticker-bg text-white flex items-center justify-center text-xs font-bold">▶ Watch Live Video</a>`
+            : `<img src="${url}" onerror="this.src='${slides[0]}'" class="w-36 h-24 shrink-0 object-cover rounded-lg border">`
+        ).join('');
+        html += slides.map(s => `<img src="${s}" class="w-36 h-24 shrink-0 object-cover rounded-lg border">`).join('');
+        document.getElementById('tmodal-gallery').innerHTML = html;
+        document.getElementById('tmodal-book-btn').onclick = () => {
+          const cname = document.getElementById('tmodal-cust-name').value.trim() || 'Guest';
+          window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Hi Prakash, Tourism Booking: ${t.name}\nName: ${cname}`)}`, '_blank');
+        };
+        document.getElementById('tourism-modal').showModal();
+      };
+
+      /* 9. GAMES, 1-10th EDUCATION & CALCULATORS */
+      const kidsIcons = ['🍎', '🥭', '🍌', '🍇', '🐯', '🐘'];
+      let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
+      function initKidsGame() {
+        kidsCards = [...kidsIcons, ...kidsIcons].sort(() => Math.random() - 0.5);
+        kidsFlipped = []; kidsMatches = 0;
+        document.getElementById('kids-status').textContent = 'Matches: 0 / 6';
+        const board = document.getElementById('kids-board');
+        board.innerHTML = kidsCards.map((icon, i) => `<button type="button" data-idx="${i}" class="kids-card h-9 rounded-lg bg-rose-pink text-white font-bold text-sm flex items-center justify-center">?</button>`).join('');
+        board.querySelectorAll('.kids-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.idx);
+            if (btn.textContent !== '?' || kidsFlipped.length === 2) return;
+            btn.textContent = kidsCards[i]; btn.classList.replace('bg-rose-pink', 'bg-white'); btn.classList.replace('text-white', 'text-[#111C18]');
+            kidsFlipped.push({ i, btn });
+            if (kidsFlipped.length === 2) {
+              const [a, b] = kidsFlipped;
+              if (kidsCards[a.i] === kidsCards[b.i]) {
+                kidsMatches++; kidsFlipped = [];
+                document.getElementById('kids-status').textContent = kidsMatches === 6 ? '🎉 Super Kids! అన్నీ కలిపారు!' : `Matches: ${kidsMatches} / 6`;
+              } else {
+                setTimeout(() => {
+                  [a, b].forEach(x => { x.btn.textContent = '?'; x.btn.classList.replace('bg-white', 'bg-rose-pink'); x.btn.classList.replace('text-[#111C18]', 'text-white'); });
+                  kidsFlipped = [];
+                }, 600);
+              }
+            }
+          });
+        });
+      }
+      initKidsGame();
+      document.getElementById('reset-kids-btn').addEventListener('click', initKidsGame);
+
+      let tiles = [1, 2, 3, 4, 5, 6, 7, 0, 8], moves = 0;
+      function renderPuzzle() {
+        const board = document.getElementById('puzzle-board');
+        board.innerHTML = tiles.map((val, idx) => val === 0
+          ? `<div class="rounded-lg bg-emerald-deep"></div>`
+          : `<button type="button" onclick="moveTile(${idx})" class="rounded-lg bg-saffron-gold text-[#1C1917] font-bold text-sm">${val}</button>`
+        ).join('');
+        document.getElementById('puzzle-status').textContent = tiles.join(',') === '1,2,3,4,5,6,7,8,0' ? `🎉 Completed in ${moves} moves!` : `Moves: ${moves}`;
+      }
+      window.moveTile = function (idx) {
+        const emptyIdx = tiles.indexOf(0);
+        const valid = [emptyIdx - 1, emptyIdx + 1, emptyIdx - 3, emptyIdx + 3];
+        if (valid.includes(idx) && !(emptyIdx % 3 === 0 && idx === emptyIdx - 1) && !(emptyIdx % 3 === 2 && idx === emptyIdx + 1)) {
+          [tiles[emptyIdx], tiles[idx]] = [tiles[idx], tiles[emptyIdx]]; moves++; renderPuzzle();
+        }
+      };
+      document.getElementById('shuffle-puzzle-btn').addEventListener('click', () => {
+        tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0].sort(() => Math.random() - 0.5); moves = 0; renderPuzzle();
+      });
+      renderPuzzle();
+
+      const quizBank = {
+        gk: [
+          { q: "10th Class / GK: విజయనగరం జిల్లాలోని తాటిపూడి రిజర్వాయర్ ఏ నదిపై ఉంది?", opts: ["A. గోస్తనీ నది", "B. నాగావళి", "C. వంశధార", "D. శారదా"], ans: 0 },
+          { q: "8th Science: మొక్కలు కిరణజన్య సంయోగక్రియలో ఏ వాయువును తీసుకుంటాయి?", opts: ["A. ఆక్సిజన్", "B. కార్బన్ డయాక్సైడ్", "C. నైట్రోజన్", "D. హైడ్రోజన్"], ans: 1 }
+        ],
+        maths: [
+          { q: "Aptitude: ₹50,000 కు నెలకు ₹2 వడ్డీ చొప్పున 6 నెలలకు వడ్డీ ఎంత?", opts: ["A. ₹5,000", "B. ₹6,000", "C. ₹4,500", "D. ₹7,500"], ans: 1 },
+          { q: "Reasoning: 2, 6, 12, 20, ? తరువాతి సంఖ్య ఏది?", opts: ["A. 28", "B. 30", "C. 32", "D. 36"], ans: 1 }
+        ]
+      };
+      let currentQuizMode = 'gk', quizIdx = 0;
+      function loadQuiz() {
+        const list = quizBank[currentQuizMode];
+        const item = list[quizIdx % list.length];
+        document.getElementById('quiz-category-badge').textContent = currentQuizMode === 'gk' ? '1–10th & GK' : 'APTITUDE & REASONING';
+        document.getElementById('quiz-q-text').textContent = item.q;
+        document.getElementById('quiz-feedback').textContent = '';
+        const grid = document.getElementById('quiz-options-grid');
+        grid.innerHTML = item.opts.map((o, i) => `<button type="button" class="q-opt py-1 px-2 rounded-lg bg-white border border-[#D5CEC0] text-xs text-left" data-ok="${i === item.ans}">${o}</button>`).join('');
+        grid.querySelectorAll('.q-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ok = btn.dataset.ok === 'true';
+            btn.classList.add(ok ? 'bg-emerald-tint' : 'bg-rose-tint');
+            document.getElementById('quiz-feedback').textContent = ok ? '✅ సరైన సమాధానం!' : '❌ తప్పు సమాధానం!';
+          });
+        });
+      }
+      document.getElementById('next-quiz-btn').addEventListener('click', () => { quizIdx++; loadQuiz(); });
+
+      document.querySelectorAll('.study-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.study-tab').forEach(t => { t.classList.remove('bg-royal-emerald', 'text-white'); t.classList.add('text-[#475550]'); });
+          tab.classList.add('bg-royal-emerald', 'text-white'); tab.classList.remove('text-[#475550]');
+          const mode = tab.dataset.stab;
+          document.getElementById('stab-panel-kids').style.display = (mode === 'kids') ? 'flex' : 'none';
+          document.getElementById('stab-panel-puzzle').style.display = (mode === 'puzzle') ? 'flex' : 'none';
+          document.getElementById('stab-panel-quiz').style.display = (mode === 'gk' || mode === 'maths') ? 'flex' : 'none';
+          if (mode === 'gk' || mode === 'maths') { currentQuizMode = mode; quizIdx = 0; loadQuiz(); }
+        });
+      });
+
+      let activeCalc = 'vaddi';
+      const c1 = document.getElementById('calc-in-1'), c2 = document.getElementById('calc-in-2'), c3 = document.getElementById('calc-in-3');
+      function runCalc() {
+        const a = Number(c1.value) || 0, b = Number(c2.value) || 0, c = Number(c3.value) || 0;
+        const out = document.getElementById('calc-output');
+        if (activeCalc === 'vaddi') { const i = Math.round((a / 100) * b * c); out.textContent = `వడ్డీ: ₹${i.toLocaleString('en-IN')} • మొత్తం: ₹${(a + i).toLocaleString('en-IN')}`; }
+        else if (activeCalc === 'land') out.textContent = `${(a / 100).toFixed(2)} Acres • ${Math.round(a * 48.4)} Sq.Yds`;
+        else if (activeCalc === 'gst') { const g = Math.round(a * (b / 100)); out.textContent = `GST: ₹${g} • మొత్తం: ₹${a + g}`; }
+        else if (activeCalc === 'emi') { const r = (b / 12) / 100; const emi = r === 0 ? (c ? a / c : 0) : (a * r * Math.pow(1 + r, c)) / (Math.pow(1 + r, c) - 1); out.textContent = `EMI: ₹${Math.round(emi)}/నెల`; }
+        else if (activeCalc === 'age') out.textContent = `వయసు: ${Math.max(0, 2026 - a)} సంవత్సరాలు`;
+      }
+      document.querySelectorAll('.calc-tab').forEach(t => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.calc-tab').forEach(b => { b.classList.remove('bg-royal-emerald', 'text-white'); b.classList.add('bg-white'); });
+          t.classList.add('bg-royal-emerald', 'text-white'); t.classList.remove('bg-white');
+          activeCalc = t.dataset.calc;
+          if (activeCalc === 'age') { c1.value = 1998; c2.value = 7; c3.value = 15; }
+          runCalc();
+        });
+      });
+      [c1, c2, c3].forEach(el => el.addEventListener('input', runCalc));
+
+      /* 10. ASK PRAKASH QUERIES */
+      const DEFAULT_QUERIES = [
+        { name: 'Ravi (S.Kota)', text: 'రేపు ఉదయం 5 గంటలకు వైజాగ్ వెళ్ళడానికి బైక్ రైడ్ దొరుకుతుందా?' }
+      ];
+      function renderQueries() {
+        const list = getStore('msh_queries_v8', DEFAULT_QUERIES);
+        document.getElementById('queries-feed').innerHTML = list.map((q, idx) => `
+          <div class="p-1.5 rounded-lg bg-white flex items-center justify-between gap-2">
+            <span><strong>${q.name}:</strong> ${q.text}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Reply to ' + q.name + ': ' + q.text)}" target="_blank" class="text-[10px] text-royal-emerald font-bold underline">Reply</a>
+              ${isAdminUnlocked ? `<button type="button" onclick="deleteQuery(${idx})" class="text-[10px] text-red-600 underline">Del</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      window.deleteQuery = function (idx) {
+        const list = getStore('msh_queries_v8', DEFAULT_QUERIES); list.splice(idx, 1); setStore('msh_queries_v8', list); renderQueries();
+      };
+      document.getElementById('query-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('q-name').value.trim();
+        const text = document.getElementById('q-text').value.trim();
+        const list = getStore('msh_queries_v8', DEFAULT_QUERIES); list.unshift({ name, text }); setStore('msh_queries_v8', list); renderQueries();
+        e.target.reset(); showToast('మీ ప్రశ్న ప్రకాష్ బోర్డులో చేరింది!');
+      });
+
+      /* 11. MARRIAGE BUREAU (6 Small Cards • Anyone Post • Admin Lock Delete) */
+      const DEFAULT_MARRIAGE = [
+        { name: 'వరుడు (28)', qual: 'B.Com • Private Job', contact: 'S.Kota • 8985240287', img: '' },
+        { name: 'వధువు (24)', qual: 'B.Sc • Teacher', contact: 'VZM • 8985240287', img: '' },
+        { name: 'వరుడు (29)', qual: 'ITI • Govt/Plant', contact: 'Boddavara • 8985240287', img: '' },
+        { name: 'వధువు (25)', qual: 'M.Com • Bank Prep', contact: 'Vizag • 8985240287', img: '' },
+        { name: 'వరుడు (27)', qual: 'B.Tech • Software', contact: 'Vizag • 8985240287', img: '' },
+        { name: 'వధువు (23)', qual: 'Degree • Home', contact: 'Thatipudi • 8985240287', img: '' }
+      ];
+      function renderMarriage() {
+        const list = getStore('msh_marriage_v8', DEFAULT_MARRIAGE);
+        document.getElementById('marriage-grid').innerHTML = list.map((m, idx) => `
+          <div class="rounded-xl bg-white border border-rose-pink/30 p-2 flex flex-col justify-between gap-1 text-center shadow-xs">
+            <div>
+              ${m.img ? `<img src="${m.img}" alt="${m.name}" class="w-10 h-10 rounded-full mx-auto object-cover mb-1">` : `<div class="w-9 h-9 rounded-full bg-rose-tint text-rose-pink font-bold flex items-center justify-center mx-auto mb-1 text-xs">💍</div>`}
+              <p class="text-[11px] font-bold text-[#831843] truncate">${m.name}</p>
+              <p class="text-[10px] text-[#475550] truncate">${m.qual}</p>
+              <p class="font-mono text-[9px] text-royal-emerald truncate">${m.contact}</p>
+            </div>
+            <div class="flex flex-col gap-0.5 pt-1">
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Hi Prakash, Marriage Profile Inquiry: ' + m.name + ' (' + m.qual + ')')}" target="_blank" class="py-0.5 rounded-full bg-rose-pink text-white text-[10px] font-bold">Contact</a>
+              ${isAdminUnlocked ? `<button type="button" onclick="deleteMarriage(${idx})" class="text-[9px] text-red-600 underline">Remove</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      window.deleteMarriage = function (idx) {
+        const list = getStore('msh_marriage_v8', DEFAULT_MARRIAGE); list.splice(idx, 1); setStore('msh_marriage_v8', list); renderMarriage();
+      };
+
+      /* 12. MOVIES LIST & REQUEST */
+      const DEFAULT_MOVIES = [
+        { title: 'Pushpa 2 / Latest Telugu', info: 'HD Link / Request', link: 'https://www.youtube.com/results?search_query=latest+telugu+full+movies+2026' },
+        { title: 'Maharshi (Motivation)', info: 'YouTube Free', link: 'https://www.youtube.com/results?search_query=maharshi+telugu+full+movie' },
+        { title: 'KGF Chapter 1 & 2', info: 'Action Hit', link: 'https://www.youtube.com/results?search_query=kgf+telugu+full+movie' }
+      ];
+      function renderMovies() {
+        const list = getStore('msh_movies_v8', DEFAULT_MOVIES);
+        document.getElementById('movies-grid').innerHTML = list.map((mv, idx) => `
+          <div class="p-2 rounded-lg bg-white/10 border border-white/15 flex flex-col justify-between gap-1">
+            <div>
+              <p class="text-[11px] font-bold text-saffron-gold truncate">🎬 ${mv.title}</p>
+              <p class="text-[10px] text-emerald-tint truncate">${mv.info}</p>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <a href="${mv.link || 'https://wa.me/' + OWNER_PHONE + '?text=' + encodeURIComponent('Movie Request: ' + mv.title)}" target="_blank" class="px-2 py-0.5 rounded-full bg-saffron-gold text-[#1C1917] text-[9px] font-bold">Watch / Ask</a>
+              ${isAdminUnlocked ? `<button type="button" onclick="deleteMovie(${idx})" class="text-[9px] text-rose-tint underline">Del</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      window.deleteMovie = function (idx) {
+        const list = getStore('msh_movies_v8', DEFAULT_MOVIES); list.splice(idx, 1); setStore('msh_movies_v8', list); renderMovies();
+      };
+
+      /* 13. LOCAL JOBS & INTERVIEWS (Bottom 3 Cards + Scroll) */
+      const DEFAULT_JOBS = [
+        { title: 'Site Security Guard (12 Hr)', pay: 'Kiltampalem • 8985240287', area: 'Kiltampalem', expiry: '2027-12-31' },
+        { title: 'Bike Delivery & Dairy Rider', pay: '₹15,000/Mo • S.Kota', area: 'S.Kota', expiry: '2027-12-31' },
+        { title: 'Vizag Showroom / Office Staff', pay: '₹14,000/Mo • Walk-in', area: 'Vizag', expiry: '2027-12-31' }
+      ];
+      function renderJobs() {
+        let jobs = filterExpired(getStore('msh_jobs_v8', DEFAULT_JOBS));
+        setStore('msh_jobs_v8', jobs);
+        document.getElementById('jobs-list-grid').innerHTML = jobs.map((j, idx) => `
+          <div data-area-tag="${j.area}" class="filterable-item p-3 rounded-xl bg-emerald-tint/40 border border-royal-emerald/25 flex items-center justify-between gap-2">
+            <div>
+              <span class="px-1.5 py-0.5 rounded-full bg-[#15803D] text-white text-[9px] font-bold">ACTIVE</span>
+              <span class="font-mono text-[10px] text-[#475550] ml-1">Exp: ${j.expiry}</span>
+              <p class="text-xs sm:text-sm font-bold mt-0.5">${j.title}</p>
+              <p class="font-mono text-xs text-royal-emerald">${j.pay} • ${j.area}</p>
+            </div>
+            <div class="flex flex-col gap-1">
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Hi Prakash, Job Apply: ' + j.title)}" target="_blank" class="px-3 py-1 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply</a>
+              ${isAdminUnlocked ? `<button type="button" onclick="deleteJob(${idx})" class="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">Delete</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+      window.deleteJob = function (idx) {
+        const jobs = getStore('msh_jobs_v8', DEFAULT_JOBS); jobs.splice(idx, 1); setStore('msh_jobs_v8', jobs); renderJobs();
+      };
+
+      /* 14. UNIVERSAL PUBLIC / ADMIN POST MODAL */
+      let currentPostCategory = 'olx';
+      const upModal = document.getElementById('universal-post-modal');
+      function openPostModal(category, title, p1, p2, p3, showExpiry) {
+        currentPostCategory = category;
+        document.getElementById('up-modal-title').textContent = title;
+        document.getElementById('up-f1').placeholder = p1;
+        document.getElementById('up-f2').placeholder = p2;
+        document.getElementById('up-f3').placeholder = p3;
+        document.getElementById('up-exp-label').hidden = !showExpiry;
+        document.getElementById('up-expiry').hidden = !showExpiry;
+        document.getElementById('up-expiry').value = new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0];
+        upModal.showModal();
+      }
+      document.getElementById('open-public-olx-btn').addEventListener('click', () => openPostModal('olx', 'Post Item on OLX (Free)', 'Item Name (Bike / Book / Scrap)', 'Price ₹', 'Area & Phone', true));
+      document.getElementById('open-marriage-post-btn').addEventListener('click', () => openPostModal('marriage', 'Add Marriage Profile (Free)', 'వరుడు / వధువు & వయసు', 'విద్యార్హత & ఉద్యోగం', 'ఊరు & ఫోన్ నంబర్', false));
+      document.getElementById('open-movie-post-btn').addEventListener('click', () => openPostModal('movie', 'Add or Request Movie', 'Movie Name', 'Language / Year / Request Note', 'Your Name', false));
+      document.getElementById('open-job-post-btn').addEventListener('click', () => openPostModal('job', 'Post Local Job / Interview', 'Job Role / Vacancy', 'Salary & Contact Number', 'Area (S.Kota / Kiltampalem / Vizag)', true));
+      document.getElementById('post-delivery-btn').addEventListener('click', () => {
+        if (prompt('Admin Password కొట్టండి:') !== ADMIN_PIN) return showToast('Admin Password తప్పు!');
+        openPostModal('delivery', 'Admin Post Food / Veg Item', 'Item Name', 'Price + Drop Fee', 'Area', true);
+      });
+      document.getElementById('post-tour-media-btn').addEventListener('click', () => {
+        if (prompt('Admin Password కొట్టండి:') !== ADMIN_PIN) return showToast('Admin Password తప్పు!');
+        openPostModal('tourmedia', 'Admin Post Tourism Media', 'Zone 1 or Zone 2', 'Spot Name', 'Area', false);
+      });
+
+      document.getElementById('universal-post-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const f1 = document.getElementById('up-f1').value.trim();
+        const f2 = document.getElementById('up-f2').value.trim();
+        const f3 = document.getElementById('up-f3').value.trim();
+        const img = document.getElementById('up-img').value.trim();
+        const expiry = document.getElementById('up-expiry').value;
+
+        if (currentPostCategory === 'olx') {
+          const items = getStore('msh_olx_v8', DEFAULT_OLX); items.unshift({ title: f1, price: f2, area: f3, img, expiry }); setStore('msh_olx_v8', items);
+        } else if (currentPostCategory === 'marriage') {
+          const list = getStore('msh_marriage_v8', DEFAULT_MARRIAGE); list.unshift({ name: f1, qual: f2, contact: f3, img }); setStore('msh_marriage_v8', list);
+        } else if (currentPostCategory === 'movie') {
+          const list = getStore('msh_movies_v8', DEFAULT_MOVIES); list.unshift({ title: f1, info: `${f2} (${f3})`, link: img }); setStore('msh_movies_v8', list);
+        } else if (currentPostCategory === 'job') {
+          const jobs = getStore('msh_jobs_v8', DEFAULT_JOBS); jobs.unshift({ title: f1, pay: f2, area: f3, expiry }); setStore('msh_jobs_v8', jobs);
+        } else if (currentPostCategory === 'delivery') {
+          const items = getStore('msh_delivery_v8', DEFAULT_DELIVERY); items.unshift({ icon: '🥬', title: f1, price: f2, area: f3, expiry }); setStore('msh_delivery_v8', items);
+        } else if (currentPostCategory === 'tourmedia') {
+          const tours = getStore('msh_tours_v8', DEFAULT_TOURS);
+          const m = tours.find(t => t.name.toLowerCase().includes(f1.toLowerCase())) || tours[0];
+          if (img) m.media.unshift(img);
+          setStore('msh_tours_v8', tours);
+        }
+        renderAllDynamicLists(); upModal.close(); e.target.reset();
+        showToast('✅ పబ్లిష్ అయింది!');
+      });
+
+      /* ఏరియా ఫిల్టర్ & సెర్చ్ + లైవ్ న్యూస్ */
+      let activeArea = 'All';
+      function applyFilters() {
+        const q = document.getElementById('global-search').value.trim().toLowerCase();
+        document.querySelectorAll('.filterable-item').forEach(el => {
+          const areaOk = activeArea === 'All' || (el.dataset.areaTag || '').toLowerCase().includes(activeArea.toLowerCase());
+          const qOk = !q || el.textContent.toLowerCase().includes(q);
+          el.hidden = !(areaOk && qOk);
+        });
+      }
+      document.querySelectorAll('.area-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          document.querySelectorAll('.area-pill').forEach(b => { b.classList.remove('bg-royal-emerald', 'text-white', 'font-bold'); b.classList.add('bg-white', 'border', 'border-[#D5CEC0]'); });
+          p.classList.add('bg-royal-emerald', 'text-white', 'font-bold'); p.classList.remove('bg-white', 'border');
+          activeArea = p.dataset.area; applyFilters();
+        });
+      });
+      document.getElementById('global-search').addEventListener('input', applyFilters);
+
+      async function loadNews() {
+        const box = document.getElementById('live-news-list');
+        try {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent('https://news.google.com/rss?hl=te&gl=IN&ceid=IN:te')}`);
+          const data = await res.json();
+          if (data.items && data.items.length) {
+            box.innerHTML = data.items.slice(0, 4).map(n => `<a href="${n.link}" target="_blank" class="pb-1 border-b border-[#D5CEC0] hover:text-royal-emerald">${n.title}</a>`).join('');
+            return;
+          }
+        } catch (e) {}
+        box.innerHTML = `<p class="pb-1 border-b border-[#D5CEC0]">అరకు &amp; తాటిపూడి పర్యాటక ప్రాంతాల్లో పెరిగిన రద్దీ.</p><p>ఎస్.కోట, బొడ్డవార మార్కెట్లో స్థిరంగా ఉన్న నిత్యావసర ధరలు.</p>`;
+      }
+      document.getElementById('refresh-news-btn').addEventListener('click', loadNews);
+
+      function renderAllDynamicLists() {
+        renderWhispers(); renderDelivery(); renderQueries(); renderOlx(); renderTourism(); renderMarriage(); renderMovies(); renderJobs(); applyFilters();
+      }
+      renderAllDynamicLists();
+      loadNews();
+    })();
   </script>
 </body>
 </html>
