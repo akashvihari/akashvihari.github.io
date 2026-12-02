@@ -40,8 +40,8 @@
     @keyframes eq-bounce { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
     .eq-bar { transform-origin: bottom; animation: eq-bounce 0.8s ease-in-out infinite; }
     .paused .eq-bar { animation-play-state: paused; transform: scaleY(0.4); }
-    @keyframes ring-bell { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(20deg); } 75% { transform: rotate(-20deg); } }
-    .bell-ringing { animation: ring-bell 0.45s ease-in-out infinite; }
+    @keyframes ring-bell { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(18deg); } 75% { transform: rotate(-18deg); } }
+    .bell-ringing { animation: ring-bell 0.5s ease-in-out infinite; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -49,43 +49,21 @@
 <body class="bg-warm-ivory text-[#111C18] antialiased w-full">
 
   <!-- ========================================================================
-       SITE OFF SCREEN (సైట్ ఓపెన్ చేసినప్పుడు లేదా OFF నొక్కినప్పుడు ఇది వస్తుంది)
+       SITE OFF OVERLAY (సైట్ OFF చేస్తే ఏ సర్వీస్ పనిచేయదు)
        ======================================================================== -->
-  <div id="site-offline-screen" class="fixed inset-0 z-50 bg-ticker-bg text-white flex flex-col items-center justify-center p-6 text-center gap-4">
-    <div class="w-20 h-20 rounded-full bg-red-600/20 border-2 border-red-500 flex items-center justify-center text-red-400 shadow-lg">
-      <span class="material-symbols-outlined text-4xl">power_settings_new</span>
+  <div id="site-offline-screen" hidden class="fixed inset-0 z-50 bg-ticker-bg/98 backdrop-blur-md text-white flex flex-col items-center justify-center p-6 text-center gap-4">
+    <div class="w-16 h-16 rounded-full bg-red-600/20 border-2 border-red-500 flex items-center justify-center text-red-400">
+      <span class="material-symbols-outlined text-3xl">power_settings_new</span>
     </div>
     <h1 class="font-headline text-2xl sm:text-3xl font-bold text-saffron-gold">Mana Seva Hub — ప్రస్తుతం OFF లో ఉంది</h1>
-    <p class="text-xs sm:text-sm text-emerald-tint max-w-md leading-relaxed">
-      సైట్ ప్రస్తుతం ఆఫ్‌లో ఉంది. ఇప్పుడు ఎలాంటి నోటిఫికేషన్లు, సౌండ్స్ లేదా సర్వీసులు పనిచేయవు.<br>
-      లోపలికి వెళ్లడానికి మరియు లైవ్ నోటిఫికేషన్లు ఆన్ చేయడానికి క్రింది బటన్ నొక్కండి:
-    </p>
-    <button id="turn-site-on-btn" type="button" class="mt-2 px-7 py-3 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-headline text-sm sm:text-base font-bold shadow-xl flex items-center gap-2 border-2 border-emerald-tint/40 cursor-pointer">
-      <span class="material-symbols-outlined text-xl">power_settings_new</span>
-      <span>🟢 Turn Site ON (Start Services &amp; Alerts)</span>
-    </button>
-    <p class="text-[11px] text-white/60 font-mono">Prakash (@hipraka) • Emergency Call: 8985240287</p>
+    <p class="text-xs sm:text-sm text-emerald-tint max-w-md">అడ్మిన్ సైట్‌ను తాత్కాలికంగా ఆఫ్ చేశారు. ఇప్పుడు ఏ సర్వీస్ లేదా మెసేజ్ పనిచేయదు. అత్యవసరమైతే కాల్ చేయండి: <strong class="font-mono text-white">8985240287</strong></p>
+    <div class="flex items-center gap-3 mt-2">
+      <a href="tel:+918985240287" class="px-4 py-2 rounded-full bg-royal-emerald text-white text-xs font-bold">📞 Call Prakash</a>
+      <button id="turn-site-on-btn" type="button" class="px-4 py-2 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">🔓 Admin: Turn Site ON</button>
+    </div>
   </div>
 
-  <!-- ========================================================================
-       CUSTOM IN-APP PIN POPUP (బ్రౌజర్ prompt బదులు డైరెక్ట్ పాప్-అప్ బాక్స్)
-       ======================================================================== -->
-  <dialog id="custom-pin-dialog" class="w-[calc(100%-32px)] max-w-xs rounded-2xl bg-white text-[#111C18] border-2 border-royal-emerald p-4 shadow-2xl backdrop:bg-ticker-bg/80">
-    <form id="custom-pin-form" class="flex flex-col gap-3 text-center">
-      <div class="w-10 h-10 rounded-full bg-saffron-tint text-[#78350F] flex items-center justify-center mx-auto">
-        <span class="material-symbols-outlined text-xl">lock</span>
-      </div>
-      <h3 id="cpin-title" class="font-headline text-base font-bold text-royal-emerald">Enter PIN</h3>
-      <p id="cpin-desc" class="text-xs text-[#475550]">కొనసాగడానికి మీ PIN ఎంటర్ చేయండి</p>
-      <input id="cpin-input" type="password" inputmode="numeric" maxlength="6" required placeholder="****" class="w-full text-center tracking-widest rounded-xl border-2 border-[#D5CEC0] focus:border-royal-emerald px-3 py-2 font-mono text-base font-bold">
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="cpin-cancel" class="py-1.5 rounded-full bg-[#F1ECE1] text-[#111C18] text-xs font-bold">Cancel</button>
-        <button type="submit" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">Unlock</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div id="app-root" hidden class="min-h-screen w-full bg-warm-ivory relative overflow-x-hidden">
+  <div id="app-root" class="min-h-screen w-full bg-warm-ivory relative overflow-x-hidden">
 
     <!-- ========================================================================
          1. TOP LIVE UPDATES & SERVER SYNC STATUS TICKER
@@ -93,14 +71,14 @@
     <div class="w-full bg-ticker-bg text-warm-ivory border-b border-saffron-gold/30 overflow-hidden py-1.5 px-3 sm:px-6 lg:px-10">
       <div class="animate-ticker items-center gap-6 font-mono text-[11px] sm:text-xs">
         <div class="flex items-center gap-4 whitespace-nowrap">
-          <span class="text-saffron-gold font-bold">🟢 SITE LIVE &amp; ACTIVE • SECRET LOVE ALERTS ON</span>
+          <span class="text-saffron-gold font-bold">⚡ FAST SERVER LIVE • ALL ONLINE SERVICES ACTIVE</span>
           <span>•</span>
           <span class="text-emerald-tint">📄 NO BIOMETRIC NEEDED: SCHEMES, HALL TICKETS, PAN, VOTER, PVC AADHAAR, TICKETS</span>
           <span>•</span>
           <span class="text-saffron-gold">🏍️ 15–20 KM RIDE (₹5/KM) • 6 KM FOOD, VEG &amp; PARCEL DROP (8985240287)</span>
         </div>
         <div class="flex items-center gap-4 whitespace-nowrap" aria-hidden="true">
-          <span class="text-saffron-gold font-bold">🟢 SITE LIVE &amp; ACTIVE • SECRET LOVE ALERTS ON</span>
+          <span class="text-saffron-gold font-bold">⚡ FAST SERVER LIVE • ALL ONLINE SERVICES ACTIVE</span>
           <span>•</span>
           <span class="text-emerald-tint">📄 NO BIOMETRIC NEEDED: SCHEMES, HALL TICKETS, PAN, VOTER, PVC AADHAAR, TICKETS</span>
           <span>•</span>
@@ -110,7 +88,7 @@
     </div>
 
     <!-- ========================================================================
-         2. TOP BAR (Menu | Prakash | Live Love Bell | Music | Site OFF | Admin)
+         2. TOP BAR (Menu | Prakash | Music | Live Love Alert | Site ON/OFF | Admin)
          ======================================================================== -->
     <header class="sticky top-0 z-30 w-full bg-warm-ivory/95 backdrop-blur-md border-b border-[#D5CEC0] px-3 sm:px-6 lg:px-10 py-2 flex flex-col gap-2">
       <div class="w-full flex flex-wrap items-center justify-between gap-2">
@@ -123,16 +101,16 @@
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-headline text-sm sm:text-lg font-bold text-royal-emerald leading-tight">Mana Seva Hub</h1>
-              <span id="server-sync-pill" class="px-1.5 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[9px] font-bold">⚡ Live Sync</span>
+              <span id="server-sync-pill" class="px-1.5 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[9px] font-bold">⚡ Cloud Sync</span>
             </div>
             <p class="text-[10px] sm:text-xs text-[#475550] font-semibold">Prakash (@hipraka) • 8985240287</p>
           </div>
         </div>
 
-        <!-- Center/Right: Live Love Bell + Music + YouTube + Call + WA + Site OFF + Admin -->
+        <!-- Center/Right: Music + Live Love Bell + YouTube + Call + WA + Site ON/OFF + Admin -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <!-- Live Secret Love Notification Bell (Site ON లో ఉన్నంతసేపు ఆఫ్ అవ్వదు) -->
-          <button id="love-notif-btn" type="button" title="Live Secret Love Alerts" class="relative px-2.5 py-1.5 rounded-full bg-rose-tint border border-rose-pink/40 text-rose-pink text-[11px] font-bold flex items-center gap-1">
+          <!-- Live Secret Love Notification Bell (Always Active while Site is ON) -->
+          <button id="love-notif-btn" type="button" title="Secret Love Alerts" class="relative px-2.5 py-1.5 rounded-full bg-rose-tint border border-rose-pink/40 text-rose-pink text-[11px] font-bold flex items-center gap-1">
             <span id="love-bell-icon" class="material-symbols-outlined text-sm">notifications_active</span>
             <span id="love-notif-count" class="font-mono">0</span>
           </button>
@@ -163,10 +141,10 @@
             <span class="material-symbols-outlined text-sm">chat</span>
           </a>
 
-          <!-- Site OFF Button (నొక్కగానే సైట్ ఆఫ్ అవుతుంది, నోటిఫికేషన్లు ఆగిపోతాయి) -->
-          <button id="turn-site-off-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs cursor-pointer">
+          <!-- Site ON / OFF Switch -->
+          <button id="site-power-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-[#15803D] text-white text-[11px] font-bold flex items-center gap-1 shadow-xs">
             <span class="material-symbols-outlined text-xs">power_settings_new</span>
-            <span>Turn OFF</span>
+            <span id="site-power-label">Site ON</span>
           </button>
 
           <!-- Admin Lock & Server Backup -->
@@ -206,13 +184,13 @@
     <main class="w-full px-3.5 sm:px-6 lg:px-10 py-4 pb-24 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
 
       <!-- ======================================================================
-           SECTION 1: 100% SECRET LOVE WALL (24-Hr Auto Remove + Smart Session PIN)
+           SECTION 1: 100% SECRET LOVE WALL (24-Hr Auto Remove + Smart Session PIN + Live Alert)
            ====================================================================== -->
       <section id="whisper-wall" class="h-full min-w-0 rounded-2xl bg-gradient-to-br from-rose-pink to-[#831843] text-white p-4 shadow-md flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-1">
           <div>
             <h2 class="font-headline text-base sm:text-lg font-bold">❤️ 100% Secret Love Wall</h2>
-            <p class="text-[11px] text-rose-tint">24 Hrs Auto-Remove • Smart PIN Session • Live Sound Alert</p>
+            <p class="text-[11px] text-rose-tint">24 Hrs Auto-Remove • Smart PIN Session • Live Notification</p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button id="relock-session-btn" hidden type="button" title="Lock All PINs Again" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold">🔒 Re-Lock</button>
@@ -690,56 +668,22 @@
   </div>
 
   <!-- ==========================================================================
-       FAST CLOUD SYNC + INSTANT SITE ON/OFF + CUSTOM PIN MODAL + 24H AUTO-REMOVE
+       FAST CLOUD SYNC + SITE ON/OFF + SMART PIN + 24H AUTO-REMOVE ENGINE
        ========================================================================== -->
   <script>
     (function () {
       const OWNER_PHONE = "918985240287";
       const ADMIN_PIN = "1430";
-      const CLOUD_BUCKET_URL = "https://kvdb.io/A9xPrakashManaSevaHub2026/state_v10";
+      const CLOUD_BUCKET_URL = "https://kvdb.io/A9xPrakashManaSevaHub2026/state_v9";
       const DAY_MS = 24 * 60 * 60 * 1000;
 
       let isAdminUnlocked = false;
-      let isSiteOnline = false; // సైట్ ఓపెన్ చేసినప్పుడు ముందుగా OFF లో ఉంటుంది; ON నొక్కితేనే లోపలికి వెళ్తుంది
-      let unlockedPinsSession = new Set();
+      let isSiteOnline = true;
+      let unlockedPinsSession = new Set(); // ఒకసారి PIN కొడితే అదే PIN ఉన్నవన్నీ ఈ సెషన్‌లో ఓపెన్ అవుతాయి
       let unseenLoveCount = 0;
-      let cloudSyncInterval = null;
 
       /* ======================================================================
-         1. CUSTOM IN-APP PIN DIALOG (100% మొబైల్/బ్రౌజర్ సపోర్ట్ - prompt() బదులు)
-         ====================================================================== */
-      const pinDialog = document.getElementById('custom-pin-dialog');
-      const pinForm = document.getElementById('custom-pin-form');
-      const pinInput = document.getElementById('cpin-input');
-      let pinCallback = null;
-
-      function askPinModal(title, desc, cb) {
-        document.getElementById('cpin-title').textContent = title;
-        document.getElementById('cpin-desc').textContent = desc;
-        pinInput.value = '';
-        pinCallback = cb;
-        pinDialog.showModal();
-        setTimeout(() => pinInput.focus(), 50);
-      }
-
-      document.getElementById('cpin-cancel').addEventListener('click', () => {
-        pinCallback = null;
-        pinDialog.close();
-      });
-
-      pinForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const val = pinInput.value.trim();
-        pinDialog.close();
-        if (pinCallback) {
-          const fn = pinCallback;
-          pinCallback = null;
-          fn(val);
-        }
-      });
-
-      /* ======================================================================
-         2. INSTANT LOCAL CACHE + FAST CLOUD SERVER SYNC
+         1. INSTANT LOCAL CACHE + FAST CLOUD SERVER SYNC
          ====================================================================== */
       const memStore = {};
       function getStore(key, fallback) {
@@ -749,27 +693,27 @@
       function setStore(key, val, skipCloud) {
         memStore[key] = val;
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-        if (!skipCloud && isSiteOnline) pushToCloudServer();
+        if (!skipCloud) pushToCloudServer();
       }
 
       let syncTimer;
       function pushToCloudServer() {
-        if (!isSiteOnline) return;
         clearTimeout(syncTimer);
         const pill = document.getElementById('server-sync-pill');
         pill.textContent = '⏳ Syncing...';
         syncTimer = setTimeout(async () => {
           try {
             const payload = {
-              whispers: getStore('msh_whispers_v10', []),
-              delivery: getStore('msh_delivery_v10', DEFAULT_DELIVERY),
-              riders: getStore('msh_riders_v10', DEFAULT_RIDERS),
-              olx: getStore('msh_olx_v10', DEFAULT_OLX),
-              tours: getStore('msh_tours_v10', DEFAULT_TOURS),
-              queries: getStore('msh_queries_v10', DEFAULT_QUERIES),
-              marriage: getStore('msh_marriage_v10', DEFAULT_MARRIAGE),
-              movies: getStore('msh_movies_v10', DEFAULT_MOVIES),
-              jobs: getStore('msh_jobs_v10', DEFAULT_JOBS),
+              siteOnline: isSiteOnline,
+              whispers: getStore('msh_whispers_v9', []),
+              delivery: getStore('msh_delivery_v9', DEFAULT_DELIVERY),
+              riders: getStore('msh_riders_v9', DEFAULT_RIDERS),
+              olx: getStore('msh_olx_v9', DEFAULT_OLX),
+              tours: getStore('msh_tours_v9', DEFAULT_TOURS),
+              queries: getStore('msh_queries_v9', DEFAULT_QUERIES),
+              marriage: getStore('msh_marriage_v9', DEFAULT_MARRIAGE),
+              movies: getStore('msh_movies_v9', DEFAULT_MOVIES),
+              jobs: getStore('msh_jobs_v9', DEFAULT_JOBS),
               updatedAt: Date.now()
             };
             await fetch(CLOUD_BUCKET_URL, {
@@ -781,37 +725,35 @@
           } catch (e) {
             pill.textContent = '⚡ Fast Local';
           }
-        }, 350);
+        }, 400);
       }
 
       async function pullFromCloudServer(isManual) {
-        if (!isSiteOnline) return; // Site OFF లో ఉంటే ఎలాంటి డేటా/నోటిఫికేషన్ రాదు
         try {
           const res = await fetch(CLOUD_BUCKET_URL + '?t=' + Date.now(), { cache: 'no-store' });
           if (!res.ok) return;
           const data = await res.json();
           if (!data || !data.updatedAt) return;
 
-          if (Array.isArray(data.whispers)) {
-            const prevList = getStore('msh_whispers_v10', []);
-            const now = Date.now();
-            const freshCloudWhispers = data.whispers.filter(w => w.expiresAt && w.expiresAt > now);
-            const prevIds = new Set(prevList.map(x => x.id));
-            const newIncomingCount = freshCloudWhispers.filter(x => !prevIds.has(x.id)).length;
+          if (typeof data.siteOnline === 'boolean' && data.siteOnline !== isSiteOnline) {
+            applySitePowerState(data.siteOnline, true);
+          }
 
-            setStore('msh_whispers_v10', freshCloudWhispers, true);
-            if (isSiteOnline && newIncomingCount > 0) {
-              triggerLoveNotification(newIncomingCount);
+          if (Array.isArray(data.whispers)) {
+            const prevLen = getStore('msh_whispers_v9', []).length;
+            setStore('msh_whispers_v9', data.whispers, true);
+            if (isSiteOnline && data.whispers.length > prevLen) {
+              triggerLoveNotification(data.whispers.length - prevLen);
             }
           }
-          if (Array.isArray(data.delivery)) setStore('msh_delivery_v10', data.delivery, true);
-          if (Array.isArray(data.riders)) setStore('msh_riders_v10', data.riders, true);
-          if (Array.isArray(data.olx)) setStore('msh_olx_v10', data.olx, true);
-          if (Array.isArray(data.tours)) setStore('msh_tours_v10', data.tours, true);
-          if (Array.isArray(data.queries)) setStore('msh_queries_v10', data.queries, true);
-          if (Array.isArray(data.marriage)) setStore('msh_marriage_v10', data.marriage, true);
-          if (Array.isArray(data.movies)) setStore('msh_movies_v10', data.movies, true);
-          if (Array.isArray(data.jobs)) setStore('msh_jobs_v10', data.jobs, true);
+          if (Array.isArray(data.delivery)) setStore('msh_delivery_v9', data.delivery, true);
+          if (Array.isArray(data.riders)) setStore('msh_riders_v9', data.riders, true);
+          if (Array.isArray(data.olx)) setStore('msh_olx_v9', data.olx, true);
+          if (Array.isArray(data.tours)) setStore('msh_tours_v9', data.tours, true);
+          if (Array.isArray(data.queries)) setStore('msh_queries_v9', data.queries, true);
+          if (Array.isArray(data.marriage)) setStore('msh_marriage_v9', data.marriage, true);
+          if (Array.isArray(data.movies)) setStore('msh_movies_v9', data.movies, true);
+          if (Array.isArray(data.jobs)) setStore('msh_jobs_v9', data.jobs, true);
 
           renderAllDynamicLists();
           document.getElementById('server-sync-pill').textContent = '⚡ Server Live';
@@ -820,85 +762,73 @@
       }
 
       /* ======================================================================
-         3. SITE ON / OFF CONTROL (ON చేస్తే అన్నీ పనిచేస్తాయి, OFF చేస్తే అన్నీ ఆగిపోతాయి)
+         2. SITE ON / OFF POWER CONTROL (OFF చేస్తే ఏమీ పనిచేయదు)
          ====================================================================== */
-      let audioCtx = null;
-      function unlockAudioEngine() {
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-        } catch (e) {}
-      }
+      function applySitePowerState(online, skipCloud) {
+        isSiteOnline = online;
+        setStore('msh_site_online_v9', online, skipCloud);
+        const offlineScreen = document.getElementById('site-offline-screen');
+        const appRoot = document.getElementById('app-root');
+        const powerBtn = document.getElementById('site-power-btn');
+        const powerLabel = document.getElementById('site-power-label');
 
-      function turnSiteOn() {
-        isSiteOnline = true;
-        unlockAudioEngine(); // యూజర్ ON క్లిక్ చేయగానే నోటిఫికేషన్ సౌండ్ అన్‌లాక్ అవుతుంది
-        document.getElementById('site-offline-screen').hidden = true;
-        document.getElementById('app-root').hidden = false;
-
-        renderAllDynamicLists();
-        loadNews();
-        pullFromCloudServer(false);
-
-        if (cloudSyncInterval) clearInterval(cloudSyncInterval);
-        cloudSyncInterval = setInterval(() => pullFromCloudServer(false), 8000); // ప్రతి 8 సెకన్లకు లైవ్ అప్‌డేట్
-
-        playNotificationChime();
-        showToast('🟢 Site ON అయింది! అన్ని సర్వీసులు & Live Alerts యాక్టివ్.');
-      }
-
-      function turnSiteOff() {
-        isSiteOnline = false;
-        if (cloudSyncInterval) {
-          clearInterval(cloudSyncInterval);
-          cloudSyncInterval = null;
+        if (online) {
+          offlineScreen.hidden = true;
+          appRoot.inert = false;
+          powerBtn.className = 'px-2.5 py-1.5 rounded-full bg-[#15803D] text-white text-[11px] font-bold flex items-center gap-1 shadow-xs';
+          powerLabel.textContent = 'Site ON';
+        } else {
+          offlineScreen.hidden = false;
+          appRoot.inert = true; // OFF లో ఉన్నప్పుడు లోపల ఏ బటన్/ఫారమ్/నోటిఫికేషన్ పనిచేయదు
+          powerBtn.className = 'px-2.5 py-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs';
+          powerLabel.textContent = 'Site OFF';
+          if (isFmPlaying) { fmAudio.pause(); isFmPlaying = false; fmBox.classList.add('paused'); fmPlayBtn.textContent = 'Play'; }
         }
-        // మ్యూజిక్ ప్లే అవుతుంటే ఆపేస్తుంది
-        if (isFmPlaying) {
-          fmAudio.pause();
-          isFmPlaying = false;
-          fmBox.classList.add('paused');
-          fmPlayBtn.textContent = 'Play';
-        }
-        // నోటిఫికేషన్ బెల్ ఆపేస్తుంది
-        unseenLoveCount = 0;
-        document.getElementById('love-notif-count').textContent = '0';
-        document.getElementById('love-bell-icon').classList.remove('bell-ringing');
-
-        document.getElementById('app-root').hidden = true;
-        document.getElementById('site-offline-screen').hidden = false;
       }
 
-      document.getElementById('turn-site-on-btn').addEventListener('click', turnSiteOn);
-      document.getElementById('turn-site-off-btn').addEventListener('click', turnSiteOff);
+      document.getElementById('site-power-btn').addEventListener('click', () => {
+        if (!isAdminUnlocked) {
+          const pin = prompt('సైట్ ON/OFF చేయడానికి Admin Password కొట్టండి:');
+          if (pin !== ADMIN_PIN) return showToast('తప్పు Admin Password!');
+          unlockAdminUI();
+        }
+        applySitePowerState(!isSiteOnline, false);
+        showToast(isSiteOnline ? '✅ Site ON చేయబడింది!' : '🛑 Site OFF చేయబడింది!');
+      });
+
+      document.getElementById('turn-site-on-btn').addEventListener('click', () => {
+        const pin = prompt('సైట్ తిరిగి ON చేయడానికి Admin Password కొట్టండి:');
+        if (pin !== ADMIN_PIN) return alert('తప్పు Admin Password!');
+        unlockAdminUI();
+        applySitePowerState(true, false);
+        showToast('✅ Site మళ్లీ ON అయింది!');
+      });
 
       /* ======================================================================
-         4. LIVE SECRET LOVE NOTIFICATION & SOUND (Site ON లో ఉంటే ఎప్పుడూ ఆగదు)
+         3. LIVE SECRET LOVE NOTIFICATION (Site ON లో ఉంటే ఆఫ్ అవ్వదు)
          ====================================================================== */
       function playNotificationChime() {
-        if (!isSiteOnline) return;
         try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.16);
-          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.35);
         } catch (e) {}
       }
 
       function triggerLoveNotification(countAdded) {
-        if (!isSiteOnline) return;
+        if (!isSiteOnline) return; // Site OFF అయితే నోటిఫికేషన్ రాదు
         unseenLoveCount += countAdded;
         document.getElementById('love-notif-count').textContent = unseenLoveCount;
         document.getElementById('love-bell-icon').classList.add('bell-ringing');
         playNotificationChime();
-        showToast(`🔔 కొత్త Secret Love మెసేజ్ వచ్చింది! (${unseenLoveCount})`);
+        showToast(`❤️ కొత్త Secret Love మెసేజ్ వచ్చింది! (${unseenLoveCount})`);
       }
 
       document.getElementById('love-notif-btn').addEventListener('click', () => {
@@ -909,12 +839,11 @@
       });
 
       /* ======================================================================
-         5. TOAST & ADMIN LOCK (Custom PIN Modal తో)
+         4. TOAST & ADMIN LOCK
          ====================================================================== */
       const toastEl = document.getElementById('app-toast');
       let toastTimer;
       function showToast(msg) {
-        if (!isSiteOnline) return;
         toastEl.textContent = msg; toastEl.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
@@ -942,14 +871,11 @@
           renderAllDynamicLists();
           showToast('Admin Mode Locked');
         } else {
-          askPinModal('Admin Password (1430)', 'Delete & Backup ఆప్షన్ల కోసం Admin PIN ఎంటర్ చేయండి:', entered => {
-            if (entered === ADMIN_PIN) {
-              unlockAdminUI();
-              showToast('Admin ON! ఇప్పుడు Delete & Backup చేయవచ్చు.');
-            } else {
-              showToast('❌ తప్పు Admin PIN!');
-            }
-          });
+          const entered = prompt('మీ Admin Password ఎంటర్ చేయండి:');
+          if (entered === ADMIN_PIN) {
+            unlockAdminUI();
+            showToast('Admin ON! ఇప్పుడు Delete / Backup / Site ON-OFF చేయవచ్చు.');
+          } else if (entered !== null) showToast('తప్పు పాస్‌వర్డ్!');
         }
       });
 
@@ -960,13 +886,13 @@
       document.getElementById('force-sync-btn').addEventListener('click', () => pullFromCloudServer(true));
       document.getElementById('download-backup-btn').addEventListener('click', () => {
         const backupObj = {
-          whispers: getStore('msh_whispers_v10', []),
-          delivery: getStore('msh_delivery_v10', DEFAULT_DELIVERY),
-          riders: getStore('msh_riders_v10', DEFAULT_RIDERS),
-          olx: getStore('msh_olx_v10', DEFAULT_OLX),
-          marriage: getStore('msh_marriage_v10', DEFAULT_MARRIAGE),
-          movies: getStore('msh_movies_v10', DEFAULT_MOVIES),
-          jobs: getStore('msh_jobs_v10', DEFAULT_JOBS)
+          whispers: getStore('msh_whispers_v9', []),
+          delivery: getStore('msh_delivery_v9', DEFAULT_DELIVERY),
+          riders: getStore('msh_riders_v9', DEFAULT_RIDERS),
+          olx: getStore('msh_olx_v9', DEFAULT_OLX),
+          marriage: getStore('msh_marriage_v9', DEFAULT_MARRIAGE),
+          movies: getStore('msh_movies_v9', DEFAULT_MOVIES),
+          jobs: getStore('msh_jobs_v9', DEFAULT_JOBS)
         };
         const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
@@ -978,13 +904,13 @@
       document.getElementById('restore-backup-btn').addEventListener('click', () => {
         try {
           const parsed = JSON.parse(document.getElementById('restore-json-box').value.trim());
-          if (parsed.whispers) setStore('msh_whispers_v10', parsed.whispers, true);
-          if (parsed.delivery) setStore('msh_delivery_v10', parsed.delivery, true);
-          if (parsed.riders) setStore('msh_riders_v10', parsed.riders, true);
-          if (parsed.olx) setStore('msh_olx_v10', parsed.olx, true);
-          if (parsed.marriage) setStore('msh_marriage_v10', parsed.marriage, true);
-          if (parsed.movies) setStore('msh_movies_v10', parsed.movies, true);
-          if (parsed.jobs) setStore('msh_jobs_v10', parsed.jobs, true);
+          if (parsed.whispers) setStore('msh_whispers_v9', parsed.whispers, true);
+          if (parsed.delivery) setStore('msh_delivery_v9', parsed.delivery, true);
+          if (parsed.riders) setStore('msh_riders_v9', parsed.riders, true);
+          if (parsed.olx) setStore('msh_olx_v9', parsed.olx, true);
+          if (parsed.marriage) setStore('msh_marriage_v9', parsed.marriage, true);
+          if (parsed.movies) setStore('msh_movies_v9', parsed.movies, true);
+          if (parsed.jobs) setStore('msh_jobs_v9', parsed.jobs, true);
           pushToCloudServer();
           renderAllDynamicLists();
           document.getElementById('backup-modal').close();
@@ -993,7 +919,7 @@
       });
 
       /* ======================================================================
-         6. DRAWER & MUSIC 3-LIST
+         5. DRAWER & MUSIC 3-LIST
          ====================================================================== */
       const drawer = document.getElementById('nav-drawer');
       document.getElementById('open-drawer-btn').addEventListener('click', () => drawer.showModal());
@@ -1024,7 +950,7 @@
       });
 
       /* ======================================================================
-         7. 100% SECRET LOVE WALL (24-Hr Auto Remove + Smart Session PIN)
+         6. 100% SECRET LOVE WALL (24-Hr Auto Remove + Smart Session PIN)
          ====================================================================== */
       function formatRemaining24h(expiresAt) {
         const diff = Math.max(0, expiresAt - Date.now());
@@ -1035,10 +961,10 @@
 
       function renderWhispers() {
         const now = Date.now();
-        let list = getStore('msh_whispers_v10', []);
+        let list = getStore('msh_whispers_v9', []);
         const validList = list.filter(w => w.expiresAt && w.expiresAt > now);
         if (validList.length !== list.length) {
-          setStore('msh_whispers_v10', validList);
+          setStore('msh_whispers_v9', validList);
         }
 
         document.getElementById('whisper-count-badge').textContent = validList.length + ' Live';
@@ -1058,11 +984,11 @@
           const delBtn = isAdminUnlocked ? `<button type="button" onclick="deleteWhisper(${idx})" class="text-[10px] text-red-600 underline ml-1">Delete</button>` : '';
           const timeBadge = `<span class="font-mono text-[9px] text-[#475550]">⏳ ${formatRemaining24h(w.expiresAt)}</span>`;
 
-          // ఒకసారి PIN కొడితే అదే PIN ఉన్నవన్నీ ఓపెన్ అవుతాయి; Admin ON ఉన్నా అన్నీ ఓపెన్ అవుతాయి
-          const isUnlockedNow = !w.pin || isAdminUnlocked || unlockedPinsSession.has(w.pin);
+          // ఒకసారి ఈ PIN కొట్టి ఉంటే, అదే PIN ఉన్న అన్ని మెసేజ్‌లు ఆటోమేటిక్‌గా ఓపెన్ అవుతాయి!
+          const isUnlockedNow = !w.pin || unlockedPinsSession.has(w.pin);
 
           if (isUnlockedNow) {
-            const lockTag = w.pin ? `🔓 Unlocked • ${w.tag}` : `❤️ ${w.tag}`;
+            const lockTag = w.pin ? `🔓 PIN Unlocked • ${w.tag}` : `❤️ ${w.tag}`;
             art.innerHTML = `
               <div class="flex justify-between items-center text-[11px] font-bold text-rose-pink">
                 <span>${lockTag}</span>
@@ -1078,18 +1004,18 @@
               </div>
               <p class="text-xs text-[#475550] blur-sm select-none">ఈ మెసేజ్ సీక్రెట్ PIN తో లాక్ చేయబడింది...</p>
               <div class="flex gap-1 pt-0.5">
-                <input type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" class="w-in w-24 rounded-full border border-rose-pink/30 px-2 py-0.5 font-mono text-xs">
+                <input type="password" maxlength="6" placeholder="Enter PIN" class="w-in w-24 rounded-full border border-rose-pink/30 px-2 py-0.5 font-mono text-xs">
                 <button type="button" class="w-btn px-2.5 py-0.5 rounded-full bg-rose-pink text-white text-[10px] font-bold">Unlock</button>
               </div>
             `;
             art.querySelector('.w-btn').onclick = () => {
               const typedPin = art.querySelector('.w-in').value.trim();
-              if (typedPin === w.pin || typedPin === ADMIN_PIN) {
-                unlockedPinsSession.add(w.pin);
+              if (typedPin === w.pin) {
+                unlockedPinsSession.add(w.pin); // ఈ PIN సెషన్‌లో సేవ్ అవుతుంది (మళ్లీ మళ్లీ కొట్టక్కర్లేదు)
                 renderWhispers();
                 showToast('🔓 PIN అన్‌లాక్ అయింది! ఈ PIN ఉన్న మెసేజ్‌లన్నీ ఓపెన్ అయ్యాయి.');
               } else {
-                showToast('❌ తప్పు PIN కోడ్!');
+                showToast('❌ తప్పు PIN కోడ్! మళ్లీ ప్రయత్నించండి.');
               }
             };
           }
@@ -1104,9 +1030,9 @@
       });
 
       window.deleteWhisper = function (idx) {
-        const list = getStore('msh_whispers_v10', []);
+        const list = getStore('msh_whispers_v9', []);
         list.splice(idx, 1);
-        setStore('msh_whispers_v10', list);
+        setStore('msh_whispers_v9', list);
         renderWhispers();
       };
 
@@ -1118,25 +1044,25 @@
         const pin = document.getElementById('whisper-pin').value.trim();
         if (!text) return showToast('మెసేజ్ రాయండి!');
 
-        const list = getStore('msh_whispers_v10', []);
+        const list = getStore('msh_whispers_v9', []);
         list.unshift({
-          id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           tag,
           pin,
           text,
-          expiresAt: Date.now() + DAY_MS // 24 గంటల తర్వాత ఆటో-రిమూవ్
+          expiresAt: Date.now() + DAY_MS // సరిగ్గా 24 గంటల తర్వాత ఆటో-రిమూవ్
         });
-        if (pin) unlockedPinsSession.add(pin);
-        setStore('msh_whispers_v10', list);
+        if (pin) unlockedPinsSession.add(pin); // రాసిన వ్యక్తికి వెంటనే కనిపిస్తుంది
+        setStore('msh_whispers_v9', list);
         renderWhispers();
         triggerLoveNotification(1);
         e.target.reset();
       });
 
-      setInterval(() => { if (isSiteOnline) renderWhispers(); }, 60000);
+      // ప్రతి నిమిషానికి 24 గంటల టైమర్ చెక్ చేసి గడువు తీరినవి ఆటో-రిమూవ్ చేస్తుంది
+      setInterval(renderWhispers, 60000);
 
       /* ======================================================================
-         8. 60-SEC LIVE CHAT & FOCUS QUOTE (1 Minute Auto Remove)
+         7. 60-SEC LIVE CHAT & FOCUS QUOTE (1 Minute Auto Remove)
          ====================================================================== */
       const motQuotes = [
         '“ఈరోజు నువ్వు పడే కష్టమే రేపు నీ విజయానికి పునాది — Never Give Up!”',
@@ -1151,7 +1077,6 @@
 
       let flashMessages = [];
       function renderFlashChat() {
-        if (!isSiteOnline) return;
         const now = Date.now();
         flashMessages = flashMessages.filter(m => m.expiresAt > now);
         const feed = document.getElementById('flash-chat-feed');
@@ -1187,7 +1112,7 @@
       setInterval(renderFlashChat, 1000);
 
       /* ======================================================================
-         9. 6 KM FOOD, DAILY VEGETABLES & PARCEL SERVICE
+         8. 6 KM FOOD, DAILY VEGETABLES & PARCEL SERVICE
          ====================================================================== */
       const DEFAULT_DELIVERY = [
         { icon: '🥬', title: 'Daily Fresh Vegetables & Greens', price: 'Market Rate + ₹20 Drop', area: 'Boddavara / S.Kota', expiry: '2027-12-31' },
@@ -1195,7 +1120,7 @@
         { icon: '💧', title: '20L Water Can & Groceries', price: '₹35 • Urgent Drop', area: '6 KM Radius', expiry: '2027-12-31' }
       ];
       function renderDelivery() {
-        let items = filterExpired(getStore('msh_delivery_v10', DEFAULT_DELIVERY));
+        let items = filterExpired(getStore('msh_delivery_v9', DEFAULT_DELIVERY));
         document.getElementById('delivery-items-list').innerHTML = items.map((it, idx) => `
           <div data-area-tag="${it.area}" class="filterable-item p-2 rounded-xl bg-white border border-saffron-gold/50 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -1213,7 +1138,7 @@
         `).join('');
       }
       window.deleteDelivery = function (idx) {
-        const items = getStore('msh_delivery_v10', DEFAULT_DELIVERY); items.splice(idx, 1); setStore('msh_delivery_v10', items); renderDelivery();
+        const items = getStore('msh_delivery_v9', DEFAULT_DELIVERY); items.splice(idx, 1); setStore('msh_delivery_v9', items); renderDelivery();
       };
       document.getElementById('send-parcel-btn').addEventListener('click', () => {
         const note = document.getElementById('parcel-note').value.trim();
@@ -1222,7 +1147,7 @@
       });
 
       /* ======================================================================
-         10. RAPIDO-STYLE RIDE (15–20 KM) + LIVE GPS
+         9. RAPIDO-STYLE RIDE (15–20 KM) + LIVE GPS
          ====================================================================== */
       const DEFAULT_RIDERS = [
         { name: 'Prakash', type: 'bike', area: 'Boddavara', phone: '8985240287' },
@@ -1261,7 +1186,7 @@
         const loc = document.getElementById('cust-location').value.trim();
         const mob = document.getElementById('cust-mobile').value.trim();
         if (!loc || mob.length < 10) return showToast('మీ ఊరు & 10-అంకెల ఫోన్ నంబర్ ఇవ్వండి!');
-        const riders = getStore('msh_riders_v10', DEFAULT_RIDERS);
+        const riders = getStore('msh_riders_v9', DEFAULT_RIDERS);
         const match = riders.find(r => r.type === vehName) || riders[0];
         document.getElementById('rider-found-name').textContent = `${match.name} (${match.type.toUpperCase()} • ${match.area})`;
         document.getElementById('rider-found-phone').textContent = match.phone;
@@ -1283,16 +1208,16 @@
         const type = document.getElementById('rj-type').value;
         const area = document.getElementById('rj-area').value.trim();
         const phone = document.getElementById('rj-phone').value.trim();
-        const riders = getStore('msh_riders_v10', DEFAULT_RIDERS);
+        const riders = getStore('msh_riders_v9', DEFAULT_RIDERS);
         riders.unshift({ name, type, area, phone });
-        setStore('msh_riders_v10', riders);
+        setStore('msh_riders_v9', riders);
         document.getElementById('rider-join-modal').close();
         e.target.reset();
         showToast(`🎉 ${name} గారు రైడర్ లిస్ట్‌లో చేరారు!`);
       });
 
       /* ======================================================================
-         11. OLX BUY/SELL (Free Service + Anyone Post + Expiry)
+         10. OLX BUY/SELL (Free Service + Anyone Post + Expiry)
          ====================================================================== */
       document.getElementById('calc-est-btn').addEventListener('click', () => {
         const orig = Number(document.getElementById('est-orig-price').value) || 0;
@@ -1308,7 +1233,7 @@
         { title: 'Old Iron / Scrap / Home Items', price: 'Best Rate', area: 'Kiltampalem', img: '', expiry: '2027-12-31' }
       ];
       function renderOlx() {
-        let items = filterExpired(getStore('msh_olx_v10', DEFAULT_OLX));
+        let items = filterExpired(getStore('msh_olx_v9', DEFAULT_OLX));
         document.getElementById('olx-grid').innerHTML = items.map((it, idx) => `
           <article data-area-tag="${it.area}" class="filterable-item rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-2.5 flex flex-col justify-between gap-1.5">
             <div>
@@ -1325,11 +1250,11 @@
         `).join('');
       }
       window.deleteOlx = function (idx) {
-        const items = getStore('msh_olx_v10', DEFAULT_OLX); items.splice(idx, 1); setStore('msh_olx_v10', items); renderOlx();
+        const items = getStore('msh_olx_v9', DEFAULT_OLX); items.splice(idx, 1); setStore('msh_olx_v9', items); renderOlx();
       };
 
       /* ======================================================================
-         12. TOURISM AUTO-GRID + POPUPS
+         11. TOURISM AUTO-GRID + POPUPS
          ====================================================================== */
       function makeSafeSvg(title, c1, c2) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="200" fill="url(#g)"/><circle cx="320" cy="50" r="28" fill="#FDE68A" opacity="0.85"/><path d="M0 160 L120 75 L230 145 L310 85 L400 160 L400 200 L0 200 Z" fill="#022C22" opacity="0.7"/><text x="16" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="16" font-weight="bold">${title}</text></svg>`;
@@ -1341,7 +1266,7 @@
         { name: 'Zone 2: Thatipudi • Tyda • Vizag Coast', price: '₹999+', area: 'Thatipudi', spots: ['Thatipudi Dam', 'Tyda Jungle', 'RK Beach', 'Kailasagiri'], desc: 'బొడ్డవార & S.Kota నుండి 20 నిమిషాల లోకల్ పిక్నిక్ & వైజాగ్ బీచ్ టూర్.', c1: '#0F766E', c2: '#F59E0B', media: [] }
       ];
       function renderTourism() {
-        const tours = getStore('msh_tours_v10', DEFAULT_TOURS);
+        const tours = getStore('msh_tours_v9', DEFAULT_TOURS);
         document.getElementById('tourism-cards-grid').innerHTML = tours.map((t, idx) => `
           <article data-area-tag="${t.area}" class="filterable-item rounded-xl bg-[#F1ECE1] border border-[#D5CEC0] p-2.5 flex flex-col justify-between gap-2">
             <div>
@@ -1357,7 +1282,7 @@
         `).join('');
       }
       window.openTourismPopup = function (idx, spotName) {
-        const tours = getStore('msh_tours_v10', DEFAULT_TOURS);
+        const tours = getStore('msh_tours_v9', DEFAULT_TOURS);
         const t = tours[idx];
         document.getElementById('tmodal-title').textContent = spotName ? `${spotName} (${t.name.split(':')[0]})` : t.name;
         document.getElementById('tmodal-sub').textContent = `${t.area} • ${t.price}`;
@@ -1378,7 +1303,7 @@
       };
 
       /* ======================================================================
-         13. GAMES, 1-10th EDUCATION & CALCULATORS
+         12. GAMES, 1-10th EDUCATION & CALCULATORS
          ====================================================================== */
       const kidsIcons = ['🍎', '🥭', '🍌', '🍇', '🐯', '🐘'];
       let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
@@ -1497,13 +1422,13 @@
       [c1, c2, c3].forEach(el => el.addEventListener('input', runCalc));
 
       /* ======================================================================
-         14. ASK PRAKASH QUERIES, MARRIAGE, MOVIES & LOCAL JOBS
+         13. ASK PRAKASH QUERIES
          ====================================================================== */
       const DEFAULT_QUERIES = [
         { name: 'Ravi (S.Kota)', text: 'రేపు ఉదయం 5 గంటలకు వైజాగ్ వెళ్ళడానికి బైక్ రైడ్ దొరుకుతుందా?' }
       ];
       function renderQueries() {
-        const list = getStore('msh_queries_v10', DEFAULT_QUERIES);
+        const list = getStore('msh_queries_v9', DEFAULT_QUERIES);
         document.getElementById('queries-feed').innerHTML = list.map((q, idx) => `
           <div class="p-1.5 rounded-lg bg-white flex items-center justify-between gap-2">
             <span><strong>${q.name}:</strong> ${q.text}</span>
@@ -1515,16 +1440,19 @@
         `).join('');
       }
       window.deleteQuery = function (idx) {
-        const list = getStore('msh_queries_v10', DEFAULT_QUERIES); list.splice(idx, 1); setStore('msh_queries_v10', list); renderQueries();
+        const list = getStore('msh_queries_v9', DEFAULT_QUERIES); list.splice(idx, 1); setStore('msh_queries_v9', list); renderQueries();
       };
       document.getElementById('query-form').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('q-name').value.trim();
         const text = document.getElementById('q-text').value.trim();
-        const list = getStore('msh_queries_v10', DEFAULT_QUERIES); list.unshift({ name, text }); setStore('msh_queries_v10', list); renderQueries();
+        const list = getStore('msh_queries_v9', DEFAULT_QUERIES); list.unshift({ name, text }); setStore('msh_queries_v9', list); renderQueries();
         e.target.reset(); showToast('మీ ప్రశ్న ప్రకాష్ బోర్డులో చేరింది!');
       });
 
+      /* ======================================================================
+         14. MARRIAGE BUREAU, MOVIES & LOCAL JOBS
+         ====================================================================== */
       const DEFAULT_MARRIAGE = [
         { name: 'వరుడు (28)', qual: 'B.Com • Private Job', contact: 'S.Kota • 8985240287', img: '' },
         { name: 'వధువు (24)', qual: 'B.Sc • Teacher', contact: 'VZM • 8985240287', img: '' },
@@ -1534,7 +1462,7 @@
         { name: 'వధువు (23)', qual: 'Degree • Home', contact: 'Thatipudi • 8985240287', img: '' }
       ];
       function renderMarriage() {
-        const list = getStore('msh_marriage_v10', DEFAULT_MARRIAGE);
+        const list = getStore('msh_marriage_v9', DEFAULT_MARRIAGE);
         document.getElementById('marriage-grid').innerHTML = list.map((m, idx) => `
           <div class="rounded-xl bg-white border border-rose-pink/30 p-2 flex flex-col justify-between gap-1 text-center shadow-xs">
             <div>
@@ -1551,7 +1479,7 @@
         `).join('');
       }
       window.deleteMarriage = function (idx) {
-        const list = getStore('msh_marriage_v10', DEFAULT_MARRIAGE); list.splice(idx, 1); setStore('msh_marriage_v10', list); renderMarriage();
+        const list = getStore('msh_marriage_v9', DEFAULT_MARRIAGE); list.splice(idx, 1); setStore('msh_marriage_v9', list); renderMarriage();
       };
 
       const DEFAULT_MOVIES = [
@@ -1560,7 +1488,7 @@
         { title: 'KGF Chapter 1 & 2', info: 'Action Hit', link: 'https://www.youtube.com/results?search_query=kgf+telugu+full+movie' }
       ];
       function renderMovies() {
-        const list = getStore('msh_movies_v10', DEFAULT_MOVIES);
+        const list = getStore('msh_movies_v9', DEFAULT_MOVIES);
         document.getElementById('movies-grid').innerHTML = list.map((mv, idx) => `
           <div class="p-2 rounded-lg bg-white/10 border border-white/15 flex flex-col justify-between gap-1">
             <div>
@@ -1575,7 +1503,7 @@
         `).join('');
       }
       window.deleteMovie = function (idx) {
-        const list = getStore('msh_movies_v10', DEFAULT_MOVIES); list.splice(idx, 1); setStore('msh_movies_v10', list); renderMovies();
+        const list = getStore('msh_movies_v9', DEFAULT_MOVIES); list.splice(idx, 1); setStore('msh_movies_v9', list); renderMovies();
       };
 
       const DEFAULT_JOBS = [
@@ -1584,7 +1512,7 @@
         { title: 'Vizag Showroom / Office Staff', pay: '₹14,000/Mo • Walk-in', area: 'Vizag', expiry: '2027-12-31' }
       ];
       function renderJobs() {
-        let jobs = filterExpired(getStore('msh_jobs_v10', DEFAULT_JOBS));
+        let jobs = filterExpired(getStore('msh_jobs_v9', DEFAULT_JOBS));
         document.getElementById('jobs-list-grid').innerHTML = jobs.map((j, idx) => `
           <div data-area-tag="${j.area}" class="filterable-item p-3 rounded-xl bg-emerald-tint/40 border border-royal-emerald/25 flex items-center justify-between gap-2">
             <div>
@@ -1601,7 +1529,7 @@
         `).join('');
       }
       window.deleteJob = function (idx) {
-        const jobs = getStore('msh_jobs_v10', DEFAULT_JOBS); jobs.splice(idx, 1); setStore('msh_jobs_v10', jobs); renderJobs();
+        const jobs = getStore('msh_jobs_v9', DEFAULT_JOBS); jobs.splice(idx, 1); setStore('msh_jobs_v9', jobs); renderJobs();
       };
 
       /* ======================================================================
@@ -1625,26 +1553,12 @@
       document.getElementById('open-movie-post-btn').addEventListener('click', () => openPostModal('movie', 'Add or Request Movie', 'Movie Name', 'Language / Year / Request Note', 'Your Name', false));
       document.getElementById('open-job-post-btn').addEventListener('click', () => openPostModal('job', 'Post Local Job / Interview', 'Job Role / Vacancy', 'Salary & Contact Number', 'Area (S.Kota / Kiltampalem / Vizag)', true));
       document.getElementById('post-delivery-btn').addEventListener('click', () => {
-        if (isAdminUnlocked) {
-          openPostModal('delivery', 'Admin Post Food / Veg Item', 'Item Name', 'Price + Drop Fee', 'Area', true);
-        } else {
-          askPinModal('Admin Password (1430)', 'కొత్త ఐటమ్ యాడ్ చేయడానికి Admin PIN ఎంటర్ చేయండి:', pin => {
-            if (pin !== ADMIN_PIN) return showToast('❌ తప్పు Admin PIN!');
-            unlockAdminUI();
-            openPostModal('delivery', 'Admin Post Food / Veg Item', 'Item Name', 'Price + Drop Fee', 'Area', true);
-          });
-        }
+        if (prompt('Admin Password కొట్టండి:') !== ADMIN_PIN) return showToast('Admin Password తప్పు!');
+        openPostModal('delivery', 'Admin Post Food / Veg Item', 'Item Name', 'Price + Drop Fee', 'Area', true);
       });
       document.getElementById('post-tour-media-btn').addEventListener('click', () => {
-        if (isAdminUnlocked) {
-          openPostModal('tourmedia', 'Admin Post Tourism Media', 'Zone 1 or Zone 2', 'Spot Name', 'Area', false);
-        } else {
-          askPinModal('Admin Password (1430)', 'Tourism మీడియా యాడ్ చేయడానికి Admin PIN ఎంటర్ చేయండి:', pin => {
-            if (pin !== ADMIN_PIN) return showToast('❌ తప్పు Admin PIN!');
-            unlockAdminUI();
-            openPostModal('tourmedia', 'Admin Post Tourism Media', 'Zone 1 or Zone 2', 'Spot Name', 'Area', false);
-          });
-        }
+        if (prompt('Admin Password కొట్టండి:') !== ADMIN_PIN) return showToast('Admin Password తప్పు!');
+        openPostModal('tourmedia', 'Admin Post Tourism Media', 'Zone 1 or Zone 2', 'Spot Name', 'Area', false);
       });
 
       document.getElementById('universal-post-form').addEventListener('submit', e => {
@@ -1656,27 +1570,27 @@
         const expiry = document.getElementById('up-expiry').value;
 
         if (currentPostCategory === 'olx') {
-          const items = getStore('msh_olx_v10', DEFAULT_OLX); items.unshift({ title: f1, price: f2, area: f3, img, expiry }); setStore('msh_olx_v10', items);
+          const items = getStore('msh_olx_v9', DEFAULT_OLX); items.unshift({ title: f1, price: f2, area: f3, img, expiry }); setStore('msh_olx_v9', items);
         } else if (currentPostCategory === 'marriage') {
-          const list = getStore('msh_marriage_v10', DEFAULT_MARRIAGE); list.unshift({ name: f1, qual: f2, contact: f3, img }); setStore('msh_marriage_v10', list);
+          const list = getStore('msh_marriage_v9', DEFAULT_MARRIAGE); list.unshift({ name: f1, qual: f2, contact: f3, img }); setStore('msh_marriage_v9', list);
         } else if (currentPostCategory === 'movie') {
-          const list = getStore('msh_movies_v10', DEFAULT_MOVIES); list.unshift({ title: f1, info: `${f2} (${f3})`, link: img }); setStore('msh_movies_v10', list);
+          const list = getStore('msh_movies_v9', DEFAULT_MOVIES); list.unshift({ title: f1, info: `${f2} (${f3})`, link: img }); setStore('msh_movies_v9', list);
         } else if (currentPostCategory === 'job') {
-          const jobs = getStore('msh_jobs_v10', DEFAULT_JOBS); jobs.unshift({ title: f1, pay: f2, area: f3, expiry }); setStore('msh_jobs_v10', jobs);
+          const jobs = getStore('msh_jobs_v9', DEFAULT_JOBS); jobs.unshift({ title: f1, pay: f2, area: f3, expiry }); setStore('msh_jobs_v9', jobs);
         } else if (currentPostCategory === 'delivery') {
-          const items = getStore('msh_delivery_v10', DEFAULT_DELIVERY); items.unshift({ icon: '🥬', title: f1, price: f2, area: f3, expiry }); setStore('msh_delivery_v10', items);
+          const items = getStore('msh_delivery_v9', DEFAULT_DELIVERY); items.unshift({ icon: '🥬', title: f1, price: f2, area: f3, expiry }); setStore('msh_delivery_v9', items);
         } else if (currentPostCategory === 'tourmedia') {
-          const tours = getStore('msh_tours_v10', DEFAULT_TOURS);
+          const tours = getStore('msh_tours_v9', DEFAULT_TOURS);
           const m = tours.find(t => t.name.toLowerCase().includes(f1.toLowerCase())) || tours[0];
           if (img) m.media.unshift(img);
-          setStore('msh_tours_v10', tours);
+          setStore('msh_tours_v9', tours);
         }
         renderAllDynamicLists(); upModal.close(); e.target.reset();
         showToast('✅ పబ్లిష్ అయింది & Cloud Sync అయ్యింది!');
       });
 
       /* ======================================================================
-         16. AREA FILTER, SEARCH & LIVE NEWS
+         16. AREA FILTER, SEARCH, LIVE NEWS & AUTO CLOUD POLLING
          ====================================================================== */
       let activeArea = 'All';
       function applyFilters() {
@@ -1714,8 +1628,12 @@
         renderWhispers(); renderDelivery(); renderQueries(); renderOlx(); renderTourism(); renderMarriage(); renderMovies(); renderJobs(); applyFilters();
       }
 
-      // సైట్ ప్రారంభంలో OFF స్క్రీన్ చూపిస్తుంది; Turn Site ON నొక్కగానే లోపల అన్నీ స్టార్ట్ అవుతాయి
-      turnSiteOff();
+      // Initialize Site State & Fast Cloud Sync
+      applySitePowerState(getStore('msh_site_online_v9', true), true);
+      renderAllDynamicLists();
+      loadNews();
+      pullFromCloudServer(false);
+      setInterval(() => pullFromCloudServer(false), 12000); // ప్రతి 12 సెకన్లకు లైవ్ అప్‌డేట్
     })();
   </script>
 </body>
