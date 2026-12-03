@@ -124,11 +124,11 @@
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full secret-wallpaper">
 
-      <!-- SCREEN A: LOCKED GATE (Shows Live Notification Alert + Two Lock Modes) -->
+      <!-- SCREEN A: LOCKED GATE -->
       <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full overflow-y-auto px-3 py-4 flex flex-col items-center justify-center">
         <div class="w-full max-w-md rounded-3xl bg-[#26111B] border-2 border-rose-500/40 p-4 sm:p-5 shadow-2xl flex flex-col gap-3 text-white">
 
-          <!-- Live Locked Notification Banner (When someone messages in Secret Room) -->
+          <!-- Live Locked Notification Banner -->
           <div id="locked-alert-banner" hidden class="w-full rounded-2xl bg-gradient-to-r from-amber-500/25 to-rose-600/30 border border-amber-400/60 p-3 flex items-center justify-between gap-2 animate-pulse">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-xl shrink-0">🔒🔔</span>
@@ -146,7 +146,7 @@
             <p class="text-[11px] text-rose-100/80 mt-0.5">ఫోటోలు <strong>30 సెకన్లలో 🔥</strong>, మెసేజ్‌లు <strong>60 సెకన్లలో 🔥</strong> ఆటో డిలీట్ అవుతాయి!</p>
           </div>
 
-          <!-- Two Mode Switcher: Close Persons 1-to-1 Lock vs Anonymous Curiosity Lock -->
+          <!-- Two Mode Switcher -->
           <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#14080E] border border-rose-500/30">
             <button id="mode-close-btn" type="button" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition">
               ❤️ Close 1-to-1 Lock
@@ -181,9 +181,8 @@
         </div>
       </div>
 
-      <!-- SCREEN B: UNLOCKED FULL-SCREEN SECRET CHAT (ONLY MESSAGES + 30S PHOTOS + EMOJIS) -->
+      <!-- SCREEN B: UNLOCKED FULL-SCREEN SECRET CHAT -->
       <div id="secret-room-screen" hidden class="flex-1 min-h-0 w-full flex flex-col">
-        <!-- Minimal Distraction-Free Secret Header -->
         <div class="shrink-0 w-full bg-[#2B0F1D] border-b border-rose-500/30 text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow-md">
           <div class="flex items-center gap-2 min-w-0">
             <button id="exit-room-btn" type="button" title="Lock Immediately" class="px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold flex items-center gap-1 shrink-0 shadow active:scale-95 transition">
@@ -195,7 +194,7 @@
                 <p id="active-room-title" class="text-xs sm:text-sm font-extrabold text-rose-200 truncate">🔓 Secret Room</p>
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
               </div>
-              <p class="text-[10px] text-rose-300/85 truncate">📷 Photo 30s 🔥 • 💬 Text 60s 🔥</p>
+              <p class="text-[10px] text-rose-300/85 truncate">📷 Small Photo 30s 🔥 • 💬 Text 60s 🔥</p>
             </div>
           </div>
 
@@ -209,7 +208,7 @@
           </div>
         </div>
 
-        <!-- Pure Secret Messages & 30s Photos Stream -->
+        <!-- Messages & Compact 30s Photos Stream -->
         <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5"></div>
 
         <!-- Quick Emoji Reaction & Sticker Strip -->
@@ -225,12 +224,11 @@
           <button type="button" data-emoji="👀" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-500/30 text-base active:scale-90 transition">👀</button>
         </div>
 
-        <!-- Docked Input Bar with 30s Secret Photo Picker -->
+        <!-- Docked Input Bar -->
         <div class="shrink-0 w-full bg-[#1F0B14] px-2.5 sm:px-5 py-2 border-t border-rose-500/25">
           <form id="whisper-form" class="w-full bg-[#2E1320] rounded-full border border-rose-500/40 shadow-lg px-2.5 py-1.5 flex items-center gap-1.5">
-            <!-- Hidden Photo Input -->
             <input id="secret-photo-input" type="file" accept="image/*" hidden>
-            <button id="secret-photo-btn" type="button" title="Send 30s Auto-Delete Photo" class="w-9 h-9 rounded-full bg-rose-500/25 text-rose-200 hover:bg-rose-500/40 flex items-center justify-center shrink-0 active:scale-90 transition">
+            <button id="secret-photo-btn" type="button" title="Send 30s Small Photo" class="w-9 h-9 rounded-full bg-rose-500/25 text-rose-200 hover:bg-rose-500/40 flex items-center justify-center shrink-0 active:scale-90 transition">
               <span class="material-symbols-outlined text-lg">add_a_photo</span>
             </button>
             <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="సీక్రెట్ మెసేజ్ / 30s ఫోటో..." class="flex-1 min-w-0 border-0 bg-transparent text-white placeholder-rose-300/50 py-1.5 px-1 focus:ring-0">
@@ -456,6 +454,14 @@
       </div>
     </section>
 
+    <!-- FULLSCREEN PHOTO PREVIEW MODAL (TAP SMALL PHOTO TO ZOOM) -->
+    <dialog id="photo-zoom-modal" class="w-[calc(100%-24px)] max-w-md rounded-3xl bg-[#1A0B12] border border-rose-500/40 p-3 shadow-2xl text-white">
+      <div class="flex flex-col items-center gap-2.5">
+        <img id="zoomed-secret-img" src="" alt="Preview" class="max-h-[65dvh] w-auto rounded-2xl object-contain">
+        <button type="button" onclick="document.getElementById('photo-zoom-modal').close()" class="w-full py-2 rounded-full bg-rose-600 text-white text-xs font-extrabold">Close Preview</button>
+      </div>
+    </dialog>
+
     <!-- MODALS -->
     <dialog id="rider-join-modal" class="w-[calc(100%-24px)] max-w-md rounded-2xl bg-white p-4 shadow-2xl">
       <form id="rider-join-form" class="flex flex-col gap-2">
@@ -594,7 +600,6 @@
         } catch (e) {}
       }
 
-      // Broadcast a locked notification ping to other devices when someone writes in Secret Room
       async function pushLockedPing(mode, pin) {
         try {
           await fetch(NTFY_NOTIFY_TOPIC, {
@@ -745,9 +750,9 @@
       });
 
       /* ======================================================================
-         VIEW 1: SECRET ROOM (2 MODES + LOCKED NOTIFICATION + 30S PHOTO BURN)
+         VIEW 1: SECRET ROOM (2 MODES + LOCKED NOTIFICATION + SMALL 30S PHOTO)
          ====================================================================== */
-      let selectedRoomMode = 'close'; // 'close' (1-to-1 private PIN) | 'anon' (Anonymous Curiosity Lock)
+      let selectedRoomMode = 'close';
       let activeRoomPin = '';
       let activeListenerPin = '';
       let activeEventSource = null;
@@ -769,7 +774,7 @@
 
       nickInput.value = myNickname;
 
-      // Global Locked Notification Listener (alerts user on locked screen when a Secret message arrives)
+      // Global Locked Notification Listener
       try {
         const notifyStream = new EventSource(`${NTFY_NOTIFY_TOPIC}/sse`);
         notifyStream.onmessage = (ev) => {
@@ -962,7 +967,7 @@
         });
       });
 
-      /* 30-SECOND AUTO-DELETE SECRET PHOTO COMPRESSOR & SENDER */
+      /* 30-SECOND SMALL AUTO-DELETE SECRET PHOTO COMPRESSOR & SENDER */
       const secretPhotoBtn = document.getElementById('secret-photo-btn');
       const secretPhotoInput = document.getElementById('secret-photo-input');
 
@@ -973,28 +978,38 @@
       secretPhotoInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file || !activeRoomPin) return;
-        showToast('📷 Compressing 30s Secret Photo...');
+        showToast('📷 Sending Small 30s Photo...');
 
         const reader = new FileReader();
         reader.onload = function (ev) {
           const img = new Image();
           img.onload = function () {
             const canvas = document.createElement('canvas');
-            const MAX_W = 480;
+            const MAX_W = 280; // Crisp compact small image for instant fast delivery
             const scale = Math.min(1, MAX_W / img.width);
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.58);
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.62);
             sendSecretPayload('photo', compressedDataUrl);
-            showToast('🔥 30s Secret Photo Sent!');
+            showToast('🔥 Small 30s Photo Sent!');
           };
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
         secretPhotoInput.value = '';
       });
+
+      window.openPhotoZoom = function (ev, imgSrc) {
+        ev.stopPropagation();
+        const zImg = document.getElementById('zoomed-secret-img');
+        const zModal = document.getElementById('photo-zoom-modal');
+        if (zImg && zModal) {
+          zImg.src = imgSrc;
+          zModal.showModal();
+        }
+      };
 
       window.reactRoomMsg = function (id) {
         const list = getStore('msh_enc_rooms_v6', []);
@@ -1062,19 +1077,19 @@
 
           const statusTag = secsLeft
             ? `<span class="burn-badge px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-extrabold">🔥 ${secsLeft}s</span>`
-            : `<span class="text-emerald-400 font-mono text-[10px] font-bold">${m.kind === 'photo' ? '📷 30s Ready' : '✓✓ Live'}</span>`;
+            : `<span class="text-emerald-400 font-mono text-[10px] font-bold">${m.kind === 'photo' ? '📷 30s' : '✓✓ Live'}</span>`;
 
           const reactPill = m.reaction
-            ? `<span class="mt-1 self-end px-2 py-0.5 rounded-full bg-black/40 border border-rose-400/40 text-xs shadow">${m.reaction}</span>`
+            ? `<span class="mt-0.5 self-end px-1.5 py-0.2 rounded-full bg-black/40 border border-rose-400/40 text-xs shadow">${m.reaction}</span>`
             : '';
 
           let bodyHtml = '';
           if (m.kind === 'photo' && decoded.startsWith('data:image')) {
             bodyHtml = `
-              <div class="relative mt-1 rounded-xl overflow-hidden border border-rose-400/40 bg-black/40">
-                <img src="${decoded}" alt="Secret Photo" class="max-h-56 w-auto object-contain rounded-xl select-none">
-                <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full bg-black/75 text-amber-300 font-mono text-[10px] font-bold">
-                  ${secsLeft ? `🔥 Deleting in ${secsLeft}s` : '📷 30s Self-Destruct'}
+              <div onclick="openPhotoZoom(event, '${decoded}')" class="relative mt-0.5 w-36 h-28 rounded-xl overflow-hidden border border-rose-400/40 bg-black/50 cursor-zoom-in">
+                <img src="${decoded}" alt="Secret Photo" class="w-full h-full object-cover select-none">
+                <span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded-full bg-black/80 text-amber-300 font-mono text-[9px] font-extrabold">
+                  ${secsLeft ? `🔥 ${secsLeft}s` : '🔍 30s'}
                 </span>
               </div>
             `;
@@ -1084,8 +1099,8 @@
           }
 
           return `
-            <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? 'self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none' : 'self-start bg-[#2E1320] border border-rose-500/30 text-rose-50 rounded-tl-none'} max-w-[84%] rounded-2xl px-3.5 py-2 shadow-md flex flex-col gap-1 cursor-pointer active:scale-[0.98] transition">
-              <div class="flex items-center justify-between gap-3 text-[10px] font-extrabold ${isMine ? 'text-rose-100' : 'text-rose-300'}">
+            <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? 'self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none' : 'self-start bg-[#2E1320] border border-rose-500/30 text-rose-50 rounded-tl-none'} max-w-[82%] rounded-2xl px-3 py-1.5 shadow-md flex flex-col gap-0.5 cursor-pointer active:scale-[0.98] transition">
+              <div class="flex items-center justify-between gap-2.5 text-[10px] font-extrabold ${isMine ? 'text-rose-100' : 'text-rose-300'}">
                 <span>${isMine ? 'You' : m.sender}</span>
                 ${statusTag}
               </div>
