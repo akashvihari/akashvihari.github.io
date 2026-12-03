@@ -37,7 +37,7 @@
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      width: 100vw; max-width: 100vw;
+      width: 100vw; max-width: 100%;
       height: 100dvh;
       overflow: hidden;
       font-family: "Noto Sans Telugu", "Instrument Sans", sans-serif;
@@ -47,7 +47,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tab-view { display: none; width: 100%; }
-    .tab-view.active-view { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; width: 100%; }
+    .tab-view.active-view { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
     .wa-wallpaper {
       background-color: #EFEAE2;
       background-image: radial-gradient(#d4cdc3 0.75px, transparent 0.75px);
@@ -59,10 +59,10 @@
   <div id="app-root" class="w-full h-dvh flex flex-col overflow-hidden bg-warm-ivory">
 
     <!-- ========================================================================
-         COMPACT HEADER + MAIN TABS (100% FULL WIDTH FIT)
+         100% FULL-WIDTH HEADER + TABS (ZERO SIDE GAP ON MOBILE OR LAPTOP)
          ======================================================================== -->
-    <header class="shrink-0 z-30 w-full bg-royal-emerald text-white px-2.5 sm:px-4 py-2 flex flex-col gap-1.5 shadow">
-      <div class="w-full flex items-center justify-between gap-1.5">
+    <header class="shrink-0 z-30 w-full bg-royal-emerald text-white px-3 sm:px-5 py-2 flex flex-col gap-2 shadow">
+      <div class="w-full flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 rounded-full bg-saffron-gold text-[#1C1917] font-extrabold flex items-center justify-center text-sm shrink-0">P</div>
           <div class="min-w-0">
@@ -71,7 +71,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button id="fm-play" type="button" class="px-2.5 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-[11px] font-extrabold">📻 FM</button>
           <audio id="telugu-fm-audio" preload="none" crossorigin="anonymous"></audio>
           <button id="share-site-btn" type="button" aria-label="Share" class="w-8 h-8 rounded-full bg-[#15803D] text-white flex items-center justify-center">
@@ -87,133 +87,133 @@
         </div>
       </div>
 
-      <!-- MAIN TABS BAR -->
       <div id="main-tabs-bar" class="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="view-chat-hub" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold shadow-xs">❤️ 1. Love &amp; Chat</button>
-        <button data-tab="view-jobs" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💼 2. Jobs</button>
-        <button data-tab="view-ride" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🏍️ 3. Bike Ride</button>
-        <button data-tab="view-olx" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🛒 4. OLX</button>
-        <button data-tab="view-marriage" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💍 5. Marriage &amp; Movies</button>
-        <button data-tab="view-games" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🎮 6. Games (6) &amp; News</button>
+        <button data-tab="view-love" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold">❤️ 1. Secret Love (1-to-1)</button>
+        <button data-tab="view-live" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">⏱️ 2. Live Chat</button>
+        <button data-tab="view-jobs" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💼 3. Jobs</button>
+        <button data-tab="view-ride" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🏍️ 4. Bike Ride</button>
+        <button data-tab="view-olx" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🛒 5. OLX</button>
+        <button data-tab="view-marriage" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💍 6. Marriage &amp; Movies</button>
+        <button data-tab="view-games" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🎮 7. Games &amp; News</button>
         <button data-tab="view-services" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💻 Online Services</button>
         <button id="admin-cctv-tab-btn" data-tab="view-cctv" type="button" hidden class="main-tab shrink-0 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold">🛡️ CCTV</button>
       </div>
     </header>
 
     <!-- ========================================================================
-         VIEW 1: LOVE & LIVE CHAT HUB (100% EDGE-TO-EDGE FULL WIDTH + 2 SUB-TABS)
+         VIEW 1: 100% FULL-SCREEN 1-TO-1 SECRET LOVE CHAT (SMART PIN SESSION + 1-MIN AUTO-DELETE)
          ======================================================================== -->
-    <section id="view-chat-hub" class="tab-view active-view w-full wa-wallpaper">
-      <!-- Sub-Tab Bar Inside Love Tab (Default: Secret Love Open | Side Small Tab: 60s Live Chat) -->
-      <div class="shrink-0 w-full bg-[#F0F2F5] border-b border-[#D1D7DB] px-2.5 py-1.5 flex items-center justify-between gap-2">
-        <!-- 2 Sub-Tabs -->
-        <div class="flex items-center gap-1.5">
-          <button id="subtab-btn-love" type="button" onclick="switchInnerChatTab('love')" class="px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold shadow-xs transition">❤️ Secret Love</button>
-          <button id="subtab-btn-live" type="button" onclick="switchInnerChatTab('live')" class="px-3 py-1 rounded-full bg-white border border-[#D1D7DB] text-[#111C18] text-xs font-bold transition">⏱️ 60s Live Chat</button>
+    <section id="view-love" class="tab-view active-view w-full wa-wallpaper">
+      <!-- Top Sub-Bar: Clue/PIN & Active Unlocked Room Indicator -->
+      <div class="shrink-0 w-full bg-rose-tint border-b border-rose-pink/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-xs font-extrabold text-rose-pink shrink-0">❤️ Secret Love</span>
+          <span id="unlocked-room-chip" hidden class="px-2 py-0.5 rounded-full bg-royal-emerald text-white font-mono text-[10px] font-bold truncate">🔓 PIN Active</span>
         </div>
-
-        <!-- Right Action for Secret Love -->
-        <div id="love-top-actions" class="flex items-center gap-1 shrink-0">
-          <button id="toggle-pin-drawer" type="button" class="px-2.5 py-1 rounded-full bg-rose-tint border border-rose-pink/30 text-rose-pink text-[11px] font-extrabold flex items-center gap-1">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="lock-session-btn" hidden type="button" class="px-2 py-1 rounded-full bg-white border border-rose-pink/30 text-rose-pink text-[10px] font-bold">Lock PIN</button>
+          <button id="toggle-pin-drawer" type="button" class="px-2.5 py-1 rounded-full bg-rose-pink text-white text-[11px] font-bold flex items-center gap-1">
             <span class="material-symbols-outlined text-xs">vpn_key</span>
-            <span>Clue/PIN</span>
+            <span>Set Clue / PIN</span>
           </button>
         </div>
+      </div>
 
-        <!-- Right Action for 60s Live Chat -->
-        <div id="live-top-actions" hidden class="flex items-center gap-1 shrink-0">
+      <!-- Collapsible Clue & PIN Setup Box -->
+      <div id="pin-setup-bar" hidden class="shrink-0 w-full bg-white border-b border-rose-pink/25 px-3 sm:px-5 py-2 flex flex-col gap-1.5 shadow-xs">
+        <div class="flex items-center justify-between text-[11px] font-bold text-rose-pink">
+          <span>🔐 ఒక్కసారి PIN పెడితే అదే PIN తో వచ్చే కొత్త మెసేజ్‌లన్నీ ఆటోమేటిక్‌గా ఓపెన్ అవుతాయి (చదివిన 1 నిమిషంలో డిలీట్ అవుతాయి):</span>
+          <button id="clear-identity-btn" type="button" class="underline text-[#831843] shrink-0 ml-2">Clear</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="whisper-clue" type="text" placeholder="క్లూ / పేరు (ఉదా: Ramesh)" class="w-full rounded-xl bg-[#F8F5EE] border border-rose-pink/30 text-xs px-3 py-1.5 font-semibold">
+          <input id="whisper-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Secret PIN (1-to-1)" class="w-full rounded-xl bg-[#F8F5EE] border border-rose-pink/30 font-mono text-xs px-3 py-1.5 font-bold">
+        </div>
+      </div>
+
+      <!-- 100% Full-Width Scrollable Messages Stream -->
+      <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5"></div>
+
+      <!-- 100% Full-Width Bottom Input Bar (Send Button Fixed Inside Right Edge!) -->
+      <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 pb-2.5 pt-1">
+        <form id="whisper-form" class="w-full bg-white rounded-3xl border border-[#D1D7DB] shadow-md px-3.5 py-2 flex items-end gap-2">
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <textarea id="whisper-text" rows="1" placeholder="మెసేజ్ ఇక్కడ రాయండి..." class="w-full max-h-24 resize-none border-0 bg-transparent text-[#111C18] text-sm sm:text-base p-0 leading-snug focus:ring-0"></textarea>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="document.getElementById('pin-setup-bar').hidden = !document.getElementById('pin-setup-bar').hidden" class="px-2 py-0.5 rounded-full bg-rose-tint text-rose-pink text-[11px] font-bold flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">lock</span>
+                <span id="inline-clue-label">Set Clue/PIN</span>
+              </button>
+            </div>
+          </div>
+          <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-rose-pink text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
+            <span class="material-symbols-outlined text-lg">arrow_upward</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 2: 100% FULL-SCREEN 60-SEC LIVE CHAT
+         ======================================================================== -->
+    <section id="view-live" class="tab-view w-full wa-wallpaper">
+      <div class="shrink-0 w-full bg-emerald-tint border-b border-royal-emerald/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-xs font-extrabold text-royal-emerald shrink-0">⏱️ 60s Live Chat</span>
+          <span class="text-[11px] text-[#475550] truncate">• 60 సెకన్లలో ఆటోమేటిక్‌గా మాయమవుతుంది</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
           <button id="chat-power-toggle" type="button" class="px-2.5 py-1 rounded-full bg-royal-emerald text-white text-[11px] font-extrabold">● ON</button>
-          <button id="chat-bell-toggle" type="button" class="w-7 h-7 rounded-full bg-white border border-[#D1D7DB] text-royal-emerald flex items-center justify-center">
+          <button id="chat-bell-toggle" type="button" class="w-7 h-7 rounded-full bg-white border border-royal-emerald/30 text-royal-emerald flex items-center justify-center">
             <span id="chat-bell-icon" class="material-symbols-outlined text-sm">notifications_active</span>
           </button>
         </div>
       </div>
 
-      <!-- SUB-VIEW A: SECRET LOVE (DEFAULT OPEN — 100% WIDTH) -->
-      <div id="subpanel-love" class="flex-1 min-h-0 w-full flex flex-col">
-        <!-- Collapsible Clue & PIN Box -->
-        <div id="pin-setup-bar" hidden class="shrink-0 w-full bg-white border-b border-rose-pink/25 px-3 py-2 flex flex-col gap-1.5 shadow-xs">
-          <div class="flex items-center justify-between text-[11px] font-bold text-rose-pink">
-            <span>🔐 మీ Clue &amp; PIN (ఒక్కసారి పెడితే సేవ్ అవుతుంది • PIN ఓపెన్ చేయగానే ఆటో డిలీట్):</span>
-            <button id="clear-identity-btn" type="button" class="underline text-[#831843]">Clear</button>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5">
-            <input id="whisper-clue" type="text" placeholder="క్లూ / కోడ్ నేమ్" class="w-full min-w-0 rounded-xl bg-[#F8F5EE] border border-rose-pink/30 text-xs px-2.5 py-1.5 font-semibold">
-            <input id="whisper-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Secret PIN (Optional)" class="w-full min-w-0 rounded-xl bg-[#F8F5EE] border border-rose-pink/30 font-mono text-xs px-2.5 py-1.5 font-bold">
-          </div>
-        </div>
+      <div id="chat-active-wrapper" class="flex-1 min-h-0 w-full flex flex-col">
+        <div id="flash-chat-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2"></div>
 
-        <!-- Messages Feed (100% Width) -->
-        <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-2.5 py-2.5 flex flex-col gap-2"></div>
-
-        <!-- Fixed Bottom Gemini-Style Composer (100% Width — Send Button Never Cut Off!) -->
-        <div class="shrink-0 w-full bg-[#EFEAE2] px-2 pb-2 pt-1">
-          <form id="whisper-form" class="w-full bg-white rounded-3xl border border-[#D1D7DB] shadow-md px-3 py-1.5 flex flex-col gap-1">
-            <textarea id="whisper-text" rows="1" placeholder="సీక్రెట్ ప్రేమ మెసేజ్ ఇక్కడ రాయండి..." class="w-full max-h-24 resize-none border-0 bg-transparent text-[#111C18] text-sm p-0 leading-relaxed focus:ring-0"></textarea>
-            <div class="w-full flex items-center justify-between gap-2 pt-0.5">
-              <button type="button" onclick="document.getElementById('pin-setup-bar').hidden = !document.getElementById('pin-setup-bar').hidden" class="px-2.5 py-1 rounded-full bg-rose-tint text-rose-pink text-[11px] font-bold flex items-center gap-1 truncate">
-                <span class="material-symbols-outlined text-xs shrink-0">lock</span>
-                <span id="inline-clue-label" class="truncate">Set Clue/PIN</span>
-              </button>
-              <button type="submit" aria-label="Send" class="w-9 h-9 rounded-full bg-rose-pink text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
-                <span class="material-symbols-outlined text-lg">arrow_upward</span>
-              </button>
-            </div>
+        <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 pb-2.5 pt-1">
+          <form id="flash-chat-form" class="w-full bg-white rounded-3xl border border-[#D1D7DB] shadow-md px-3.5 py-2 flex items-end gap-2">
+            <textarea id="flash-chat-input" rows="1" placeholder="లైవ్ మెసేజ్ టైప్ చేయండి (60s auto-delete)..." class="flex-1 min-w-0 max-h-24 resize-none border-0 bg-transparent text-[#111C18] text-sm sm:text-base p-0 leading-snug focus:ring-0"></textarea>
+            <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-wa-green text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
+              <span class="material-symbols-outlined text-lg">arrow_upward</span>
+            </button>
           </form>
         </div>
       </div>
 
-      <!-- SUB-VIEW B: 60-SEC LIVE CHAT (HIDDEN UNTIL CLICKED — 100% WIDTH) -->
-      <div id="subpanel-live" hidden class="flex-1 min-h-0 w-full flex flex-col">
-        <div id="chat-active-wrapper" class="flex-1 min-h-0 w-full flex flex-col">
-          <div id="flash-chat-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-2.5 py-2.5 flex flex-col gap-2"></div>
-
-          <!-- Fixed Bottom Gemini-Style Composer (100% Width) -->
-          <div class="shrink-0 w-full bg-[#EFEAE2] px-2 pb-2 pt-1">
-            <form id="flash-chat-form" class="w-full bg-white rounded-3xl border border-[#D1D7DB] shadow-md px-3 py-1.5 flex flex-col gap-1">
-              <textarea id="flash-chat-input" rows="1" placeholder="లైవ్ మెసేజ్ టైప్ చేయండి (60s auto-delete)..." class="w-full max-h-24 resize-none border-0 bg-transparent text-[#111C18] text-sm p-0 leading-relaxed focus:ring-0"></textarea>
-              <div class="w-full flex items-center justify-between gap-2 pt-0.5">
-                <span class="text-[11px] text-[#475550] font-semibold">⏱️ 60 సెకన్లలో డిలీట్ అవుతుంది</span>
-                <button type="submit" aria-label="Send" class="w-9 h-9 rounded-full bg-wa-green text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
-                  <span class="material-symbols-outlined text-lg">arrow_upward</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div id="chat-off-placeholder" hidden class="flex-1 w-full flex flex-col items-center justify-center p-6 text-center gap-2">
-          <span class="material-symbols-outlined text-4xl text-[#475550]">notifications_off</span>
-          <p class="text-sm font-bold text-[#111C18]">Live Chat ప్రస్తుతం OFF లో ఉంది</p>
-          <button type="button" onclick="document.getElementById('chat-power-toggle').click()" class="px-4 py-2 rounded-full bg-wa-green text-white text-xs font-extrabold">Turn ON Chat</button>
-        </div>
+      <div id="chat-off-placeholder" hidden class="flex-1 flex flex-col items-center justify-center p-6 text-center gap-2">
+        <span class="material-symbols-outlined text-4xl text-[#475550]">notifications_off</span>
+        <p class="text-sm font-bold text-[#111C18]">Live Chat ప్రస్తుతం OFF లో ఉంది</p>
+        <button type="button" onclick="document.getElementById('chat-power-toggle').click()" class="px-4 py-2 rounded-full bg-wa-green text-white text-xs font-extrabold">Turn ON Chat</button>
       </div>
     </section>
 
     <!-- ========================================================================
-         VIEW 2: JOBS (100% FULL WIDTH AUTO-GRID)
+         VIEW 3: JOBS (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-jobs" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full">
-      <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+    <section id="view-jobs" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
+      <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-lg font-extrabold text-royal-emerald">💼 Local Jobs &amp; Interviews</h2>
           <button id="open-job-post-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">+ Post Job</button>
         </div>
         <input id="job-search-input" type="search" placeholder="ఉద్యోగం వెతకండి..." class="w-full px-3.5 py-2 rounded-full bg-[#F8F5EE] border border-[#D5CEC0] text-sm">
-        <div id="jobs-list-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+        <div id="jobs-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
     </section>
 
     <!-- ========================================================================
-         VIEW 3: BIKE RIDE (100% FULL WIDTH AUTO-GRID)
+         VIEW 4: BIKE RIDE (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-ride" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full">
-      <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+    <section id="view-ride" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
+      <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-lg font-extrabold text-royal-emerald">🏍️ Easy Bike, Auto &amp; Car Ride (₹5/km)</h2>
           <button id="open-rider-reg-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">+ Join Rider</button>
         </div>
-        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="rounded-2xl bg-emerald-tint/50 p-3.5 flex flex-col gap-2.5">
             <div class="grid grid-cols-3 gap-1.5">
               <button data-vehicle="bike" data-rate="5" data-base="10" type="button" class="vehicle-tab py-2 rounded-xl bg-royal-emerald text-white text-xs font-extrabold">🏍️ Bike<br>₹5/km</button>
@@ -246,44 +246,44 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 4: OLX (100% FULL WIDTH AUTO-GRID)
+         VIEW 5: OLX (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-olx" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full">
-      <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+    <section id="view-olx" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
+      <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-lg font-extrabold text-royal-emerald">🛒 OLX Buy &amp; Sell (Free)</h2>
           <button id="open-public-olx-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold">+ Post Item</button>
         </div>
-        <div id="olx-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+        <div id="olx-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
     </section>
 
     <!-- ========================================================================
-         VIEW 5: MARRIAGE & MOVIES (100% FULL WIDTH AUTO-GRID)
+         VIEW 6: MARRIAGE & MOVIES (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-marriage" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full gap-4">
-      <div class="w-full rounded-2xl bg-rose-tint/50 border border-rose-pink/30 p-3.5 sm:p-5 shadow flex flex-col gap-3">
+    <section id="view-marriage" class="tab-view overflow-y-auto p-3 sm:p-5 w-full gap-4">
+      <div class="w-full rounded-3xl bg-rose-tint/50 border border-rose-pink/30 p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-lg font-extrabold text-[#831843]">💍 Marriage Bureau</h2>
           <button id="open-marriage-post-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-rose-pink text-white text-xs font-bold">+ Add Profile</button>
         </div>
-        <div id="marriage-grid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+        <div id="marriage-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
       </div>
-      <div class="w-full rounded-2xl bg-ticker-bg text-white p-3.5 sm:p-5 shadow flex flex-col gap-3">
+      <div class="w-full rounded-3xl bg-ticker-bg text-white p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-lg font-extrabold text-saffron-gold">🎬 Movies List &amp; Request</h2>
           <button id="open-movie-post-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">+ Add / Ask</button>
         </div>
-        <div id="movies-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="movies-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
     </section>
 
     <!-- ========================================================================
-         VIEW 6: 6 GAMES & NEWS (100% FULL WIDTH AUTO-GRID)
+         VIEW 7: 6 GAMES & NEWS (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-games" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full gap-4">
+    <section id="view-games" class="tab-view overflow-y-auto p-3 sm:p-5 w-full gap-4">
       <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+        <div class="rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
           <h2 class="font-headline text-lg font-extrabold text-royal-emerald">🎮 6 Fun Games</h2>
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
             <button type="button" class="study-tab shrink-0 px-3 py-1 rounded-full bg-royal-emerald text-white text-xs font-bold" data-stab="kids">1. Emoji</button>
@@ -326,7 +326,7 @@
           </div>
         </div>
 
-        <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+        <div class="rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
           <div class="flex justify-between items-center"><h2 class="font-headline text-lg font-extrabold text-royal-emerald">📰 Live Telugu News</h2><button id="refresh-news-btn" type="button" class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold">Refresh</button></div>
           <div id="live-news-list" class="flex flex-col gap-2 text-xs sm:text-sm"></div>
         </div>
@@ -334,15 +334,15 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 7: ONLINE SERVICES (100% FULL WIDTH AUTO-GRID)
+         VIEW 8: ONLINE SERVICES (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-services" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full">
-      <div class="w-full rounded-2xl bg-white border border-[#D5CEC0] p-3.5 sm:p-5 shadow flex flex-col gap-3">
+    <section id="view-services" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
+      <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-headline text-lg font-extrabold text-royal-emerald">💻 Prakash Online Services (No Biometric)</h2>
           <a href="https://wa.me/918985240287?text=Hi%20Prakash,%20Online%20Service%20kavali" target="_blank" class="px-4 py-1.5 rounded-full bg-[#15803D] text-white text-xs font-bold">📲 WhatsApp Documents</a>
         </div>
-        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="p-3 rounded-2xl bg-saffron-tint/50"><strong>🎒 School:</strong> Navodaya, 10th/Inter Hall Tickets, APAAR ID, Jnanabhumi</div>
           <div class="p-3 rounded-2xl bg-emerald-tint/50"><strong>🎓 Youth:</strong> SSC, RRB, Police Apps, Photo Resize, Resume PDF</div>
           <div class="p-3 rounded-2xl bg-rose-tint/50"><strong>🌾 Cards &amp; Schemes:</strong> Pension, Rice Card, NPCI Check, PVC Aadhaar, PAN</div>
@@ -352,10 +352,10 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 8: CCTV ADMIN CONTROL (100% FULL WIDTH)
+         VIEW 9: CCTV ADMIN CONTROL (100% FULL WIDTH)
          ======================================================================== -->
-    <section id="view-cctv" class="tab-view overflow-y-auto p-2.5 sm:p-4 w-full">
-      <div class="w-full rounded-2xl bg-ticker-bg text-white border-2 border-saffron-gold p-3.5 sm:p-5 shadow-xl flex flex-col gap-3">
+    <section id="view-cctv" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
+      <div class="w-full rounded-3xl bg-ticker-bg text-white border-2 border-saffron-gold p-4 shadow-xl flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-headline text-lg font-extrabold text-saffron-gold">🛡️ CCTV All-Control Center</h2>
           <button type="button" onclick="clearAllChatsAdmin()" class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold">🧹 Clear All Chats</button>
@@ -397,6 +397,7 @@
       const OWNER_PHONE = "918985240287";
       const ADMIN_PIN = "1430";
       const DAY_MS = 24 * 60 * 60 * 1000;
+      const ONE_MIN_MS = 60 * 1000;
       let isAdminUnlocked = false;
 
       const memStore = {};
@@ -409,6 +410,13 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
+      // Cross-tab instant sync so when receiver opens PIN message, sender also sees it removed after 1 min!
+      window.addEventListener('storage', (ev) => {
+        if (!ev.key || !ev.key.startsWith('msh_')) return;
+        delete memStore[ev.key];
+        renderWhispers();
+      });
+
       const toastEl = document.getElementById('app-toast');
       let toastTimer;
       function showToast(msg) {
@@ -417,14 +425,15 @@
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
       }
 
-      /* MAIN TAB SWITCHER */
+      /* STRICT VIEW SWITCHER */
       window.openView = function (viewId) {
         document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active-view', v.id === viewId));
         document.querySelectorAll('.main-tab').forEach(btn => {
           const active = btn.dataset.tab === viewId;
-          btn.classList.remove('bg-rose-pink', 'bg-saffron-gold', 'text-[#1C1917]', 'text-white', 'bg-white/15', 'font-extrabold');
+          btn.classList.remove('bg-rose-pink', 'bg-wa-green', 'bg-saffron-gold', 'text-[#1C1917]', 'text-white', 'bg-white/15', 'font-extrabold');
           if (active) {
-            if (viewId === 'view-chat-hub') btn.classList.add('bg-rose-pink', 'text-white', 'font-extrabold');
+            if (viewId === 'view-love') btn.classList.add('bg-rose-pink', 'text-white', 'font-extrabold');
+            else if (viewId === 'view-live') btn.classList.add('bg-wa-green', 'text-white', 'font-extrabold');
             else btn.classList.add('bg-saffron-gold', 'text-[#1C1917]', 'font-extrabold');
           } else {
             if (btn.id !== 'admin-cctv-tab-btn') btn.classList.add('bg-white/15', 'text-white');
@@ -432,24 +441,6 @@
         });
       };
       document.querySelectorAll('.main-tab').forEach(btn => btn.addEventListener('click', () => openView(btn.dataset.tab)));
-
-      /* INNER 2 SUB-TABS INSIDE LOVE TAB (Secret Love vs 60s Live Chat) */
-      window.switchInnerChatTab = function (sub) {
-        const isLove = (sub === 'love');
-        document.getElementById('subpanel-love').hidden = !isLove;
-        document.getElementById('subpanel-live').hidden = isLove;
-        document.getElementById('love-top-actions').hidden = !isLove;
-        document.getElementById('live-top-actions').hidden = isLove;
-
-        const bLove = document.getElementById('subtab-btn-love');
-        const bLive = document.getElementById('subtab-btn-live');
-        bLove.className = isLove
-          ? 'px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold shadow-xs transition'
-          : 'px-3 py-1 rounded-full bg-white border border-[#D1D7DB] text-[#111C18] text-xs font-bold transition';
-        bLive.className = !isLove
-          ? 'px-3 py-1 rounded-full bg-wa-green text-white text-xs font-extrabold shadow-xs transition'
-          : 'px-3 py-1 rounded-full bg-white border border-[#D1D7DB] text-[#111C18] text-xs font-bold transition';
-      };
 
       /* AUTO-GROW TEXTAREA */
       function bindAutoGrowTextarea(textareaEl, formEl) {
@@ -483,7 +474,7 @@
           isAdminUnlocked = false;
           document.getElementById('admin-lock-icon').textContent = 'lock';
           document.getElementById('admin-status-text').textContent = 'Admin';
-          cctvTabBtn.hidden = true; openView('view-chat-hub'); renderAllDynamicLists();
+          cctvTabBtn.hidden = true; openView('view-love'); renderAllDynamicLists();
         } else if (prompt('Admin Password:') === ADMIN_PIN) {
           isAdminUnlocked = true;
           document.getElementById('admin-lock-icon').textContent = 'lock_open';
@@ -493,18 +484,23 @@
       });
 
       window.clearAllChatsAdmin = function () {
-        setStore('msh_whispers_v9', []); flashMessages = [];
+        setStore('msh_whispers_v10', []); flashMessages = [];
         renderAllDynamicLists(); renderFlashChat(); showToast('🧹 Cleared!');
       };
 
       function renderCctvAdmin() {
         if (!isAdminUnlocked) return;
-        const loves = getStore('msh_whispers_v9', DEFAULT_WHISPERS);
+        const loves = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
         document.getElementById('cctv-love-list').innerHTML = loves.map((w, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.clue}${w.pin ? ' | PIN:' + w.pin : ''}] ${w.text}</span><button onclick="deleteWhisper(${i})" class="text-red-400 font-bold">Del</button></div>`).join('');
         document.getElementById('cctv-chat-list').innerHTML = flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>${m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('');
       }
 
-      /* SECRET LOVE CHAT */
+      /* ======================================================================
+         VIEW 1: SMART 1-TO-1 SECRET LOVE CHAT
+         - Unlock a PIN once -> ALL current & future messages on that PIN auto-open!
+         - Once opened/read, each PIN message starts a 1-minute (60s) countdown & auto-deletes!
+         - If sender sets a NEW PIN, receiver must enter the new PIN to unlock!
+         ====================================================================== */
       document.getElementById('toggle-pin-drawer').addEventListener('click', () => {
         const bar = document.getElementById('pin-setup-bar');
         bar.hidden = !bar.hidden;
@@ -515,22 +511,44 @@
       clueInput.value = getStore('msh_saved_clue', '');
       pinInput.value = getStore('msh_saved_pin', '');
 
-      function updatePinLabel() {
+      // Active unlocked PINs for the receiver in this browser session
+      let unlockedPins = new Set(getStore('msh_active_unlocked_pins', []));
+
+      function updatePinBadges() {
         const c = clueInput.value.trim(), p = pinInput.value.trim();
-        document.getElementById('inline-clue-label').textContent = p ? `${c || 'Secret'} • PIN:${p}` : (c ? c : 'Set Clue/PIN');
+        document.getElementById('inline-clue-label').textContent = p ? `${c || 'Private'} • PIN:${p}` : (c ? c : 'Set Clue/PIN');
+        const chip = document.getElementById('unlocked-room-chip');
+        const lockBtn = document.getElementById('lock-session-btn');
+        if (unlockedPins.size > 0) {
+          chip.hidden = false;
+          lockBtn.hidden = false;
+          chip.textContent = `🔓 PIN Unlocked (${Array.from(unlockedPins).join(', ')})`;
+        } else {
+          chip.hidden = true;
+          lockBtn.hidden = true;
+        }
       }
-      updatePinLabel();
-      clueInput.addEventListener('input', () => { setStore('msh_saved_clue', clueInput.value); updatePinLabel(); });
-      pinInput.addEventListener('input', () => { setStore('msh_saved_pin', pinInput.value); updatePinLabel(); });
+      updatePinBadges();
+
+      clueInput.addEventListener('input', () => { setStore('msh_saved_clue', clueInput.value); updatePinBadges(); });
+      pinInput.addEventListener('input', () => { setStore('msh_saved_pin', pinInput.value); updatePinBadges(); });
 
       document.getElementById('clear-identity-btn').addEventListener('click', () => {
         clueInput.value = ''; pinInput.value = '';
         setStore('msh_saved_clue', ''); setStore('msh_saved_pin', '');
-        updatePinLabel(); showToast('Clue & PIN క్లియర్ అయ్యాయి');
+        updatePinBadges(); showToast('Clue & PIN క్లియర్ అయ్యాయి');
+      });
+
+      document.getElementById('lock-session-btn').addEventListener('click', () => {
+        unlockedPins.clear();
+        setStore('msh_active_unlocked_pins', []);
+        updatePinBadges();
+        renderWhispers();
+        showToast('🔒 Private PIN Room Locked!');
       });
 
       const DEFAULT_WHISPERS = [
-        { id: 'w_init_1', clue: 'Secret Crush', pin: '', text: 'Hi! ఎలా ఉన్నారు? 😊', expiresAt: Date.now() + DAY_MS }
+        { id: 'w_init_1', clue: 'Secret Crush', pin: '', text: 'Hi! ఎలా ఉన్నారు? 😊', expiresAt: Date.now() + DAY_MS, deleteAt: null }
       ];
       const likesMap = getStore('msh_likes_v1', {});
       window.toggleLike = function (id, btn) {
@@ -540,42 +558,97 @@
 
       function renderWhispers() {
         const now = Date.now();
-        let list = getStore('msh_whispers_v9', DEFAULT_WHISPERS).filter(w => !w.expiresAt || w.expiresAt > now);
-        setStore('msh_whispers_v9', list);
+        let list = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
+        let changed = false;
+
+        // 1. Remove expired messages (either 24h general expiry OR 1-minute post-read deleteAt!)
+        const filtered = list.filter(w => {
+          if (w.deleteAt && now >= w.deleteAt) { changed = true; return false; }
+          if (w.expiresAt && now >= w.expiresAt) { changed = true; return false; }
+          return true;
+        });
+
+        // 2. Auto-trigger 1-minute (60s) delete timer for any message whose PIN is already unlocked!
+        filtered.forEach(w => {
+          if (w.pin && unlockedPins.has(w.pin) && !w.deleteAt) {
+            w.deleteAt = now + ONE_MIN_MS; // Starts 1-minute read timer automatically!
+            changed = true;
+          }
+        });
+
+        if (changed) setStore('msh_whispers_v10', filtered);
+
         const feed = document.getElementById('whisper-feed');
         feed.innerHTML = '';
 
-        list.forEach((w, idx) => {
+        if (!filtered.length) {
+          feed.innerHTML = `<div class="mx-auto my-auto bg-white/90 text-[#475550] text-xs px-3.5 py-2 rounded-full shadow-xs">💬 మెసేజ్‌లు లేవు — కింద టైప్ చేసి పంపండి!</div>`;
+          renderCctvAdmin();
+          return;
+        }
+
+        const mySavedPin = pinInput.value.trim();
+
+        filtered.forEach((w, idx) => {
+          const isMine = (w.pin && w.pin === mySavedPin) || (!w.pin && w.clue === clueInput.value.trim() && w.clue !== '');
           const bubble = document.createElement('div');
-          bubble.className = 'self-start max-w-[88%] rounded-2xl rounded-tl-none bg-white text-[#111C18] px-3.5 py-2 shadow-sm flex flex-col gap-1';
+          bubble.className = isMine
+            ? 'self-end max-w-[85%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex flex-col gap-1'
+            : 'self-start max-w-[85%] rounded-2xl rounded-tl-none bg-white text-[#111C18] px-3.5 py-2 shadow-sm flex flex-col gap-1';
+
           const delBtn = isAdminUnlocked ? `<button type="button" onclick="deleteWhisper(${idx})" class="text-[10px] text-red-600 font-bold ml-2">Del</button>` : '';
 
           if (w.pin) {
-            bubble.innerHTML = `
-              <div class="flex items-center justify-between text-[11px] font-extrabold text-rose-pink">
-                <span>🔒 ${w.clue}</span>${delBtn}
-              </div>
-              <div class="flex items-center gap-1.5 pt-0.5">
-                <input type="text" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-in w-20 rounded-full border border-rose-pink/40 px-2.5 py-1 font-mono text-xs font-bold">
-                <button type="button" class="w-btn px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-bold">Open</button>
-              </div>
-            `;
-            bubble.querySelector('.w-btn').onclick = () => {
-              if (bubble.querySelector('.w-in').value.trim() === w.pin) {
-                bubble.className = 'self-end max-w-[88%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm';
-                bubble.innerHTML = `<p class="text-[11px] font-bold text-rose-pink">🔥 ${w.clue} (10s లో డిలీట్ అవుతుంది)</p><p class="text-sm font-medium mt-0.5">${w.text}</p>`;
-                setTimeout(() => {
-                  const cur = getStore('msh_whispers_v9', DEFAULT_WHISPERS).filter(x => x.id !== w.id);
-                  setStore('msh_whispers_v9', cur); renderWhispers();
-                }, 10000);
-              } else showToast('❌ తప్పు PIN!');
-            };
+            const isUnlocked = unlockedPins.has(w.pin) || isMine;
+            if (isUnlocked) {
+              // Ensure 1-min timer is running once seen/opened
+              if (!w.deleteAt && !isMine) {
+                w.deleteAt = Date.now() + ONE_MIN_MS;
+                setStore('msh_whispers_v10', filtered);
+              }
+              const secsLeft = w.deleteAt ? Math.max(1, Math.ceil((w.deleteAt - now) / 1000)) : null;
+              const timerBadge = secsLeft
+                ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-mono text-[10px] font-extrabold">👁️ Seen • ${secsLeft}s</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[10px] font-bold">✓ Sent (PIN:${w.pin})</span>`;
+
+              bubble.innerHTML = `
+                <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-rose-pink">
+                  <span>🔓 ${w.clue}</span>
+                  <div class="flex items-center gap-1">${timerBadge}${delBtn}</div>
+                </div>
+                <p class="text-sm sm:text-base text-[#111C18] leading-snug break-words whitespace-pre-wrap">${w.text}</p>
+              `;
+            } else {
+              // Locked: needs PIN once to unlock ALL messages for this PIN!
+              bubble.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-rose-pink">
+                  <span>🔒 Private • ${w.clue}</span>${delBtn}
+                </div>
+                <p class="text-[11px] text-[#475550]">ఒక్కసారి PIN కొడితే ఈ చాట్ మెసేజ్‌లన్నీ ఓపెన్ అవుతాయి:</p>
+                <div class="flex items-center gap-1.5 pt-0.5">
+                  <input type="text" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-in w-20 rounded-full border border-rose-pink/40 px-2.5 py-1 font-mono text-xs font-bold">
+                  <button type="button" class="w-btn px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-bold">Unlock</button>
+                </div>
+              `;
+              bubble.querySelector('.w-btn').onclick = () => {
+                const entered = bubble.querySelector('.w-in').value.trim();
+                if (entered === w.pin) {
+                  unlockedPins.add(w.pin);
+                  setStore('msh_active_unlocked_pins', Array.from(unlockedPins));
+                  updatePinBadges();
+                  renderWhispers();
+                  showToast('🔓 Unlocked! చదివిన 1 నిమిషంలో ఆటో రిమూవ్ అవుతుంది.');
+                } else {
+                  showToast('❌ తప్పు PIN!');
+                }
+              };
+            }
           } else {
             bubble.innerHTML = `
               <div class="flex items-center justify-between text-[11px] font-extrabold text-rose-pink">
                 <span>❤️ ${w.clue}</span>${delBtn}
               </div>
-              <p class="text-sm text-[#111C18] leading-snug break-words whitespace-pre-wrap">${w.text}</p>
+              <p class="text-sm sm:text-base text-[#111C18] leading-snug break-words whitespace-pre-wrap">${w.text}</p>
               <div class="flex items-center justify-end gap-2">
                 <button type="button" onclick="toggleLike('${w.id}', this)" class="text-[11px] text-rose-pink font-bold">❤️ <span class="like-cnt">${likesMap[w.id] || 0}</span></button>
               </div>
@@ -586,8 +659,12 @@
         feed.scrollTop = feed.scrollHeight;
         renderCctvAdmin();
       }
+
+      // Tick every 1 second so the 1-minute countdown updates live and deletes cleanly at 0s!
+      setInterval(renderWhispers, 1000);
+
       window.deleteWhisper = function (idx) {
-        const list = getStore('msh_whispers_v9', DEFAULT_WHISPERS); list.splice(idx, 1); setStore('msh_whispers_v9', list); renderWhispers();
+        const list = getStore('msh_whispers_v10', DEFAULT_WHISPERS); list.splice(idx, 1); setStore('msh_whispers_v10', list); renderWhispers();
       };
 
       const whisperForm = document.getElementById('whisper-form');
@@ -601,16 +678,25 @@
         const clue = clueInput.value.trim() || 'Secret Crush';
         const pin = pinInput.value.trim();
 
-        const list = getStore('msh_whispers_v9', DEFAULT_WHISPERS);
-        list.push({ id: 'w_' + Date.now(), clue, pin, text, expiresAt: Date.now() + DAY_MS });
-        setStore('msh_whispers_v9', list);
+        const list = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
+        list.push({
+          id: 'w_' + Date.now(),
+          clue,
+          pin,
+          text,
+          expiresAt: Date.now() + DAY_MS,
+          deleteAt: null
+        });
+        setStore('msh_whispers_v10', list);
         whisperTextEl.value = '';
         whisperTextEl.style.height = 'auto';
         whisperTextEl.focus();
         renderWhispers();
       });
 
-      /* 60-SEC LIVE CHAT */
+      /* ======================================================================
+         VIEW 2: 60-SEC LIVE CHAT
+         ====================================================================== */
       let isChatPowerOn = getStore('msh_chat_power', true);
       let isBellSoundOn = getStore('msh_chat_bell', true);
       const chatPowerBtn = document.getElementById('chat-power-toggle'), chatBellBtn = document.getElementById('chat-bell-toggle'), chatBellIcon = document.getElementById('chat-bell-icon');
@@ -644,14 +730,14 @@
         flashMessages = flashMessages.filter(m => m.expiresAt > now);
         const feed = document.getElementById('flash-chat-feed');
         if (!flashMessages.length) {
-          feed.innerHTML = `<div class="mx-auto my-auto bg-white/90 text-[#475550] text-xs px-3 py-1.5 rounded-full shadow-xs">⏱️ ఇక్కడ పంపే మెసేజ్ 60 సెకన్లలో మాయమవుతుంది!</div>`;
+          feed.innerHTML = `<div class="mx-auto my-auto bg-white/90 text-[#475550] text-xs px-3.5 py-2 rounded-full shadow-xs">⏱️ ఇక్కడ పంపే మెసేజ్ 60 సెకన్లలో మాయమవుతుంది!</div>`;
           return;
         }
         feed.innerHTML = flashMessages.map(m => {
           const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
           return `
-            <div class="self-end max-w-[88%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex items-end gap-2">
-              <span class="text-sm break-words whitespace-pre-wrap leading-snug">${m.text}</span>
+            <div class="self-end max-w-[85%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex items-end gap-2">
+              <span class="text-sm sm:text-base break-words whitespace-pre-wrap leading-snug">${m.text}</span>
               <span class="font-mono text-[10px] font-extrabold text-wa-green shrink-0">${secs}s ✓✓</span>
             </div>
           `;
