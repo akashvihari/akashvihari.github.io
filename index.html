@@ -37,17 +37,14 @@
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       overflow: hidden;
       font-family: "Noto Sans Telugu", "Instrument Sans", sans-serif;
       -webkit-text-size-adjust: 100%;
       touch-action: manipulation;
     }
-    /* CRITICAL: 16px font on ALL inputs stops mobile browsers from auto-zooming when keyboard opens! */
-    input, textarea, select {
-      font-size: 16px !important;
-    }
+    /* Prevents mobile browser auto-zoom when keyboard opens */
+    input, textarea, select { font-size: 16px !important; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -61,18 +58,21 @@
   </style>
 </head>
 <body class="bg-warm-ivory text-[#111C18] antialiased">
-  <!-- App Root dynamically tracks exact visualViewport height so typing box sits RIGHT ABOVE keyboard! -->
+  <!-- App Root locks strictly to visualViewport so typing box ALWAYS sits directly above the keyboard -->
   <div id="app-root" style="height: 100dvh;" class="fixed inset-x-0 top-0 w-full flex flex-col overflow-hidden bg-warm-ivory">
 
     <!-- ========================================================================
-         100% FULL-WIDTH HEADER + TABS
+         100% FULL-WIDTH COMPACT HEADER + TABS
          ======================================================================== -->
     <header class="shrink-0 z-30 w-full bg-royal-emerald text-white px-3 sm:px-5 py-2 flex flex-col gap-2 shadow">
       <div class="w-full flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 rounded-full bg-saffron-gold text-[#1C1917] font-extrabold flex items-center justify-center text-sm shrink-0">P</div>
           <div class="min-w-0">
-            <h1 class="font-headline text-sm sm:text-base font-extrabold leading-none truncate">Mana Seva Hub</h1>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-headline text-sm sm:text-base font-extrabold leading-none truncate">Mana Seva Hub</h1>
+              <span id="cloud-status-pill" class="px-1.5 py-0.5 rounded-full bg-white/15 text-emerald-tint font-mono text-[9px] font-bold">⚡ Live</span>
+            </div>
             <p class="text-[11px] text-emerald-tint truncate mt-0.5">Prakash • 8985240287</p>
           </div>
         </div>
@@ -94,7 +94,7 @@
       </div>
 
       <div id="main-tabs-bar" class="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button data-tab="view-love" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold">❤️ 1. Secret Love</button>
+        <button data-tab="view-love" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold">❤️ 1. Secret Room</button>
         <button data-tab="view-live" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">⏱️ 2. Live Chat</button>
         <button data-tab="view-jobs" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💼 3. Jobs</button>
         <button data-tab="view-ride" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">🏍️ 4. Bike Ride</button>
@@ -107,62 +107,75 @@
     </header>
 
     <!-- ========================================================================
-         VIEW 1: 1-TO-1 SECRET LOVE CHAT (SITS DIRECTLY ABOVE KEYBOARD!)
+         VIEW 1: ROOM-TO-ROOM 1-TO-1 SECRET LOVE CHAT (CLEAN LOBBY + PRIVATE ROOM)
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full wa-wallpaper">
-      <!-- Top Sub-Bar -->
-      <div class="shrink-0 w-full bg-rose-tint border-b border-rose-pink/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-extrabold text-rose-pink shrink-0">❤️ Secret Love</span>
-          <span id="unlocked-room-chip" hidden class="px-2 py-0.5 rounded-full bg-royal-emerald text-white font-mono text-[11px] font-bold truncate">🔓 PIN Active</span>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="lock-session-btn" hidden type="button" class="px-2.5 py-1 rounded-full bg-white border border-rose-pink/30 text-rose-pink text-xs font-bold">Lock PIN</button>
-          <button id="toggle-pin-drawer" type="button" class="px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-bold flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs">vpn_key</span>
-            <span>Set Clue / PIN</span>
-          </button>
+
+      <!-- STAGE A: ROOM ENTRY LOBBY (ZERO CLUTTER — ENTER YOUR SECRET ROOM PIN) -->
+      <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-4 flex flex-col items-center justify-center gap-4">
+        <div class="w-full max-w-md rounded-3xl bg-white border-2 border-rose-pink/30 p-5 shadow-xl flex flex-col gap-3.5 text-center">
+          <div class="w-12 h-12 rounded-full bg-rose-tint text-rose-pink flex items-center justify-center mx-auto text-2xl">🔐</div>
+          <div>
+            <h2 class="font-headline text-lg sm:text-xl font-extrabold text-rose-pink">1-to-1 Secret Private Room</h2>
+            <p class="text-xs sm:text-sm text-[#475550] mt-1">మీరూ మీ అవతలి వ్యక్తి ఒకే <strong>Secret Room PIN</strong> కొట్టి లోపలికి వెళ్లండి. మీ ఇద్దరి మెసేజ్‌లు మాత్రమే కనిపిస్తాయి — చదివిన <strong>60 సెకన్లలో</strong> ఆటో డిలీట్ అవుతాయి!</p>
+          </div>
+
+          <form id="join-room-form" class="flex flex-col gap-2.5 text-left">
+            <div>
+              <label class="text-xs font-bold text-[#475550] ml-1">మీ పేరు / నిక్ నేమ్ (Nickname):</label>
+              <input id="room-nickname-input" type="text" required maxlength="18" placeholder="ఉదా: Ramesh / Angel" class="w-full mt-1 rounded-2xl bg-[#F8F5EE] border border-rose-pink/30 px-3.5 py-2.5 font-semibold">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-[#475550] ml-1">Secret Room PIN (4–6 అంకెలు లేదా కోడ్):</label>
+              <input id="room-pin-input" type="text" inputmode="numeric" required maxlength="8" placeholder="ఉదా: 1430" class="w-full mt-1 rounded-2xl bg-[#F8F5EE] border border-rose-pink/30 px-3.5 py-2.5 font-mono font-extrabold tracking-widest">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full bg-rose-pink text-white text-sm font-extrabold shadow-md active:scale-95 transition mt-1">🚪 Enter Private Room</button>
+          </form>
+
+          <button type="button" onclick="document.getElementById('firebase-setup-modal').showModal()" class="text-[11px] text-royal-emerald font-bold underline">🌐 2-Phone Live Cloud Sync Setup (Optional)</button>
         </div>
       </div>
 
-      <!-- Collapsible Clue & PIN Setup Box -->
-      <div id="pin-setup-bar" hidden class="shrink-0 w-full bg-white border-b border-rose-pink/25 px-3 sm:px-5 py-2 flex flex-col gap-1.5 shadow-xs">
-        <div class="flex items-center justify-between text-xs font-bold text-rose-pink">
-          <span>🔐 ఒక్కసారి PIN పెడితే అదే PIN మెసేజ్‌లన్నీ ఆటో ఓపెన్ అవుతాయి (1 నిమిషంలో డిలీట్):</span>
-          <button id="clear-identity-btn" type="button" class="underline text-[#831843] shrink-0 ml-2">Clear</button>
+      <!-- STAGE B: INSIDE PRIVATE 1-TO-1 ROOM (ONLY YOUR TWO MESSAGES APPEAR HERE!) -->
+      <div id="secret-room-screen" hidden class="flex-1 min-h-0 w-full flex flex-col">
+        <!-- Room Top Bar -->
+        <div class="shrink-0 w-full bg-rose-pink text-white px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shadow-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="exit-room-btn" type="button" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-base">arrow_back</span>
+            </button>
+            <div class="min-w-0">
+              <p id="active-room-title" class="text-xs sm:text-sm font-extrabold truncate">🔒 Room #1430</p>
+              <p class="text-[10px] text-rose-100 truncate">Seen 60s Auto-Delete • 100% Private</p>
+            </div>
+          </div>
+          <button id="share-room-invite-btn" type="button" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-extrabold shrink-0">📲 Invite</button>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <input id="whisper-clue" type="text" placeholder="క్లూ / పేరు" class="w-full rounded-xl bg-[#F8F5EE] border border-rose-pink/30 px-3 py-1.5 font-semibold">
-          <input id="whisper-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Secret PIN" class="w-full rounded-xl bg-[#F8F5EE] border border-rose-pink/30 font-mono px-3 py-1.5 font-bold">
+
+        <!-- Messages Area (Starts from Bottom like WhatsApp & Scrolls Up as you chat!) -->
+        <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col justify-end gap-2"></div>
+
+        <!-- Docked Input Bar (Always Sits Directly Above Keyboard!) -->
+        <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 py-2 border-t border-[#D1D7DB]">
+          <form id="whisper-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow-md px-3.5 py-1.5 flex items-center gap-2">
+            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="ప్రైవేట్ మెసేజ్ రాయండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
+            <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-rose-pink text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
+              <span class="material-symbols-outlined text-xl">arrow_upward</span>
+            </button>
+          </form>
         </div>
       </div>
 
-      <!-- Scrollable Chat Messages Area -->
-      <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2"></div>
-
-      <!-- Docked Typing Box (Always Sits Right Above Keyboard — Zero Auto-Zoom!) -->
-      <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 py-2 border-t border-[#D1D7DB]">
-        <form id="whisper-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow px-3 py-1.5 flex items-center gap-2">
-          <button type="button" onclick="document.getElementById('pin-setup-bar').hidden = !document.getElementById('pin-setup-bar').hidden" class="px-2.5 py-1 rounded-full bg-rose-tint text-rose-pink text-xs font-extrabold shrink-0 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">lock</span>
-            <span id="inline-clue-label">PIN</span>
-          </button>
-          <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="మెసేజ్ ఇక్కడ రాయండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
-          <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-rose-pink text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
-            <span class="material-symbols-outlined text-xl">arrow_upward</span>
-          </button>
-        </form>
-      </div>
     </section>
 
     <!-- ========================================================================
-         VIEW 2: 60-SEC LIVE CHAT (SITS DIRECTLY ABOVE KEYBOARD!)
+         VIEW 2: PUBLIC 60-SEC LIVE CHAT (CENTERED WELCOME + BOTTOM-UP MESSAGES ABOVE KEYBOARD)
          ======================================================================== -->
     <section id="view-live" class="tab-view w-full wa-wallpaper">
       <div class="shrink-0 w-full bg-emerald-tint border-b border-royal-emerald/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span class="text-xs font-extrabold text-royal-emerald shrink-0">⏱️ 60s Live Chat</span>
-          <span class="text-xs text-[#475550] truncate">• 60 సెకన్లలో మాయమవుతుంది</span>
+          <span class="text-xs font-extrabold text-royal-emerald shrink-0">⏱️ Public 60s Chat</span>
+          <span class="text-xs text-[#475550] truncate">• అందరికీ కనిపిస్తుంది (60s లో డిలీట్)</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="chat-power-toggle" type="button" class="px-2.5 py-1 rounded-full bg-royal-emerald text-white text-xs font-extrabold">● ON</button>
@@ -173,10 +186,12 @@
       </div>
 
       <div id="chat-active-wrapper" class="flex-1 min-h-0 w-full flex flex-col">
-        <div id="flash-chat-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2"></div>
+        <!-- Messages Feed: Centered info when empty, stacks upwards from bottom as messages arrive! -->
+        <div id="flash-chat-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col justify-end gap-2"></div>
 
+        <!-- Docked Input Bar (Always Sits Directly Above Keyboard!) -->
         <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 py-2 border-t border-[#D1D7DB]">
-          <form id="flash-chat-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow px-3.5 py-1.5 flex items-center gap-2">
+          <form id="flash-chat-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow-md px-3.5 py-1.5 flex items-center gap-2">
             <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" required placeholder="లైవ్ మెసేజ్ టైప్ చేయండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
             <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-wa-green text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
               <span class="material-symbols-outlined text-xl">arrow_upward</span>
@@ -360,7 +375,10 @@
       <div class="w-full rounded-3xl bg-ticker-bg text-white border-2 border-saffron-gold p-4 shadow-xl flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-headline text-lg font-extrabold text-saffron-gold">🛡️ CCTV All-Control Center</h2>
-          <button type="button" onclick="clearAllChatsAdmin()" class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold">🧹 Clear All Chats</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="document.getElementById('firebase-setup-modal').showModal()" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold">🌐 Cloud Sync</button>
+            <button type="button" onclick="clearAllChatsAdmin()" class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold">🧹 Clear All</button>
+          </div>
         </div>
         <div id="cctv-love-list" class="flex flex-col gap-1.5 text-xs"></div>
         <div id="cctv-chat-list" class="flex flex-col gap-1.5 text-xs"></div>
@@ -368,6 +386,18 @@
     </section>
 
     <!-- MODALS -->
+    <dialog id="firebase-setup-modal" class="w-[calc(100%-24px)] max-w-md rounded-2xl bg-white p-4 shadow-2xl">
+      <form id="firebase-setup-form" class="flex flex-col gap-2.5">
+        <h3 class="font-bold text-royal-emerald text-base">🌐 2-Phone Live Cloud Sync (Firebase)</h3>
+        <p class="text-xs text-[#475550]">అన్ని మొబైల్స్‌లో లైవ్ చాట్ పనిచేయడానికి మీ Firebase Realtime Database URL ఇక్కడ పేస్ట్ చేయండి:</p>
+        <input id="fb-url-input" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="rounded-xl border px-3 py-2 font-mono text-xs">
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-2 rounded-full bg-royal-emerald text-white text-xs font-bold">Save &amp; Connect</button>
+          <button type="button" onclick="document.getElementById('firebase-setup-modal').close()" class="px-4 py-2 rounded-full bg-gray-200 text-xs font-bold">Close</button>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="rider-join-modal" class="w-[calc(100%-24px)] max-w-md rounded-2xl bg-white p-4 shadow-2xl">
       <form id="rider-join-form" class="flex flex-col gap-2">
         <h3 class="font-bold text-royal-emerald">🏍️ Join as Rider</h3>
@@ -398,12 +428,12 @@
     (function () {
       const OWNER_PHONE = "918985240287";
       const ADMIN_PIN = "1430";
+      const SIXTY_SEC_MS = 60 * 1000;
       const DAY_MS = 24 * 60 * 60 * 1000;
-      const ONE_MIN_MS = 60 * 1000;
       let isAdminUnlocked = false;
 
       /* ======================================================================
-         VISUAL VIEWPORT KEYBOARD SYNC (KEEPS TYPING BOX RIGHT ABOVE KEYBOARD!)
+         1. KEYBOARD & VISUAL VIEWPORT LOCK (KEEPS INPUT BOX RIGHT ABOVE KEYBOARD)
          ====================================================================== */
       const appRoot = document.getElementById('app-root');
       function syncViewportHeight() {
@@ -425,6 +455,9 @@
       window.addEventListener('resize', syncViewportHeight);
       syncViewportHeight();
 
+      /* ======================================================================
+         2. STORAGE + OPTIONAL FIREBASE REALTIME REST SYNC (MULTI-DEVICE LIVE!)
+         ====================================================================== */
       const memStore = {};
       function getStore(key, fallback) {
         if (memStore[key] !== undefined) return memStore[key];
@@ -435,10 +468,55 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
+      // Optional Firebase Realtime DB URL (Paste your URL once to sync across all phones!)
+      let FIREBASE_DB_URL = getStore('msh_firebase_url', '');
+      const cloudPill = document.getElementById('cloud-status-pill');
+      document.getElementById('fb-url-input').value = FIREBASE_DB_URL;
+
+      function updateCloudPill() {
+        cloudPill.textContent = FIREBASE_DB_URL ? '🌐 Cloud Live' : '⚡ Local Live';
+      }
+      updateCloudPill();
+
+      document.getElementById('firebase-setup-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const url = document.getElementById('fb-url-input').value.trim().replace(/\/$/, '');
+        FIREBASE_DB_URL = url;
+        setStore('msh_firebase_url', url);
+        updateCloudPill();
+        document.getElementById('firebase-setup-modal').close();
+        showToast(url ? '🌐 Cloud Sync Connected!' : '⚡ Local Mode Active');
+      });
+
+      async function pushCloudData(path, data) {
+        if (!FIREBASE_DB_URL) return;
+        try {
+          await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+        } catch (e) {}
+      }
+
+      async function pullCloudData() {
+        if (!FIREBASE_DB_URL) return;
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/msh_chat_sync.json`);
+          const data = await res.json();
+          if (data) {
+            if (Array.isArray(data.privateRooms)) setStore('msh_room_msgs_v1', data.privateRooms);
+            if (Array.isArray(data.publicLive)) { flashMessages = data.publicLive; renderFlashChat(); }
+            renderRoomMessages();
+          }
+        } catch (e) {}
+      }
+      setInterval(pullCloudData, 2500);
+
       window.addEventListener('storage', (ev) => {
         if (!ev.key || !ev.key.startsWith('msh_')) return;
         delete memStore[ev.key];
-        renderWhispers();
+        renderRoomMessages();
       });
 
       const toastEl = document.getElementById('app-toast');
@@ -449,7 +527,7 @@
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
       }
 
-      /* STRICT VIEW SWITCHER */
+      /* STRICT TAB SWITCHING */
       window.openView = function (viewId) {
         document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active-view', v.id === viewId));
         document.querySelectorAll('.main-tab').forEach(btn => {
@@ -495,182 +573,146 @@
       });
 
       window.clearAllChatsAdmin = function () {
-        setStore('msh_whispers_v10', []); flashMessages = [];
-        renderAllDynamicLists(); renderFlashChat(); showToast('🧹 Cleared!');
+        setStore('msh_room_msgs_v1', []); flashMessages = [];
+        pushCloudData('msh_chat_sync', { privateRooms: [], publicLive: [] });
+        renderRoomMessages(); renderFlashChat(); showToast('🧹 All Cleared!');
       };
 
       function renderCctvAdmin() {
         if (!isAdminUnlocked) return;
-        const loves = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
-        document.getElementById('cctv-love-list').innerHTML = loves.map((w, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.clue}${w.pin ? ' | PIN:' + w.pin : ''}] ${w.text}</span><button onclick="deleteWhisper(${i})" class="text-red-400 font-bold">Del</button></div>`).join('');
-        document.getElementById('cctv-chat-list').innerHTML = flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>${m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('');
+        const rooms = getStore('msh_room_msgs_v1', []);
+        document.getElementById('cctv-love-list').innerHTML = rooms.length
+          ? rooms.map((w, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[Room:${w.pin} | ${w.sender}] ${w.text}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('')
+          : '<p class="text-white/60">No active private room messages</p>';
+        document.getElementById('cctv-chat-list').innerHTML = flashMessages.length
+          ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>${m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('')
+          : '<p class="text-white/60">No active public live messages</p>';
       }
 
       /* ======================================================================
-         VIEW 1: SMART 1-TO-1 SECRET LOVE CHAT
+         VIEW 1: ROOM-TO-ROOM 1-TO-1 SECRET LOVE CHAT
          ====================================================================== */
-      document.getElementById('toggle-pin-drawer').addEventListener('click', () => {
-        const bar = document.getElementById('pin-setup-bar');
-        bar.hidden = !bar.hidden;
-        syncViewportHeight();
-      });
+      let activeRoomPin = getStore('msh_current_room_pin', '');
+      let myNickname = getStore('msh_my_nickname', '');
+      const myDeviceId = getStore('msh_device_id', 'dev_' + Math.random().toString(36).slice(2, 9));
+      setStore('msh_device_id', myDeviceId);
 
-      const clueInput = document.getElementById('whisper-clue');
-      const pinInput = document.getElementById('whisper-pin');
-      clueInput.value = getStore('msh_saved_clue', '');
-      pinInput.value = getStore('msh_saved_pin', '');
+      const lobbyScreen = document.getElementById('secret-lobby-screen');
+      const roomScreen = document.getElementById('secret-room-screen');
+      const nickInput = document.getElementById('room-nickname-input');
+      const pinInput = document.getElementById('room-pin-input');
 
-      let unlockedPins = new Set(getStore('msh_active_unlocked_pins', []));
+      nickInput.value = myNickname;
+      pinInput.value = activeRoomPin;
 
-      function updatePinBadges() {
-        const c = clueInput.value.trim(), p = pinInput.value.trim();
-        document.getElementById('inline-clue-label').textContent = p ? `PIN:${p}` : (c ? c : 'PIN');
-        const chip = document.getElementById('unlocked-room-chip');
-        const lockBtn = document.getElementById('lock-session-btn');
-        if (unlockedPins.size > 0) {
-          chip.hidden = false;
-          lockBtn.hidden = false;
-          chip.textContent = `🔓 ${Array.from(unlockedPins).join(', ')}`;
+      function updateRoomScreenState() {
+        if (activeRoomPin && myNickname) {
+          lobbyScreen.hidden = true;
+          roomScreen.hidden = false;
+          document.getElementById('active-room-title').textContent = `🔒 Room #${activeRoomPin} (${myNickname})`;
+          renderRoomMessages();
+          syncViewportHeight();
         } else {
-          chip.hidden = true;
-          lockBtn.hidden = true;
+          lobbyScreen.hidden = false;
+          roomScreen.hidden = true;
         }
       }
-      updatePinBadges();
 
-      clueInput.addEventListener('input', () => { setStore('msh_saved_clue', clueInput.value); updatePinBadges(); });
-      pinInput.addEventListener('input', () => { setStore('msh_saved_pin', pinInput.value); updatePinBadges(); });
-
-      document.getElementById('clear-identity-btn').addEventListener('click', () => {
-        clueInput.value = ''; pinInput.value = '';
-        setStore('msh_saved_clue', ''); setStore('msh_saved_pin', '');
-        updatePinBadges(); showToast('Clue & PIN క్లియర్ అయ్యాయి');
+      document.getElementById('join-room-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const nick = nickInput.value.trim();
+        const pin = pinInput.value.trim();
+        if (!nick || !pin) return showToast('పేరు & Room PIN ఎంటర్ చేయండి!');
+        myNickname = nick;
+        activeRoomPin = pin;
+        setStore('msh_my_nickname', nick);
+        setStore('msh_current_room_pin', pin);
+        updateRoomScreenState();
       });
 
-      document.getElementById('lock-session-btn').addEventListener('click', () => {
-        unlockedPins.clear();
-        setStore('msh_active_unlocked_pins', []);
-        updatePinBadges();
-        renderWhispers();
-        showToast('🔒 Private PIN Locked!');
+      document.getElementById('exit-room-btn').addEventListener('click', () => {
+        activeRoomPin = '';
+        setStore('msh_current_room_pin', '');
+        updateRoomScreenState();
       });
 
-      const DEFAULT_WHISPERS = [
-        { id: 'w_init_1', clue: 'Secret Crush', pin: '', text: 'Hi! ఎలా ఉన్నారు? 😊', expiresAt: Date.now() + DAY_MS, deleteAt: null }
-      ];
-      const likesMap = getStore('msh_likes_v1', {});
-      window.toggleLike = function (id, btn) {
-        likesMap[id] = (likesMap[id] || 0) + 1; setStore('msh_likes_v1', likesMap);
-        btn.querySelector('.like-cnt').textContent = likesMap[id];
+      document.getElementById('share-room-invite-btn').addEventListener('click', () => {
+        const msg = `🔐 *Secret 1-to-1 Room Invite*\nRoom PIN: *${activeRoomPin}*\n👉 లింక్ ఓపెన్ చేసి 1. Secret Room లో ఈ PIN కొట్టండి: ${window.location.href}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+
+      window.deleteRoomMsg = function (id) {
+        const list = getStore('msh_room_msgs_v1', []).filter(m => m.id !== id);
+        setStore('msh_room_msgs_v1', list);
+        pushCloudData('msh_chat_sync', { privateRooms: list, publicLive: flashMessages });
+        renderRoomMessages();
       };
 
-      function renderWhispers() {
+      function renderRoomMessages() {
         const now = Date.now();
-        let list = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
+        let allMsgs = getStore('msh_room_msgs_v1', []);
         let changed = false;
 
-        const filtered = list.filter(w => {
-          if (w.deleteAt && now >= w.deleteAt) { changed = true; return false; }
-          if (w.expiresAt && now >= w.expiresAt) { changed = true; return false; }
+        // 1. Auto-delete expired messages (60s after seen OR 24h max)
+        allMsgs = allMsgs.filter(m => {
+          if (m.deleteAt && now >= m.deleteAt) { changed = true; return false; }
+          if (m.expiresAt && now >= m.expiresAt) { changed = true; return false; }
           return true;
         });
 
-        filtered.forEach(w => {
-          if (w.pin && unlockedPins.has(w.pin) && !w.deleteAt) {
-            w.deleteAt = now + ONE_MIN_MS;
+        // 2. Filter ONLY messages belonging to this exact Room PIN!
+        const roomMsgs = allMsgs.filter(m => m.pin === activeRoomPin);
+
+        // 3. Mark incoming messages as SEEN and start 60-second countdown!
+        roomMsgs.forEach(m => {
+          if (m.deviceId !== myDeviceId && !m.deleteAt) {
+            m.deleteAt = now + SIXTY_SEC_MS;
             changed = true;
           }
         });
 
-        if (changed) setStore('msh_whispers_v10', filtered);
+        if (changed) {
+          setStore('msh_room_msgs_v1', allMsgs);
+          pushCloudData('msh_chat_sync', { privateRooms: allMsgs, publicLive: flashMessages });
+        }
 
         const feed = document.getElementById('whisper-feed');
-        // Don't re-render if user is actively typing a PIN in an input box inside the feed
-        if (feed.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
+        if (!activeRoomPin) return;
 
-        feed.innerHTML = '';
-
-        if (!filtered.length) {
-          feed.innerHTML = `<div class="mx-auto my-auto bg-white/90 text-[#475550] text-xs px-3.5 py-2 rounded-full shadow-xs">💬 మెసేజ్‌లు లేవు — కింద టైప్ చేసి పంపండి!</div>`;
+        if (!roomMsgs.length) {
+          feed.innerHTML = `
+            <div class="my-auto mx-auto max-w-xs bg-white/95 text-[#475550] text-xs px-4 py-2.5 rounded-2xl shadow-xs text-center">
+              🔐 <strong>Room #${activeRoomPin}</strong> సిద్ధంగా ఉంది!<br>ఇక్కడ మీ ఇద్దరి మెసేజ్‌లు మాత్రమే కనిపిస్తాయి — చదివిన 60 సెకన్లలో ఆటో డిలీట్ అవుతాయి.
+            </div>
+          `;
           renderCctvAdmin();
           return;
         }
 
-        const mySavedPin = pinInput.value.trim();
+        feed.innerHTML = roomMsgs.map(m => {
+          const isMine = (m.deviceId === myDeviceId);
+          const secsLeft = m.deleteAt ? Math.max(1, Math.ceil((m.deleteAt - now) / 1000)) : null;
+          const statusTag = secsLeft
+            ? `<span class="text-rose-pink font-mono font-extrabold">👁️ ${secsLeft}s</span>`
+            : `<span class="text-wa-green font-mono font-bold">✓ Sent</span>`;
 
-        filtered.forEach((w, idx) => {
-          const isMine = (w.pin && w.pin === mySavedPin) || (!w.pin && w.clue === clueInput.value.trim() && w.clue !== '');
-          const bubble = document.createElement('div');
-          bubble.className = isMine
-            ? 'self-end max-w-[85%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex flex-col gap-1'
-            : 'self-start max-w-[85%] rounded-2xl rounded-tl-none bg-white text-[#111C18] px-3.5 py-2 shadow-sm flex flex-col gap-1';
-
-          const delBtn = isAdminUnlocked ? `<button type="button" onclick="deleteWhisper(${idx})" class="text-[11px] text-red-600 font-bold ml-2">Del</button>` : '';
-
-          if (w.pin) {
-            const isUnlocked = unlockedPins.has(w.pin) || isMine;
-            if (isUnlocked) {
-              if (!w.deleteAt && !isMine) {
-                w.deleteAt = Date.now() + ONE_MIN_MS;
-                setStore('msh_whispers_v10', filtered);
-              }
-              const secsLeft = w.deleteAt ? Math.max(1, Math.ceil((w.deleteAt - now) / 1000)) : null;
-              const timerBadge = secsLeft
-                ? `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-mono text-[10px] font-extrabold">👁️ Seen • ${secsLeft}s</span>`
-                : `<span class="px-2 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[10px] font-bold">✓ PIN:${w.pin}</span>`;
-
-              bubble.innerHTML = `
-                <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-rose-pink">
-                  <span>🔓 ${w.clue}</span>
-                  <div class="flex items-center gap-1">${timerBadge}${delBtn}</div>
-                </div>
-                <p class="text-sm sm:text-base text-[#111C18] leading-snug break-words whitespace-pre-wrap">${w.text}</p>
-              `;
-            } else {
-              bubble.innerHTML = `
-                <div class="flex items-center justify-between text-xs font-extrabold text-rose-pink">
-                  <span>🔒 Private • ${w.clue}</span>${delBtn}
-                </div>
-                <div class="flex items-center gap-1.5 pt-1">
-                  <input type="text" inputmode="numeric" maxlength="6" placeholder="PIN" class="w-in w-24 rounded-full border border-rose-pink/40 px-3 py-1 font-mono font-bold">
-                  <button type="button" class="w-btn px-3.5 py-1.5 rounded-full bg-rose-pink text-white text-xs font-bold">Unlock</button>
-                </div>
-              `;
-              bubble.querySelector('.w-btn').onclick = () => {
-                const entered = bubble.querySelector('.w-in').value.trim();
-                if (entered === w.pin) {
-                  unlockedPins.add(w.pin);
-                  setStore('msh_active_unlocked_pins', Array.from(unlockedPins));
-                  updatePinBadges();
-                  renderWhispers();
-                  showToast('🔓 Unlocked! 1 నిమిషంలో ఆటో రిమూవ్ అవుతుంది.');
-                } else {
-                  showToast('❌ తప్పు PIN!');
-                }
-              };
-            }
-          } else {
-            bubble.innerHTML = `
-              <div class="flex items-center justify-between text-xs font-extrabold text-rose-pink">
-                <span>❤️ ${w.clue}</span>${delBtn}
+          return `
+            <div class="${isMine ? 'self-end bg-wa-bubble rounded-tr-none' : 'self-start bg-white rounded-tl-none'} max-w-[82%] rounded-2xl px-3.5 py-2 shadow-sm flex flex-col gap-0.5">
+              <div class="flex items-center justify-between gap-3 text-[10px] font-extrabold text-rose-pink">
+                <span>${isMine ? 'You' : m.sender}</span>
+                ${statusTag}
               </div>
-              <p class="text-sm sm:text-base text-[#111C18] leading-snug break-words whitespace-pre-wrap">${w.text}</p>
-              <div class="flex items-center justify-end gap-2">
-                <button type="button" onclick="toggleLike('${w.id}', this)" class="text-xs text-rose-pink font-bold">❤️ <span class="like-cnt">${likesMap[w.id] || 0}</span></button>
-              </div>
-            `;
-          }
-          feed.appendChild(bubble);
-        });
+              <p class="text-sm sm:text-base text-[#111C18] leading-snug break-words whitespace-pre-wrap">${m.text}</p>
+            </div>
+          `;
+        }).join('');
+
         feed.scrollTop = feed.scrollHeight;
         renderCctvAdmin();
       }
 
-      setInterval(renderWhispers, 1000);
-
-      window.deleteWhisper = function (idx) {
-        const list = getStore('msh_whispers_v10', DEFAULT_WHISPERS); list.splice(idx, 1); setStore('msh_whispers_v10', list); renderWhispers();
-      };
+      setInterval(renderRoomMessages, 1000);
+      updateRoomScreenState();
 
       const whisperForm = document.getElementById('whisper-form');
       const whisperTextEl = document.getElementById('whisper-text');
@@ -678,27 +720,28 @@
       whisperForm.addEventListener('submit', e => {
         e.preventDefault();
         const text = whisperTextEl.value.trim();
-        if (!text) return;
-        const clue = clueInput.value.trim() || 'Secret Crush';
-        const pin = pinInput.value.trim();
+        if (!text || !activeRoomPin) return;
 
-        const list = getStore('msh_whispers_v10', DEFAULT_WHISPERS);
-        list.push({
-          id: 'w_' + Date.now(),
-          clue,
-          pin,
+        const allMsgs = getStore('msh_room_msgs_v1', []);
+        allMsgs.push({
+          id: 'rm_' + Date.now(),
+          pin: activeRoomPin,
+          sender: myNickname,
+          deviceId: myDeviceId,
           text,
           expiresAt: Date.now() + DAY_MS,
           deleteAt: null
         });
-        setStore('msh_whispers_v10', list);
+        setStore('msh_room_msgs_v1', allMsgs);
+        pushCloudData('msh_chat_sync', { privateRooms: allMsgs, publicLive: flashMessages });
+
         whisperTextEl.value = '';
         whisperTextEl.focus();
-        renderWhispers();
+        renderRoomMessages();
       });
 
       /* ======================================================================
-         VIEW 2: 60-SEC LIVE CHAT
+         VIEW 2: PUBLIC 60-SEC LIVE CHAT (CENTERED WELCOME + BOTTOM-UP MESSAGES)
          ====================================================================== */
       let isChatPowerOn = getStore('msh_chat_power', true);
       let isBellSoundOn = getStore('msh_chat_bell', true);
@@ -733,13 +776,13 @@
         flashMessages = flashMessages.filter(m => m.expiresAt > now);
         const feed = document.getElementById('flash-chat-feed');
         if (!flashMessages.length) {
-          feed.innerHTML = `<div class="mx-auto my-auto bg-white/90 text-[#475550] text-xs px-3.5 py-2 rounded-full shadow-xs">⏱️ ఇక్కడ పంపే మెసేజ్ 60 సెకన్లలో మాయమవుతుంది!</div>`;
+          feed.innerHTML = `<div class="my-auto mx-auto bg-white/95 text-[#475550] text-xs px-4 py-2 rounded-full shadow-xs text-center">⏱️ ఇక్కడ పంపే మెసేజ్ 60 సెకన్లలో ఆటోమేటిక్‌గా మాయమవుతుంది!</div>`;
           return;
         }
         feed.innerHTML = flashMessages.map(m => {
           const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
           return `
-            <div class="self-end max-w-[85%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex items-end gap-2">
+            <div class="self-end max-w-[82%] rounded-2xl rounded-tr-none bg-wa-bubble text-[#111C18] px-3.5 py-2 shadow-sm flex items-end gap-2">
               <span class="text-sm sm:text-base break-words whitespace-pre-wrap leading-snug">${m.text}</span>
               <span class="font-mono text-[11px] font-extrabold text-wa-green shrink-0">${secs}s ✓✓</span>
             </div>
@@ -756,6 +799,7 @@
         const txt = flashInputEl.value.trim();
         if (!txt) return;
         flashMessages.push({ text: txt, expiresAt: Date.now() + 60000 });
+        pushCloudData('msh_chat_sync', { privateRooms: getStore('msh_room_msgs_v1', []), publicLive: flashMessages });
         flashInputEl.value = '';
         flashInputEl.focus();
         playBell();
@@ -763,6 +807,7 @@
         renderCctvAdmin();
       });
       setInterval(renderFlashChat, 1000);
+      renderFlashChat();
 
       /* OTHER VIEWS DATA */
       const DEFAULT_JOBS = [{ title: 'Site Security Guard (12 Hr)', pay: 'Kiltampalem • 8985240287', area: 'Kiltampalem' }, { title: 'Bike Delivery Rider', pay: '₹15,000/Mo • S.Kota', area: 'S.Kota' }];
@@ -875,7 +920,7 @@
       }
       document.getElementById('refresh-news-btn').onclick = loadNews;
 
-      function renderAllDynamicLists() { renderWhispers(); renderJobs(); renderOlx(); renderMarriage(); renderMovies(); }
+      function renderAllDynamicLists() { renderRoomMessages(); renderJobs(); renderOlx(); renderMarriage(); renderMovies(); }
       renderAllDynamicLists(); loadNews();
     })();
   </script>
