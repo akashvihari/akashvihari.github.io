@@ -66,18 +66,18 @@
       50% { opacity: 0.75; transform: scale(1.06); }
     }
     .burn-badge { animation: pulseBurn 1s infinite; }
-    @keyframes recPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    @keyframes recDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
-    .recording-mic { animation: recPulse 1s infinite; background-color: #DC2626 !important; color: #FFFFFF !important; }
+    .rec-dot { animation: recDot 0.9s infinite; }
   </style>
 </head>
 <body class="bg-warm-ivory text-[#111C18] antialiased">
   <div id="app-root" style="height: 100dvh;" class="fixed inset-x-0 top-0 w-full flex flex-col overflow-hidden bg-warm-ivory">
 
     <!-- ========================================================================
-         MAIN HEADER + TABS (Hidden when Secret Room is Unlocked)
+         MAIN HEADER + TABS (Hidden automatically when Secret Room is Unlocked)
          ======================================================================== -->
     <header id="main-app-header" class="shrink-0 z-30 w-full bg-royal-emerald text-white px-3 sm:px-5 py-2 flex flex-col gap-2 shadow">
       <div class="w-full flex items-center justify-between gap-2">
@@ -112,7 +112,7 @@
       <div id="main-tabs-bar" class="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button data-tab="view-love" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-rose-pink text-white text-xs font-extrabold flex items-center gap-1">
           <span>🔐 1. Secret Room</span>
-          <span id="secret-tab-badge" hidden class="px-1.5 py-0.2 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-extrabold animate-bounce">🔔 New</span>
+          <span id="secret-tab-badge" hidden class="px-1.5 py-0.2 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-extrabold animate-bounce">🔔 Live</span>
         </button>
         <button data-tab="view-live" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">⏱️ 2. Live Chat</button>
         <button data-tab="view-jobs" type="button" class="main-tab shrink-0 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-bold">💼 3. Jobs</button>
@@ -126,51 +126,56 @@
     </header>
 
     <!-- ========================================================================
-         VIEW 1: VERSATILE SECRET ROOM (WORD+PIN / PIN, 30S VOICE & PHOTO, 60S TEXT)
+         VIEW 1: VERSATILE SECRET ROOM (CREATE LOCK vs UNLOCK + FREEZE VOICE)
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full secret-wallpaper">
 
-      <!-- SCREEN A: LOCKED GATE -->
-      <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full overflow-y-auto px-3 py-4 flex flex-col items-center justify-center">
+      <!-- SCREEN A: LOCK GATE (CREATE LOCK / UNLOCK + LIVE PRESENCE RADAR) -->
+      <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full overflow-y-auto px-3 py-3 flex flex-col items-center justify-center">
         <div id="secret-global-off-box" hidden class="w-full max-w-md rounded-3xl bg-[#26111B] border-2 border-red-500/40 p-6 text-center text-white flex flex-col items-center gap-3">
           <span class="text-4xl">🛑</span>
           <h2 class="font-headline text-lg font-extrabold text-red-300">Secret Room Temporarily Paused</h2>
-          <p class="text-xs text-rose-100/80">Admin ప్రస్తుతం Secret Room ని OFF లో ఉంచారు. తర్వాత మళ్ళీ ప్రయత్నించండి.</p>
+          <p class="text-xs text-rose-100/80">Admin ప్రస్తుతం Secret Room ని OFF లో ఉంచారు.</p>
         </div>
 
-        <div id="secret-gate-card" class="w-full max-w-md rounded-3xl bg-[#26111B] border-2 border-rose-500/40 p-4 sm:p-5 shadow-2xl flex flex-col gap-3 text-white">
+        <div id="secret-gate-card" class="w-full max-w-md rounded-3xl bg-[#26111B] border-2 border-rose-500/40 p-4 shadow-2xl flex flex-col gap-3 text-white">
 
-          <!-- Live Locked Notification Banner -->
-          <div id="locked-alert-banner" hidden class="w-full rounded-2xl bg-gradient-to-r from-amber-500/25 to-rose-600/30 border border-amber-400/60 p-3 flex items-center justify-between gap-2 animate-pulse">
+          <!-- Live Presence Radar Banner (Shows who is waiting inside right now!) -->
+          <div id="locked-alert-banner" hidden class="w-full rounded-2xl bg-gradient-to-r from-emerald-500/25 to-rose-600/30 border border-emerald-400/60 p-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xl shrink-0">🔒🔔</span>
+              <span class="text-lg shrink-0">🟢🔔</span>
               <div class="min-w-0">
-                <p id="locked-alert-title" class="text-xs font-extrabold text-amber-300 truncate">కొత్త Secret Message / Voice వచ్చింది!</p>
-                <p id="locked-alert-sub" class="text-[11px] text-rose-100/90 truncate">Lock ఓపెన్ చేస్తేనే లోపలి మెసేజ్ కనిపిస్తుంది.</p>
+                <p id="locked-alert-title" class="text-xs font-extrabold text-emerald-300 truncate">1 Person waiting inside Secret Room!</p>
+                <p id="locked-alert-sub" class="text-[11px] text-rose-100/90 truncate">Unlock tab లో PIN కొట్టి వెంటనే జాయిన్ అవ్వండి.</p>
               </div>
             </div>
-            <span class="px-2 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[10px] font-extrabold shrink-0">LOCKED</span>
+            <button type="button" onclick="switchGateAction('join')" class="px-2.5 py-1 rounded-full bg-emerald-400 text-[#1C1917] text-[10px] font-extrabold shrink-0">Join ➔</button>
           </div>
 
-          <div class="text-center">
-            <div class="w-11 h-11 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-400 flex items-center justify-center mx-auto text-2xl">🔐</div>
-            <h2 class="font-headline text-base sm:text-lg font-extrabold text-rose-300 mt-1">Versatile Secret Lock</h2>
-            <p class="text-[11px] text-rose-100/80 mt-0.5">🎙️ Voice &amp; 📷 Photo <strong>30s 🔥</strong> • 💬 Text <strong>60s 🔥</strong> Auto-Remove</p>
-          </div>
-
-          <!-- Two Mode Switcher -->
+          <!-- Two Primary Tabs: 1. Create New Lock | 2. Unlock Existing Lock -->
           <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#14080E] border border-rose-500/30">
-            <button id="mode-close-btn" type="button" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition">
-              ❤️ Close 1-to-1 Lock
+            <button id="gate-create-tab" type="button" class="py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition">
+              ➕ Create Lock
             </button>
-            <button id="mode-anon-btn" type="button" class="py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition">
+            <button id="gate-join-tab" type="button" class="py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition">
+              🔓 Unlock / Join
+            </button>
+          </div>
+
+          <!-- Room Style Selector: Close 1-to-1 Lock vs Anonymous Curiosity Lock -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="mode-close-btn" type="button" class="py-1.5 px-2 rounded-xl bg-rose-500/25 border border-rose-400 text-rose-100 text-[11px] font-extrabold">
+              ❤️ Close Lock (Word+PIN)
+            </button>
+            <button id="mode-anon-btn" type="button" class="py-1.5 px-2 rounded-xl bg-white/5 border border-white/10 text-rose-200/70 text-[11px] font-bold">
               🎭 Anonymous Curiosity
             </button>
           </div>
 
-          <p id="mode-desc-text" class="text-[11px] text-center text-rose-200/90 bg-white/5 rounded-xl px-3 py-1.5">
-            🔒 <strong>Versatile Privacy:</strong> నార్మల్ యూజర్లు PIN ఒక్కటే, ఎక్కువ ప్రైవసీ కావాలంటే <strong>Secret Word + PIN</strong> పెట్టండి (Max 2 Devices).
-          </p>
+          <!-- Lockout Warning if 3 Wrong PINs entered -->
+          <div id="brute-force-box" hidden class="rounded-xl bg-red-600/30 border border-red-400 p-2.5 text-center text-xs font-bold text-red-200">
+            🚨 3 Wrong PIN Attempts! 15 నిమిషాలు లాక్ చేయబడింది.
+          </div>
 
           <form id="join-room-form" class="flex flex-col gap-2.5 text-left">
             <div id="nickname-field-box">
@@ -186,13 +191,32 @@
             <div id="pin-field-box">
               <div class="flex items-center justify-between">
                 <label id="pin-field-label" class="text-xs font-bold text-rose-200 ml-1">Secret PIN (4–6 అంకెలు):</label>
-                <button id="use-curiosity-pin-btn" type="button" hidden class="text-[11px] font-extrabold text-amber-300 underline">Auto Lock #9999</button>
+                <button id="use-curiosity-pin-btn" type="button" hidden class="text-[11px] font-extrabold text-amber-300 underline">Auto #9999</button>
               </div>
               <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="••••" class="w-full mt-1 rounded-2xl bg-[#14080E] border border-rose-500/40 text-rose-300 placeholder-rose-300/40 px-3.5 py-2 font-mono font-extrabold tracking-widest focus:border-rose-400 focus:ring-0">
             </div>
 
-            <button id="unlock-submit-btn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-rose-600 to-pink-600 text-white text-sm font-extrabold shadow-lg active:scale-95 transition mt-1">
-              🔓 Unlock &amp; Enter 1-to-1 Room
+            <!-- CREATE-ONLY CONTROLS: Member Limit (2/3/4) & Lock Expiry (One-Time vs 20 Hours) -->
+            <div id="create-options-box" class="grid grid-cols-2 gap-2 pt-0.5">
+              <div class="rounded-2xl bg-[#14080E] border border-rose-500/30 p-2">
+                <label class="text-[10px] font-bold text-rose-200 block mb-1">👥 Max Members:</label>
+                <div class="grid grid-cols-3 gap-1">
+                  <button type="button" data-cap="2" class="cap-btn py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">2</button>
+                  <button type="button" data-cap="3" class="cap-btn py-1 rounded-lg bg-white/10 text-rose-200 text-xs font-bold">3</button>
+                  <button type="button" data-cap="4" class="cap-btn py-1 rounded-lg bg-white/10 text-rose-200 text-xs font-bold">4</button>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-[#14080E] border border-rose-500/30 p-2">
+                <label class="text-[10px] font-bold text-amber-300 block mb-1">⏳ Lock Expiry:</label>
+                <select id="lock-expiry-select" class="w-full rounded-lg bg-[#26111B] border-0 text-white text-xs font-bold py-1 px-1.5 focus:ring-0">
+                  <option value="20h">20 Hours Auto-Expire</option>
+                  <option value="1time">1-Time (Burn on Exit)</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="unlock-submit-btn" type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-rose-600 to-pink-600 text-white text-sm font-extrabold shadow-lg active:scale-95 transition mt-0.5">
+              ➕ Create &amp; Enter Lock Room
             </button>
           </form>
         </div>
@@ -200,26 +224,27 @@
 
       <!-- SCREEN B: UNLOCKED FULL-SCREEN SECRET CHAT -->
       <div id="secret-room-screen" hidden class="flex-1 min-h-0 w-full flex flex-col">
-        <!-- Top Header with Panic Lock, Live Online Status & Stealth Ghost Switch -->
+        <!-- Header with Lock, Online Members Count, Mutual-Only Ghost Mode & Burn Room -->
         <div class="shrink-0 w-full bg-[#2B0F1D] border-b border-rose-500/30 text-white px-2.5 sm:px-5 py-2 flex items-center justify-between gap-1.5 shadow-md">
           <div class="flex items-center gap-2 min-w-0">
-            <button id="exit-room-btn" type="button" title="Panic Lock" class="px-2.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold flex items-center gap-1 shrink-0 shadow active:scale-95 transition">
+            <button id="exit-room-btn" type="button" title="Lock & Exit" class="px-2.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold flex items-center gap-1 shrink-0 shadow active:scale-95 transition">
               <span class="material-symbols-outlined text-sm">lock</span>
               <span>Lock</span>
             </button>
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p id="active-room-title" class="text-xs sm:text-sm font-extrabold text-rose-200 truncate">🔓 Secret Room</p>
-              </div>
-              <p id="partner-presence-label" class="text-[10px] font-bold text-rose-300/80 truncate">⚫ Waiting for partner...</p>
+              <p id="active-room-title" class="text-xs sm:text-sm font-extrabold text-rose-200 truncate">🔓 Secret Room</p>
+              <p id="partner-presence-label" class="text-[10px] font-bold text-rose-300/80 truncate">🟢 1/2 Inside • Waiting...</p>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <!-- Stealth Ghost Mode Toggle (Hide your online status while seeing theirs!) -->
-            <button id="ghost-mode-btn" type="button" title="Ghost Mode: Hide your online status" class="px-2.5 py-1 rounded-full bg-white/10 border border-rose-400/40 text-rose-200 text-[11px] font-extrabold flex items-center gap-1">
-              <span id="ghost-icon">👁️</span>
-              <span id="ghost-label">Visible</span>
+            <!-- Mutual-Only Ghost Mode Toggle (Unlocks ONLY when 2+ members are inside!) -->
+            <button id="ghost-mode-btn" type="button" title="Unlocks when partner joins" class="px-2 py-1 rounded-full bg-white/5 border border-white/15 text-white/40 text-[11px] font-extrabold flex items-center gap-1 cursor-not-allowed">
+              <span id="ghost-icon">🔒</span>
+              <span id="ghost-label">Ghost</span>
+            </button>
+            <button id="burn-room-now-btn" type="button" title="Burn & Wipe Room Now" class="px-2 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold">
+              💥 Burn
             </button>
             <button id="share-room-invite-btn" type="button" class="px-2.5 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-[11px] font-extrabold shrink-0">
               📲 Invite
@@ -242,29 +267,41 @@
           <button type="button" data-emoji="🤫" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-500/30 text-base active:scale-90 transition">🤫</button>
         </div>
 
-        <!-- Docked Input Bar with 30s Small Photo + Hold-to-Talk 30s Live Voice Note -->
+        <!-- Docked Input Bar + Tap-to-Freeze Voice Recording Bar -->
         <div class="shrink-0 w-full bg-[#1F0B14] px-2.5 sm:px-5 py-2 border-t border-rose-500/25">
+          <!-- Normal Text/Photo/Mic Bar -->
           <form id="whisper-form" class="w-full bg-[#2E1320] rounded-full border border-rose-500/40 shadow-lg px-2 py-1.5 flex items-center gap-1.5">
             <input id="secret-photo-input" type="file" accept="image/*" hidden>
             <button id="secret-photo-btn" type="button" title="Send 30s Small Photo" class="w-9 h-9 rounded-full bg-rose-500/25 text-rose-200 hover:bg-rose-500/40 flex items-center justify-center shrink-0 active:scale-90 transition">
               <span class="material-symbols-outlined text-lg">add_a_photo</span>
             </button>
-            <!-- Hold-to-Talk Walkie-Talkie 30s Voice Note Button -->
-            <button id="secret-voice-btn" type="button" title="Hold to Record 30s Voice Note" class="w-9 h-9 rounded-full bg-amber-500/25 text-amber-300 hover:bg-amber-500/40 flex items-center justify-center shrink-0 select-none transition">
+            <!-- Tap-to-Freeze Voice Mode Button (1 Tap locks recording hands-free!) -->
+            <button id="secret-voice-btn" type="button" title="Tap to Record Hands-Free 30s Voice" class="w-9 h-9 rounded-full bg-amber-500/25 text-amber-300 hover:bg-amber-500/40 flex items-center justify-center shrink-0 active:scale-90 transition">
               <span class="material-symbols-outlined text-lg">mic</span>
             </button>
-            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="మెసేజ్ / Hold 🎙️ Voice..." class="flex-1 min-w-0 border-0 bg-transparent text-white placeholder-rose-300/50 py-1.5 px-1 focus:ring-0">
+            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="మెసేజ్ రాయండి లేదా 🎙️ నొక్కండి..." class="flex-1 min-w-0 border-0 bg-transparent text-white placeholder-rose-300/50 py-1.5 px-1 focus:ring-0">
             <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-gradient-to-r from-rose-600 to-pink-600 text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
               <span class="material-symbols-outlined text-xl">arrow_upward</span>
             </button>
           </form>
+
+          <!-- Hands-Free Frozen Voice Recording Controls (Appears on 1 Tap!) -->
+          <div id="secret-voice-freeze-bar" hidden class="w-full bg-red-950/95 rounded-full border-2 border-red-500 shadow-lg px-3 py-1.5 flex items-center justify-between gap-2 text-white">
+            <button id="secret-voice-cancel-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-extrabold text-rose-200">✖ Cancel</button>
+            <div class="flex items-center gap-1.5 font-mono text-xs font-extrabold text-red-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 rec-dot"></span>
+              <span id="secret-voice-timer">00:00</span>
+              <span class="text-[10px] text-rose-200">(Locked)</span>
+            </div>
+            <button id="secret-voice-send-btn" type="button" class="px-4 py-1.5 rounded-full bg-emerald-500 text-[#022C22] text-xs font-extrabold shadow">✅ Send Voice</button>
+          </div>
         </div>
       </div>
 
     </section>
 
     <!-- ========================================================================
-         VIEW 2: PUBLIC 60-SEC LIVE CHAT (EMOJI AVATAR + ID + VOICE NOTE)
+         VIEW 2: PUBLIC 60-SEC LIVE CHAT (EMOJI AVATAR + ID + FREEZE VOICE)
          ======================================================================== -->
     <section id="view-live" class="tab-view w-full wa-wallpaper">
       <div class="shrink-0 w-full bg-emerald-tint border-b border-royal-emerald/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
@@ -286,14 +323,24 @@
 
         <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 py-2 border-t border-[#D1D7DB]">
           <form id="flash-chat-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow-md px-2.5 py-1.5 flex items-center gap-1.5">
-            <button id="public-voice-btn" type="button" title="Hold to Record 60s Voice" class="w-9 h-9 rounded-full bg-emerald-tint text-royal-emerald flex items-center justify-center shrink-0 select-none transition">
+            <button id="public-voice-btn" type="button" title="Tap to Record Hands-Free Voice" class="w-9 h-9 rounded-full bg-emerald-tint text-royal-emerald flex items-center justify-center shrink-0 active:scale-90 transition">
               <span class="material-symbols-outlined text-lg">mic</span>
             </button>
-            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ / Hold 🎙️ Voice..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
+            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా 🎙️ నొక్కండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
             <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-wa-green text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
               <span class="material-symbols-outlined text-xl">arrow_upward</span>
             </button>
           </form>
+
+          <!-- Hands-Free Frozen Voice Recording Controls for Live Chat -->
+          <div id="public-voice-freeze-bar" hidden class="w-full bg-red-600 rounded-full shadow-lg px-3 py-1.5 flex items-center justify-between gap-2 text-white">
+            <button id="public-voice-cancel-btn" type="button" class="px-3 py-1.5 rounded-full bg-black/25 text-xs font-extrabold">✖ Cancel</button>
+            <div class="flex items-center gap-1.5 font-mono text-xs font-extrabold">
+              <span class="w-2.5 h-2.5 rounded-full bg-white rec-dot"></span>
+              <span id="public-voice-timer">00:00</span>
+            </div>
+            <button id="public-voice-send-btn" type="button" class="px-4 py-1.5 rounded-full bg-white text-royal-emerald text-xs font-extrabold shadow">✅ Send Voice</button>
+          </div>
         </div>
       </div>
 
@@ -490,7 +537,6 @@
           <button type="button" onclick="clearAllChatsAdmin()" class="px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold">🧹 Wipe All Chats</button>
         </div>
 
-        <!-- 1. Global Module Power Switches & Notice Banner -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="p-3 rounded-2xl bg-white/10 flex flex-col gap-2">
             <p class="text-xs font-extrabold text-amber-300">⚡ Global Room &amp; Chat Switches</p>
@@ -509,13 +555,11 @@
           </div>
         </div>
 
-        <!-- 2. Pending Post Approvals Queue (Jobs, OLX, Marriage, Movies, Riders) -->
         <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 flex flex-col gap-2">
           <h3 class="text-xs font-extrabold text-amber-300">✅ Pending Approvals (Approve / Reject)</h3>
           <div id="admin-pending-list" class="flex flex-col gap-2 text-xs"></div>
         </div>
 
-        <!-- 3. Active Secret Room & Live Chat Monitor -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="p-3 rounded-2xl bg-white/5 flex flex-col gap-1.5">
             <h3 class="text-xs font-extrabold text-rose-300">🔐 Active Secret Room Feed</h3>
@@ -568,13 +612,13 @@
       const OWNER_PHONE = "918985240287";
       const ADMIN_PIN = "1430";
 
-      /* SMART AUTO-EXPIRY MATRIX (ZERO PERMANENT STORAGE) */
-      const THIRTY_SEC_MS = 30 * 1000;          // Secret Photos & Voice Notes
-      const SIXTY_SEC_MS = 60 * 1000;           // Secret Text & Public Live Chat
-      const TWO_HOURS_MS = 2 * 60 * 60 * 1000;  // Bike/Auto Ride Requests
-      const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000; // Movie Requests (13 Hours)
-      const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;   // Local Jobs (20 Hours)
-      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000; // OLX & Marriage (24 Hours)
+      /* SMART AUTO-EXPIRY MATRIX */
+      const THIRTY_SEC_MS = 30 * 1000;
+      const SIXTY_SEC_MS = 60 * 1000;
+      const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+      const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000;
+      const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;
+      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
       let isAdminUnlocked = false;
 
@@ -602,7 +646,7 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. VERSATILE KEY CIPHER (SECRET WORD + PIN) & REALTIME CLOUD RELAY
+         2. VERSATILE KEY CIPHER & REALTIME CLOUD RELAY
          ====================================================================== */
       function buildRoomCompositeKey(word, pin) {
         const cleanWord = (word || '').trim().toLowerCase().replace(/\s+/g, '_');
@@ -660,8 +704,8 @@
         }
       } catch (e) {}
 
-      const NTFY_ROOM_PREFIX = 'https://ntfy.sh/msh_prakash_v7_room_';
-      const NTFY_NOTIFY_TOPIC = 'https://ntfy.sh/msh_prakash_v7_notify';
+      const NTFY_ROOM_PREFIX = 'https://ntfy.sh/msh_prakash_v8_room_';
+      const NTFY_NOTIFY_TOPIC = 'https://ntfy.sh/msh_prakash_v8_notify';
 
       function safeTopicHash(compositeKey) {
         return btoa(unescape(encodeURIComponent(compositeKey))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 32);
@@ -670,7 +714,7 @@
       async function pushRoomEvent(compositeKey, msgObj) {
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
-          gunDb.get('msh_v7_' + topicId).get(msgObj.id).put({
+          gunDb.get('msh_v8_' + topicId).get(msgObj.id).put({
             id: msgObj.id,
             roomKey: msgObj.roomKey,
             mode: msgObj.mode || 'close',
@@ -679,6 +723,8 @@
             kind: msgObj.kind || 'text',
             cipher: msgObj.cipher,
             reaction: msgObj.reaction || '',
+            capacity: msgObj.capacity || 2,
+            lockType: msgObj.lockType || '20h',
             expiresAt: msgObj.expiresAt,
             deleteAt: msgObj.deleteAt || 0
           });
@@ -691,16 +737,11 @@
         } catch (e) {}
       }
 
-      async function pushLockedPing(mode, pin) {
+      async function pushGlobalRadarEvent(payload) {
         try {
           await fetch(NTFY_NOTIFY_TOPIC, {
             method: 'POST',
-            body: JSON.stringify({
-              deviceId: myDeviceId,
-              mode: mode,
-              pinHint: mode === 'anon' ? pin : '****',
-              ts: Date.now()
-            })
+            body: JSON.stringify(payload)
           });
         } catch (e) {}
       }
@@ -709,7 +750,7 @@
         if (!compositeKey) return;
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
-          gunDb.get('msh_v7_' + topicId).map().once((msg) => {
+          gunDb.get('msh_v8_' + topicId).map().once((msg) => {
             ingestIncomingSecretMsg(msg);
           });
         }
@@ -816,76 +857,149 @@
       });
 
       /* ======================================================================
-         3. LIVE VOICE RECORDER (HOLD-TO-TALK WALKIE-TALKIE 30S / 60S)
+         3. HANDS-FREE TAP-TO-FREEZE VOICE RECORDER (NO HOLDING NEEDED!)
          ====================================================================== */
-      let mediaRecorder = null;
-      let audioChunks = [];
-      let activeVoiceTarget = null; // 'secret' | 'public'
+      let frozenRecorder = null;
+      let frozenStream = null;
+      let frozenChunks = [];
+      let frozenTimerInterval = null;
+      let frozenSeconds = 0;
+      let frozenTarget = null; // 'secret' | 'public'
+      let shouldSendFrozenAudio = false;
 
-      async function startVoiceRecording(target, btnEl) {
+      function formatTimerSecs(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const sec = String(s % 60).padStart(2, '0');
+        return `${m}:${sec}`;
+      }
+
+      function resetFreezeUI() {
+        clearInterval(frozenTimerInterval);
+        frozenSeconds = 0;
+        document.getElementById('whisper-form').hidden = false;
+        document.getElementById('secret-voice-freeze-bar').hidden = true;
+        document.getElementById('flash-chat-form').hidden = false;
+        document.getElementById('public-voice-freeze-bar').hidden = true;
+      }
+
+      async function startFrozenVoice(target) {
+        if (frozenRecorder && frozenRecorder.state !== 'inactive') return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           return showToast('⚠️ ఈ బ్రౌజర్‌లో Mic సపోర్ట్ లేదు');
         }
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          audioChunks = [];
-          activeVoiceTarget = target;
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-          mediaRecorder.onstop = () => {
-            stream.getTracks().forEach(t => t.stop());
-            const blob = new Blob(audioChunks, { type: 'audio/webm' });
-            if (blob.size < 400) return;
+          frozenStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          frozenChunks = [];
+          frozenTarget = target;
+          shouldSendFrozenAudio = false;
+
+          const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+            ? 'audio/webm;codecs=opus'
+            : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+
+          frozenRecorder = mimeType ? new MediaRecorder(frozenStream, { mimeType }) : new MediaRecorder(frozenStream);
+
+          frozenRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) frozenChunks.push(ev.data);
+          };
+
+          frozenRecorder.onstop = () => {
+            if (frozenStream) {
+              frozenStream.getTracks().forEach(t => t.stop());
+              frozenStream = null;
+            }
+            const sendNow = shouldSendFrozenAudio;
+            const currentTarget = frozenTarget;
+            resetFreezeUI();
+
+            if (!sendNow || !frozenChunks.length) return;
+            const blob = new Blob(frozenChunks, { type: frozenRecorder.mimeType || 'audio/webm' });
+            if (blob.size < 300) return showToast('⚠️ ఆడియో చాలా చిన్నదిగా ఉంది');
+
             const reader = new FileReader();
             reader.onloadend = () => {
               const audioDataUrl = reader.result;
-              if (activeVoiceTarget === 'secret' && activeRoomKey) {
+              if (currentTarget === 'secret' && activeRoomKey) {
                 sendSecretPayload('voice', audioDataUrl);
                 showToast('🎙️ 30s Secret Voice Sent!');
-              } else if (activeVoiceTarget === 'public') {
+              } else if (currentTarget === 'public') {
                 sendPublicLiveMessage('🎙️ Voice Note', audioDataUrl);
                 showToast('🎙️ 60s Live Voice Sent!');
               }
             };
             reader.readAsDataURL(blob);
           };
-          mediaRecorder.start();
-          btnEl.classList.add('recording-mic');
-          showToast('🎙️ Recording... వదిలేస్తే సెండ్ అవుతుంది');
+
+          frozenRecorder.start(250); // Collect chunks every 250ms so zero audio is lost!
+          frozenSeconds = 0;
+
+          if (target === 'secret') {
+            document.getElementById('whisper-form').hidden = true;
+            document.getElementById('secret-voice-freeze-bar').hidden = false;
+            document.getElementById('secret-voice-timer').textContent = '00:00';
+          } else {
+            document.getElementById('flash-chat-form').hidden = true;
+            document.getElementById('public-voice-freeze-bar').hidden = false;
+            document.getElementById('public-voice-timer').textContent = '00:00';
+          }
+
+          frozenTimerInterval = setInterval(() => {
+            frozenSeconds++;
+            const formatted = formatTimerSecs(frozenSeconds);
+            if (target === 'secret') document.getElementById('secret-voice-timer').textContent = formatted;
+            else document.getElementById('public-voice-timer').textContent = formatted;
+
+            // Auto-send at 30 seconds max so payload stays ultra-fast
+            if (frozenSeconds >= 30) {
+              finishFrozenVoice(true);
+            }
+          }, 1000);
+
         } catch (err) {
-          showToast('🎤 Mic Permission ఇవ్వండి!');
+          showToast('🎤 Mic Permission Allow చేయండి!');
         }
       }
 
-      function stopVoiceRecording(btnEl) {
-        btnEl.classList.remove('recording-mic');
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-          mediaRecorder.stop();
+      function finishFrozenVoice(sendFlag) {
+        shouldSendFrozenAudio = sendFlag;
+        if (frozenRecorder && frozenRecorder.state !== 'inactive') {
+          frozenRecorder.stop();
+        } else {
+          resetFreezeUI();
         }
       }
 
-      function bindHoldToTalk(btnId, target) {
-        const btn = document.getElementById(btnId);
-        if (!btn) return;
-        btn.addEventListener('pointerdown', e => { e.preventDefault(); startVoiceRecording(target, btn); });
-        btn.addEventListener('pointerup', e => { e.preventDefault(); stopVoiceRecording(btn); });
-        btn.addEventListener('pointerleave', () => stopVoiceRecording(btn));
-      }
-      bindHoldToTalk('secret-voice-btn', 'secret');
-      bindHoldToTalk('public-voice-btn', 'public');
+      document.getElementById('secret-voice-btn').addEventListener('click', () => startFrozenVoice('secret'));
+      document.getElementById('secret-voice-send-btn').addEventListener('click', () => finishFrozenVoice(true));
+      document.getElementById('secret-voice-cancel-btn').addEventListener('click', () => {
+        finishFrozenVoice(false);
+        showToast('✖ Voice Cancelled');
+      });
+
+      document.getElementById('public-voice-btn').addEventListener('click', () => startFrozenVoice('public'));
+      document.getElementById('public-voice-send-btn').addEventListener('click', () => finishFrozenVoice(true));
+      document.getElementById('public-voice-cancel-btn').addEventListener('click', () => {
+        finishFrozenVoice(false);
+        showToast('✖ Voice Cancelled');
+      });
 
       /* ======================================================================
-         4. VIEW 1: VERSATILE SECRET ROOM (WORD+PIN, GHOST MODE, 30S PHOTO/VOICE)
+         4. VIEW 1: VERSATILE SECRET ROOM (CREATE vs UNLOCK, RADAR, MUTUAL GHOST)
          ====================================================================== */
       let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
+      let gateAction = 'create'; // 'create' | 'join'
       let selectedRoomMode = 'close';
+      let selectedCapacity = 2;
       let activeRoomKey = '';
       let activeRoomDisplayLabel = '';
+      let activeRoomLockType = '20h';
       let activeListenerKey = '';
       let activeEventSource = null;
-      let isGhostModeOn = false; // When true, partner sees you as Offline while you see them Online!
-      let partnerLastSeenTs = 0;
-      let partnerName = '';
+      let isGhostModeOn = false;
+      let activeMembersMap = {}; // { deviceId: { name, ts } }
+      let wrongPinStrikes = getStore('msh_wrong_pin_strikes', 0);
+      let lockoutUntilTs = getStore('msh_lockout_until', 0);
+      let idleTimer = null;
       let myNickname = getStore('msh_my_nickname', '');
 
       const mainAppHeader = document.getElementById('main-app-header');
@@ -894,9 +1008,12 @@
       const nickInput = document.getElementById('room-nickname-input');
       const wordInput = document.getElementById('room-word-input');
       const pinInput = document.getElementById('room-pin-input');
+      const gateCreateTab = document.getElementById('gate-create-tab');
+      const gateJoinTab = document.getElementById('gate-join-tab');
+      const createOptionsBox = document.getElementById('create-options-box');
+      const unlockSubmitBtn = document.getElementById('unlock-submit-btn');
       const modeCloseBtn = document.getElementById('mode-close-btn');
       const modeAnonBtn = document.getElementById('mode-anon-btn');
-      const modeDescText = document.getElementById('mode-desc-text');
       const nicknameFieldBox = document.getElementById('nickname-field-box');
       const secretWordBox = document.getElementById('secret-word-box');
       const pinFieldLabel = document.getElementById('pin-field-label');
@@ -907,15 +1024,96 @@
 
       nickInput.value = myNickname;
 
-      // Auto-Lock on Tab Switch or Minimize for instant real-world privacy
+      // 30-Second Idle Auto-Lock & Tab Switch Auto-Lock
+      function resetIdleAutoLock() {
+        clearTimeout(idleTimer);
+        if (!activeRoomKey) return;
+        idleTimer = setTimeout(() => {
+          if (activeRoomKey && (!frozenRecorder || frozenRecorder.state === 'inactive')) {
+            lockAndExitRoom('⏱️ 30s Idle Auto-Locked!');
+          }
+        }, 30000);
+      }
+      ['pointerdown', 'keydown', 'input', 'scroll'].forEach(evt => {
+        document.addEventListener(evt, resetIdleAutoLock, { passive: true });
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && activeRoomKey) {
-          activeRoomKey = '';
-          updateRoomScreenState();
+          lockAndExitRoom('');
         }
       });
 
-      // Global Locked Notification Listener
+      function checkBruteForceLockout() {
+        const now = Date.now();
+        const bfBox = document.getElementById('brute-force-box');
+        if (lockoutUntilTs && now < lockoutUntilTs) {
+          bfBox.hidden = false;
+          unlockSubmitBtn.disabled = true;
+          unlockSubmitBtn.classList.add('opacity-50');
+          return true;
+        }
+        bfBox.hidden = true;
+        unlockSubmitBtn.disabled = false;
+        unlockSubmitBtn.classList.remove('opacity-50');
+        return false;
+      }
+      checkBruteForceLockout();
+
+      window.switchGateAction = function (action) {
+        gateAction = action;
+        if (action === 'create') {
+          gateCreateTab.className = 'py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition';
+          gateJoinTab.className = 'py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition';
+          createOptionsBox.hidden = false;
+          unlockSubmitBtn.textContent = '➕ Create & Enter Lock Room';
+        } else {
+          gateJoinTab.className = 'py-2 px-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition';
+          gateCreateTab.className = 'py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition';
+          createOptionsBox.hidden = true;
+          unlockSubmitBtn.textContent = '🔓 Unlock & Join Room';
+        }
+      };
+      gateCreateTab.addEventListener('click', () => switchGateAction('create'));
+      gateJoinTab.addEventListener('click', () => switchGateAction('join'));
+
+      document.querySelectorAll('.cap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCapacity = Number(btn.dataset.cap);
+          document.querySelectorAll('.cap-btn').forEach(b => {
+            b.className = b === btn
+              ? 'cap-btn py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold'
+              : 'cap-btn py-1 rounded-lg bg-white/10 text-rose-200 text-xs font-bold';
+          });
+        });
+      });
+
+      function setRoomMode(mode) {
+        selectedRoomMode = mode;
+        if (mode === 'close') {
+          modeCloseBtn.className = 'py-1.5 px-2 rounded-xl bg-rose-500/25 border border-rose-400 text-rose-100 text-[11px] font-extrabold';
+          modeAnonBtn.className = 'py-1.5 px-2 rounded-xl bg-white/5 border border-white/10 text-rose-200/70 text-[11px] font-bold';
+          nicknameFieldBox.hidden = false;
+          secretWordBox.hidden = false;
+          pinFieldLabel.textContent = 'Secret PIN (4–6 అంకెలు):';
+          pinInput.placeholder = '••••';
+          pinInput.value = '';
+          useCuriosityPinBtn.hidden = true;
+        } else {
+          modeAnonBtn.className = 'py-1.5 px-2 rounded-xl bg-amber-500/25 border border-amber-400 text-amber-200 text-[11px] font-extrabold';
+          modeCloseBtn.className = 'py-1.5 px-2 rounded-xl bg-white/5 border border-white/10 text-rose-200/70 text-[11px] font-bold';
+          nicknameFieldBox.hidden = true;
+          secretWordBox.hidden = true;
+          pinFieldLabel.textContent = 'Curiosity Lock PIN (ఉదా: 9999):';
+          pinInput.placeholder = '9999';
+          pinInput.value = '9999';
+          useCuriosityPinBtn.hidden = false;
+        }
+      }
+      modeCloseBtn.addEventListener('click', () => setRoomMode('close'));
+      modeAnonBtn.addEventListener('click', () => setRoomMode('anon'));
+      useCuriosityPinBtn.addEventListener('click', () => { pinInput.value = '9999'; });
+
+      // Global Presence Radar & Intruder Alert Stream
       try {
         const notifyStream = new EventSource(`${NTFY_NOTIFY_TOPIC}/sse`);
         notifyStream.onmessage = (ev) => {
@@ -926,62 +1124,83 @@
             if (info.deviceId === myDeviceId) return;
 
             if (!activeRoomKey && isSecretRoomGlobalOn) {
-              playSecretChime();
-              secretTabBadge.hidden = false;
-              lockedAlertBanner.hidden = false;
-              document.getElementById('locked-alert-title').textContent =
-                info.mode === 'anon'
-                  ? `🎭 Anonymous Curiosity Lock (#${info.pinHint}) లో మెసేజ్ వచ్చింది!`
-                  : `🔒 Close Secret Room లో కొత్త మెసేజ్ / వాయిస్ వచ్చింది!`;
-              showToast('🔔 Secret Room లో కొత్త మెసేజ్ వచ్చింది!');
+              if (info.type === 'waiting') {
+                playSecretChime();
+                secretTabBadge.hidden = false;
+                lockedAlertBanner.hidden = false;
+                document.getElementById('locked-alert-title').textContent =
+                  info.mode === 'anon'
+                    ? `🎭 ${info.sender} waiting in Curiosity Lock (#${info.pinHint})!`
+                    : `🟢 ${info.sender} is online inside Secret Room!`;
+                document.getElementById('locked-alert-sub').textContent =
+                  `Capacity: ${info.count}/${info.capacity} • Unlock లో PIN కొట్టి వెళ్ళండి!`;
+              }
+            } else if (activeRoomKey && info.roomHash === safeTopicHash(activeRoomKey)) {
+              if (info.type === 'intruder') {
+                playSecretChime();
+                showToast('⚠️ Alert: Someone tried to enter your full room!');
+              }
             }
           } catch (e) {}
         };
       } catch (e) {}
 
-      function setRoomMode(mode) {
-        selectedRoomMode = mode;
-        if (mode === 'close') {
-          modeCloseBtn.className = 'py-2 px-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition';
-          modeAnonBtn.className = 'py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition';
-          modeDescText.innerHTML = '🔒 <strong>Versatile Privacy:</strong> నార్మల్ యూజర్లు PIN ఒక్కటే, ఎక్కువ ప్రైవసీ కావాలంటే <strong>Secret Word + PIN</strong> పెట్టండి.';
-          nicknameFieldBox.hidden = false;
-          secretWordBox.hidden = false;
-          pinFieldLabel.textContent = 'Secret PIN (4–6 అంకెలు):';
-          pinInput.placeholder = '••••';
-          pinInput.value = '';
-          useCuriosityPinBtn.hidden = true;
+      function getOnlineMembersCount() {
+        const now = Date.now();
+        let count = 1; // Always count self while unlocked
+        Object.keys(activeMembersMap).forEach(devId => {
+          if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 12000) {
+            count++;
+          }
+        });
+        return count;
+      }
+
+      function updatePresenceAndMutualGhostUI() {
+        const totalOnline = getOnlineMembersCount();
+        const partnerNames = Object.keys(activeMembersMap)
+          .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 12000)
+          .map(id => activeMembersMap[id].name);
+
+        const labelEl = document.getElementById('partner-presence-label');
+        if (labelEl) {
+          if (partnerNames.length > 0) {
+            labelEl.innerHTML = `<span class="text-emerald-400">🟢 ${partnerNames.join(', ')} • Online (${totalOnline}/${selectedCapacity})</span>`;
+          } else {
+            labelEl.innerHTML = `<span class="text-amber-300">🟡 1/${selectedCapacity} Online • Waiting for partner...</span>`;
+          }
+        }
+
+        // STRICT RULE: Ghost Mode unlocks ONLY when Mutual (2+ members online together)!
+        if (totalOnline >= 2) {
+          ghostModeBtn.disabled = false;
+          if (isGhostModeOn) {
+            ghostModeBtn.className = 'px-2 py-1 rounded-full bg-purple-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow cursor-pointer';
+            document.getElementById('ghost-icon').textContent = '👻';
+            document.getElementById('ghost-label').textContent = 'Ghost ON';
+          } else {
+            ghostModeBtn.className = 'px-2 py-1 rounded-full bg-emerald-600/30 border border-emerald-400 text-emerald-200 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer';
+            document.getElementById('ghost-icon').textContent = '👁️';
+            document.getElementById('ghost-label').textContent = 'Visible';
+          }
         } else {
-          modeAnonBtn.className = 'py-2 px-2 rounded-xl bg-amber-500 text-[#1C1917] text-xs font-extrabold transition';
-          modeCloseBtn.className = 'py-2 px-2 rounded-xl text-rose-200/80 text-xs font-bold transition';
-          modeDescText.innerHTML = '🎭 <strong>Anonymous Curiosity Lock:</strong> పేరు లేకుండా అజ్ఞాతంగా Curiosity Lock పెట్టి మాట్లాడండి (Default Lock: <strong>9999</strong>).';
-          nicknameFieldBox.hidden = true;
-          secretWordBox.hidden = true;
-          pinFieldLabel.textContent = 'Curiosity Lock PIN (ఉదా: 9999):';
-          pinInput.placeholder = '9999';
-          pinInput.value = '9999';
-          useCuriosityPinBtn.hidden = false;
+          // Single user alone cannot hide in Ghost Mode
+          isGhostModeOn = false;
+          ghostModeBtn.disabled = true;
+          ghostModeBtn.className = 'px-2 py-1 rounded-full bg-white/5 border border-white/15 text-white/40 text-[11px] font-extrabold flex items-center gap-1 cursor-not-allowed';
+          document.getElementById('ghost-icon').textContent = '🔒';
+          document.getElementById('ghost-label').textContent = 'Ghost';
         }
       }
 
-      modeCloseBtn.addEventListener('click', () => setRoomMode('close'));
-      modeAnonBtn.addEventListener('click', () => setRoomMode('anon'));
-      useCuriosityPinBtn.addEventListener('click', () => { pinInput.value = '9999'; });
-
       ghostModeBtn.addEventListener('click', () => {
-        isGhostModeOn = !isGhostModeOn;
-        if (isGhostModeOn) {
-          ghostModeBtn.className = 'px-2.5 py-1 rounded-full bg-purple-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow';
-          document.getElementById('ghost-icon').textContent = '👻';
-          document.getElementById('ghost-label').textContent = 'Ghost ON';
-          showToast('👻 Ghost Mode ON: మీ Online Status హైడ్ అయింది!');
-        } else {
-          ghostModeBtn.className = 'px-2.5 py-1 rounded-full bg-white/10 border border-rose-400/40 text-rose-200 text-[11px] font-extrabold flex items-center gap-1';
-          document.getElementById('ghost-icon').textContent = '👁️';
-          document.getElementById('ghost-label').textContent = 'Visible';
-          sendHeartbeatPing();
-          showToast('👁️ Online Status Visible');
+        if (getOnlineMembersCount() < 2) {
+          return showToast('🔒 ఇద్దరు కలిసి ఉన్నప్పుడు మాత్రమే Ghost Mode పనిచేస్తుంది!');
         }
+        isGhostModeOn = !isGhostModeOn;
+        updatePresenceAndMutualGhostUI();
+        if (isGhostModeOn) showToast('👻 Ghost Offline Mode ON!');
+        else { sendHeartbeatPing(); showToast('👁️ Online Visible'); }
       });
 
       function sendHeartbeatPing() {
@@ -992,20 +1211,23 @@
           sender: myNickname,
           deviceId: myDeviceId,
           kind: 'heartbeat',
+          capacity: selectedCapacity,
+          lockType: activeRoomLockType,
           cipher: cipherWithKey('PING', activeRoomKey),
           expiresAt: Date.now() + 20000
         };
         pushRoomEvent(activeRoomKey, pingObj);
-      }
 
-      function updatePartnerPresenceUI() {
-        const el = document.getElementById('partner-presence-label');
-        if (!el) return;
-        if (partnerLastSeenTs && (Date.now() - partnerLastSeenTs) < 12000) {
-          el.innerHTML = `<span class="text-emerald-400">🟢 ${partnerName || 'Partner'} • Online</span>`;
-        } else {
-          el.innerHTML = `<span class="text-rose-300/70">⚫ ${partnerName ? partnerName + ' • Offline' : 'Waiting for partner...'}</span>`;
-        }
+        // Broadcast to outer Lock Screen radar so partner knows you are waiting inside!
+        pushGlobalRadarEvent({
+          type: 'waiting',
+          deviceId: myDeviceId,
+          sender: myNickname,
+          mode: selectedRoomMode,
+          pinHint: selectedRoomMode === 'anon' ? '9999' : '****',
+          count: getOnlineMembersCount(),
+          capacity: selectedCapacity
+        });
       }
 
       function ingestIncomingSecretMsg(msg) {
@@ -1014,23 +1236,16 @@
         if (msg.expiresAt && now >= msg.expiresAt) return;
         if (msg.deleteAt && msg.deleteAt > 0 && now >= msg.deleteAt) return;
 
-        // Handle Partner Online Heartbeat
-        if (msg.kind === 'heartbeat') {
-          if (msg.deviceId !== myDeviceId && msg.roomKey === activeRoomKey) {
-            partnerLastSeenTs = now;
-            partnerName = msg.sender || 'Partner';
-            updatePartnerPresenceUI();
-          }
-          return;
+        if (msg.roomKey === activeRoomKey && msg.deviceId !== myDeviceId) {
+          activeMembersMap[msg.deviceId] = { name: msg.sender || 'Partner', ts: now };
+          if (msg.capacity) selectedCapacity = Number(msg.capacity);
+          if (msg.lockType) activeRoomLockType = msg.lockType;
+          updatePresenceAndMutualGhostUI();
         }
 
-        if (msg.deviceId !== myDeviceId && msg.roomKey === activeRoomKey) {
-          partnerLastSeenTs = now;
-          partnerName = msg.sender || partnerName;
-          updatePartnerPresenceUI();
-        }
+        if (msg.kind === 'heartbeat') return;
 
-        const allMsgs = getStore('msh_enc_rooms_v7', []);
+        const allMsgs = getStore('msh_enc_rooms_v8', []);
         const existingIdx = allMsgs.findIndex(m => m.id === msg.id);
 
         if (existingIdx === -1) {
@@ -1046,7 +1261,7 @@
             expiresAt: msg.expiresAt || (now + TWENTY_HOURS_MS),
             deleteAt: (msg.deleteAt && msg.deleteAt > 0) ? msg.deleteAt : null
           });
-          setStore('msh_enc_rooms_v7', allMsgs);
+          setStore('msh_enc_rooms_v8', allMsgs);
           if (msg.deviceId !== myDeviceId && activeRoomKey === String(msg.roomKey)) {
             playSecretChime();
           }
@@ -1062,7 +1277,7 @@
             updated = true;
           }
           if (updated) {
-            setStore('msh_enc_rooms_v7', allMsgs);
+            setStore('msh_enc_rooms_v8', allMsgs);
             renderRoomMessages();
           }
         }
@@ -1074,7 +1289,7 @@
         const topicId = safeTopicHash(compositeKey);
 
         if (gunDb) {
-          gunDb.get('msh_v7_' + topicId).map().on((msg) => {
+          gunDb.get('msh_v8_' + topicId).map().on((msg) => {
             ingestIncomingSecretMsg(msg);
           });
         }
@@ -1098,6 +1313,20 @@
         sendHeartbeatPing();
       }
 
+      function lockAndExitRoom(toastMsg) {
+        if (activeRoomLockType === '1time' && activeRoomKey) {
+          // Burn messages on exit for One-Time Lock!
+          const remaining = getStore('msh_enc_rooms_v8', []).filter(m => m.roomKey !== activeRoomKey);
+          setStore('msh_enc_rooms_v8', remaining);
+        }
+        activeRoomKey = '';
+        activeMembersMap = {};
+        isGhostModeOn = false;
+        clearTimeout(idleTimer);
+        updateRoomScreenState();
+        if (toastMsg) showToast(toastMsg);
+      }
+
       function updateRoomScreenState() {
         document.getElementById('secret-global-off-box').hidden = isSecretRoomGlobalOn;
         document.getElementById('secret-gate-card').hidden = !isSecretRoomGlobalOn;
@@ -1110,7 +1339,9 @@
           lockedAlertBanner.hidden = true;
           document.getElementById('active-room-title').textContent = `🔓 ${activeRoomDisplayLabel}`;
           connectRealtimeSecretRoom(activeRoomKey);
+          updatePresenceAndMutualGhostUI();
           renderRoomMessages();
+          resetIdleAutoLock();
           syncViewportHeight();
         } else {
           mainAppHeader.hidden = false;
@@ -1120,17 +1351,26 @@
             try { activeEventSource.close(); activeEventSource = null; } catch (e) {}
           }
           activeListenerKey = '';
-          partnerLastSeenTs = 0;
           syncViewportHeight();
         }
       }
 
       document.getElementById('join-room-form').addEventListener('submit', e => {
         e.preventDefault();
-        if (!isSecretRoomGlobalOn) return;
+        if (!isSecretRoomGlobalOn || checkBruteForceLockout()) return;
+
         const pin = pinInput.value.trim();
         const word = selectedRoomMode === 'close' ? wordInput.value.trim() : '';
-        if (!pin) return showToast('Secret PIN ఎంటర్ చేయండి!');
+        if (!pin || pin.length < 4) {
+          wrongPinStrikes++;
+          setStore('msh_wrong_pin_strikes', wrongPinStrikes);
+          if (wrongPinStrikes >= 3) {
+            lockoutUntilTs = Date.now() + 15 * 60 * 1000;
+            setStore('msh_lockout_until', lockoutUntilTs);
+            checkBruteForceLockout();
+          }
+          return showToast('❌ కనీసం 4 అంకెల PIN ఎంటర్ చేయండి!');
+        }
 
         if (selectedRoomMode === 'anon') {
           myNickname = `🎭 Mystery-${shortUserCode}`;
@@ -1143,20 +1383,31 @@
           activeRoomDisplayLabel = word ? `❤️ ${word} #${pin}` : `❤️ Lock #${pin}`;
         }
 
+        if (gateAction === 'create') {
+          activeRoomLockType = document.getElementById('lock-expiry-select').value;
+        }
+
+        wrongPinStrikes = 0;
+        setStore('msh_wrong_pin_strikes', 0);
         activeRoomKey = buildRoomCompositeKey(word, pin);
         pinInput.value = '';
         updateRoomScreenState();
-        showToast('🔓 Room Unlocked!');
+        showToast(gateAction === 'create' ? '➕ Lock Created & Entered!' : '🔓 Room Unlocked!');
       });
 
       document.getElementById('exit-room-btn').addEventListener('click', () => {
-        activeRoomKey = '';
-        updateRoomScreenState();
-        showToast('🔒 Locked!');
+        lockAndExitRoom(activeRoomLockType === '1time' ? '💥 1-Time Lock Burned & Locked!' : '🔒 Room Locked!');
+      });
+
+      document.getElementById('burn-room-now-btn').addEventListener('click', () => {
+        if (!activeRoomKey) return;
+        const remaining = getStore('msh_enc_rooms_v8', []).filter(m => m.roomKey !== activeRoomKey);
+        setStore('msh_enc_rooms_v8', remaining);
+        lockAndExitRoom('💥 All Room Data Burned & Wiped!');
       });
 
       document.getElementById('share-room-invite-btn').addEventListener('click', () => {
-        const msg = `🔐 *Secret 1-to-1 Lock Invite*\nRoom: *${activeRoomDisplayLabel}*\n👉 లింక్ ఓపెన్ చేసి Lock వివరాలు కొట్టండి: ${window.location.href}`;
+        const msg = `🔐 *Secret Lock Invite*\nRoom: *${activeRoomDisplayLabel}*\n👉 లింక్ ఓపెన్ చేసి Unlock లో PIN కొట్టండి: ${window.location.href}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
       });
 
@@ -1203,24 +1454,24 @@
       };
 
       window.reactRoomMsg = function (id) {
-        const list = getStore('msh_enc_rooms_v7', []);
+        const list = getStore('msh_enc_rooms_v8', []);
         const item = list.find(m => m.id === id);
         if (!item) return;
         const cycle = ['', '❤️', '😘', '🔥', '🙈', '💋'];
         item.reaction = cycle[(cycle.indexOf(item.reaction || '') + 1) % cycle.length];
-        setStore('msh_enc_rooms_v7', list);
+        setStore('msh_enc_rooms_v8', list);
         pushRoomEvent(activeRoomKey, item);
         renderRoomMessages();
       };
 
       window.deleteRoomMsg = function (id) {
-        setStore('msh_enc_rooms_v7', getStore('msh_enc_rooms_v7', []).filter(m => m.id !== id));
+        setStore('msh_enc_rooms_v8', getStore('msh_enc_rooms_v8', []).filter(m => m.id !== id));
         renderRoomMessages();
       };
 
       function renderRoomMessages() {
         const now = Date.now();
-        let allMsgs = getStore('msh_enc_rooms_v7', []);
+        let allMsgs = getStore('msh_enc_rooms_v8', []);
         let changed = false;
 
         allMsgs = allMsgs.filter(m => {
@@ -1231,7 +1482,6 @@
 
         const roomMsgs = allMsgs.filter(m => String(m.roomKey) === String(activeRoomKey));
 
-        // 30s Burn for Photos & Voice Notes, 60s Burn for Text/Emojis
         if (activeRoomKey) {
           roomMsgs.forEach(m => {
             if (m.deviceId !== myDeviceId && (!m.deleteAt || m.deleteAt === 0)) {
@@ -1243,7 +1493,7 @@
           });
         }
 
-        if (changed) setStore('msh_enc_rooms_v7', allMsgs);
+        if (changed) setStore('msh_enc_rooms_v8', allMsgs);
 
         const feed = document.getElementById('whisper-feed');
         if (!activeRoomKey) return;
@@ -1252,7 +1502,7 @@
           feed.innerHTML = `
             <div class="my-auto mx-auto max-w-xs bg-[#2B0F1D]/90 border border-rose-500/30 text-rose-100 text-xs px-4 py-3.5 rounded-2xl shadow-lg text-center leading-relaxed">
               🔓 <strong>${activeRoomDisplayLabel}</strong> ఓపెన్ అయింది!<br>
-              🎙️ Voice &amp; 📷 Small Photo <strong>30s 🔥</strong> • 💬 Text <strong>60s 🔥</strong> ఆటో డిలీట్.
+              🎙️ Tap Mic = <strong>Hands-Free 30s Voice 🔥</strong> • 📷 Small Photo <strong>30s 🔥</strong> • 💬 Text <strong>60s 🔥</strong>
             </div>
           `;
           renderCctvAdmin();
@@ -1284,8 +1534,8 @@
             `;
           } else if (m.kind === 'voice' && decoded.startsWith('data:audio')) {
             bodyHtml = `
-              <div onclick="event.stopPropagation()" class="mt-1 flex items-center gap-1.5 bg-black/30 rounded-xl px-2 py-1">
-                <audio controls src="${decoded}" class="h-7 w-44 max-w-full"></audio>
+              <div onclick="event.stopPropagation()" class="mt-1 flex items-center gap-1.5 bg-black/35 rounded-xl px-2 py-1">
+                <audio controls preload="metadata" src="${decoded}" class="h-8 w-48 max-w-full"></audio>
               </div>
             `;
           } else {
@@ -1294,7 +1544,7 @@
           }
 
           return `
-            <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? 'self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none' : 'self-start bg-[#2E1320] border border-rose-500/30 text-rose-50 rounded-tl-none'} max-w-[84%] rounded-2xl px-3 py-1.5 shadow-md flex flex-col gap-0.5 cursor-pointer transition">
+            <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? 'self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none' : 'self-start bg-[#2E1320] border border-rose-500/30 text-rose-50 rounded-tl-none'} max-w-[85%] rounded-2xl px-3 py-1.5 shadow-md flex flex-col gap-0.5 cursor-pointer transition">
               <div class="flex items-center justify-between gap-2.5 text-[10px] font-extrabold ${isMine ? 'text-rose-100' : 'text-rose-300'}">
                 <span>${isMine ? 'You' : m.sender}</span>
                 ${statusTag}
@@ -1311,7 +1561,7 @@
 
       setInterval(() => {
         renderRoomMessages();
-        updatePartnerPresenceUI();
+        if (activeRoomKey) updatePresenceAndMutualGhostUI();
       }, 1000);
 
       setInterval(() => {
@@ -1335,18 +1585,19 @@
           sender: myNickname,
           deviceId: myDeviceId,
           kind: kind,
+          capacity: selectedCapacity,
+          lockType: activeRoomLockType,
           cipher: cipherWithKey(plainContent, activeRoomKey),
           reaction: '',
           expiresAt: Date.now() + TWENTY_HOURS_MS,
           deleteAt: 0
         };
 
-        const allMsgs = getStore('msh_enc_rooms_v7', []);
+        const allMsgs = getStore('msh_enc_rooms_v8', []);
         allMsgs.push(msgObj);
-        setStore('msh_enc_rooms_v7', allMsgs);
+        setStore('msh_enc_rooms_v8', allMsgs);
 
         pushRoomEvent(activeRoomKey, msgObj);
-        pushLockedPing(selectedRoomMode, pinInput.value || '****');
         renderRoomMessages();
       }
 
@@ -1360,7 +1611,7 @@
       });
 
       /* ======================================================================
-         5. VIEW 2: PUBLIC 60-SEC LIVE CHAT (EMOJI AVATAR + ID + VOICE)
+         5. VIEW 2: PUBLIC 60-SEC LIVE CHAT (EMOJI AVATAR + ID + FREEZE VOICE)
          ====================================================================== */
       let isChatPowerOn = getStore('msh_chat_power', true);
       let isBellSoundOn = getStore('msh_chat_bell', true);
@@ -1390,7 +1641,7 @@
       }
 
       let flashMessages = [];
-      const NTFY_PUBLIC_LIVE = 'https://ntfy.sh/msh_public_live_v7';
+      const NTFY_PUBLIC_LIVE = 'https://ntfy.sh/msh_public_live_v8';
 
       function ingestPublicLiveMsg(msg) {
         if (!msg || (!msg.text && !msg.audio) || !msg.id) return;
@@ -1403,7 +1654,7 @@
       }
 
       if (gunDb) {
-        gunDb.get('msh_public_live_v7').map().on((msg) => ingestPublicLiveMsg(msg));
+        gunDb.get('msh_public_live_v8').map().on((msg) => ingestPublicLiveMsg(msg));
       }
       try {
         const pubStream = new EventSource(`${NTFY_PUBLIC_LIVE}/sse`);
@@ -1420,7 +1671,7 @@
         flashMessages = flashMessages.filter(m => m.expiresAt > now);
         const feed = document.getElementById('flash-chat-feed');
         if (!flashMessages.length) {
-          feed.innerHTML = `<div class="my-auto mx-auto bg-white/95 text-[#475550] text-xs px-4 py-2 rounded-full shadow-xs text-center">⏱️ మీ Emoji ID (${getMyLiveBadge()}) తో టెక్స్ట్ లేదా Hold 🎙️ వాయిస్ పంపండి (60s ఆటో డిలీట్)!</div>`;
+          feed.innerHTML = `<div class="my-auto mx-auto bg-white/95 text-[#475550] text-xs px-4 py-2 rounded-full shadow-xs text-center">⏱️ మీ Emoji ID (${getMyLiveBadge()}) తో టెక్స్ట్ లేదా 🎙️ Tap-to-Freeze వాయిస్ పంపండి (60s ఆటో డిలీట్)!</div>`;
           return;
         }
         feed.innerHTML = flashMessages.map(m => {
@@ -1428,7 +1679,7 @@
           const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
           const badge = m.senderBadge || '👤 #USER';
           const bodyContent = m.audio
-            ? `<audio controls src="${m.audio}" class="h-7 w-44 max-w-full mt-1"></audio>`
+            ? `<audio controls preload="metadata" src="${m.audio}" class="h-8 w-48 max-w-full mt-1"></audio>`
             : `<span class="text-sm sm:text-base break-words whitespace-pre-wrap leading-snug text-[#111C18]">${m.text}</span>`;
 
           return `
@@ -1454,7 +1705,7 @@
           expiresAt: Date.now() + SIXTY_SEC_MS
         };
         flashMessages.push(msgObj);
-        if (gunDb) gunDb.get('msh_public_live_v7').get(msgObj.id).put(msgObj);
+        if (gunDb) gunDb.get('msh_public_live_v8').get(msgObj.id).put(msgObj);
         try { fetch(NTFY_PUBLIC_LIVE, { method: 'POST', body: JSON.stringify(msgObj) }); } catch (err) {}
         playBell();
         renderFlashChat();
@@ -1502,7 +1753,7 @@
         const q = (document.getElementById('job-search-input')?.value || '').toLowerCase();
         const jobs = getStore('msh_jobs_v9', DEFAULT_JOBS).filter(j => !q || `${j.title} ${j.pay}`.toLowerCase().includes(q));
         document.getElementById('jobs-list-grid').innerHTML = jobs.length
-          ? jobs.map(j => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><div class="flex justify-between items-center"><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(j.expiresAt)}</span></div><h3 class="text-sm font-extrabold mt-0.5">${j.title}</h3><p class="text-xs text-royal-emerald font-bold">${j.pay}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Job Apply: ' + j.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply</a></div>`).join('')
+          ? jobs.map(j => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(j.expiresAt)}</span><h3 class="text-sm font-extrabold mt-0.5">${j.title}</h3><p class="text-xs text-royal-emerald font-bold">${j.pay}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Job Apply: ' + j.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply</a></div>`).join('')
           : '<p class="text-xs text-[#475550]">ప్రస్తుతం యాక్టివ్ జాబ్స్ లేవు. కొత్తది పోస్ట్ చేయండి!</p>';
       }
       document.getElementById('job-search-input').addEventListener('input', renderJobs);
@@ -1527,7 +1778,7 @@
         document.getElementById('movies-grid').innerHTML = list.map(mv => `<div class="p-3 rounded-2xl bg-white/10 flex flex-col gap-1.5"><div class="flex justify-between items-center"><p class="text-xs font-bold text-saffron-gold">🎬 ${mv.title}</p><span class="text-[10px] font-mono text-amber-200">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || 'https://wa.me/' + OWNER_PHONE}" target="_blank" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold self-start">Watch / Ask</a></div>`).join('');
       }
 
-      /* BIKE RIDE (2-HOUR REQUESTS) */
+      /* BIKE RIDE */
       let vehRate = 5, vehBase = 10, vehName = 'bike';
       document.querySelectorAll('.vehicle-tab').forEach(t => t.addEventListener('click', () => {
         document.querySelectorAll('.vehicle-tab').forEach(b => { b.className = 'vehicle-tab py-2 rounded-xl bg-white text-[#111C18] border text-xs font-bold'; });
@@ -1558,7 +1809,7 @@
         showToast('✅ Sent to Admin for Approval!');
       };
 
-      /* UNIVERSAL POST MODAL (QUEUES FOR ADMIN APPROVAL WITH AUTO-EXPIRY) */
+      /* UNIVERSAL POST MODAL */
       let postCat = 'olx';
       const upModal = document.getElementById('universal-post-modal');
       function openPost(cat, title, expiryText) {
@@ -1648,7 +1899,7 @@
       };
 
       window.clearAllChatsAdmin = function () {
-        setStore('msh_enc_rooms_v7', []); flashMessages = [];
+        setStore('msh_enc_rooms_v8', []); flashMessages = [];
         renderRoomMessages(); renderFlashChat(); showToast('🧹 All Cleared!');
       };
 
@@ -1666,7 +1917,7 @@
           ? pending.map(p => `<div class="p-2.5 rounded-xl bg-black/40 flex items-center justify-between gap-2"><div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1C1917] font-extrabold uppercase text-[10px]">${p.cat}</span> <strong class="ml-1">${p.f1}</strong> (${p.f2} • ${p.f3})</div><div class="flex gap-1.5 shrink-0"><button onclick="approvePendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">✅ Approve</button><button onclick="rejectPendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold">✖</button></div></div>`).join('')
           : '<p class="text-white/60">No pending approvals right now.</p>';
 
-        const rooms = getStore('msh_enc_rooms_v7', []);
+        const rooms = getStore('msh_enc_rooms_v8', []);
         document.getElementById('cctv-love-list').innerHTML = rooms.length
           ? rooms.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === 'photo' ? '📷 30s Photo' : (w.kind === 'voice' ? '🎙️ 30s Voice' : (decipherWithKey(w.cipher, w.roomKey) || 'Encrypted'))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('')
           : '<p class="text-white/60">No active secret room items</p>';
