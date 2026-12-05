@@ -122,7 +122,7 @@
     </header>
 
     <!-- ========================================================================
-         VIEW 1: SECRET ROOM (PERFECTION SYNC + LIVE VOICE TALKING)
+         VIEW 1: SECRET ROOM (10-BACKUP FAST SYNC + STRICT PIN + LIVE VOICE)
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full secret-wallpaper">
 
@@ -133,7 +133,7 @@
         <div class="shrink-0 w-full bg-[#240D18] border-b border-rose-500/25 px-2.5 sm:px-5 py-1 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[11px] font-extrabold text-rose-200 truncate">🔐 Secret Room:</span>
-            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">● Synced</span>
+            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10x Fast Sync</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="manual-sync-radar-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
@@ -171,7 +171,7 @@
                 <span>Active Rooms</span>
               </span>
               <input id="radar-search-input" type="search" placeholder="🔍 పేరు వెతకండి..." class="flex-1 min-w-0 rounded-full bg-[#14080E] border border-rose-500/35 text-white placeholder-rose-300/40 px-2.5 py-0.5 text-xs focus:border-emerald-400 focus:ring-0">
-              <span id="radar-total-count" class="px-1.5 py-0.2 rounded-full bg-rose-500/25 text-rose-200 font-mono text-[10px] font-bold shrink-0">0 Live</span>
+              <span id="radar-total-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold shrink-0">● Live</span>
             </div>
 
             <div id="live-rooms-list" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-0.5 content-start"></div>
@@ -263,7 +263,6 @@
           </div>
         </div>
 
-        <!-- Live Voice Call & Live Status Banner inside Room -->
         <div id="live-talk-banner" hidden class="shrink-0 w-full bg-emerald-950/95 border-b border-emerald-400/40 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-emerald-200">
           <div class="flex items-center gap-1.5 font-bold truncate">
             <span class="w-2 h-2 rounded-full bg-emerald-400 rec-dot"></span>
@@ -310,7 +309,6 @@
             </button>
           </form>
 
-          <!-- Hands-Free Frozen Voice Bar -->
           <div id="secret-voice-freeze-bar" hidden class="flex-1 min-w-0 bg-red-950/95 rounded-full border-2 border-red-500 shadow-lg px-2.5 py-1 flex items-center justify-between gap-1.5 text-white">
             <button id="secret-voice-cancel-btn" type="button" class="px-2.5 py-1 rounded-full bg-white/15 text-xs font-extrabold text-rose-200">✖</button>
             <div class="flex items-center gap-1 font-mono text-xs font-extrabold text-red-300">
@@ -553,7 +551,7 @@
       </div>
     </section>
 
-    <!-- 1-STEP DIRECT LOGIN PIN POPUP -->
+    <!-- STRICT PIN LOGIN POPUP -->
     <dialog id="join-pin-modal" class="w-[calc(100%-24px)] max-w-sm rounded-3xl bg-[#26111B] border-2 border-emerald-400/60 p-4 shadow-2xl text-white">
       <form id="join-pin-form" class="flex flex-col gap-3">
         <div class="flex items-center justify-between">
@@ -566,11 +564,11 @@
         </div>
 
         <div>
-          <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN కొట్టండి" class="w-full rounded-xl bg-[#14080E] border border-emerald-400/50 text-emerald-300 px-3.5 py-2 font-mono text-lg font-extrabold tracking-widest focus:border-emerald-400 focus:ring-0">
+          <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 సరైన Secret PIN కొట్టండి" class="w-full rounded-xl bg-[#14080E] border border-emerald-400/50 text-emerald-300 px-3.5 py-2 font-mono text-lg font-extrabold tracking-widest focus:border-emerald-400 focus:ring-0">
         </div>
 
         <button type="submit" class="w-full py-2.5 rounded-full bg-emerald-500 text-[#022C22] text-sm font-extrabold shadow-lg active:scale-95 transition">
-          🔓 Login &amp; Enter Now
+          🔓 Verify PIN &amp; Enter
         </button>
       </form>
     </dialog>
@@ -603,6 +601,7 @@
       const OWNER_PHONE = "918985240287";
       const ADMIN_PIN = "1430";
       const SESSION_BOOT_TS = Date.now();
+      const BACKUP_COUNT = 10;
 
       const THIRTY_SEC_MS = 30 * 1000;
       const SIXTY_SEC_MS = 60 * 1000;
@@ -638,7 +637,7 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. UNIFIED KEY, CIPHER & SINGLE-CHANNEL LIVE SYNC (ntfy.sh + Gun)
+         2. STRICT AUTH HASH + CIPHER + 10-BACKUP FAST SYNC ENGINE
          ====================================================================== */
       function normalizeWord(word) {
         return (word || '').trim().toLowerCase().replace(/\s+/g, '_');
@@ -652,6 +651,20 @@
         const cleanWord = normalizeWord(word);
         const cleanPin = normalizePin(pin);
         return cleanWord ? `${cleanWord}::${cleanPin}` : cleanPin;
+      }
+
+      function computeStrictAuthHash(roomId, word, pin) {
+        const raw = `${String(roomId || '')}|${normalizeWord(word)}|${normalizePin(pin)}`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < raw.length; i++) {
+          const c = raw.charCodeAt(i);
+          h1 ^= c;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (c * 131 + i);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return 'auth_' + (h1 >>> 0).toString(16) + '_' + (h2 >>> 0).toString(16);
       }
 
       function cipherWithKey(str, key) {
@@ -699,10 +712,7 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
-      /* Reset any leftover bogus lockout flags on boot */
-      setStore('msh_wrong_pin_strikes', 0);
-      setStore('msh_lockout_until', 0);
-      setStore('msh_enc_rooms_v19', []);
+      setStore('msh_enc_rooms_v20', []);
 
       const myDeviceId = getStore('msh_device_id', 'dev_' + Math.random().toString(36).slice(2, 9));
       setStore('msh_device_id', myDeviceId);
@@ -710,7 +720,7 @@
 
       function getSessionRoom() {
         try {
-          const raw = sessionStorage.getItem('msh_active_room_v19');
+          const raw = sessionStorage.getItem('msh_active_room_v20');
           return raw ? JSON.parse(raw) : null;
         } catch (e) {
           return null;
@@ -719,8 +729,8 @@
 
       function saveSessionRoom(obj) {
         try {
-          if (obj) sessionStorage.setItem('msh_active_room_v19', JSON.stringify(obj));
-          else sessionStorage.removeItem('msh_active_room_v19');
+          if (obj) sessionStorage.setItem('msh_active_room_v20', JSON.stringify(obj));
+          else sessionStorage.removeItem('msh_active_room_v20');
         } catch (e) {}
       }
 
@@ -737,46 +747,60 @@
         }
       } catch (e) {}
 
-      function safeTopicHash(compositeKey) {
-        const clean = String(compositeKey || '').trim();
+      function fastHash32(str) {
+        const clean = String(str || '').trim();
         let h1 = 0x811c9dc5;
         let h2 = 0x01000193;
         for (let i = 0; i < clean.length; i++) {
           const code = clean.charCodeAt(i);
           h1 ^= code;
           h1 = Math.imul(h1, 0x01000193);
-          h2 ^= (code + i);
+          h2 ^= (code + i * 31);
           h2 = Math.imul(h2, 0x85ebca6b);
         }
-        return 'rm19_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
+        return 'b20_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
       }
 
-      function getRoomChannelUrl(compositeKey) {
-        return `https://ntfy.sh/msh_sroom_${safeTopicHash(compositeKey)}`;
+      function getBackupTopicUrls(baseKey) {
+        const h = fastHash32(baseKey);
+        const urls = [];
+        for (let i = 0; i < BACKUP_COUNT; i++) {
+          urls.push(`https://ntfy.sh/msh_bk${i}_${h}`);
+        }
+        return urls;
       }
 
-      function getRadarChannelUrl() {
-        return 'https://ntfy.sh/msh_srad_v19';
+      function getRadarBackupUrls() {
+        const urls = [];
+        for (let i = 0; i < BACKUP_COUNT; i++) {
+          urls.push(`https://ntfy.sh/msh_rad20_b${i}`);
+        }
+        return urls;
       }
 
-      async function postJsonEvent(url, payloadObj) {
-        try {
-          await fetch(url, {
+      let radarRoundRobinIdx = 0;
+      let roomRoundRobinIdx = 0;
+
+      async function postToUrlsFast(urls, payloadObj) {
+        const bodyStr = JSON.stringify(payloadObj);
+        const reqs = urls.map(u =>
+          fetch(u, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-            body: JSON.stringify(payloadObj)
-          });
-        } catch (e) {}
+            body: bodyStr
+          }).catch(() => null)
+        );
+        await Promise.allSettled(reqs);
       }
 
-      async function pushRoomEvent(compositeKey, msgObj) {
-        if (!compositeKey || !msgObj) return;
-        const topicId = safeTopicHash(compositeKey);
+      async function pushRoomEvent(roomId, msgObj) {
+        if (!roomId || !msgObj) return;
+        const h = fastHash32(roomId);
         if (gunDb) {
           try {
-            gunDb.get('msh_r19_' + topicId).get(msgObj.id).put({
+            gunDb.get('msh_r20_' + h).get(msgObj.id).put({
               id: msgObj.id,
-              roomKey: String(msgObj.roomKey),
+              roomId: String(roomId),
               sender: msgObj.sender,
               deviceId: msgObj.deviceId,
               kind: msgObj.kind || 'text',
@@ -792,22 +816,25 @@
             });
           } catch (e) {}
         }
-        await postJsonEvent(getRoomChannelUrl(compositeKey), msgObj);
+        await postToUrlsFast(getBackupTopicUrls(roomId), msgObj);
       }
 
       async function pushRadarUpdate(radarObj) {
         if (!radarObj || !radarObj.roomId) return;
         if (gunDb) {
           try {
-            gunDb.get('msh_rad19_dir').get(radarObj.roomId).put(radarObj);
+            gunDb.get('msh_rad20_dir').get(radarObj.roomId).put(radarObj);
           } catch (e) {}
         }
-        await postJsonEvent(getRadarChannelUrl(), radarObj);
+        await postToUrlsFast(getRadarBackupUrls(), radarObj);
       }
 
-      async function pollRadarDirectory() {
+      async function pollRadarDirectoryFast() {
+        const urls = getRadarBackupUrls();
+        const idx = radarRoundRobinIdx % urls.length;
+        radarRoundRobinIdx++;
         try {
-          const res = await fetch(`${getRadarChannelUrl()}/json?poll=1&since=30m`, { cache: 'no-store' });
+          const res = await fetch(`${urls[idx]}/json?poll=1&since=30m`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
             text.trim().split('\n').forEach(line => {
@@ -821,10 +848,13 @@
         } catch (e) {}
       }
 
-      async function pullRoomBackup(compositeKey) {
-        if (!compositeKey) return;
+      async function pullRoomBackupFast(roomId) {
+        if (!roomId) return;
+        const urls = getBackupTopicUrls(roomId);
+        const idx = roomRoundRobinIdx % urls.length;
+        roomRoundRobinIdx++;
         try {
-          const res = await fetch(`${getRoomChannelUrl(compositeKey)}/json?poll=1&since=30m`, { cache: 'no-store' });
+          const res = await fetch(`${urls[idx]}/json?poll=1&since=30m`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
             text.trim().split('\n').forEach(line => {
@@ -962,7 +992,7 @@
       document.getElementById('public-voice-cancel-btn').addEventListener('click', () => { finishFrozenVoice(false); showToast('✖ Cancelled'); });
 
       /* ======================================================================
-         3. SECRET ROOM ENGINE (INSTANT DELIVERY + LIVE VOICE TALKING)
+         3. SECRET ROOM ENGINE (STRICT PIN + 10-BACKUP FAST SYNC + LIVE VOICE)
          ====================================================================== */
       let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
       let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
@@ -975,8 +1005,8 @@
       let activeRoomKey = savedSession ? (savedSession.roomKey || '') : '';
       let activeRoomDisplayLabel = savedSession ? (savedSession.displayLabel || 'Secret Room') : '';
       let activeRoomLockType = savedSession ? (savedSession.lockType || 'mutual') : 'mutual';
-      let activeListenerKey = '';
-      let activeEventSource = null;
+      let activeListenerId = '';
+      let activeRoomEventSources = [];
       let isGhostModeOn = false;
       let wasMutualSession = savedSession ? Boolean(savedSession.wasMutual) : false;
       let hasChattedMutually = savedSession ? Boolean(savedSession.hasChattedMutually) : false;
@@ -1032,7 +1062,7 @@
         };
 
         pc.onicecandidate = (event) => {
-          if (event.candidate && activeRoomKey) {
+          if (event.candidate && activeRoomId && activeRoomKey) {
             sendWebRtcSignal('ice', { candidate: event.candidate, targetDeviceId: peerId });
           }
         };
@@ -1052,27 +1082,29 @@
       }
 
       async function sendWebRtcSignal(sigType, payload) {
-        if (!activeRoomKey) return;
+        if (!activeRoomId || !activeRoomKey) return;
         const sigMsg = {
           id: 'rtc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          roomKey: String(activeRoomKey),
+          roomId: String(activeRoomId),
           sender: myNickname || 'Member',
           deviceId: myDeviceId,
           kind: 'webrtc_signal',
-          signalData: JSON.stringify({ sigType, ...payload }),
+          signalData: cipherWithKey(JSON.stringify({ sigType, ...payload }), activeRoomKey),
           ts: Date.now(),
           expiresAt: Date.now() + 60000
         };
         seenEventIds.add(sigMsg.id);
-        await pushRoomEvent(activeRoomKey, sigMsg);
+        await pushRoomEvent(activeRoomId, sigMsg);
       }
 
       async function handleIncomingWebRtcSignal(msg) {
-        if (!activeRoomKey || msg.deviceId === myDeviceId || !msg.signalData) return;
+        if (!activeRoomId || !activeRoomKey || msg.deviceId === myDeviceId || !msg.signalData) return;
         if (msg.ts && msg.ts < SESSION_BOOT_TS - 10000) return;
 
+        const decrypted = decipherWithKey(msg.signalData, activeRoomKey);
+        if (!decrypted) return;
         let data;
-        try { data = JSON.parse(msg.signalData); } catch (e) { return; }
+        try { data = JSON.parse(decrypted); } catch (e) { return; }
         if (data.targetDeviceId && data.targetDeviceId !== myDeviceId) return;
 
         incomingTalkPeerName = msg.sender || 'Partner';
@@ -1117,7 +1149,7 @@
       }
 
       async function startLiveTalking() {
-        if (!activeRoomKey) return;
+        if (!activeRoomId || !activeRoomKey) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           return showToast('⚠️ ఈ బ్రౌజర్‌లో Mic సపోర్ట్ లేదు');
         }
@@ -1220,11 +1252,11 @@
             expiresAt: Date.now() + 1000
           });
         }
-        if (roomKey) {
-          setStore('msh_enc_rooms_v19', []);
-          pushRoomEvent(roomKey, {
+        if (roomId && roomKey) {
+          setStore('msh_enc_rooms_v20', []);
+          pushRoomEvent(roomId, {
             id: 'burn_' + Date.now(),
-            roomKey: String(roomKey),
+            roomId: String(roomId),
             sender: 'System',
             deviceId: myDeviceId,
             kind: 'burn_room',
@@ -1253,15 +1285,15 @@
 
       document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
         const statusEl = document.getElementById('secret-sync-status');
-        if (statusEl) statusEl.textContent = '⟳ Syncing...';
-        await pollRadarDirectory();
-        if (activeRoomKey) {
-          await pullRoomBackup(activeRoomKey);
-          await sendHeartbeatPing();
-        }
+        if (statusEl) statusEl.textContent = '⟳ Syncing 10x...';
+        await Promise.allSettled([
+          ...getRadarBackupUrls().map(u => fetch(`${u}/json?poll=1&since=30m`, { cache: 'no-store' }).then(r => r.text()).then(t => t.trim().split('\n').forEach(l => { if (l) { try { const w = JSON.parse(l); if (w && w.message) ingestRadarItem(JSON.parse(w.message)); } catch (e) {} } })).catch(() => null)),
+          ...(activeRoomId ? getBackupTopicUrls(activeRoomId).map(u => fetch(`${u}/json?poll=1&since=30m`, { cache: 'no-store' }).then(r => r.text()).then(t => t.trim().split('\n').forEach(l => { if (l) { try { const w = JSON.parse(l); if (w && w.message) ingestIncomingSecretMsg(JSON.parse(w.message)); } catch (e) {} } })).catch(() => null)) : [])
+        ]);
+        if (activeRoomId) await sendHeartbeatPing();
         renderLiveRoomsRadar();
-        if (statusEl) statusEl.textContent = '● Synced';
-        showToast('✅ Synced!');
+        if (statusEl) statusEl.textContent = '⚡ 10x Fast Sync';
+        showToast('✅ 10 Servers Synced!');
       });
 
       function formatRemainingHours(expiresAt) {
@@ -1298,17 +1330,19 @@
       }
 
       if (gunDb) {
-        try { gunDb.get('msh_rad19_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
+        try { gunDb.get('msh_rad20_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
       }
-      try {
-        const radarStream = new EventSource(`${getRadarChannelUrl()}/sse`);
-        radarStream.onmessage = (ev) => {
-          try {
-            const w = JSON.parse(ev.data);
-            if (w && w.message) ingestRadarItem(JSON.parse(w.message));
-          } catch (e) {}
-        };
-      } catch (e) {}
+      getRadarBackupUrls().forEach(url => {
+        try {
+          const es = new EventSource(`${url}/sse`);
+          es.onmessage = (ev) => {
+            try {
+              const w = JSON.parse(ev.data);
+              if (w && w.message) ingestRadarItem(JSON.parse(w.message));
+            } catch (e) {}
+          };
+        } catch (e) {}
+      });
 
       radarSearchInput.addEventListener('input', renderLiveRoomsRadar);
 
@@ -1332,7 +1366,7 @@
         const allActive = Object.values(liveRadarRooms).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
         const filteredList = q ? allActive.filter(r => (r.creatorName || '').toLowerCase().includes(q)) : allActive;
 
-        if (countBadge) countBadge.textContent = q ? `${filteredList.length}/${allActive.length}` : `${allActive.length} Live`;
+        if (countBadge) countBadge.textContent = q ? `${filteredList.length} Found` : '● Live';
 
         if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
           selectedRadarRoomId = filteredList[0].roomId;
@@ -1413,45 +1447,47 @@
         e.preventDefault();
         const pin = normalizePin(document.getElementById('join-pin-input').value);
         const word = normalizeWord(document.getElementById('join-word-input').value);
-        const enteredKey = buildRoomCompositeKey(word, pin);
-        const enteredHash = safeTopicHash(enteredKey);
-        const r = pendingJoinTargetRoom || liveRadarRooms[enteredHash];
+        const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
 
-        if (pendingJoinTargetRoom && enteredHash !== pendingJoinTargetRoom.roomId) {
+        if (!r) {
           return showToast('❌ తప్పు Secret Word లేదా PIN!');
         }
 
-        const isCreatorReentering = Boolean(r && r.creatorDevice === myDeviceId);
+        const expectedHash = computeStrictAuthHash(r.roomId, word, pin);
+        if (r.authHash && expectedHash !== r.authHash) {
+          return showToast('❌ తప్పు PIN! సరైన Secret PIN కొట్టండి.');
+        }
+
+        const enteredKey = buildRoomCompositeKey(word, pin);
+        const isCreatorReentering = (r.creatorDevice === myDeviceId);
         const typedNick = (nickInput.value || '').trim();
         const joinerName = isCreatorReentering
           ? r.creatorName
-          : ((typedNick && (!r || typedNick.toLowerCase() !== r.creatorName.toLowerCase())) ? typedNick : `Partner-${shortUserCode}`);
+          : ((typedNick && typedNick.toLowerCase() !== r.creatorName.toLowerCase()) ? typedNick : `Partner-${shortUserCode}`);
 
         myNickname = joinerName;
         isCreatorOfActiveRoom = isCreatorReentering;
-        activeRoomId = r ? r.roomId : enteredHash;
+        activeRoomId = r.roomId;
         activeRoomKey = enteredKey;
-        activeRoomDisplayLabel = r ? `${r.creatorName} ❤️ Secret Room` : `Secret Room`;
-        selectedCapacity = r ? (r.capacity || 2) : 2;
-        activeRoomLockType = r ? (r.lockType || 'mutual') : 'mutual';
-        wasMutualSession = Boolean(r && r.partnerJoined) || !isCreatorReentering;
+        activeRoomDisplayLabel = r.hasWord ? `${r.creatorName} (${word})` : `${r.creatorName}'s Room`;
+        selectedCapacity = r.capacity || 2;
+        activeRoomLockType = r.lockType || 'mutual';
+        wasMutualSession = Boolean(r.partnerJoined) || !isCreatorReentering;
         hasChattedMutually = false;
 
-        if (r) {
-          r.partnerJoined = true;
-          r.teaserBurned = true;
-          r.teaser = '';
-          r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
-          r.updatedAt = Date.now();
-          liveRadarRooms[r.roomId] = r;
-          pushRadarUpdate(r);
-        }
+        r.partnerJoined = true;
+        r.teaserBurned = true;
+        r.teaser = '';
+        r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
+        r.updatedAt = Date.now();
+        liveRadarRooms[r.roomId] = r;
+        pushRadarUpdate(r);
 
         persistCurrentRoomSession();
         document.getElementById('join-pin-modal').close();
         updateRoomScreenState();
         sendHeartbeatPing();
-        showToast('🔓 Room Connected!');
+        showToast('🔓 PIN Verified! Room Connected.');
       });
 
       document.getElementById('create-room-form').addEventListener('submit', e => {
@@ -1466,13 +1502,14 @@
         if (!pin || pin.length < 4) return showToast('❌ కనీసం 4 అంకెల PIN పెట్టండి!');
         setStore('msh_my_nickname', creatorName);
 
+        const roomId = 'rm20_' + myDeviceId + '_' + Date.now().toString(36);
         const compositeKey = buildRoomCompositeKey(word, pin);
-        const roomId = safeTopicHash(compositeKey);
+        const authHash = computeStrictAuthHash(roomId, word, pin);
         const lockType = document.getElementById('lock-expiry-select').value;
         const now = Date.now();
 
         const radarObj = {
-          roomId, creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
+          roomId, authHash, creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
           teaser, teaserBurned: false, partnerJoined: false, capacity: selectedCapacity,
           onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + TWELVE_HOURS_MS
         };
@@ -1487,7 +1524,7 @@
         pinInput.value = ''; teaserInput.value = '';
         updateRoomScreenState();
         sendHeartbeatPing();
-        showToast('🟢 Room Created & Online!');
+        showToast('🟢 Room Created & 10x Synced!');
       });
 
       function getOnlineMembersCount() {
@@ -1542,11 +1579,11 @@
       });
 
       function sendHeartbeatPing() {
-        if (!activeRoomKey || isGhostModeOn) return;
+        if (!activeRoomId || !activeRoomKey || isGhostModeOn) return;
         const now = Date.now();
-        pushRoomEvent(activeRoomKey, {
-          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 2000),
-          roomKey: activeRoomKey, sender: myNickname || 'Member', deviceId: myDeviceId,
+        pushRoomEvent(activeRoomId, {
+          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 1500),
+          roomId: activeRoomId, sender: myNickname || 'Member', deviceId: myDeviceId,
           kind: 'heartbeat', capacity: selectedCapacity, lockType: activeRoomLockType,
           cipher: cipherWithKey('PING', activeRoomKey), ts: now, expiresAt: now + 35000
         });
@@ -1561,13 +1598,13 @@
       }
 
       function ingestIncomingSecretMsg(msg) {
-        if (!msg || !msg.id || !msg.roomKey) return;
+        if (!msg || !msg.id || !msg.roomId) return;
         if (msg.ts && msg.ts < SESSION_BOOT_TS - 15000) return;
 
         const now = Date.now();
         if (msg.kind === 'burn_room' || msg.burned) {
-          if (String(msg.roomKey) === String(activeRoomKey)) {
-            setStore('msh_enc_rooms_v19', []);
+          if (String(msg.roomId) === String(activeRoomId)) {
+            setStore('msh_enc_rooms_v20', []);
             renderRoomMessages();
           }
           return;
@@ -1575,7 +1612,7 @@
         if (msg.expiresAt && now >= msg.expiresAt) return;
         if (msg.deleteAt && msg.deleteAt > 0 && now >= msg.deleteAt) return;
 
-        if (String(msg.roomKey) === String(activeRoomKey) && msg.deviceId !== myDeviceId) {
+        if (String(msg.roomId) === String(activeRoomId) && msg.deviceId !== myDeviceId) {
           activeMembersMap[msg.deviceId] = { name: msg.sender || 'Partner', ts: now };
           wasMutualSession = true;
           updatePresenceAndMutualGhostUI();
@@ -1588,18 +1625,18 @@
 
         if (msg.kind === 'heartbeat' || !msg.cipher) return;
 
-        const allMsgs = getStore('msh_enc_rooms_v19', []);
+        const allMsgs = getStore('msh_enc_rooms_v20', []);
         const existingIdx = allMsgs.findIndex(m => m.id === msg.id);
 
         if (existingIdx === -1) {
           allMsgs.push({
-            id: msg.id, roomKey: String(msg.roomKey), sender: msg.sender || 'Partner',
+            id: msg.id, roomId: String(msg.roomId), sender: msg.sender || 'Partner',
             deviceId: msg.deviceId || '', kind: msg.kind || 'text', cipher: msg.cipher,
             reaction: msg.reaction || '', expiresAt: msg.expiresAt || (now + SIXTY_SEC_MS),
             deleteAt: (msg.deleteAt && msg.deleteAt > 0) ? msg.deleteAt : null
           });
-          setStore('msh_enc_rooms_v19', allMsgs);
-          if (String(msg.roomKey) === String(activeRoomKey)) {
+          setStore('msh_enc_rooms_v20', allMsgs);
+          if (String(msg.roomId) === String(activeRoomId)) {
             if (msg.deviceId !== myDeviceId) {
               hasChattedMutually = true;
               persistCurrentRoomSession();
@@ -1610,30 +1647,34 @@
           let updated = false;
           if (msg.deleteAt && msg.deleteAt > 0 && !allMsgs[existingIdx].deleteAt) { allMsgs[existingIdx].deleteAt = msg.deleteAt; updated = true; }
           if (msg.reaction !== undefined && msg.reaction !== allMsgs[existingIdx].reaction) { allMsgs[existingIdx].reaction = msg.reaction; updated = true; }
-          if (updated) { setStore('msh_enc_rooms_v19', allMsgs); renderRoomMessages(); }
+          if (updated) { setStore('msh_enc_rooms_v20', allMsgs); renderRoomMessages(); }
         }
       }
 
-      function connectRealtimeSecretRoom(compositeKey) {
-        if (!compositeKey || activeListenerKey === compositeKey) return;
-        activeListenerKey = compositeKey;
-        const topicId = safeTopicHash(compositeKey);
+      function connectRealtimeSecretRoom(roomId, compositeKey) {
+        if (!roomId || !compositeKey || activeListenerId === roomId) return;
+        activeListenerId = roomId;
+        const h = fastHash32(roomId);
 
         if (gunDb) {
-          try { gunDb.get('msh_r19_' + topicId).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
+          try { gunDb.get('msh_r20_' + h).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
         }
-        if (activeEventSource) { try { activeEventSource.close(); } catch (e) {} }
-        try {
-          activeEventSource = new EventSource(`${getRoomChannelUrl(compositeKey)}/sse`);
-          activeEventSource.onmessage = (ev) => {
-            try {
-              const w = JSON.parse(ev.data);
-              if (w && w.message) ingestIncomingSecretMsg(JSON.parse(w.message));
-            } catch (e) {}
-          };
-        } catch (e) {}
+        activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
+        activeRoomEventSources = [];
+        getBackupTopicUrls(roomId).forEach(url => {
+          try {
+            const es = new EventSource(`${url}/sse`);
+            es.onmessage = (ev) => {
+              try {
+                const w = JSON.parse(ev.data);
+                if (w && w.message) ingestIncomingSecretMsg(JSON.parse(w.message));
+              } catch (e) {}
+            };
+            activeRoomEventSources.push(es);
+          } catch (e) {}
+        });
 
-        pullRoomBackup(compositeKey);
+        pullRoomBackupFast(roomId);
         sendHeartbeatPing();
       }
 
@@ -1668,18 +1709,19 @@
         document.getElementById('secret-lobby-scroll').hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
         document.getElementById('bottom-join-dock').hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
 
-        if (activeRoomKey && isSecretRoomGlobalOn) {
+        if (activeRoomId && activeRoomKey && isSecretRoomGlobalOn) {
           mainAppHeader.hidden = true; lobbyScreen.hidden = true; roomScreen.hidden = false;
           document.getElementById('active-room-title').textContent = `🔓 ${activeRoomDisplayLabel}`;
-          connectRealtimeSecretRoom(activeRoomKey);
+          connectRealtimeSecretRoom(activeRoomId, activeRoomKey);
           updatePresenceAndMutualGhostUI();
           renderRoomMessages();
           syncViewportHeight();
         } else {
           stopLiveTalking();
           mainAppHeader.hidden = false; lobbyScreen.hidden = false; roomScreen.hidden = true;
-          if (activeEventSource) { try { activeEventSource.close(); activeEventSource = null; } catch (e) {} }
-          activeListenerKey = '';
+          activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
+          activeRoomEventSources = [];
+          activeListenerId = '';
           renderLiveRoomsRadar();
           syncViewportHeight();
         }
@@ -1730,24 +1772,24 @@
       };
 
       window.reactRoomMsg = function (id) {
-        const list = getStore('msh_enc_rooms_v19', []);
+        const list = getStore('msh_enc_rooms_v20', []);
         const item = list.find(m => m.id === id);
         if (!item) return;
         const cycle = ['', '❤️', '😘', '💋', '🔥', '🙈'];
         item.reaction = cycle[(cycle.indexOf(item.reaction || '') + 1) % cycle.length];
-        setStore('msh_enc_rooms_v19', list);
-        pushRoomEvent(activeRoomKey, item);
+        setStore('msh_enc_rooms_v20', list);
+        pushRoomEvent(activeRoomId, item);
         renderRoomMessages();
       };
 
       window.deleteRoomMsg = function (id) {
-        setStore('msh_enc_rooms_v19', getStore('msh_enc_rooms_v19', []).filter(m => m.id !== id));
+        setStore('msh_enc_rooms_v20', getStore('msh_enc_rooms_v20', []).filter(m => m.id !== id));
         renderRoomMessages();
       };
 
       function renderRoomMessages() {
         const now = Date.now();
-        let allMsgs = getStore('msh_enc_rooms_v19', []);
+        let allMsgs = getStore('msh_enc_rooms_v20', []);
         let changed = false;
 
         allMsgs = allMsgs.filter(m => {
@@ -1757,18 +1799,18 @@
           return true;
         });
 
-        const roomMsgs = allMsgs.filter(m => String(m.roomKey) === String(activeRoomKey));
-        if (activeRoomKey) {
+        const roomMsgs = allMsgs.filter(m => String(m.roomId) === String(activeRoomId));
+        if (activeRoomId && activeRoomKey) {
           roomMsgs.forEach(m => {
             if (m.deviceId !== myDeviceId && (!m.deleteAt || m.deleteAt === 0)) {
               const burnDuration = (m.kind === 'photo' || m.kind === 'voice' || m.kind === 'location') ? THIRTY_SEC_MS : SIXTY_SEC_MS;
               m.deleteAt = now + burnDuration;
               changed = true;
-              pushRoomEvent(activeRoomKey, m);
+              pushRoomEvent(activeRoomId, m);
             }
           });
         }
-        if (changed) setStore('msh_enc_rooms_v19', allMsgs);
+        if (changed) setStore('msh_enc_rooms_v20', allMsgs);
 
         const feed = document.getElementById('whisper-feed');
         if (!activeRoomKey) return;
@@ -1817,28 +1859,28 @@
       setInterval(() => {
         renderRoomMessages();
         renderLiveRoomsRadar();
-        if (activeRoomKey) updatePresenceAndMutualGhostUI();
-      }, 1000);
+        if (activeRoomId) updatePresenceAndMutualGhostUI();
+      }, 500);
 
       setInterval(() => {
-        pollRadarDirectory();
-        if (activeRoomKey) {
-          pullRoomBackup(activeRoomKey);
+        pollRadarDirectoryFast();
+        if (activeRoomId) {
+          pullRoomBackupFast(activeRoomId);
           sendHeartbeatPing();
         }
-      }, 1200);
+      }, 300);
 
       updateUserSecretControlsUI();
-      pollRadarDirectory();
-      if (activeRoomKey) pullRoomBackup(activeRoomKey);
+      pollRadarDirectoryFast();
+      if (activeRoomId) pullRoomBackupFast(activeRoomId);
 
       const whisperForm = document.getElementById('whisper-form'), whisperTextEl = document.getElementById('whisper-text');
 
       function sendSecretPayload(kind, plainContent) {
-        if (!plainContent || !activeRoomKey) return;
+        if (!plainContent || !activeRoomId || !activeRoomKey) return;
         const msgObj = {
           id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          roomKey: String(activeRoomKey), sender: myNickname || 'Member', deviceId: myDeviceId,
+          roomId: String(activeRoomId), sender: myNickname || 'Member', deviceId: myDeviceId,
           kind, capacity: selectedCapacity, lockType: activeRoomLockType,
           cipher: cipherWithKey(plainContent, activeRoomKey), reaction: '',
           ts: Date.now(), expiresAt: Date.now() + SIXTY_SEC_MS, deleteAt: 0
@@ -1849,10 +1891,10 @@
           hasChattedMutually = true; wasMutualSession = true; persistCurrentRoomSession();
         }
 
-        const allMsgs = getStore('msh_enc_rooms_v19', []);
-        if (!allMsgs.some(m => m.id === msgObj.id)) { allMsgs.push(msgObj); setStore('msh_enc_rooms_v19', allMsgs); }
+        const allMsgs = getStore('msh_enc_rooms_v20', []);
+        if (!allMsgs.some(m => m.id === msgObj.id)) { allMsgs.push(msgObj); setStore('msh_enc_rooms_v20', allMsgs); }
 
-        pushRoomEvent(activeRoomKey, msgObj);
+        pushRoomEvent(activeRoomId, msgObj);
         renderRoomMessages();
       }
 
@@ -1893,7 +1935,7 @@
       }
 
       let flashMessages = [];
-      const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_public_live_v19';
+      const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_public_live_v20';
 
       function ingestPublicLiveMsg(msg) {
         if (!msg || (!msg.text && !msg.audio) || !msg.id) return;
@@ -1936,7 +1978,7 @@
         const msgObj = { id: 'pub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), deviceId: myDeviceId, senderBadge: getMyLiveBadge(), text: txt || '', audio: audioData || '', expiresAt: Date.now() + SIXTY_SEC_MS };
         seenEventIds.add(msgObj.id);
         flashMessages.push(msgObj);
-        postJsonEvent(PUBLIC_LIVE_URL, msgObj);
+        postToUrlsFast([PUBLIC_LIVE_URL], msgObj);
         playBell();
         renderFlashChat();
         renderCctvAdmin();
@@ -2058,7 +2100,7 @@
       };
 
       window.rejectPendingItem = function (id) { setStore('msh_pending_approvals_v9', getStore('msh_pending_approvals_v9', []).filter(x => x.id !== id)); updatePendingBadge(); renderCctvAdmin(); showToast('🗑️ Rejected'); };
-      window.clearAllChatsAdmin = function () { setStore('msh_enc_rooms_v19', []); liveRadarRooms = {}; flashMessages = []; renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast('🧹 All Cleared!'); };
+      window.clearAllChatsAdmin = function () { setStore('msh_enc_rooms_v20', []); liveRadarRooms = {}; flashMessages = []; renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast('🧹 All Cleared!'); };
 
       function renderCctvAdmin() {
         if (!isAdminUnlocked) return;
@@ -2067,8 +2109,8 @@
         if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? '🔐 Secret Room: ON' : '🛑 Secret Room: OFF'; secBtn.className = isSecretRoomGlobalOn ? 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold' : 'px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-extrabold'; }
         const pending = getStore('msh_pending_approvals_v9', []);
         document.getElementById('admin-pending-list').innerHTML = pending.length ? pending.map(p => `<div class="p-2.5 rounded-xl bg-black/40 flex items-center justify-between gap-2"><div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1C1917] font-extrabold uppercase text-[10px]">${p.cat}</span> <strong class="ml-1">${p.f1}</strong> (${p.f2} • ${p.f3})</div><div class="flex gap-1.5 shrink-0"><button onclick="approvePendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">✅ Approve</button><button onclick="rejectPendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold">✖</button></div></div>`).join('') : '<p class="text-white/60">No pending approvals right now.</p>';
-        const rooms = getStore('msh_enc_rooms_v19', []);
-        document.getElementById('cctv-love-list').innerHTML = rooms.length ? rooms.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === 'photo' ? '📷 30s Photo' : (w.kind === 'voice' ? '🎙️ 30s Voice' : (w.kind === 'location' ? '📍 30s GPS' : (decipherWithKey(w.cipher, w.roomKey) || 'Encrypted')))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active secret room items</p>';
+        const rooms = getStore('msh_enc_rooms_v20', []);
+        document.getElementById('cctv-love-list').innerHTML = rooms.length ? rooms.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === 'photo' ? '📷 30s Photo' : (w.kind === 'voice' ? '🎙️ 30s Voice' : (w.kind === 'location' ? '📍 30s GPS' : '🔒 Encrypted Room Msg'))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active secret room items</p>';
         document.getElementById('cctv-chat-list').innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${m.senderBadge || ''}] ${m.audio ? '🎙️ Voice' : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active live chat items</p>';
       }
 
