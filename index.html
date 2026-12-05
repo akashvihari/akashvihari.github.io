@@ -83,11 +83,11 @@
 <body class="bg-warm-ivory text-[#111C18] antialiased">
   <div id="app-root" style="height: 100dvh;" class="fixed inset-x-0 top-0 w-full flex flex-col overflow-hidden bg-warm-ivory">
 
-    <!-- Star burst overlay when both enter and notification burns -->
+    <!-- Star burst overlay when mutual room connects -->
     <div id="star-burst-overlay" hidden class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
       <div class="star-burst-anim flex flex-col items-center gap-1 px-6 py-4 rounded-3xl bg-[#240D18]/90 border border-amber-300/60 shadow-2xl text-center">
         <div class="text-3xl sm:text-4xl tracking-widest">✨🌟💫✨</div>
-        <p class="text-xs sm:text-sm font-extrabold text-amber-300">Notification Burned • Stars Connected!</p>
+        <p class="text-xs sm:text-sm font-extrabold text-amber-300">Room Connected • Live Sync Ready!</p>
       </div>
     </div>
 
@@ -146,11 +146,11 @@
     </header>
 
     <!-- ========================================================================
-         VIEW 1: SECRET ROOM (ZERO EMPTY SPACE + LIVE VOICE TALKING + FAST SYNC)
+         VIEW 1: SECRET ROOM (RELIABLE SYNC + LIVE VOICE TALKING + CLEAR ALERTS)
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full secret-wallpaper">
 
-      <!-- SCREEN A: ZERO-WASTE-SPACE LOBBY -->
+      <!-- SCREEN A: LOBBY -->
       <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full flex flex-col">
 
         <!-- TOP CONTROL STRIP -->
@@ -160,14 +160,14 @@
             <span id="secret-user-status-label" class="text-[10px] font-mono text-emerald-300 font-bold">Active • Live</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="manual-sync-radar-btn" type="button" title="Refresh Live Alerts" class="px-2 py-0.5 rounded-full bg-white/10 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
+            <button id="manual-sync-radar-btn" type="button" title="Refresh Live Rooms" class="px-2 py-0.5 rounded-full bg-white/10 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
               <span class="material-symbols-outlined text-[11px]">refresh</span>
               <span>Sync</span>
             </button>
             <button id="user-secret-power-btn" type="button" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
               ● ON
             </button>
-            <button id="user-secret-sound-btn" type="button" title="Notification Sound ON/OFF" class="w-6 h-6 rounded-full bg-white/10 border border-rose-400/30 text-amber-300 flex items-center justify-center">
+            <button id="user-secret-sound-btn" type="button" title="Lobby Alert Sound ON/OFF" class="w-6 h-6 rounded-full bg-white/10 border border-rose-400/30 text-amber-300 flex items-center justify-center">
               <span id="user-secret-sound-icon" class="material-symbols-outlined text-xs">notifications_active</span>
             </button>
           </div>
@@ -183,20 +183,20 @@
         <!-- User Local Off Box -->
         <div id="user-secret-off-box" hidden class="w-full p-6 text-center text-white flex flex-col items-center gap-2.5 my-auto">
           <span class="text-3xl">🔕</span>
-          <h2 class="font-headline text-base font-extrabold text-rose-200">Secret Room Notifications OFF</h2>
-          <p class="text-xs text-rose-200/70 max-w-xs">పక్కన ఎవరైనా ఉన్నప్పుడు సౌండ్ &amp; పాప్అప్‌లు రాకుండా ఆపబడ్డాయి.</p>
+          <h2 class="font-headline text-base font-extrabold text-rose-200">Secret Room Lobby OFF</h2>
+          <p class="text-xs text-rose-200/70 max-w-xs">Lobby alerts paused. Tap below to turn ON.</p>
           <button type="button" onclick="document.getElementById('user-secret-power-btn').click()" class="px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold">Turn ON Secret Room</button>
         </div>
 
-        <!-- FLEX-COLUMN ON MOBILE -->
+        <!-- LOBBY GRID -->
         <div id="secret-lobby-scroll" class="flex-1 min-h-0 w-full px-2.5 sm:px-5 py-1.5 flex flex-col lg:grid lg:grid-cols-12 gap-2 overflow-hidden">
 
-          <!-- 1. EXPANDED LIVE NOTIFICATIONS PANEL -->
+          <!-- 1. LIVE ROOMS PANEL -->
           <div id="live-rooms-radar-wrapper" class="lg:col-span-7 flex-1 min-h-0 rounded-2xl bg-[#220E18] border border-rose-500/35 p-2 shadow-lg flex flex-col gap-1.5 overflow-hidden">
             <div class="shrink-0 flex items-center justify-between gap-1.5">
               <span class="text-[11px] font-extrabold text-rose-200 flex items-center gap-1 shrink-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>Live Alerts</span>
+                <span>Live Rooms</span>
               </span>
               <input id="radar-search-input" type="search" placeholder="🔍 పేరు వెతకండి..." class="flex-1 min-w-0 rounded-full bg-[#14080E] border border-rose-500/35 text-white placeholder-rose-300/40 px-2.5 py-0.5 text-xs focus:border-emerald-400 focus:ring-0">
               <span id="radar-total-count" class="px-1.5 py-0.2 rounded-full bg-rose-500/25 text-rose-200 font-mono text-[10px] font-bold shrink-0">0 Live</span>
@@ -205,7 +205,7 @@
             <div id="live-rooms-list" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-0.5 content-start"></div>
           </div>
 
-          <!-- 2. COMPACT HUG-FIT CREATE FORM -->
+          <!-- 2. CREATE ROOM FORM -->
           <div id="secret-gate-card" class="lg:col-span-5 shrink-0 lg:self-end rounded-2xl bg-[#26111B] border border-rose-500/40 p-2 shadow-xl flex flex-col gap-1.5 text-white">
             <div id="brute-force-box" hidden class="rounded-lg bg-red-600/30 border border-red-400 p-1.5 text-center text-[11px] font-bold text-red-200">
               🚨 3 Wrong PIN Attempts! 15m Lockout.
@@ -278,7 +278,7 @@
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
-            <button id="live-talk-toggle-btn" type="button" title="Live Voice Talking (PUBG/Free Fire style)" class="px-2 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
+            <button id="live-talk-toggle-btn" type="button" title="Live Voice Talking" class="px-2 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
               <span>🎙️</span>
               <span id="live-talk-label">Live Talk</span>
             </button>
@@ -295,18 +295,18 @@
           </div>
         </div>
 
-        <!-- Live Voice Call Status Banner -->
-        <div id="live-talk-banner" hidden class="shrink-0 w-full bg-emerald-950/95 border-b border-emerald-400/40 px-3 py-1 flex items-center justify-between gap-2 text-xs text-emerald-200">
+        <!-- Live Voice Call & Incoming Alert Banner inside Room -->
+        <div id="live-talk-banner" hidden class="shrink-0 w-full bg-emerald-950/95 border-b border-emerald-400/40 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-emerald-200">
           <div class="flex items-center gap-1.5 font-bold truncate">
             <span class="w-2 h-2 rounded-full bg-emerald-400 rec-dot"></span>
-            <span id="live-talk-status-text">Live Voice Ready — Tap Live Talk to speak</span>
+            <span id="live-talk-status-text">Live Voice Ready</span>
           </div>
           <audio id="remote-live-voice-audio" autoplay playsinline></audio>
         </div>
 
         <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5"></div>
 
-        <!-- RICH LOVE, ROMANTIC & QUICK STATUS EMOJI STRIP -->
+        <!-- QUICK EMOJI & STATUS STRIP -->
         <div class="shrink-0 w-full bg-[#240D18] border-t border-rose-500/20 px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-emoji="❤️" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-base shrink-0 active:scale-90 transition">❤️</button>
           <button type="button" data-emoji="😘" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-base shrink-0 active:scale-90 transition">😘</button>
@@ -328,7 +328,7 @@
           <button id="share-live-loc-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/25 border border-sky-400/50 text-sky-200 text-xs font-extrabold shrink-0">📍 30s Location</button>
         </div>
 
-        <!-- BOTTOM BAR WITH EASY ONE-TAP BACK BUTTON -->
+        <!-- BOTTOM BAR -->
         <div class="shrink-0 w-full bg-[#1F0B14] px-2 sm:px-5 py-2 border-t border-rose-500/25 flex items-center gap-1.5">
           <form id="whisper-form" class="flex-1 min-w-0 bg-[#2E1320] rounded-full border border-rose-500/40 shadow-lg px-2 py-1 flex items-center gap-1">
             <input id="secret-photo-input" type="file" accept="image/*" hidden>
@@ -364,7 +364,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 2: PUBLIC 60-SEC LIVE CHAT
+         VIEW 2: PUBLIC 60-SEC LIVE CHAT (UNTOUCHED)
          ======================================================================== -->
     <section id="view-live" class="tab-view w-full wa-wallpaper">
       <div class="shrink-0 w-full bg-emerald-tint border-b border-royal-emerald/25 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
@@ -414,7 +414,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 3: JOBS
+         VIEW 3: JOBS (UNTOUCHED)
          ======================================================================== -->
     <section id="view-jobs" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
@@ -431,7 +431,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 4: OLX
+         VIEW 4: OLX (UNTOUCHED)
          ======================================================================== -->
     <section id="view-olx" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
@@ -447,7 +447,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 5: MARRIAGE & MOVIES
+         VIEW 5: MARRIAGE & MOVIES (UNTOUCHED)
          ======================================================================== -->
     <section id="view-marriage" class="tab-view overflow-y-auto p-3 sm:p-5 w-full gap-4">
       <div class="w-full rounded-3xl bg-rose-tint/50 border border-rose-pink/30 p-4 shadow flex flex-col gap-3">
@@ -473,7 +473,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 6: 6 FUN GAMES
+         VIEW 6: 6 FUN GAMES (UNTOUCHED)
          ======================================================================== -->
     <section id="view-games" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
@@ -521,7 +521,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 7: ONLINE SERVICES
+         VIEW 7: ONLINE SERVICES (UNTOUCHED)
          ======================================================================== -->
     <section id="view-services" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
@@ -539,7 +539,7 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 8: MASTER ADMIN APPROVAL & ALL-CONTROL CENTER
+         VIEW 8: MASTER ADMIN APPROVAL & ALL-CONTROL CENTER (UNTOUCHED)
          ======================================================================== -->
     <section id="view-cctv" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-ticker-bg text-white border-2 border-saffron-gold p-4 shadow-xl flex flex-col gap-4">
@@ -672,11 +672,19 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. CIPHER & CLEAN LIVE RELAY (NO OLD JUNK REPLAY)
+         2. UNIFIED KEY, CIPHER & MULTI-RELAY LIVE SYNC
          ====================================================================== */
+      function normalizeWord(word) {
+        return (word || '').trim().toLowerCase().replace(/\s+/g, '_');
+      }
+
+      function normalizePin(pin) {
+        return (pin || '').trim().replace(/\s+/g, '');
+      }
+
       function buildRoomCompositeKey(word, pin) {
-        const cleanWord = (word || '').trim().toLowerCase().replace(/\s+/g, '_');
-        const cleanPin = (pin || '').trim();
+        const cleanWord = normalizeWord(word);
+        const cleanPin = normalizePin(pin);
         return cleanWord ? `${cleanWord}::${cleanPin}` : cleanPin;
       }
 
@@ -711,7 +719,14 @@
       const memStore = {};
       function getStore(key, fallback) {
         if (memStore[key] !== undefined) return memStore[key];
-        try { const v = localStorage.getItem(key); const p = v ? JSON.parse(v) : fallback; memStore[key] = p; return p; } catch (e) { return fallback; }
+        try {
+          const v = localStorage.getItem(key);
+          const p = v ? JSON.parse(v) : fallback;
+          memStore[key] = p;
+          return p;
+        } catch (e) {
+          return fallback;
+        }
       }
       function setStore(key, val) {
         memStore[key] = val;
@@ -734,7 +749,7 @@
         } catch (e) {}
       }
 
-      /* Clean old stale cache on load so old junk doesn't linger */
+      /* Start clean for secret room messages/radar */
       setStore('msh_enc_rooms_v15', []);
       setStore('msh_radar_rooms_v15', {});
 
@@ -752,7 +767,17 @@
       } catch (e) {}
 
       function safeTopicHash(compositeKey) {
-        return btoa(unescape(encodeURIComponent(compositeKey))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 28);
+        const clean = String(compositeKey || '').trim();
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < clean.length; i++) {
+          const code = clean.charCodeAt(i);
+          h1 ^= code;
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= (code + i);
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return 'rm_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
       }
 
       function getRoomChannelUrl(compositeKey) {
@@ -760,7 +785,7 @@
       }
 
       function getRadarChannelUrl() {
-        return 'https://ntfy.sh/msh_live_rad_v17';
+        return 'https://ntfy.sh/msh_live_rad_v18';
       }
 
       async function postJsonEvent(url, payloadObj) {
@@ -774,12 +799,13 @@
       }
 
       async function pushRoomEvent(compositeKey, msgObj) {
+        if (!compositeKey || !msgObj) return;
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
           try {
-            gunDb.get('msh_r17_' + topicId).get(msgObj.id).put({
+            gunDb.get('msh_r18_' + topicId).get(msgObj.id).put({
               id: msgObj.id,
-              roomKey: msgObj.roomKey,
+              roomKey: String(msgObj.roomKey),
               sender: msgObj.sender,
               deviceId: msgObj.deviceId,
               kind: msgObj.kind || 'text',
@@ -799,9 +825,10 @@
       }
 
       async function pushRadarUpdate(radarObj) {
+        if (!radarObj || !radarObj.roomId) return;
         if (gunDb) {
           try {
-            gunDb.get('msh_rad17_dir').get(radarObj.roomId).put(radarObj);
+            gunDb.get('msh_rad18_dir').get(radarObj.roomId).put(radarObj);
           } catch (e) {}
         }
         await postJsonEvent(getRadarChannelUrl(), radarObj);
@@ -809,7 +836,7 @@
 
       async function pollRadarDirectory() {
         try {
-          const res = await fetch(`${getRadarChannelUrl()}/json?poll=1&since=10m`, { cache: 'no-store' });
+          const res = await fetch(`${getRadarChannelUrl()}/json?poll=1&since=15m`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
             text.trim().split('\n').forEach(line => {
@@ -826,7 +853,7 @@
       async function pullRoomBackup(compositeKey) {
         if (!compositeKey) return;
         try {
-          const res = await fetch(`${getRoomChannelUrl(compositeKey)}/json?poll=1&since=5m`, { cache: 'no-store' });
+          const res = await fetch(`${getRoomChannelUrl(compositeKey)}/json?poll=1&since=10m`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
             text.trim().split('\n').forEach(line => {
@@ -1032,7 +1059,7 @@
       document.getElementById('public-voice-cancel-btn').addEventListener('click', () => { finishFrozenVoice(false); showToast('✖ Cancelled'); });
 
       /* ======================================================================
-         3. SECRET ROOM + LIVE VOICE TALKING (WEBRTC PEER-TO-PEER)
+         3. SECRET ROOM + INSTANT SYNC + LIVE VOICE TALKING
          ====================================================================== */
       let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
       let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
@@ -1068,6 +1095,8 @@
       let isLiveTalkingOn = false;
       let isLiveTalkMuted = false;
       let remoteVoicePeerId = null;
+      let pendingIceCandidates = [];
+      let incomingTalkPeerName = '';
 
       const liveTalkBtn = document.getElementById('live-talk-toggle-btn');
       const liveTalkLabel = document.getElementById('live-talk-label');
@@ -1080,7 +1109,8 @@
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
           { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun2.l.google.com:19302' }
+          { urls: 'stun:stun2.l.google.com:19302' },
+          { urls: 'stun:stun.cloudflare.com:3478' }
         ]
       };
 
@@ -1090,6 +1120,7 @@
           pc = null;
         }
         remoteVoicePeerId = peerId;
+        pendingIceCandidates = [];
         pc = new RTCPeerConnection(RTC_CONFIG);
 
         if (localVoiceStream) {
@@ -1100,7 +1131,8 @@
           if (event.streams && event.streams[0]) {
             remoteVoiceAudio.srcObject = event.streams[0];
             remoteVoiceAudio.play().catch(() => {});
-            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED — మాట్లాడవచ్చు!';
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED — ఇప్పుడు మాట్లాడవచ్చు!';
           }
         };
 
@@ -1113,9 +1145,11 @@
         pc.onconnectionstatechange = () => {
           if (!pc) return;
           if (pc.connectionState === 'connected') {
-            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED — మాట్లాడవచ్చు!';
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED — ఇప్పుడు మాట్లాడవచ్చు!';
           } else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
-            liveTalkStatusText.textContent = '⚠️ Network/NAT Blocked on Mobile Data — Retry Live Talk';
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = '⚠️ Network/Firewall Issue — మళ్ళీ Live Talk నొక్కండి';
           }
         };
 
@@ -1127,43 +1161,63 @@
         const sigMsg = {
           id: 'rtc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           roomKey: String(activeRoomKey),
-          sender: myNickname,
+          sender: myNickname || 'Member',
           deviceId: myDeviceId,
           kind: 'webrtc_signal',
           signalData: JSON.stringify({ sigType, ...payload }),
           ts: Date.now(),
-          expiresAt: Date.now() + 30000
+          expiresAt: Date.now() + 45000
         };
+        seenEventIds.add(sigMsg.id);
         await pushRoomEvent(activeRoomKey, sigMsg);
       }
 
       async function handleIncomingWebRtcSignal(msg) {
         if (!activeRoomKey || msg.deviceId === myDeviceId || !msg.signalData) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 2000) return;
+        if (msg.ts && msg.ts < SESSION_BOOT_TS - 5000) return;
 
         let data;
         try { data = JSON.parse(msg.signalData); } catch (e) { return; }
         if (data.targetDeviceId && data.targetDeviceId !== myDeviceId) return;
 
+        incomingTalkPeerName = msg.sender || 'Partner';
+
         if (!isLiveTalkingOn) {
-          liveTalkBanner.hidden = false;
-          liveTalkStatusText.textContent = `🎙️ ${msg.sender} Live Voice ఆన్ చేశారు — కలవడానికి "Live Talk" నొక్కండి!`;
+          if (data.sigType === 'offer' || data.sigType === 'ring') {
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = `🎙️ ${incomingTalkPeerName} Live Voice ఆన్ చేశారు — మాట్లాడటానికి పైన "Live Talk" నొక్కండి!`;
+            playSecretChime();
+          }
           return;
         }
 
         try {
-          if (data.sigType === 'offer') {
+          if (data.sigType === 'offer' && data.offer) {
             const peer = createPeerConnection(msg.deviceId);
             await peer.setRemoteDescription(new RTCSessionDescription(data.offer));
+            for (const c of pendingIceCandidates) {
+              await peer.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+            }
+            pendingIceCandidates = [];
             const answer = await peer.createAnswer();
             await peer.setLocalDescription(answer);
-            liveTalkStatusText.textContent = `🟡 Connecting with ${msg.sender}...`;
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = `🟡 Connecting audio with ${incomingTalkPeerName}...`;
             await sendWebRtcSignal('answer', { answer, targetDeviceId: msg.deviceId });
-          } else if (data.sigType === 'answer' && pc) {
+          } else if (data.sigType === 'answer' && data.answer && pc) {
             await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-            liveTalkStatusText.textContent = `🟢 LIVE VOICE CONNECTED with ${msg.sender}!`;
-          } else if (data.sigType === 'ice' && pc && data.candidate) {
-            await pc.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(() => {});
+            for (const c of pendingIceCandidates) {
+              await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+            }
+            pendingIceCandidates = [];
+            liveTalkBanner.hidden = false;
+            liveTalkStatusText.textContent = `🟢 LIVE VOICE CONNECTED with ${incomingTalkPeerName}!`;
+          } else if (data.sigType === 'ice' && data.candidate) {
+            if (pc && pc.remoteDescription && pc.remoteDescription.type) {
+              await pc.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(() => {});
+            } else {
+              pendingIceCandidates.push(data.candidate);
+            }
           }
         } catch (err) {}
       }
@@ -1171,10 +1225,12 @@
       async function startLiveTalking() {
         if (!activeRoomKey) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          return showToast('⚠️ ఈ బ్రౌజర్‌లో Live Voice సపోర్ట్ లేదు');
+          return showToast('⚠️ ఈ బ్రౌజర్‌లో Mic సపోర్ట్ లేదు');
         }
         try {
-          localVoiceStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+          localVoiceStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
           isLiveTalkingOn = true;
           isLiveTalkMuted = false;
           liveTalkLabel.textContent = 'End Talk';
@@ -1182,15 +1238,15 @@
           liveTalkMuteBtn.hidden = false;
           liveTalkMuteBtn.textContent = '🔊';
           liveTalkBanner.hidden = false;
-          liveTalkStatusText.textContent = '🟡 Mic ON — Waiting for partner to join Live Talk...';
+          liveTalkStatusText.textContent = '🟡 Mic ON — అవతలి వ్యక్తి కూడా Live Talk నొక్కాలి...';
 
-          const partnerIds = Object.keys(activeMembersMap).filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 15000);
+          const partnerIds = Object.keys(activeMembersMap).filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 25000);
           const targetId = partnerIds[0] || '';
           const peer = createPeerConnection(targetId);
           const offer = await peer.createOffer();
           await peer.setLocalDescription(offer);
           await sendWebRtcSignal('offer', { offer, targetDeviceId: targetId });
-          showToast('🎙️ Live Voice ON! Partner కూడా Live Talk నొక్కాలి.');
+          showToast('🎙️ Live Voice ON! అవతలి వ్యక్తికి అలర్ట్ వెళ్ళింది.');
         } catch (e) {
           showToast('🎤 Mic Permission Allow చేయండి!');
         }
@@ -1200,6 +1256,7 @@
         isLiveTalkingOn = false;
         isLiveTalkMuted = false;
         remoteVoicePeerId = null;
+        pendingIceCandidates = [];
         if (pc) { try { pc.close(); } catch (e) {} pc = null; }
         if (localVoiceStream) {
           localVoiceStream.getTracks().forEach(t => t.stop());
@@ -1294,7 +1351,7 @@
         }
       }
 
-      function burnNotificationOnMutualEntry(roomObj) {
+      function markMutualConnected(roomObj) {
         if (notificationBurnedForRoom) return;
         notificationBurnedForRoom = true;
         wasMutualSession = true;
@@ -1346,7 +1403,7 @@
         isUserSecretPowerOn = !isUserSecretPowerOn;
         setStore('msh_user_secret_power', isUserSecretPowerOn);
         updateUserSecretControlsUI();
-        showToast(isUserSecretPowerOn ? '🟢 Secret Room Alerts ON' : '🔕 Secret Room Alerts OFF');
+        showToast(isUserSecretPowerOn ? '🟢 Secret Room Lobby ON' : '🔕 Secret Room Lobby OFF');
       });
 
       userSecretSoundBtn.addEventListener('click', () => {
@@ -1361,7 +1418,7 @@
         await pollRadarDirectory();
         if (activeRoomKey) await pullRoomBackup(activeRoomKey);
         renderLiveRoomsRadar();
-        showToast('✅ Live Alerts Synced!');
+        showToast('✅ Live Sync Complete!');
       });
 
       function formatRemainingHours(expiresAt) {
@@ -1375,7 +1432,10 @@
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
           pollRadarDirectory();
-          if (activeRoomKey) pullRoomBackup(activeRoomKey);
+          if (activeRoomKey) {
+            pullRoomBackup(activeRoomKey);
+            sendHeartbeatPing();
+          }
         }
       });
 
@@ -1430,7 +1490,7 @@
       }
 
       if (gunDb) {
-        try { gunDb.get('msh_rad17_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
+        try { gunDb.get('msh_rad18_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
       }
       try {
         const radarStream = new EventSource(`${getRadarChannelUrl()}/sse`);
@@ -1489,7 +1549,7 @@
         container.innerHTML = filteredList.map(r => {
           const isExactSearchMatch = Boolean(q && (r.creatorName || '').trim().toLowerCase() === q);
           const isSelected = (r.roomId === selectedRadarRoomId) || isExactSearchMatch;
-          const isCreatorActiveInside = (now - (r.updatedAt || 0)) < 20000 && (r.onlineCount || 0) >= 1;
+          const isCreatorActiveInside = (now - (r.updatedAt || 0)) < 25000 && (r.onlineCount || 0) >= 1;
           const isMutualTwoOnline = (r.onlineCount || 0) >= 2 && isCreatorActiveInside;
           const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
           const isFull = (r.onlineCount || 0) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
@@ -1557,8 +1617,8 @@
       document.getElementById('join-pin-form').addEventListener('submit', (e) => {
         e.preventDefault();
         if (checkBruteForceLockout()) return;
-        const pin = document.getElementById('join-pin-input').value.trim();
-        const word = document.getElementById('join-word-input').value.trim();
+        const pin = normalizePin(document.getElementById('join-pin-input').value);
+        const word = normalizeWord(document.getElementById('join-word-input').value);
         const enteredKey = buildRoomCompositeKey(word, pin);
         const enteredHash = safeTopicHash(enteredKey);
         const r = pendingJoinTargetRoom || liveRadarRooms[enteredHash];
@@ -1570,7 +1630,10 @@
         }
 
         const isCreatorReentering = Boolean(r && r.creatorDevice === myDeviceId);
-        const joinerName = isCreatorReentering ? r.creatorName : ((myNickname && (!r || myNickname.toLowerCase() !== r.creatorName.toLowerCase())) ? myNickname : `Partner-${shortUserCode}`);
+        const typedNick = (nickInput.value || '').trim();
+        const joinerName = isCreatorReentering
+          ? r.creatorName
+          : ((typedNick && (!r || typedNick.toLowerCase() !== r.creatorName.toLowerCase())) ? typedNick : `Partner-${shortUserCode}`);
 
         wrongPinStrikes = 0; setStore('msh_wrong_pin_strikes', 0);
         myNickname = joinerName;
@@ -1585,21 +1648,25 @@
         notificationBurnedForRoom = false;
 
         if (r) {
-          if (!isCreatorReentering) burnNotificationOnMutualEntry(r);
+          if (!isCreatorReentering) markMutualConnected(r);
           else { r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 0) + 1); r.updatedAt = Date.now(); liveRadarRooms[r.roomId] = r; pushRadarUpdate(r); }
         }
 
         persistCurrentRoomSession();
         document.getElementById('join-pin-modal').close();
         updateRoomScreenState();
-        showToast(isCreatorReentering ? '🔓 Logged in to Your Room!' : '✨ Logged In! Notification Burned.');
+        sendHeartbeatPing();
+        showToast(isCreatorReentering ? '🔓 Logged in to Your Room!' : '✨ Connected to Room!');
       });
 
       document.getElementById('create-room-form').addEventListener('submit', e => {
         e.preventDefault();
         if (!isSecretRoomGlobalOn || checkBruteForceLockout()) return;
         if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Exit అవ్వండి!');
-        const pin = pinInput.value.trim(), word = wordInput.value.trim(), teaser = teaserInput.value.trim(), creatorName = nickInput.value.trim();
+        const pin = normalizePin(pinInput.value);
+        const word = normalizeWord(wordInput.value);
+        const teaser = teaserInput.value.trim();
+        const creatorName = nickInput.value.trim();
         if (!creatorName) return showToast('మీ Unique పేరు ఎంటర్ చేయండి!');
         if (!pin || pin.length < 4) return showToast('❌ కనీసం 4 అంకెల PIN పెట్టండి!');
         const nameTaken = Object.values(liveRadarRooms).some(rm => !rm.expired && rm.creatorName.trim().toLowerCase() === creatorName.toLowerCase());
@@ -1627,6 +1694,7 @@
         persistCurrentRoomSession();
         pinInput.value = ''; teaserInput.value = '';
         updateRoomScreenState();
+        sendHeartbeatPing();
         showToast('🟢 Unique Lock Created!');
       });
 
@@ -1634,7 +1702,7 @@
         const now = Date.now();
         let count = 1;
         Object.keys(activeMembersMap).forEach(devId => {
-          if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 10000) count++;
+          if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 20000) count++;
         });
         return count;
       }
@@ -1643,7 +1711,7 @@
         const totalOnline = getOnlineMembersCount();
         if (totalOnline >= 2) {
           wasMutualSession = true;
-          if (!notificationBurnedForRoom) burnNotificationOnMutualEntry(liveRadarRooms[activeRoomId]);
+          if (!notificationBurnedForRoom) markMutualConnected(liveRadarRooms[activeRoomId]);
           persistCurrentRoomSession();
         } else if (wasMutualSession && hasChattedMutually && activeRoomKey) {
           lockAndExitRoom('💥 Mutual Chat Ended — One Left, Room Deleted!', true);
@@ -1651,7 +1719,7 @@
         }
 
         const partnerNames = Object.keys(activeMembersMap)
-          .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 10000)
+          .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 20000)
           .map(id => activeMembersMap[id].name);
 
         const labelEl = document.getElementById('partner-presence-label');
@@ -1689,10 +1757,10 @@
         if (!activeRoomKey || isGhostModeOn) return;
         const now = Date.now();
         pushRoomEvent(activeRoomKey, {
-          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 1000),
-          roomKey: activeRoomKey, sender: myNickname, deviceId: myDeviceId,
+          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 1500),
+          roomKey: activeRoomKey, sender: myNickname || 'Member', deviceId: myDeviceId,
           kind: 'heartbeat', capacity: selectedCapacity, lockType: activeRoomLockType,
-          cipher: cipherWithKey('PING', activeRoomKey), ts: now, expiresAt: now + 15000
+          cipher: cipherWithKey('PING', activeRoomKey), ts: now, expiresAt: now + 25000
         });
 
         if (activeRoomId && liveRadarRooms[activeRoomId]) {
@@ -1707,7 +1775,7 @@
 
       function ingestIncomingSecretMsg(msg) {
         if (!msg || !msg.id || !msg.roomKey) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 5000) return;
+        if (msg.ts && msg.ts < SESSION_BOOT_TS - 10000) return;
 
         const now = Date.now();
         if (msg.kind === 'burn_room' || msg.burned) {
@@ -1720,10 +1788,10 @@
         if (msg.expiresAt && now >= msg.expiresAt) return;
         if (msg.deleteAt && msg.deleteAt > 0 && now >= msg.deleteAt) return;
 
-        if (msg.roomKey === activeRoomKey && msg.deviceId !== myDeviceId) {
+        if (String(msg.roomKey) === String(activeRoomKey) && msg.deviceId !== myDeviceId) {
           activeMembersMap[msg.deviceId] = { name: msg.sender || 'Partner', ts: now };
           wasMutualSession = true;
-          if (!notificationBurnedForRoom) burnNotificationOnMutualEntry(liveRadarRooms[activeRoomId]);
+          if (!notificationBurnedForRoom) markMutualConnected(liveRadarRooms[activeRoomId]);
           updatePresenceAndMutualGhostUI();
         }
 
@@ -1767,7 +1835,7 @@
         const topicId = safeTopicHash(compositeKey);
 
         if (gunDb) {
-          try { gunDb.get('msh_r17_' + topicId).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
+          try { gunDb.get('msh_r18_' + topicId).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
         }
         if (activeEventSource) { try { activeEventSource.close(); } catch (e) {} }
         try {
@@ -1973,7 +2041,7 @@
           pullRoomBackup(activeRoomKey);
           sendHeartbeatPing();
         }
-      }, 1200);
+      }, 1000);
 
       updateUserSecretControlsUI();
       pollRadarDirectory();
@@ -1985,7 +2053,7 @@
         if (!plainContent || !activeRoomKey) return;
         const msgObj = {
           id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          roomKey: String(activeRoomKey), sender: myNickname, deviceId: myDeviceId,
+          roomKey: String(activeRoomKey), sender: myNickname || 'Member', deviceId: myDeviceId,
           kind, capacity: selectedCapacity, lockType: activeRoomLockType,
           cipher: cipherWithKey(plainContent, activeRoomKey), reaction: '',
           ts: Date.now(), expiresAt: Date.now() + SIXTY_SEC_MS, deleteAt: 0
@@ -2012,7 +2080,7 @@
       });
 
       /* ======================================================================
-         4. VIEW 2: PUBLIC 60-SEC LIVE CHAT
+         4. VIEW 2: PUBLIC 60-SEC LIVE CHAT (UNTOUCHED)
          ====================================================================== */
       let isChatPowerOn = getStore('msh_chat_power', true), isBellSoundOn = getStore('msh_chat_bell', true);
       const chatPowerBtn = document.getElementById('chat-power-toggle'), chatBellBtn = document.getElementById('chat-bell-toggle'), chatBellIcon = document.getElementById('chat-bell-icon');
@@ -2101,7 +2169,7 @@
       renderFlashChat();
 
       /* ======================================================================
-         5. SERVICES + MASTER ADMIN
+         5. SERVICES + MASTER ADMIN (UNTOUCHED)
          ====================================================================== */
       const savedNotice = getStore('msh_top_notice', 'Prakash • 8985240287');
       document.getElementById('header-notice-bar').textContent = savedNotice;
@@ -2219,7 +2287,7 @@
         document.getElementById('cctv-chat-list').innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${m.senderBadge || ''}] ${m.audio ? '🎙️ Voice' : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active live chat items</p>';
       }
 
-      /* 6 GAMES */
+      /* 6 GAMES (UNTOUCHED) */
       const kidsIcons = ['🍎', '🥭', '🍌', '🍇', '🐯', '🐘'];
       let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
       function initKidsGame() {
