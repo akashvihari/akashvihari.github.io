@@ -71,10 +71,25 @@
       50% { opacity: 0.25; }
     }
     .rec-dot { animation: recDot 0.9s infinite; }
+    @keyframes starBurst {
+      0% { opacity: 0; transform: scale(0.35) rotate(-18deg); }
+      35% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+      75% { opacity: 1; transform: scale(1.05) rotate(-4deg); }
+      100% { opacity: 0; transform: scale(1.5) rotate(16deg); }
+    }
+    .star-burst-anim { animation: starBurst 1.45s ease-out forwards; }
   </style>
 </head>
 <body class="bg-warm-ivory text-[#111C18] antialiased">
   <div id="app-root" style="height: 100dvh;" class="fixed inset-x-0 top-0 w-full flex flex-col overflow-hidden bg-warm-ivory">
+
+    <!-- Star burst overlay when both enter and notification burns -->
+    <div id="star-burst-overlay" hidden class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center">
+      <div class="star-burst-anim flex flex-col items-center gap-1 px-6 py-4 rounded-3xl bg-[#240D18]/90 border border-amber-300/60 shadow-2xl text-center">
+        <div class="text-3xl sm:text-4xl tracking-widest">✨🌟💫✨</div>
+        <p class="text-xs sm:text-sm font-extrabold text-amber-300">Notification Burned • Stars Connected!</p>
+      </div>
+    </div>
 
     <!-- Pull-to-refresh indicator -->
     <div id="ptr-indicator" hidden class="fixed top-2 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1 rounded-full bg-emerald-deep text-emerald-200 border border-emerald-400/50 shadow-xl text-xs font-extrabold flex items-center gap-1.5">
@@ -687,6 +702,22 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
+      function getSessionRoom() {
+        try {
+          const raw = sessionStorage.getItem('msh_active_room_session');
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSessionRoom(obj) {
+        try {
+          if (obj) sessionStorage.setItem('msh_active_room_session', JSON.stringify(obj));
+          else sessionStorage.removeItem('msh_active_room_session');
+        } catch (e) {}
+      }
+
       let gunDb = null;
       const RELAY_PEERS = [
         'https://gun-manhattan.herokuapp.com/gun',
@@ -730,7 +761,8 @@
             capacity: msgObj.capacity || 2,
             lockType: msgObj.lockType || 'mutual',
             expiresAt: msgObj.expiresAt,
-            deleteAt: msgObj.deleteAt || 0
+            deleteAt: msgObj.deleteAt || 0,
+            burned: Boolean(msgObj.burned)
           });
         }
         await postNtfyJson(NTFY_ROOM_PREFIX + topicId, msgObj);
@@ -797,6 +829,23 @@
         toastEl.textContent = msg; toastEl.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+      }
+
+      const starBurstOverlay = document.getElementById('star-burst-overlay');
+      let starBurstTimer;
+      function triggerStarBurst() {
+        if (!starBurstOverlay) return;
+        starBurstOverlay.hidden = false;
+        const animBox = starBurstOverlay.firstElementChild;
+        if (animBox) {
+          animBox.classList.remove('star-burst-anim');
+          void animBox.offsetWidth;
+          animBox.classList.add('star-burst-anim');
+        }
+        clearTimeout(starBurstTimer);
+        starBurstTimer = setTimeout(() => {
+          starBurstOverlay.hidden = true;
+        }, 1500);
       }
 
       /* ======================================================================
@@ -1047,25 +1096,28 @@
       let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
       let isUserSecretSoundOn = getStore('msh_user_secret_sound', true);
 
-      let selectedCapacity = 2;
+      const savedSession = getSessionRoom();
+
+      let selectedCapacity = savedSession ? (savedSession.capacity || 2) : 2;
       let selectedRadarRoomId = '';
-      let activeRoomId = '';
-      let activeRoomKey = '';
-      let activeRoomDisplayLabel = '';
-      let activeRoomLockType = 'mutual';
+      let activeRoomId = savedSession ? (savedSession.roomId || '') : '';
+      let activeRoomKey = savedSession ? (savedSession.roomKey || '') : '';
+      let activeRoomDisplayLabel = savedSession ? (savedSession.displayLabel || 'Secret Room') : '';
+      let activeRoomLockType = savedSession ? (savedSession.lockType || 'mutual') : 'mutual';
       let activeListenerKey = '';
       let activeEventSource = null;
       let isGhostModeOn = false;
-      let wasMutualSession = false;
-      let isCreatorOfActiveRoom = false;
+      let wasMutualSession = savedSession ? Boolean(savedSession.wasMutual) : false;
+      let notificationBurnedForRoom = savedSession ? Boolean(savedSession.notificationBurned) : false;
+      let isCreatorOfActiveRoom = savedSession ? Boolean(savedSession.isCreator) : false;
       let activeMembersMap = {};
       let liveRadarRooms = getStore('msh_radar_rooms_v15', {});
+      let burnedRoomIds = getStore('msh_burned_room_ids', {});
       let pendingJoinTargetRoom = null;
 
       let wrongPinStrikes = getStore('msh_wrong_pin_strikes', 0);
       let lockoutUntilTs = getStore('msh_lockout_until', 0);
-      let idleTimer = null;
-      let myNickname = getStore('msh_my_nickname', '');
+      let myNickname = savedSession ? (savedSession.nickname || getStore('msh_my_nickname', '')) : getStore('msh_my_nickname', '');
 
       const mainAppHeader = document.getElementById('main-app-header');
       const lobbyScreen = document.getElementById('secret-lobby-screen');
@@ -1084,7 +1136,80 @@
       const userSecretSoundBtn = document.getElementById('user-secret-sound-btn');
       const userSecretSoundIcon = document.getElementById('user-secret-sound-icon');
 
-      nickInput.value = myNickname;
+      nickInput.value = getStore('msh_my_nickname', '');
+
+      function persistCurrentRoomSession() {
+        if (!activeRoomKey || !activeRoomId) {
+          saveSessionRoom(null);
+          return;
+        }
+        saveSessionRoom({
+          roomId: activeRoomId,
+          roomKey: activeRoomKey,
+          displayLabel: activeRoomDisplayLabel,
+          capacity: selectedCapacity,
+          lockType: activeRoomLockType,
+          wasMutual: wasMutualSession,
+          notificationBurned: notificationBurnedForRoom,
+          isCreator: isCreatorOfActiveRoom,
+          nickname: myNickname
+        });
+      }
+
+      function purgeRoomCompletely(roomId, roomKey) {
+        if (roomId) {
+          delete liveRadarRooms[roomId];
+          burnedRoomIds[roomId] = Date.now() + TWELVE_HOURS_MS;
+          setStore('msh_radar_rooms_v15', liveRadarRooms);
+          setStore('msh_burned_room_ids', burnedRoomIds);
+          pushRadarUpdate({
+            roomId: roomId,
+            expired: true,
+            teaserBurned: true,
+            teaser: '',
+            onlineCount: 0,
+            updatedAt: Date.now(),
+            expiresAt: Date.now() + 1000
+          });
+        }
+        if (roomKey) {
+          const remainingMsgs = getStore('msh_enc_rooms_v15', []).filter(m => String(m.roomKey) !== String(roomKey));
+          setStore('msh_enc_rooms_v15', remainingMsgs);
+          const topicId = safeTopicHash(roomKey);
+          pushRoomEvent(roomKey, {
+            id: 'burn_' + Date.now(),
+            roomKey: String(roomKey),
+            sender: 'System',
+            deviceId: myDeviceId,
+            kind: 'burn_room',
+            burned: true,
+            cipher: cipherWithKey('BURNED', roomKey),
+            expiresAt: Date.now() + 2000,
+            deleteAt: Date.now() + 100
+          });
+          if (gunDb) {
+            gunDb.get('msh_v15_' + topicId).put(null);
+          }
+        }
+      }
+
+      function burnNotificationOnMutualEntry(roomObj) {
+        if (notificationBurnedForRoom) return;
+        notificationBurnedForRoom = true;
+        wasMutualSession = true;
+        triggerStarBurst();
+        if (roomObj) {
+          roomObj.partnerJoined = true;
+          roomObj.teaserBurned = true;
+          roomObj.teaser = '';
+          roomObj.onlineCount = Math.max(2, getOnlineMembersCount());
+          roomObj.updatedAt = Date.now();
+          liveRadarRooms[roomObj.roomId] = roomObj;
+          setStore('msh_radar_rooms_v15', liveRadarRooms);
+          pushRadarUpdate(roomObj);
+        }
+        persistCurrentRoomSession();
+      }
 
       function playSecretChime() {
         if (!isUserSecretPowerOn || !isUserSecretSoundOn) return;
@@ -1147,23 +1272,9 @@
         return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
       }
 
-      function resetIdleAutoLock() {
-        clearTimeout(idleTimer);
-        if (!activeRoomKey) return;
-        idleTimer = setTimeout(() => {
-          if (activeRoomKey && (!frozenRecorder || frozenRecorder.state === 'inactive')) {
-            lockAndExitRoom('⏱️ 30s Idle Auto-Locked!', false);
-          }
-        }, 30000);
-      }
-      ['pointerdown', 'keydown', 'input', 'scroll'].forEach(evt => {
-        document.addEventListener(evt, resetIdleAutoLock, { passive: true });
-      });
-
+      /* Refresh does NOT exit the room; only explicit Back/Lock button exits */
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && activeRoomKey) {
-          lockAndExitRoom('', false);
-        } else if (!document.hidden) {
+        if (!document.hidden) {
           pollRadarDirectory();
           if (activeRoomKey) pullRoomBackup(activeRoomKey);
         }
@@ -1198,9 +1309,17 @@
       function ingestRadarItem(r) {
         if (!r || !r.roomId) return;
         const now = Date.now();
-        if (r.expired || (r.expiresAt && now >= r.expiresAt)) {
+        if (r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
           delete liveRadarRooms[r.roomId];
+          burnedRoomIds[r.roomId] = now + TWELVE_HOURS_MS;
+          setStore('msh_burned_room_ids', burnedRoomIds);
+          if (activeRoomId === r.roomId && (r.burned || r.expired)) {
+            setStore('msh_enc_rooms_v15', getStore('msh_enc_rooms_v15', []).filter(m => String(m.roomKey) !== String(activeRoomKey)));
+          }
         } else {
+          if (burnedRoomIds[r.roomId] && burnedRoomIds[r.roomId] > now && r.creatorDevice !== myDeviceId) {
+            return;
+          }
           const existing = liveRadarRooms[r.roomId];
           if (!existing || (r.updatedAt || 0) >= (existing.updatedAt || 0)) {
             const isNewRoom = !existing && r.creatorDevice !== myDeviceId && !r.partnerJoined && !r.teaserBurned;
@@ -1244,7 +1363,7 @@
         let changed = false;
         Object.keys(liveRadarRooms).forEach(id => {
           const r = liveRadarRooms[id];
-          if (r.expired || (r.expiresAt && now >= r.expiresAt)) {
+          if (r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
             delete liveRadarRooms[id];
             changed = true;
           }
@@ -1380,19 +1499,6 @@
           ? r.creatorName
           : ((myNickname && (!r || myNickname.toLowerCase() !== r.creatorName.toLowerCase())) ? myNickname : `Partner-${shortUserCode}`);
 
-        if (r) {
-          if (!isCreatorReentering) {
-            r.partnerJoined = true;
-            r.teaserBurned = true;
-            r.teaser = '';
-          }
-          r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 0) + 1);
-          r.updatedAt = Date.now();
-          liveRadarRooms[r.roomId] = r;
-          setStore('msh_radar_rooms_v15', liveRadarRooms);
-          pushRadarUpdate(r);
-        }
-
         wrongPinStrikes = 0;
         setStore('msh_wrong_pin_strikes', 0);
 
@@ -1403,11 +1509,25 @@
         activeRoomDisplayLabel = r ? `${r.creatorName} ❤️ Secret Room` : `Secret Room`;
         selectedCapacity = r ? (r.capacity || 2) : 2;
         activeRoomLockType = r ? (r.lockType || 'mutual') : 'mutual';
-        wasMutualSession = Boolean(r && r.partnerJoined);
+        wasMutualSession = Boolean(r && r.partnerJoined) || !isCreatorReentering;
+        notificationBurnedForRoom = false;
 
+        if (r) {
+          if (!isCreatorReentering) {
+            burnNotificationOnMutualEntry(r);
+          } else {
+            r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 0) + 1);
+            r.updatedAt = Date.now();
+            liveRadarRooms[r.roomId] = r;
+            setStore('msh_radar_rooms_v15', liveRadarRooms);
+            pushRadarUpdate(r);
+          }
+        }
+
+        persistCurrentRoomSession();
         document.getElementById('join-pin-modal').close();
         updateRoomScreenState();
-        showToast(isCreatorReentering ? '🔓 Logged in to Your Room!' : '🟢🟢 Logged In! Note Burned.');
+        showToast(isCreatorReentering ? '🔓 Logged in to Your Room!' : '✨ Logged In! Notification Burned.');
       });
 
       /* CREATE NEW LOCK — STRICT UNIQUE NAME CHECK */
@@ -1437,6 +1557,9 @@
         const lockType = document.getElementById('lock-expiry-select').value;
         const now = Date.now();
 
+        delete burnedRoomIds[roomId];
+        setStore('msh_burned_room_ids', burnedRoomIds);
+
         const radarObj = {
           roomId: roomId,
           creatorName: creatorName,
@@ -1449,6 +1572,7 @@
           onlineCount: 1,
           lockType: lockType,
           expired: false,
+          burned: false,
           updatedAt: now,
           expiresAt: now + TWELVE_HOURS_MS
         };
@@ -1464,7 +1588,9 @@
         activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
         activeRoomLockType = lockType;
         wasMutualSession = false;
+        notificationBurnedForRoom = false;
 
+        persistCurrentRoomSession();
         pinInput.value = '';
         teaserInput.value = '';
         updateRoomScreenState();
@@ -1485,7 +1611,13 @@
 
       function updatePresenceAndMutualGhostUI() {
         const totalOnline = getOnlineMembersCount();
-        if (totalOnline >= 2) wasMutualSession = true;
+        if (totalOnline >= 2) {
+          wasMutualSession = true;
+          if (!notificationBurnedForRoom) {
+            burnNotificationOnMutualEntry(liveRadarRooms[activeRoomId]);
+          }
+          persistCurrentRoomSession();
+        }
 
         const partnerNames = Object.keys(activeMembersMap)
           .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 12000)
@@ -1564,12 +1696,22 @@
       function ingestIncomingSecretMsg(msg) {
         if (!msg || !msg.cipher || !msg.id || !msg.roomKey) return;
         const now = Date.now();
+        if (msg.kind === 'burn_room' || msg.burned) {
+          if (String(msg.roomKey) === String(activeRoomKey)) {
+            setStore('msh_enc_rooms_v15', getStore('msh_enc_rooms_v15', []).filter(m => String(m.roomKey) !== String(msg.roomKey)));
+            renderRoomMessages();
+          }
+          return;
+        }
         if (msg.expiresAt && now >= msg.expiresAt) return;
         if (msg.deleteAt && msg.deleteAt > 0 && now >= msg.deleteAt) return;
 
         if (msg.roomKey === activeRoomKey && msg.deviceId !== myDeviceId) {
           activeMembersMap[msg.deviceId] = { name: msg.sender || 'Partner', ts: now };
           wasMutualSession = true;
+          if (!notificationBurnedForRoom) {
+            burnNotificationOnMutualEntry(liveRadarRooms[activeRoomId]);
+          }
           updatePresenceAndMutualGhostUI();
         }
 
@@ -1642,29 +1784,29 @@
         sendHeartbeatPing();
       }
 
+      /* Strict delete after mutual online when exiting room + zero stored room data */
       function lockAndExitRoom(toastMsg, forceBurnRoom) {
         const closingRoomId = activeRoomId;
         const closingRoomKey = activeRoomKey;
+        const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
+        const partnerHasVisited = Boolean(
+          wasMutualSession ||
+          notificationBurnedForRoom ||
+          (r && r.partnerJoined) ||
+          (r && (r.onlineCount || 0) >= 2) ||
+          !isCreatorOfActiveRoom
+        );
 
-        if (closingRoomId && liveRadarRooms[closingRoomId]) {
-          const r = liveRadarRooms[closingRoomId];
-          const remainingOnline = Math.max(0, (r.onlineCount || 1) - 1);
-          r.onlineCount = remainingOnline;
+        if (forceBurnRoom || activeRoomLockType === '1time' || partnerHasVisited) {
+          purgeRoomCompletely(closingRoomId, closingRoomKey);
+          if (!toastMsg) toastMsg = '💥 Mutual Session Ended — Room Deleted (No Storage)!';
+        } else if (closingRoomId && r) {
+          r.onlineCount = Math.max(0, (r.onlineCount || 1) - 1);
           r.updatedAt = Date.now();
-
-          const partnerHasVisited = Boolean(r.partnerJoined || wasMutualSession || !isCreatorOfActiveRoom);
-
-          if (forceBurnRoom || activeRoomLockType === '1time' || (partnerHasVisited && remainingOnline === 0)) {
-            r.expired = true;
-            delete liveRadarRooms[closingRoomId];
-            setStore('msh_enc_rooms_v15', getStore('msh_enc_rooms_v15', []).filter(m => m.roomKey !== closingRoomKey));
-            if (!toastMsg) toastMsg = '💥 Partner Session Ended — Room Auto-Deleted!';
-          } else {
-            liveRadarRooms[closingRoomId] = r;
-            if (!toastMsg) toastMsg = '🟡 Room Active (Waiting for Partner)';
-          }
+          liveRadarRooms[closingRoomId] = r;
           setStore('msh_radar_rooms_v15', liveRadarRooms);
           pushRadarUpdate(r);
+          if (!toastMsg) toastMsg = '🟡 Room Active (Waiting for Partner)';
         }
 
         activeRoomId = '';
@@ -1672,8 +1814,9 @@
         activeMembersMap = {};
         isGhostModeOn = false;
         wasMutualSession = false;
+        notificationBurnedForRoom = false;
         isCreatorOfActiveRoom = false;
-        clearTimeout(idleTimer);
+        saveSessionRoom(null);
         updateRoomScreenState();
         renderLiveRoomsRadar();
         if (toastMsg) showToast(toastMsg);
@@ -1694,7 +1837,6 @@
           connectRealtimeSecretRoom(activeRoomKey);
           updatePresenceAndMutualGhostUI();
           renderRoomMessages();
-          resetIdleAutoLock();
           syncViewportHeight();
         } else {
           mainAppHeader.hidden = false;
@@ -1790,6 +1932,7 @@
         let changed = false;
 
         allMsgs = allMsgs.filter(m => {
+          if (m.burned || m.kind === 'burn_room') { changed = true; return false; }
           if (m.deleteAt && m.deleteAt > 0 && now >= m.deleteAt) { changed = true; return false; }
           if (m.expiresAt && now >= m.expiresAt) { changed = true; return false; }
           return true;
@@ -1892,10 +2035,11 @@
           pullRoomBackup(activeRoomKey);
           sendHeartbeatPing();
         }
-      }, 3000);
+      }, 1500);
 
       updateUserSecretControlsUI();
       pollRadarDirectory();
+      if (activeRoomKey) pullRoomBackup(activeRoomKey);
 
       const whisperForm = document.getElementById('whisper-form');
       const whisperTextEl = document.getElementById('whisper-text');
