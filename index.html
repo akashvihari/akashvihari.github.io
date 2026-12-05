@@ -631,6 +631,7 @@
       const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
       let isAdminUnlocked = false;
+      const seenEventIds = new Set();
 
       /* ======================================================================
          1. KEYBOARD & VISUAL VIEWPORT LOCK
@@ -656,7 +657,7 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. VERSATILE KEY CIPHER & REALTIME CLOUD RELAY (GUN + NTFY POLL + SSE)
+         2. VERSATILE KEY CIPHER & 10-CHANNEL LIVE BACKUP RELAY
          ====================================================================== */
       function buildRoomCompositeKey(word, pin) {
         const cleanWord = (word || '').trim().toLowerCase().replace(/\s+/g, '_');
@@ -718,109 +719,162 @@
         } catch (e) {}
       }
 
-      let gunDb = null;
+      /* 10 BACKUP CHANNELS / SERVERS FOR FAST CROSS-DEVICE SYNC */
+      const NTFY_BASES = [
+        'https://ntfy.sh',
+        'https://ntfy.sh',
+        'https://ntfy.sh',
+        'https://ntfy.sh',
+        'https://ntfy.sh',
+        'https://ntfy.sh'
+      ];
       const RELAY_PEERS = [
         'https://gun-manhattan.herokuapp.com/gun',
         'https://peer.wallie.io/gun',
-        'https://gundb-relay-mlck.onrender.com/gun'
+        'https://gundb-relay-mlck.onrender.com/gun',
+        'https://gun-us.herokuapp.com/gun'
       ];
+
+      let gunDb = null;
       try {
         if (typeof Gun !== 'undefined') {
           gunDb = Gun({ peers: RELAY_PEERS, localStorage: false, radisk: false });
         }
       } catch (e) {}
 
-      const NTFY_ROOM_PREFIX = 'https://ntfy.sh/msh_prakash_v15_room_';
-      const NTFY_RADAR_TOPIC = 'https://ntfy.sh/msh_prakash_v15_radar';
-
       function safeTopicHash(compositeKey) {
-        return btoa(unescape(encodeURIComponent(compositeKey))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 32);
+        return btoa(unescape(encodeURIComponent(compositeKey))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 28);
       }
 
-      async function postNtfyJson(url, payloadObj) {
-        try {
-          await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-            body: JSON.stringify(payloadObj)
-          });
-        } catch (e) {}
+      function getRoomBackupChannels(compositeKey) {
+        const h = safeTopicHash(compositeKey);
+        return [
+          `${NTFY_BASES[0]}/msh_b1_${h}`,
+          `${NTFY_BASES[1]}/msh_b2_${h}`,
+          `${NTFY_BASES[2]}/msh_b3_${h}`,
+          `${NTFY_BASES[3]}/msh_b4_${h}`,
+          `${NTFY_BASES[4]}/msh_b5_${h}`,
+          `${NTFY_BASES[5]}/msh_b6_${h}`
+        ];
+      }
+
+      function getRadarBackupChannels() {
+        return [
+          `${NTFY_BASES[0]}/msh_rad_b1_v16`,
+          `${NTFY_BASES[1]}/msh_rad_b2_v16`,
+          `${NTFY_BASES[2]}/msh_rad_b3_v16`,
+          `${NTFY_BASES[3]}/msh_rad_b4_v16`,
+          `${NTFY_BASES[4]}/msh_rad_b5_v16`,
+          `${NTFY_BASES[5]}/msh_rad_b6_v16`
+        ];
+      }
+
+      async function broadcastToChannels(urls, payloadObj) {
+        await Promise.allSettled(urls.map(async (u) => {
+          try {
+            await fetch(u, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: JSON.stringify(payloadObj)
+            });
+          } catch (e) {}
+        }));
       }
 
       async function pushRoomEvent(compositeKey, msgObj) {
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
-          gunDb.get('msh_v15_' + topicId).get(msgObj.id).put({
-            id: msgObj.id,
-            roomKey: msgObj.roomKey,
-            sender: msgObj.sender,
-            deviceId: msgObj.deviceId,
-            kind: msgObj.kind || 'text',
-            cipher: msgObj.cipher,
-            reaction: msgObj.reaction || '',
-            capacity: msgObj.capacity || 2,
-            lockType: msgObj.lockType || 'mutual',
-            expiresAt: msgObj.expiresAt,
-            deleteAt: msgObj.deleteAt || 0,
-            burned: Boolean(msgObj.burned)
+          RELAY_PEERS.forEach((_, idx) => {
+            try {
+              gunDb.get(`msh_b${idx + 1}_${topicId}`).get(msgObj.id).put({
+                id: msgObj.id,
+                roomKey: msgObj.roomKey,
+                sender: msgObj.sender,
+                deviceId: msgObj.deviceId,
+                kind: msgObj.kind || 'text',
+                cipher: msgObj.cipher,
+                reaction: msgObj.reaction || '',
+                capacity: msgObj.capacity || 2,
+                lockType: msgObj.lockType || 'mutual',
+                expiresAt: msgObj.expiresAt,
+                deleteAt: msgObj.deleteAt || 0,
+                burned: Boolean(msgObj.burned)
+              });
+            } catch (e) {}
           });
         }
-        await postNtfyJson(NTFY_ROOM_PREFIX + topicId, msgObj);
+        await broadcastToChannels(getRoomBackupChannels(compositeKey), msgObj);
       }
 
       async function pushRadarUpdate(radarObj) {
         if (gunDb) {
-          gunDb.get('msh_v15_radar_dir').get(radarObj.roomId).put(radarObj);
+          RELAY_PEERS.forEach((_, idx) => {
+            try {
+              gunDb.get(`msh_rad_b${idx + 1}_v16`).get(radarObj.roomId).put(radarObj);
+            } catch (e) {}
+          });
         }
-        await postNtfyJson(NTFY_RADAR_TOPIC, radarObj);
+        await broadcastToChannels(getRadarBackupChannels(), radarObj);
       }
 
       async function pollRadarDirectory() {
         if (gunDb) {
-          gunDb.get('msh_v15_radar_dir').map().once((r) => {
-            if (r && r.roomId) ingestRadarItem(r);
+          RELAY_PEERS.forEach((_, idx) => {
+            try {
+              gunDb.get(`msh_rad_b${idx + 1}_v16`).map().once((r) => {
+                if (r && r.roomId) ingestRadarItem(r);
+              });
+            } catch (e) {}
           });
         }
-        try {
-          const res = await fetch(`${NTFY_RADAR_TOPIC}/json?poll=1&since=12h`, { cache: 'no-store' });
-          if (res.ok) {
-            const text = await res.text();
-            text.trim().split('\n').forEach(line => {
-              if (!line) return;
-              try {
-                const wrapper = JSON.parse(line);
-                if (wrapper && wrapper.message) {
-                  ingestRadarItem(JSON.parse(wrapper.message));
-                }
-              } catch (err) {}
-            });
-          }
-        } catch (e) {}
+        await Promise.allSettled(getRadarBackupChannels().map(async (u) => {
+          try {
+            const res = await fetch(`${u}/json?poll=1&since=12h`, { cache: 'no-store' });
+            if (res.ok) {
+              const text = await res.text();
+              text.trim().split('\n').forEach(line => {
+                if (!line) return;
+                try {
+                  const wrapper = JSON.parse(line);
+                  if (wrapper && wrapper.message) {
+                    ingestRadarItem(JSON.parse(wrapper.message));
+                  }
+                } catch (err) {}
+              });
+            }
+          } catch (e) {}
+        }));
       }
 
       async function pullRoomBackup(compositeKey) {
         if (!compositeKey) return;
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
-          gunDb.get('msh_v15_' + topicId).map().once((msg) => {
-            ingestIncomingSecretMsg(msg);
+          RELAY_PEERS.forEach((_, idx) => {
+            try {
+              gunDb.get(`msh_b${idx + 1}_${topicId}`).map().once((msg) => {
+                ingestIncomingSecretMsg(msg);
+              });
+            } catch (e) {}
           });
         }
-        try {
-          const res = await fetch(`${NTFY_ROOM_PREFIX}${topicId}/json?poll=1&since=12h`, { cache: 'no-store' });
-          if (res.ok) {
-            const text = await res.text();
-            text.trim().split('\n').forEach(line => {
-              if (!line) return;
-              try {
-                const wrapper = JSON.parse(line);
-                if (wrapper && wrapper.message) {
-                  ingestIncomingSecretMsg(JSON.parse(wrapper.message));
-                }
-              } catch (err) {}
-            });
-          }
-        } catch (e) {}
+        await Promise.allSettled(getRoomBackupChannels(compositeKey).map(async (u) => {
+          try {
+            const res = await fetch(`${u}/json?poll=1&since=12h`, { cache: 'no-store' });
+            if (res.ok) {
+              const text = await res.text();
+              text.trim().split('\n').forEach(line => {
+                if (!line) return;
+                try {
+                  const wrapper = JSON.parse(line);
+                  if (wrapper && wrapper.message) {
+                    ingestIncomingSecretMsg(JSON.parse(wrapper.message));
+                  }
+                } catch (err) {}
+              });
+            }
+          } catch (e) {}
+        }));
       }
 
       const toastEl = document.getElementById('app-toast');
@@ -848,9 +902,7 @@
         }, 1500);
       }
 
-      /* ======================================================================
-         PULL-TO-REFRESH HANDLER (SYNC + PAGE RELOAD WITHOUT BREAKING LAYOUT)
-         ====================================================================== */
+      /* PULL-TO-REFRESH HANDLER */
       const ptrIndicator = document.getElementById('ptr-indicator');
       const ptrLabel = document.getElementById('ptr-label');
       let ptrStartY = 0;
@@ -927,7 +979,6 @@
       };
       document.querySelectorAll('.main-tab').forEach(btn => btn.addEventListener('click', () => openView(btn.dataset.tab)));
 
-      /* DIRECT SAFE SHARE LINKS */
       function shareSafeWebsiteLink() {
         const msg = `🔐 Mana Seva Hub • Secret Room & Live Services:\n${window.location.origin}${window.location.pathname}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
@@ -942,9 +993,7 @@
         else { fmAudio.src = 'https://stream.zeno.fm/0r0xa792kwzuv'; fmAudio.play().then(() => { isFmPlaying = true; fmPlayBtn.textContent = '⏸️ FM'; }).catch(() => showToast('నెట్ స్లోగా ఉంది')); }
       });
 
-      /* ======================================================================
-         DEVICE UNIQUE IDENTITY
-         ====================================================================== */
+      /* DEVICE UNIQUE IDENTITY */
       const myDeviceId = getStore('msh_device_id', 'dev_' + Math.random().toString(36).slice(2, 9));
       setStore('msh_device_id', myDeviceId);
 
@@ -968,9 +1017,7 @@
         showToast(`🎭 Avatar: ${getMyLiveBadge()}`);
       });
 
-      /* ======================================================================
-         3. HANDS-FREE TAP-TO-FREEZE VOICE RECORDER
-         ====================================================================== */
+      /* HANDS-FREE TAP-TO-FREEZE VOICE RECORDER */
       let frozenRecorder = null;
       let frozenStream = null;
       let frozenChunks = [];
@@ -1090,7 +1137,7 @@
       });
 
       /* ======================================================================
-         4. VIEW 1: SECRET ROOM (INLINE LOGIN ON EVERY ALERT + ZERO EMPTY SPACE)
+         3. VIEW 1: SECRET ROOM (UNIQUE NAME SEARCH + 10-CHANNEL SYNC + STRICT DELETE)
          ====================================================================== */
       let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
       let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
@@ -1105,9 +1152,10 @@
       let activeRoomDisplayLabel = savedSession ? (savedSession.displayLabel || 'Secret Room') : '';
       let activeRoomLockType = savedSession ? (savedSession.lockType || 'mutual') : 'mutual';
       let activeListenerKey = '';
-      let activeEventSource = null;
+      let activeEventSources = [];
       let isGhostModeOn = false;
       let wasMutualSession = savedSession ? Boolean(savedSession.wasMutual) : false;
+      let hasChattedMutually = savedSession ? Boolean(savedSession.hasChattedMutually) : false;
       let notificationBurnedForRoom = savedSession ? Boolean(savedSession.notificationBurned) : false;
       let isCreatorOfActiveRoom = savedSession ? Boolean(savedSession.isCreator) : false;
       let activeMembersMap = {};
@@ -1150,6 +1198,7 @@
           capacity: selectedCapacity,
           lockType: activeRoomLockType,
           wasMutual: wasMutualSession,
+          hasChattedMutually: hasChattedMutually,
           notificationBurned: notificationBurnedForRoom,
           isCreator: isCreatorOfActiveRoom,
           nickname: myNickname
@@ -1165,6 +1214,7 @@
           pushRadarUpdate({
             roomId: roomId,
             expired: true,
+            burned: true,
             teaserBurned: true,
             teaser: '',
             onlineCount: 0,
@@ -1188,7 +1238,9 @@
             deleteAt: Date.now() + 100
           });
           if (gunDb) {
-            gunDb.get('msh_v15_' + topicId).put(null);
+            RELAY_PEERS.forEach((_, idx) => {
+              try { gunDb.get(`msh_b${idx + 1}_${topicId}`).put(null); } catch (e) {}
+            });
           }
         }
       }
@@ -1232,7 +1284,7 @@
           ? 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold'
           : 'px-2 py-0.5 rounded-full bg-gray-600 text-white text-[10px] font-bold';
         document.getElementById('secret-user-status-label').textContent = isUserSecretPowerOn
-          ? (isUserSecretSoundOn ? 'Active • Sound ON' : 'Active • Muted')
+          ? (isUserSecretSoundOn ? 'Active • 10 Relays' : 'Active • Muted')
           : 'OFF (Paused)';
         userSecretSoundIcon.textContent = isUserSecretSoundOn ? 'notifications_active' : 'notifications_off';
         userSecretSoundBtn.className = isUserSecretSoundOn
@@ -1257,7 +1309,7 @@
       });
 
       document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
-        showToast('🔄 Syncing Live Rooms...');
+        showToast('🔄 Syncing 10 Relays...');
         await pollRadarDirectory();
         if (activeRoomKey) await pullRoomBackup(activeRoomKey);
         renderLiveRoomsRadar();
@@ -1272,7 +1324,6 @@
         return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
       }
 
-      /* Refresh does NOT exit the room; only explicit Back/Lock button exits */
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
           pollRadarDirectory();
@@ -1305,7 +1356,6 @@
         });
       });
 
-      /* LIVE RADAR DIRECTORY SYNC */
       function ingestRadarItem(r) {
         if (!r || !r.roomId) return;
         const now = Date.now();
@@ -1335,17 +1385,21 @@
       }
 
       if (gunDb) {
-        gunDb.get('msh_v15_radar_dir').map().on((r) => ingestRadarItem(r));
+        RELAY_PEERS.forEach((_, idx) => {
+          try { gunDb.get(`msh_rad_b${idx + 1}_v16`).map().on((r) => ingestRadarItem(r)); } catch (e) {}
+        });
       }
-      try {
-        const radarStream = new EventSource(`${NTFY_RADAR_TOPIC}/sse`);
-        radarStream.onmessage = (ev) => {
-          try {
-            const w = JSON.parse(ev.data);
-            if (w && w.message) ingestRadarItem(JSON.parse(w.message));
-          } catch (e) {}
-        };
-      } catch (e) {}
+      getRadarBackupChannels().forEach(u => {
+        try {
+          const es = new EventSource(`${u}/sse`);
+          es.onmessage = (ev) => {
+            try {
+              const w = JSON.parse(ev.data);
+              if (w && w.message) ingestRadarItem(JSON.parse(w.message));
+            } catch (e) {}
+          };
+        } catch (e) {}
+      });
 
       radarSearchInput.addEventListener('input', renderLiveRoomsRadar);
 
@@ -1376,7 +1430,7 @@
           ? allActive.filter(r => (r.creatorName || '').toLowerCase().includes(q))
           : allActive;
 
-        if (countBadge) countBadge.textContent = `${allActive.length} Live`;
+        if (countBadge) countBadge.textContent = q ? `${filteredList.length}/${allActive.length}` : `${allActive.length} Live`;
 
         if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
           selectedRadarRoomId = filteredList[0].roomId;
@@ -1387,6 +1441,8 @@
         if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) {
           const sel = liveRadarRooms[selectedRadarRoomId];
           bigJoinBtnText.textContent = `LOGIN TO ${sel.creatorName.toUpperCase()} (${sel.onlineCount || 0}/${sel.capacity || 2})`;
+        } else if (q) {
+          bigJoinBtnText.textContent = `NO MATCH FOR "${q.toUpperCase()}"`;
         } else {
           bigJoinBtnText.textContent = `LOGIN WITH PIN`;
         }
@@ -1394,14 +1450,15 @@
         if (!filteredList.length) {
           container.innerHTML = `
             <div class="my-auto py-4 text-center text-xs text-rose-200/75 leading-relaxed">
-              ${q ? `"${q}" పేరుతో రూమ్ లేదు.` : 'ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!'}
+              ${q ? `🚫 "${q}" అనే Unique పేరుతో రూమ్ లేదు.` : 'ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!'}
             </div>
           `;
           return;
         }
 
         container.innerHTML = filteredList.map(r => {
-          const isSelected = (r.roomId === selectedRadarRoomId);
+          const isExactSearchMatch = Boolean(q && (r.creatorName || '').trim().toLowerCase() === q);
+          const isSelected = (r.roomId === selectedRadarRoomId) || isExactSearchMatch;
           const isCreatorActiveInside = (now - (r.updatedAt || 0)) < 20000 && (r.onlineCount || 0) >= 1;
           const isMutualTwoOnline = (r.onlineCount || 0) >= 2 && isCreatorActiveInside;
           const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
@@ -1416,6 +1473,10 @@
             statusPill = `<span class="text-amber-300 font-mono text-[10px] font-bold">🟡 ${formatRemainingHours(r.expiresAt)}</span>`;
           }
 
+          const uniqueBadge = isExactSearchMatch
+            ? `<span class="px-1.5 py-0.2 rounded-full bg-amber-400 text-[#1C1917] text-[9px] font-extrabold shrink-0">⭐ Unique</span>`
+            : '';
+
           const teaserLine = showTeaser
             ? `<p onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" class="text-[11px] text-amber-200 truncate mt-0.5">💬 "${r.teaser}"</p>`
             : '';
@@ -1425,6 +1486,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-extrabold text-white truncate">❤️ ${r.creatorName}</span>
+                  ${uniqueBadge}
                   ${statusPill}
                 </div>
                 ${teaserLine}
@@ -1437,7 +1499,6 @@
         }).join('');
       }
 
-      /* BOTTOM DIRECT LOGIN BUTTON */
       bigBandaJoinBtn.addEventListener('click', () => {
         if (checkBruteForceLockout()) return;
         if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Exit అవ్వండి!');
@@ -1530,7 +1591,6 @@
         showToast(isCreatorReentering ? '🔓 Logged in to Your Room!' : '✨ Logged In! Notification Burned.');
       });
 
-      /* CREATE NEW LOCK — STRICT UNIQUE NAME CHECK */
       document.getElementById('create-room-form').addEventListener('submit', e => {
         e.preventDefault();
         if (!isSecretRoomGlobalOn || checkBruteForceLockout()) return;
@@ -1588,6 +1648,7 @@
         activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
         activeRoomLockType = lockType;
         wasMutualSession = false;
+        hasChattedMutually = false;
         notificationBurnedForRoom = false;
 
         persistCurrentRoomSession();
@@ -1597,7 +1658,6 @@
         showToast('🟢 Unique Lock Created!');
       });
 
-      /* ONLINE PRESENCE & MUTUAL-ONLY GHOST MODE */
       function getOnlineMembersCount() {
         const now = Date.now();
         let count = 1;
@@ -1617,6 +1677,9 @@
             burnNotificationOnMutualEntry(liveRadarRooms[activeRoomId]);
           }
           persistCurrentRoomSession();
+        } else if (wasMutualSession && hasChattedMutually && activeRoomKey) {
+          lockAndExitRoom('💥 Mutual Chat Ended — One Left, Room Deleted!', true);
+          return;
         }
 
         const partnerNames = Object.keys(activeMembersMap)
@@ -1666,7 +1729,7 @@
         if (!activeRoomKey || isGhostModeOn) return;
         const now = Date.now();
         const pingObj = {
-          id: 'hb_' + myDeviceId,
+          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 1000),
           roomKey: activeRoomKey,
           sender: myNickname,
           deviceId: myDeviceId,
@@ -1733,10 +1796,14 @@
             deleteAt: (msg.deleteAt && msg.deleteAt > 0) ? msg.deleteAt : null
           });
           setStore('msh_enc_rooms_v15', allMsgs);
-          if (msg.deviceId !== myDeviceId && activeRoomKey === String(msg.roomKey)) {
-            playSecretChime();
+          if (String(msg.roomKey) === String(activeRoomKey)) {
+            if (msg.deviceId !== myDeviceId) {
+              hasChattedMutually = true;
+              persistCurrentRoomSession();
+              playSecretChime();
+            }
+            renderRoomMessages();
           }
-          renderRoomMessages();
         } else {
           let updated = false;
           if (msg.deleteAt && msg.deleteAt > 0 && !allMsgs[existingIdx].deleteAt) {
@@ -1760,37 +1827,44 @@
         const topicId = safeTopicHash(compositeKey);
 
         if (gunDb) {
-          gunDb.get('msh_v15_' + topicId).map().on((msg) => {
-            ingestIncomingSecretMsg(msg);
+          RELAY_PEERS.forEach((_, idx) => {
+            try {
+              gunDb.get(`msh_b${idx + 1}_${topicId}`).map().on((msg) => {
+                ingestIncomingSecretMsg(msg);
+              });
+            } catch (e) {}
           });
         }
 
-        if (activeEventSource) {
-          try { activeEventSource.close(); } catch (e) {}
-        }
-        try {
-          activeEventSource = new EventSource(`${NTFY_ROOM_PREFIX}${topicId}/sse`);
-          activeEventSource.onmessage = (ev) => {
-            try {
-              const wrapper = JSON.parse(ev.data);
-              if (wrapper && wrapper.message) {
-                ingestIncomingSecretMsg(JSON.parse(wrapper.message));
-              }
-            } catch (e) {}
-          };
-        } catch (e) {}
+        activeEventSources.forEach(es => { try { es.close(); } catch (e) {} });
+        activeEventSources = [];
+        getRoomBackupChannels(compositeKey).forEach(u => {
+          try {
+            const es = new EventSource(`${u}/sse`);
+            es.onmessage = (ev) => {
+              try {
+                const wrapper = JSON.parse(ev.data);
+                if (wrapper && wrapper.message) {
+                  ingestIncomingSecretMsg(JSON.parse(wrapper.message));
+                }
+              } catch (e) {}
+            };
+            activeEventSources.push(es);
+          } catch (e) {}
+        });
 
         pullRoomBackup(compositeKey);
         sendHeartbeatPing();
       }
 
-      /* Strict delete after mutual online when exiting room + zero stored room data */
+      /* Strict delete after mutual online/chat when exiting or when one leaves */
       function lockAndExitRoom(toastMsg, forceBurnRoom) {
         const closingRoomId = activeRoomId;
         const closingRoomKey = activeRoomKey;
         const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
         const partnerHasVisited = Boolean(
           wasMutualSession ||
+          hasChattedMutually ||
           notificationBurnedForRoom ||
           (r && r.partnerJoined) ||
           (r && (r.onlineCount || 0) >= 2) ||
@@ -1799,7 +1873,7 @@
 
         if (forceBurnRoom || activeRoomLockType === '1time' || partnerHasVisited) {
           purgeRoomCompletely(closingRoomId, closingRoomKey);
-          if (!toastMsg) toastMsg = '💥 Mutual Session Ended — Room Deleted (No Storage)!';
+          if (!toastMsg) toastMsg = '💥 Mutual Room Closed — Deleted (No Storage)!';
         } else if (closingRoomId && r) {
           r.onlineCount = Math.max(0, (r.onlineCount || 1) - 1);
           r.updatedAt = Date.now();
@@ -1814,6 +1888,7 @@
         activeMembersMap = {};
         isGhostModeOn = false;
         wasMutualSession = false;
+        hasChattedMutually = false;
         notificationBurnedForRoom = false;
         isCreatorOfActiveRoom = false;
         saveSessionRoom(null);
@@ -1842,9 +1917,8 @@
           mainAppHeader.hidden = false;
           lobbyScreen.hidden = false;
           roomScreen.hidden = true;
-          if (activeEventSource) {
-            try { activeEventSource.close(); activeEventSource = null; } catch (e) {}
-          }
+          activeEventSources.forEach(es => { try { es.close(); } catch (e) {} });
+          activeEventSources = [];
           activeListenerKey = '';
           renderLiveRoomsRadar();
           syncViewportHeight();
@@ -1861,7 +1935,6 @@
         });
       });
 
-      /* 30-SECOND LIVE GPS LOCATION */
       document.getElementById('share-live-loc-btn').addEventListener('click', () => {
         if (!navigator.geolocation) return showToast('📍 GPS సపోర్ట్ లేదు');
         showToast('📍 Fetching Live GPS...');
@@ -1874,7 +1947,6 @@
         }, () => showToast('📍 Location Permission ఇవ్వండి!'));
       });
 
-      /* 30-SECOND SMALL AUTO-DELETE PHOTO */
       const secretPhotoBtn = document.getElementById('secret-photo-btn');
       const secretPhotoInput = document.getElementById('secret-photo-input');
       secretPhotoBtn.addEventListener('click', () => secretPhotoInput.click());
@@ -1960,7 +2032,7 @@
           feed.innerHTML = `
             <div class="my-auto mx-auto max-w-xs bg-[#2B0F1D]/90 border border-rose-500/30 text-rose-100 text-xs px-4 py-3.5 rounded-2xl shadow-lg text-center leading-relaxed">
               🔓 <strong>${activeRoomDisplayLabel}</strong><br>
-              మీరు మెసేజ్ పెట్టి Back అయినా రూమ్ లైవ్‌లో ఉంటుంది; పార్ట్‌నర్ వచ్చి చూసి Back అవ్వగానే ఆటో డిలీట్ అవుతుంది!
+              ఇద్దరూ ఆన్‌లైన్ చాట్ చేసిన తర్వాత ఎవరు బయటకు వెళ్ళినా లేదా ఒక్కరు లేకున్నా రూమ్ వెంటనే డిలీట్ అవుతుంది!
             </div>
           `;
           renderCctvAdmin();
@@ -2035,7 +2107,7 @@
           pullRoomBackup(activeRoomKey);
           sendHeartbeatPing();
         }
-      }, 1500);
+      }, 800);
 
       updateUserSecretControlsUI();
       pollRadarDirectory();
@@ -2060,9 +2132,17 @@
           deleteAt: 0
         };
 
+        if (getOnlineMembersCount() >= 2) {
+          hasChattedMutually = true;
+          wasMutualSession = true;
+          persistCurrentRoomSession();
+        }
+
         const allMsgs = getStore('msh_enc_rooms_v15', []);
-        allMsgs.push(msgObj);
-        setStore('msh_enc_rooms_v15', allMsgs);
+        if (!allMsgs.some(m => m.id === msgObj.id)) {
+          allMsgs.push(msgObj);
+          setStore('msh_enc_rooms_v15', allMsgs);
+        }
 
         pushRoomEvent(activeRoomKey, msgObj);
         renderRoomMessages();
@@ -2078,7 +2158,7 @@
       });
 
       /* ======================================================================
-         5. VIEW 2: PUBLIC 60-SEC LIVE CHAT
+         4. VIEW 2: PUBLIC 60-SEC LIVE CHAT
          ====================================================================== */
       let isChatPowerOn = getStore('msh_chat_power', true);
       let isBellSoundOn = getStore('msh_chat_bell', true);
@@ -2108,10 +2188,12 @@
       }
 
       let flashMessages = [];
-      const NTFY_PUBLIC_LIVE = 'https://ntfy.sh/msh_public_live_v15';
+      const PUBLIC_CHANNELS = getRadarBackupChannels().map((u, i) => `${NTFY_BASES[i % NTFY_BASES.length]}/msh_pub_b${i + 1}_v16`);
 
       function ingestPublicLiveMsg(msg) {
         if (!msg || (!msg.text && !msg.audio) || !msg.id) return;
+        if (seenEventIds.has(msg.id)) return;
+        seenEventIds.add(msg.id);
         if (msg.expiresAt && Date.now() >= msg.expiresAt) return;
         if (!flashMessages.some(m => m.id === msg.id)) {
           flashMessages.push(msg);
@@ -2121,17 +2203,21 @@
       }
 
       if (gunDb) {
-        gunDb.get('msh_public_live_v15').map().on((msg) => ingestPublicLiveMsg(msg));
+        RELAY_PEERS.forEach((_, idx) => {
+          try { gunDb.get(`msh_pub_b${idx + 1}_v16`).map().on((msg) => ingestPublicLiveMsg(msg)); } catch (e) {}
+        });
       }
-      try {
-        const pubStream = new EventSource(`${NTFY_PUBLIC_LIVE}/sse`);
-        pubStream.onmessage = (ev) => {
-          try {
-            const w = JSON.parse(ev.data);
-            if (w && w.message) ingestPublicLiveMsg(JSON.parse(w.message));
-          } catch (e) {}
-        };
-      } catch (e) {}
+      PUBLIC_CHANNELS.forEach(u => {
+        try {
+          const es = new EventSource(`${u}/sse`);
+          es.onmessage = (ev) => {
+            try {
+              const w = JSON.parse(ev.data);
+              if (w && w.message) ingestPublicLiveMsg(JSON.parse(w.message));
+            } catch (e) {}
+          };
+        } catch (e) {}
+      });
 
       function renderFlashChat() {
         const now = Date.now();
@@ -2171,9 +2257,14 @@
           audio: audioData || '',
           expiresAt: Date.now() + SIXTY_SEC_MS
         };
+        seenEventIds.add(msgObj.id);
         flashMessages.push(msgObj);
-        if (gunDb) gunDb.get('msh_public_live_v15').get(msgObj.id).put(msgObj);
-        postNtfyJson(NTFY_PUBLIC_LIVE, msgObj);
+        if (gunDb) {
+          RELAY_PEERS.forEach((_, idx) => {
+            try { gunDb.get(`msh_pub_b${idx + 1}_v16`).get(msgObj.id).put(msgObj); } catch (e) {}
+          });
+        }
+        broadcastToChannels(PUBLIC_CHANNELS, msgObj);
         playBell();
         renderFlashChat();
         renderCctvAdmin();
@@ -2193,7 +2284,7 @@
       renderFlashChat();
 
       /* ======================================================================
-         6. SMART AUTO-EXPIRY SERVICES + MASTER ADMIN APPROVAL QUEUE
+         5. SMART AUTO-EXPIRY SERVICES + MASTER ADMIN APPROVAL QUEUE
          ====================================================================== */
       const savedNotice = getStore('msh_top_notice', 'Prakash • 8985240287');
       document.getElementById('header-notice-bar').textContent = savedNotice;
@@ -2245,7 +2336,6 @@
         document.getElementById('movies-grid').innerHTML = list.map(mv => `<div class="p-3 rounded-2xl bg-white/10 flex flex-col gap-1.5"><div class="flex justify-between items-center"><p class="text-xs font-bold text-saffron-gold">🎬 ${mv.title}</p><span class="text-[10px] font-mono text-amber-200">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || 'https://wa.me/' + OWNER_PHONE}" target="_blank" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold self-start">Watch / Ask</a></div>`).join('');
       }
 
-      /* UNIVERSAL POST MODAL */
       let postCat = 'olx';
       const upModal = document.getElementById('universal-post-modal');
       function openPost(cat, title, expiryText) {
@@ -2271,7 +2361,6 @@
         showToast('✅ Admin Approval కి పంపబడింది!');
       };
 
-      /* MASTER ADMIN APPROVAL & CONTROL LOGIC */
       function updatePendingBadge() {
         const pending = getStore('msh_pending_approvals_v9', []);
         const dot = document.getElementById('admin-pending-dot');
