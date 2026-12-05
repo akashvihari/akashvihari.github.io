@@ -76,6 +76,12 @@
 <body class="bg-warm-ivory text-[#111C18] antialiased">
   <div id="app-root" style="height: 100dvh;" class="fixed inset-x-0 top-0 w-full flex flex-col overflow-hidden bg-warm-ivory">
 
+    <!-- Pull-to-refresh indicator -->
+    <div id="ptr-indicator" hidden class="fixed top-2 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1 rounded-full bg-emerald-deep text-emerald-200 border border-emerald-400/50 shadow-xl text-xs font-extrabold flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-sm animate-spin">sync</span>
+      <span id="ptr-label">Pull to Refresh...</span>
+    </div>
+
     <!-- ========================================================================
          MAIN HEADER + CLEAN TABS (Hidden when Secret Room is Unlocked)
          ======================================================================== -->
@@ -132,13 +138,17 @@
       <!-- SCREEN A: ZERO-WASTE-SPACE LOBBY -->
       <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full flex flex-col">
 
-        <!-- TOP CONTROL STRIP: SECRET ROOM ON/OFF + SOUND MUTE BELL -->
+        <!-- TOP CONTROL STRIP: SECRET ROOM ON/OFF + SOUND MUTE BELL + MANUAL SYNC -->
         <div class="shrink-0 w-full bg-[#240D18] border-b border-rose-500/25 px-2.5 sm:px-5 py-1 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[11px] font-extrabold text-rose-200 truncate">🔐 Secret Room:</span>
             <span id="secret-user-status-label" class="text-[10px] font-mono text-emerald-300 font-bold">Active</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button id="manual-sync-radar-btn" type="button" title="Refresh Live Alerts" class="px-2 py-0.5 rounded-full bg-white/10 border border-emerald-400/35 text-emerald-200 text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
+              <span class="material-symbols-outlined text-[11px]">refresh</span>
+              <span>Sync</span>
+            </button>
             <button id="user-secret-power-btn" type="button" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">
               ● ON
             </button>
@@ -631,7 +641,7 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. VERSATILE KEY CIPHER & REALTIME CLOUD RELAY
+         2. VERSATILE KEY CIPHER & REALTIME CLOUD RELAY (GUN + NTFY POLL + SSE)
          ====================================================================== */
       function buildRoomCompositeKey(word, pin) {
         const cleanWord = (word || '').trim().toLowerCase().replace(/\s+/g, '_');
@@ -696,6 +706,16 @@
         return btoa(unescape(encodeURIComponent(compositeKey))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 32);
       }
 
+      async function postNtfyJson(url, payloadObj) {
+        try {
+          await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify(payloadObj)
+          });
+        } catch (e) {}
+      }
+
       async function pushRoomEvent(compositeKey, msgObj) {
         const topicId = safeTopicHash(compositeKey);
         if (gunDb) {
@@ -713,23 +733,36 @@
             deleteAt: msgObj.deleteAt || 0
           });
         }
-        try {
-          await fetch(NTFY_ROOM_PREFIX + topicId, {
-            method: 'POST',
-            body: JSON.stringify(msgObj)
-          });
-        } catch (e) {}
+        await postNtfyJson(NTFY_ROOM_PREFIX + topicId, msgObj);
       }
 
       async function pushRadarUpdate(radarObj) {
         if (gunDb) {
           gunDb.get('msh_v15_radar_dir').get(radarObj.roomId).put(radarObj);
         }
-        try {
-          await fetch(NTFY_RADAR_TOPIC, {
-            method: 'POST',
-            body: JSON.stringify(radarObj)
+        await postNtfyJson(NTFY_RADAR_TOPIC, radarObj);
+      }
+
+      async function pollRadarDirectory() {
+        if (gunDb) {
+          gunDb.get('msh_v15_radar_dir').map().once((r) => {
+            if (r && r.roomId) ingestRadarItem(r);
           });
+        }
+        try {
+          const res = await fetch(`${NTFY_RADAR_TOPIC}/json?poll=1&since=12h`, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            text.trim().split('\n').forEach(line => {
+              if (!line) return;
+              try {
+                const wrapper = JSON.parse(line);
+                if (wrapper && wrapper.message) {
+                  ingestRadarItem(JSON.parse(wrapper.message));
+                }
+              } catch (err) {}
+            });
+          }
         } catch (e) {}
       }
 
@@ -742,7 +775,7 @@
           });
         }
         try {
-          const res = await fetch(`${NTFY_ROOM_PREFIX}${topicId}/json?poll=1&since=12h`);
+          const res = await fetch(`${NTFY_ROOM_PREFIX}${topicId}/json?poll=1&since=12h`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
             text.trim().split('\n').forEach(line => {
@@ -765,6 +798,67 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
       }
+
+      /* ======================================================================
+         PULL-TO-REFRESH HANDLER (SYNC + PAGE RELOAD WITHOUT BREAKING LAYOUT)
+         ====================================================================== */
+      const ptrIndicator = document.getElementById('ptr-indicator');
+      const ptrLabel = document.getElementById('ptr-label');
+      let ptrStartY = 0;
+      let ptrPulling = false;
+      let ptrTriggered = false;
+
+      function getTopScrollableTarget(el) {
+        while (el && el !== document.body && el !== document.documentElement) {
+          const style = window.getComputedStyle(el);
+          const canScrollY = (style.overflowY === 'auto' || style.overflowY === 'scroll') && el.scrollHeight > el.clientHeight;
+          if (canScrollY) return el;
+          el = el.parentElement;
+        }
+        return null;
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (frozenRecorder && frozenRecorder.state !== 'inactive') return;
+        if (!e.touches || e.touches.length !== 1) return;
+        const scroller = getTopScrollableTarget(e.target);
+        const isAtTop = !scroller || scroller.scrollTop <= 0;
+        if (isAtTop) {
+          ptrStartY = e.touches[0].clientY;
+          ptrPulling = true;
+          ptrTriggered = false;
+        } else {
+          ptrPulling = false;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!ptrPulling || !e.touches || e.touches.length !== 1) return;
+        const deltaY = e.touches[0].clientY - ptrStartY;
+        if (deltaY > 18) {
+          ptrIndicator.hidden = false;
+          if (deltaY >= 95) {
+            ptrTriggered = true;
+            ptrLabel.textContent = 'Release to Refresh!';
+          } else {
+            ptrTriggered = false;
+            ptrLabel.textContent = 'Pull to Refresh...';
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', async () => {
+        if (!ptrPulling) return;
+        ptrPulling = false;
+        if (ptrTriggered) {
+          ptrLabel.textContent = 'Refreshing...';
+          await pollRadarDirectory();
+          if (activeRoomKey) await pullRoomBackup(activeRoomKey);
+          window.location.reload();
+        } else {
+          ptrIndicator.hidden = true;
+        }
+      });
 
       /* STRICT VIEW SWITCHER */
       window.openView = function (viewId) {
@@ -1037,6 +1131,14 @@
         showToast(isUserSecretSoundOn ? '🔔 Sound ON' : '🔇 Sound Muted');
       });
 
+      document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
+        showToast('🔄 Syncing Live Rooms...');
+        await pollRadarDirectory();
+        if (activeRoomKey) await pullRoomBackup(activeRoomKey);
+        renderLiveRoomsRadar();
+        showToast('✅ Live Alerts Synced!');
+      });
+
       function formatRemainingHours(expiresAt) {
         const diff = expiresAt - Date.now();
         if (diff <= 0) return 'Expired';
@@ -1061,6 +1163,9 @@
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && activeRoomKey) {
           lockAndExitRoom('', false);
+        } else if (!document.hidden) {
+          pollRadarDirectory();
+          if (activeRoomKey) pullRoomBackup(activeRoomKey);
         }
       });
 
@@ -1098,8 +1203,9 @@
         } else {
           const existing = liveRadarRooms[r.roomId];
           if (!existing || (r.updatedAt || 0) >= (existing.updatedAt || 0)) {
+            const isNewRoom = !existing && r.creatorDevice !== myDeviceId && !r.partnerJoined && !r.teaserBurned;
             liveRadarRooms[r.roomId] = r;
-            if (isUserSecretPowerOn && !activeRoomKey && r.creatorDevice !== myDeviceId && !r.partnerJoined && !r.teaserBurned) {
+            if (isNewRoom && isUserSecretPowerOn && !activeRoomKey) {
               playSecretChime();
               secretTabBadge.hidden = false;
             }
@@ -1175,10 +1281,9 @@
           return;
         }
 
-        // Each alert row has a clear, direct "🔓 Login" button right beside the name & message!
         container.innerHTML = filteredList.map(r => {
           const isSelected = (r.roomId === selectedRadarRoomId);
-          const isCreatorActiveInside = (now - (r.updatedAt || 0)) < 15000 && (r.onlineCount || 0) >= 1;
+          const isCreatorActiveInside = (now - (r.updatedAt || 0)) < 20000 && (r.onlineCount || 0) >= 1;
           const isMutualTwoOnline = (r.onlineCount || 0) >= 2 && isCreatorActiveInside;
           const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
           const isFull = (r.onlineCount || 0) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
@@ -1782,13 +1887,15 @@
       }, 1000);
 
       setInterval(() => {
+        pollRadarDirectory();
         if (activeRoomKey) {
           pullRoomBackup(activeRoomKey);
           sendHeartbeatPing();
         }
-      }, 4500);
+      }, 3000);
 
       updateUserSecretControlsUI();
+      pollRadarDirectory();
 
       const whisperForm = document.getElementById('whisper-form');
       const whisperTextEl = document.getElementById('whisper-text');
@@ -1922,7 +2029,7 @@
         };
         flashMessages.push(msgObj);
         if (gunDb) gunDb.get('msh_public_live_v15').get(msgObj.id).put(msgObj);
-        try { fetch(NTFY_PUBLIC_LIVE, { method: 'POST', body: JSON.stringify(msgObj) }); } catch (err) {}
+        postNtfyJson(NTFY_PUBLIC_LIVE, msgObj);
         playBell();
         renderFlashChat();
         renderCctvAdmin();
