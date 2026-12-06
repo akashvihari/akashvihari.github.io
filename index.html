@@ -133,7 +133,7 @@
         <div class="shrink-0 w-full bg-[#240D18] border-b border-rose-500/25 px-2.5 sm:px-5 py-1 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[11px] font-extrabold text-rose-200 truncate">🔐 Secret Room:</span>
-            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10-Server + Mesh Sync</span>
+            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10-Server + Mesh • 8h TTL</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="manual-sync-radar-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
@@ -622,7 +622,7 @@
 
       const THIRTY_SEC_MS = 30 * 1000;
       const SIXTY_SEC_MS = 60 * 1000;
-      const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+      const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
       const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000;
       const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;
       const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
@@ -909,14 +909,14 @@
 
       const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_pub_s0';
 
-      // Backup Gun P2P Mesh + Same-Browser BroadcastChannel
+      // Backup Gun P2P Mesh (working relays only) + Same-Browser BroadcastChannel
       let gunMesh = null;
       try {
         if (typeof Gun === 'function') {
           gunMesh = Gun({
             peers: [
-              'https://gun-manhattan.herokuapp.com/gun',
-              'https://relay.peer.ooo/gun'
+              'https://relay.peer.ooo/gun',
+              'https://gun-us.herokuapp.com/gun'
             ],
             localStorage: false,
             radisk: false
@@ -1006,7 +1006,7 @@
 
       async function pollSingleServerUrl(url, onParsedItem) {
         try {
-          const res = await fetch(`${url}/json?poll=1&since=5m`, { cache: 'no-store' });
+          const res = await fetch(`${url}/json?poll=1&since=8h`, { cache: 'no-store' });
           if (!res.ok) return;
           const text = await res.text();
           if (!text) return;
@@ -1034,21 +1034,21 @@
 
       async function pollRadarServersFast() {
         const urls = getBest10RadarUrls();
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 2; k++) {
           const u = urls[(radarPollOffset + k) % urls.length];
           pollSingleServerUrl(u, ingestRadarItem);
         }
-        radarPollOffset = (radarPollOffset + 4) % urls.length;
+        radarPollOffset = (radarPollOffset + 2) % urls.length;
       }
 
       async function pollRoomServersFast(roomId) {
         if (!roomId) return;
         const urls = getBest10RoomUrls(roomId);
-        for (let k = 0; k < 5; k++) {
+        for (let k = 0; k < 3; k++) {
           const u = urls[(roomPollOffset + k) % urls.length];
           pollSingleServerUrl(u, ingestIncomingSecretMsg);
         }
-        roomPollOffset = (roomPollOffset + 5) % urls.length;
+        roomPollOffset = (roomPollOffset + 3) % urls.length;
       }
 
       async function fullSyncAll10Servers() {
@@ -1072,11 +1072,36 @@
 
       const newRoomAlertBanner = document.getElementById('new-room-alert-banner');
       const newRoomAlertText = document.getElementById('new-room-alert-text');
+      let newRoomAlertExpiresAt = 0;
+
       document.getElementById('new-room-alert-join-btn').addEventListener('click', () => {
         if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) {
           openJoinModalForRoom(latestAlertRoomId);
         }
       });
+
+      function sweepEightHourExpirations() {
+        const now = Date.now();
+        if (newRoomAlertExpiresAt && now >= newRoomAlertExpiresAt) {
+          newRoomAlertBanner.hidden = true;
+          latestAlertRoomId = '';
+          newRoomAlertExpiresAt = 0;
+        }
+        let radarChanged = false;
+        Object.keys(liveRadarRooms).forEach(id => {
+          const r = liveRadarRooms[id];
+          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
+            delete liveRadarRooms[id];
+            if (latestAlertRoomId === id) {
+              newRoomAlertBanner.hidden = true;
+              latestAlertRoomId = '';
+              newRoomAlertExpiresAt = 0;
+            }
+            radarChanged = true;
+          }
+        });
+        if (radarChanged) renderLiveRoomsRadar();
+      }
 
       window.openView = function (viewId) {
         requestMobileNotificationPermission();
@@ -1303,7 +1328,7 @@
 
       async function handleIncomingWebRtcSignal(msg) {
         if (!activeRoomId || !activeRoomKey || msg.deviceId === myDeviceId || !msg.signalData) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 10000) return;
+        if (msg.ts && msg.ts < SESSION_BOOT_TS - 120000) return;
 
         const decrypted = decipherWithKey(msg.signalData, activeRoomKey);
         if (!decrypted) return;
@@ -1499,13 +1524,14 @@
         if (statusEl) statusEl.textContent = '⟳ 10 Servers...';
         await fullSyncAll10Servers();
         if (activeRoomId) await sendHeartbeatPing();
+        sweepEightHourExpirations();
         renderLiveRoomsRadar();
-        if (statusEl) statusEl.textContent = '⚡ 10-Server + Mesh Sync';
+        if (statusEl) statusEl.textContent = '⚡ 10-Server + Mesh • 8h TTL';
         showToast('✅ All 10 Servers + Mesh Synced!');
       });
 
       function formatRemainingHours(expiresAt) {
-        const diff = (expiresAt || (Date.now() + TWELVE_HOURS_MS)) - Date.now();
+        const diff = (expiresAt || (Date.now() + EIGHT_HOURS_MS)) - Date.now();
         if (diff <= 0) return 'Expired';
         const hrs = Math.floor(diff / (60 * 60 * 1000));
         const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
@@ -1536,22 +1562,27 @@
       function ingestRadarItem(r) {
         if (!r || !r.roomId) return;
         const now = Date.now();
-        if (r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
+        const effectiveExpiry = r.expiresAt ? Math.min(r.expiresAt, (r.updatedAt || now) + EIGHT_HOURS_MS) : ((r.updatedAt || now) + EIGHT_HOURS_MS);
+        r.expiresAt = effectiveExpiry;
+
+        if (r.expired || r.burned || now >= effectiveExpiry) {
           delete liveRadarRooms[r.roomId];
           if (latestAlertRoomId === r.roomId) {
             newRoomAlertBanner.hidden = true;
             latestAlertRoomId = '';
+            newRoomAlertExpiresAt = 0;
           }
         } else {
           const existing = liveRadarRooms[r.roomId];
-          const isBrandNewFromOther = !existing && r.creatorDevice && r.creatorDevice !== myDeviceId && (r.updatedAt || now) > (SESSION_BOOT_TS - 120000);
+          const isBrandNewFromOther = !existing && r.creatorDevice && r.creatorDevice !== myDeviceId && (r.updatedAt || now) > (SESSION_BOOT_TS - EIGHT_HOURS_MS);
           if (!existing || (r.updatedAt || 0) >= (existing.updatedAt || 0)) {
             liveRadarRooms[r.roomId] = r;
           }
           if (isBrandNewFromOther && !announcedRoomIds.has(r.roomId)) {
             announcedRoomIds.add(r.roomId);
             latestAlertRoomId = r.roomId;
-            newRoomAlertText.textContent = `🔔 ${r.creatorName} Secret Room క్రియేట్ చేశారు!`;
+            newRoomAlertExpiresAt = effectiveExpiry;
+            newRoomAlertText.textContent = `🔔 ${r.creatorName} Secret Room క్రియేట్ చేశారు! (8h auto-remove)`;
             newRoomAlertBanner.hidden = false;
             triggerSecretAlertBeepOnce();
             fireMobileNotification('🔐 New Secret Room', `${r.creatorName} went online`, 'msh_new_room_' + r.roomId);
@@ -1588,7 +1619,7 @@
 
         Object.keys(liveRadarRooms).forEach(id => {
           const r = liveRadarRooms[id];
-          if (r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) delete liveRadarRooms[id];
+          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) delete liveRadarRooms[id];
         });
 
         const q = (radarSearchInput.value || '').trim().toLowerCase();
@@ -1676,6 +1707,7 @@
 
       document.getElementById('join-pin-form').addEventListener('submit', (e) => {
         e.preventDefault();
+        requestMobileNotificationPermission();
         const pin = normalizePin(document.getElementById('join-pin-input').value);
         const word = normalizeWord(document.getElementById('join-word-input').value);
         const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
@@ -1703,12 +1735,15 @@
         wasMutualSession = Boolean(r.partnerJoined) || !isCreatorReentering;
         hasChattedMutually = false;
         newRoomAlertBanner.hidden = true;
+        latestAlertRoomId = '';
+        newRoomAlertExpiresAt = 0;
 
         r.partnerJoined = true;
         r.teaserBurned = true;
         r.teaser = '';
         r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
         r.updatedAt = Date.now();
+        r.expiresAt = Math.min(r.expiresAt || (Date.now() + EIGHT_HOURS_MS), Date.now() + EIGHT_HOURS_MS);
         liveRadarRooms[r.roomId] = r;
         pushRadarUpdate(r);
 
@@ -1747,7 +1782,7 @@
         const radarObj = {
           roomId, authHash, creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
           teaser, teaserBurned: false, partnerJoined: false, capacity: selectedCapacity,
-          onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + TWELVE_HOURS_MS
+          onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + EIGHT_HOURS_MS
         };
         announcedRoomIds.add(roomId);
         liveRadarRooms[roomId] = radarObj;
@@ -1762,7 +1797,7 @@
         updateRoomScreenState();
         subscribeGunRoom(activeRoomId);
         sendHeartbeatPing();
-        showToast(`🔒 "${creatorName}" Unique Name Lock తో Room Created!`);
+        showToast(`🔒 "${creatorName}" Room Created (8h Auto-Remove)!`);
       });
 
       function getOnlineMembersCount() {
@@ -1820,7 +1855,7 @@
         if (!activeRoomId || !activeRoomKey || isGhostModeOn) return;
         const now = Date.now();
         pushRoomEvent(activeRoomId, {
-          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 1500),
+          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 2000),
           roomId: activeRoomId, sender: myNickname || 'Member', deviceId: myDeviceId,
           kind: 'heartbeat', capacity: selectedCapacity, lockType: activeRoomLockType,
           cipher: cipherWithKey('PING', activeRoomKey), ts: now, expiresAt: now + 35000
@@ -1837,7 +1872,7 @@
 
       function ingestIncomingSecretMsg(msg) {
         if (!msg || !msg.id || !msg.roomId) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 15000) return;
+        if (msg.ts && msg.ts < SESSION_BOOT_TS - 120000) return;
 
         const now = Date.now();
         if (msg.kind === 'burn_room' || msg.burned) {
@@ -2104,10 +2139,11 @@
       }
 
       setInterval(() => {
+        sweepEightHourExpirations();
         renderRoomMessages();
         renderLiveRoomsRadar();
         if (activeRoomId) updatePresenceAndMutualGhostUI();
-      }, 500);
+      }, 1000);
 
       setInterval(() => {
         pollRadarServersFast();
@@ -2115,7 +2151,7 @@
           pollRoomServersFast(activeRoomId);
           sendHeartbeatPing();
         }
-      }, 250);
+      }, 1500);
 
       updateUserSecretControlsUI();
       fullSyncAll10Servers();
@@ -2239,7 +2275,7 @@
       setInterval(() => {
         renderFlashChat();
         pollSingleServerUrl(PUBLIC_LIVE_URL, ingestPublicLiveMsg);
-      }, 600);
+      }, 1500);
       renderFlashChat();
 
       /* ======================================================================
