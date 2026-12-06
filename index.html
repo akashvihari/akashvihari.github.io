@@ -133,7 +133,7 @@
         <div class="shrink-0 w-full bg-[#240D18] border-b border-rose-500/25 px-2.5 sm:px-5 py-1 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[11px] font-extrabold text-rose-200 truncate">🔐 Secret Room:</span>
-            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10-Server Sync</span>
+            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10-Server + Mesh Sync</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="manual-sync-radar-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
@@ -633,7 +633,7 @@
       let latestAlertRoomId = '';
 
       /* ======================================================================
-         SECRET MSG SOUND + CONTINUOUS ALERT SWITCH (FIRST = OFF)
+         MOBILE PUSH / SYSTEM NOTIFICATION + AUDIO ALERT ENGINE
          ====================================================================== */
       let isSecretMsgAlertOn = false;
       let secretContinuousBeepTimer = null;
@@ -645,6 +645,35 @@
       const secretMsgNotifBar = document.getElementById('secret-msg-notif-bar');
       const secretMsgNotifText = document.getElementById('secret-msg-notif-text');
 
+      function requestMobileNotificationPermission() {
+        try {
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function fireMobileNotification(title, body, tagKey) {
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+              navigator.serviceWorker.ready.then(reg => {
+                reg.showNotification(title, {
+                  body: body || 'New update',
+                  tag: tagKey || ('msh_' + Date.now()),
+                  renotify: true,
+                  vibrate: [180, 80, 180]
+                }).catch(() => {});
+              }).catch(() => {});
+            } else {
+              const n = new Notification(title, { body: body || 'New update', tag: tagKey || undefined });
+              setTimeout(() => n.close(), 4000);
+            }
+          }
+          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+        } catch (e) {}
+      }
+
       function stopContinuousSecretBeep() {
         clearInterval(secretContinuousBeepTimer);
         secretContinuousBeepTimer = null;
@@ -652,7 +681,11 @@
 
       function triggerSecretAlertBeepOnce() {
         try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window.__mshAudioCtx) window.__mshAudioCtx = new AudioCtx();
+          const ctx = window.__mshAudioCtx;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -668,6 +701,7 @@
       }
 
       function startContinuousSecretAlert(senderName, previewText) {
+        fireMobileNotification(`🔐 ${senderName}`, previewText || 'కొత్త Secret Msg!', 'msh_secret_msg');
         if (!isSecretMsgAlertOn) return;
         pendingSecretAlertCount++;
         secretMsgNotifBar.hidden = false;
@@ -681,7 +715,7 @@
             return;
           }
           triggerSecretAlertBeepOnce();
-        }, 2200);
+        }, 2000);
       }
 
       function updateSecretMsgAlertButtonUI() {
@@ -700,6 +734,7 @@
       }
 
       secretMsgAlertBtn.addEventListener('click', () => {
+        requestMobileNotificationPermission();
         isSecretMsgAlertOn = !isSecretMsgAlertOn;
         updateSecretMsgAlertButtonUI();
         if (isSecretMsgAlertOn) {
@@ -740,7 +775,7 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. BEST 10 CLEAN SERVER SLOTS + PARALLEL DELIVERY + POLLING ENGINE
+         2. 10-SERVER POOL + BACKUP GUN MESH + BROADCAST CHANNEL
          ====================================================================== */
       function normalizeNameKey(name) {
         return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -855,7 +890,6 @@
         return 'c23_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
       }
 
-      // Best 10 clean ntfy server endpoints (no junk/unreliable relays)
       function getBest10RoomUrls(roomId) {
         const h = fastHash32(roomId);
         const urls = [];
@@ -875,11 +909,91 @@
 
       const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_pub_s0';
 
+      // Backup Gun P2P Mesh + Same-Browser BroadcastChannel
+      let gunMesh = null;
+      try {
+        if (typeof Gun === 'function') {
+          gunMesh = Gun({
+            peers: [
+              'https://gun-manhattan.herokuapp.com/gun',
+              'https://relay.peer.ooo/gun'
+            ],
+            localStorage: false,
+            radisk: false
+          });
+        }
+      } catch (e) { gunMesh = null; }
+
+      let localBus = null;
+      try {
+        if ('BroadcastChannel' in window) {
+          localBus = new BroadcastChannel('msh_fast_bus_v24');
+        }
+      } catch (e) { localBus = null; }
+
       let radarPollOffset = 0;
       let roomPollOffset = 0;
 
-      async function sendParallelToServers(urls, payloadObj) {
+      function pushToBackupMesh(channelType, channelKey, payloadObj) {
+        const encoded = JSON.stringify(payloadObj);
+        if (localBus) {
+          try { localBus.postMessage({ channelType, channelKey, raw: encoded }); } catch (e) {}
+        }
+        if (gunMesh) {
+          try {
+            const nodeId = payloadObj.id || payloadObj.roomId || ('ev_' + Date.now());
+            gunMesh.get('msh_v24_' + channelType).get(fastHash32(channelKey)).get(nodeId).put({
+              raw: encoded,
+              ts: Date.now()
+            });
+          } catch (e) {}
+        }
+      }
+
+      function attachBackupListeners() {
+        if (localBus) {
+          localBus.onmessage = (ev) => {
+            const d = ev && ev.data;
+            if (!d || !d.raw) return;
+            try {
+              const obj = JSON.parse(d.raw);
+              if (d.channelType === 'radar') ingestRadarItem(obj);
+              else if (d.channelType === 'room') ingestIncomingSecretMsg(obj);
+              else if (d.channelType === 'public') ingestPublicLiveMsg(obj);
+            } catch (e) {}
+          };
+        }
+        if (gunMesh) {
+          try {
+            gunMesh.get('msh_v24_radar').get(fastHash32('radar_pool')).map().on((node) => {
+              if (!node || !node.raw) return;
+              try { ingestRadarItem(JSON.parse(node.raw)); } catch (e) {}
+            });
+            gunMesh.get('msh_v24_public').get(fastHash32('pub_pool')).map().on((node) => {
+              if (!node || !node.raw) return;
+              try { ingestPublicLiveMsg(JSON.parse(node.raw)); } catch (e) {}
+            });
+          } catch (e) {}
+        }
+      }
+
+      let subscribedGunRoomId = '';
+      function subscribeGunRoom(roomId) {
+        if (!gunMesh || !roomId || subscribedGunRoomId === roomId) return;
+        subscribedGunRoomId = roomId;
+        try {
+          gunMesh.get('msh_v24_room').get(fastHash32(roomId)).map().on((node) => {
+            if (!node || !node.raw) return;
+            try { ingestIncomingSecretMsg(JSON.parse(node.raw)); } catch (e) {}
+          });
+        } catch (e) {}
+      }
+
+      async function sendParallelToServers(urls, payloadObj, meta) {
         const bodyStr = JSON.stringify(payloadObj);
+        if (meta && meta.channelType) {
+          pushToBackupMesh(meta.channelType, meta.channelKey || 'default', payloadObj);
+        }
         const tasks = urls.map(u =>
           fetch(u, {
             method: 'POST',
@@ -910,33 +1024,31 @@
 
       async function pushRoomEvent(roomId, msgObj) {
         if (!roomId || !msgObj) return;
-        await sendParallelToServers(getBest10RoomUrls(roomId), msgObj);
+        await sendParallelToServers(getBest10RoomUrls(roomId), msgObj, { channelType: 'room', channelKey: roomId });
       }
 
       async function pushRadarUpdate(radarObj) {
         if (!radarObj || !radarObj.roomId) return;
-        await sendParallelToServers(getBest10RadarUrls(), radarObj);
+        await sendParallelToServers(getBest10RadarUrls(), radarObj, { channelType: 'radar', channelKey: 'radar_pool' });
       }
 
       async function pollRadarServersFast() {
         const urls = getBest10RadarUrls();
-        // Poll 3 servers in parallel each cycle so all 10 servers rotate rapidly with zero lag
-        for (let k = 0; k < 3; k++) {
+        for (let k = 0; k < 4; k++) {
           const u = urls[(radarPollOffset + k) % urls.length];
           pollSingleServerUrl(u, ingestRadarItem);
         }
-        radarPollOffset = (radarPollOffset + 3) % urls.length;
+        radarPollOffset = (radarPollOffset + 4) % urls.length;
       }
 
       async function pollRoomServersFast(roomId) {
         if (!roomId) return;
         const urls = getBest10RoomUrls(roomId);
-        // Poll 4 servers in parallel each cycle for ultra-fast multi-mobile message delivery
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 5; k++) {
           const u = urls[(roomPollOffset + k) % urls.length];
           pollSingleServerUrl(u, ingestIncomingSecretMsg);
         }
-        roomPollOffset = (roomPollOffset + 4) % urls.length;
+        roomPollOffset = (roomPollOffset + 5) % urls.length;
       }
 
       async function fullSyncAll10Servers() {
@@ -947,6 +1059,8 @@
         ];
         await Promise.allSettled(tasks);
       }
+
+      attachBackupListeners();
 
       const toastEl = document.getElementById('app-toast');
       let toastTimer;
@@ -965,6 +1079,7 @@
       });
 
       window.openView = function (viewId) {
+        requestMobileNotificationPermission();
         document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active-view', v.id === viewId));
         document.querySelectorAll('.main-tab').forEach(btn => {
           const active = btn.dataset.tab === viewId;
@@ -1031,6 +1146,7 @@
       }
 
       async function startFrozenVoice(target) {
+        requestMobileNotificationPermission();
         if (frozenRecorder && frozenRecorder.state !== 'inactive') return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast('⚠️ Mic సపోర్ట్ లేదు');
         try {
@@ -1201,6 +1317,7 @@
           if (data.sigType === 'offer' || data.sigType === 'ring') {
             liveTalkBanner.hidden = false;
             liveTalkStatusText.textContent = `🎙️ ${incomingTalkPeerName} Live Voice ఆన్ చేశారు — కలవడానికి పైన "Live Talk" నొక్కండి!`;
+            fireMobileNotification('🎙️ Live Voice Call', `${incomingTalkPeerName} is calling in Secret Room`, 'msh_rtc_call');
           }
           return;
         }
@@ -1237,6 +1354,7 @@
       }
 
       async function startLiveTalking() {
+        requestMobileNotificationPermission();
         if (!activeRoomId || !activeRoomKey) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           return showToast('⚠️ ఈ బ్రౌజర్‌లో Mic సపోర్ట్ లేదు');
@@ -1369,19 +1487,21 @@
       }
 
       userSecretPowerBtn.addEventListener('click', () => {
+        requestMobileNotificationPermission();
         isUserSecretPowerOn = !isUserSecretPowerOn;
         setStore('msh_user_secret_power', isUserSecretPowerOn);
         updateUserSecretControlsUI();
       });
 
       document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
+        requestMobileNotificationPermission();
         const statusEl = document.getElementById('secret-sync-status');
         if (statusEl) statusEl.textContent = '⟳ 10 Servers...';
         await fullSyncAll10Servers();
         if (activeRoomId) await sendHeartbeatPing();
         renderLiveRoomsRadar();
-        if (statusEl) statusEl.textContent = '⚡ 10-Server Sync';
-        showToast('✅ All 10 Servers Synced!');
+        if (statusEl) statusEl.textContent = '⚡ 10-Server + Mesh Sync';
+        showToast('✅ All 10 Servers + Mesh Synced!');
       });
 
       function formatRemainingHours(expiresAt) {
@@ -1434,6 +1554,7 @@
             newRoomAlertText.textContent = `🔔 ${r.creatorName} Secret Room క్రియేట్ చేశారు!`;
             newRoomAlertBanner.hidden = false;
             triggerSecretAlertBeepOnce();
+            fireMobileNotification('🔐 New Secret Room', `${r.creatorName} went online`, 'msh_new_room_' + r.roomId);
             showToast(`🔔 ${r.creatorName} Online Room!`);
           }
         }
@@ -1526,6 +1647,7 @@
       }
 
       bigBandaJoinBtn.addEventListener('click', () => {
+        requestMobileNotificationPermission();
         if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
         if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) openJoinModalForRoom(selectedRadarRoomId);
         else {
@@ -1539,6 +1661,7 @@
       });
 
       window.openJoinModalForRoom = function (roomId) {
+        requestMobileNotificationPermission();
         if (activeRoomId && activeRoomId !== roomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
         const r = liveRadarRooms[roomId];
         if (!r) return showToast('⚠️ ఈ రూమ్ అందుబాటులో లేదు!');
@@ -1592,6 +1715,7 @@
         persistCurrentRoomSession();
         document.getElementById('join-pin-modal').close();
         updateRoomScreenState();
+        subscribeGunRoom(activeRoomId);
         sendHeartbeatPing();
         pollRoomServersFast(activeRoomId);
         showToast('🔓 PIN Verified! Room Connected.');
@@ -1599,6 +1723,7 @@
 
       document.getElementById('create-room-form').addEventListener('submit', e => {
         e.preventDefault();
+        requestMobileNotificationPermission();
         if (!isSecretRoomGlobalOn) return;
         if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
         const creatorName = nickInput.value.trim();
@@ -1635,6 +1760,7 @@
         persistCurrentRoomSession();
         pinInput.value = ''; teaserInput.value = '';
         updateRoomScreenState();
+        subscribeGunRoom(activeRoomId);
         sendHeartbeatPing();
         showToast(`🔒 "${creatorName}" Unique Name Lock తో Room Created!`);
       });
@@ -1754,11 +1880,9 @@
             if (msg.deviceId !== myDeviceId) {
               hasChattedMutually = true;
               persistCurrentRoomSession();
-              if (isSecretMsgAlertOn) {
-                const plainPreview = decipherWithKey(msg.cipher, activeRoomKey) || '';
-                const labelPreview = msg.kind === 'photo' ? '📷 Photo' : (msg.kind === 'voice' ? '🎙️ Voice' : (msg.kind === 'location' ? '📍 Location' : plainPreview));
-                startContinuousSecretAlert(msg.sender || 'Partner', labelPreview);
-              }
+              const plainPreview = decipherWithKey(msg.cipher, activeRoomKey) || '';
+              const labelPreview = msg.kind === 'photo' ? '📷 Photo' : (msg.kind === 'voice' ? '🎙️ Voice' : (msg.kind === 'location' ? '📍 Location' : plainPreview));
+              startContinuousSecretAlert(msg.sender || 'Partner', labelPreview);
             }
             renderRoomMessages();
           }
@@ -1773,6 +1897,7 @@
       function connectRealtimeSecretRoom(roomId, compositeKey) {
         if (!roomId || !compositeKey || activeListenerId === roomId) return;
         activeListenerId = roomId;
+        subscribeGunRoom(roomId);
 
         activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
         activeRoomEventSources = [];
@@ -1811,7 +1936,7 @@
 
         activeRoomId = ''; activeRoomKey = ''; activeMembersMap = {};
         isGhostModeOn = false; wasMutualSession = false; hasChattedMutually = false;
-        isCreatorOfActiveRoom = false;
+        isCreatorOfActiveRoom = false; subscribedGunRoomId = '';
         saveSessionRoom(null);
         updateRoomScreenState();
         renderLiveRoomsRadar();
@@ -1990,7 +2115,7 @@
           pollRoomServersFast(activeRoomId);
           sendHeartbeatPing();
         }
-      }, 350);
+      }, 250);
 
       updateUserSecretControlsUI();
       fullSyncAll10Servers();
@@ -1998,6 +2123,7 @@
       const whisperForm = document.getElementById('whisper-form'), whisperTextEl = document.getElementById('whisper-text');
 
       function sendSecretPayload(kind, plainContent) {
+        requestMobileNotificationPermission();
         if (!plainContent || !activeRoomId || !activeRoomKey) return;
         const msgObj = {
           id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -2042,7 +2168,7 @@
       }
       updateChatUI();
       chatPowerBtn.addEventListener('click', () => { isChatPowerOn = !isChatPowerOn; setStore('msh_chat_power', isChatPowerOn); updateChatUI(); });
-      chatBellBtn.addEventListener('click', () => { isBellSoundOn = !isBellSoundOn; setStore('msh_chat_bell', isBellSoundOn); updateChatUI(); showToast(isBellSoundOn ? '🔔 Bell ON' : '🔇 Muted'); });
+      chatBellBtn.addEventListener('click', () => { requestMobileNotificationPermission(); isBellSoundOn = !isBellSoundOn; setStore('msh_chat_bell', isBellSoundOn); updateChatUI(); showToast(isBellSoundOn ? '🔔 Bell ON' : '🔇 Muted'); });
 
       function playBell() {
         if (!isChatPowerOn || !isBellSoundOn) return;
@@ -2058,7 +2184,10 @@
         if (msg.expiresAt && Date.now() >= msg.expiresAt) return;
         if (!flashMessages.some(m => m.id === msg.id)) {
           flashMessages.push(msg);
-          if (msg.deviceId !== myDeviceId) playBell();
+          if (msg.deviceId !== myDeviceId) {
+            playBell();
+            fireMobileNotification(`⏱️ ${msg.senderBadge || 'Live Chat'}`, msg.audio ? '🎙️ Voice Note' : msg.text, 'msh_pub_msg');
+          }
           renderFlashChat();
         }
       }
@@ -2089,10 +2218,11 @@
       }
 
       function sendPublicLiveMessage(txt, audioData) {
+        requestMobileNotificationPermission();
         const msgObj = { id: 'pub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), deviceId: myDeviceId, senderBadge: getMyLiveBadge(), text: txt || '', audio: audioData || '', expiresAt: Date.now() + SIXTY_SEC_MS };
         seenEventIds.add(msgObj.id);
         flashMessages.push(msgObj);
-        sendParallelToServers([PUBLIC_LIVE_URL], msgObj);
+        sendParallelToServers([PUBLIC_LIVE_URL], msgObj, { channelType: 'public', channelKey: 'pub_pool' });
         playBell();
         renderFlashChat();
         renderCctvAdmin();
@@ -2109,7 +2239,7 @@
       setInterval(() => {
         renderFlashChat();
         pollSingleServerUrl(PUBLIC_LIVE_URL, ingestPublicLiveMsg);
-      }, 1000);
+      }, 600);
       renderFlashChat();
 
       /* ======================================================================
