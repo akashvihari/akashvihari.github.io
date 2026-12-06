@@ -122,7 +122,7 @@
     </header>
 
     <!-- ========================================================================
-         VIEW 1: SECRET ROOM (10-BACKUP FAST SYNC + STRICT PIN + ROOM ALERTS)
+         VIEW 1: SECRET ROOM (UNIQUE NAME LOCK + MULTI-DEVICE SYNC + SECRET MSG ALERT ON/OFF)
          ======================================================================== -->
     <section id="view-love" class="tab-view active-view w-full secret-wallpaper">
 
@@ -133,7 +133,7 @@
         <div class="shrink-0 w-full bg-[#240D18] border-b border-rose-500/25 px-2.5 sm:px-5 py-1 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-[11px] font-extrabold text-rose-200 truncate">🔐 Secret Room:</span>
-            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ 10x Fast Sync</span>
+            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">⚡ Multi-Device Sync</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="manual-sync-radar-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
@@ -146,7 +146,7 @@
           </div>
         </div>
 
-        <!-- NEW ROOM ALERT BANNER (FOR OTHER DEVICES) -->
+        <!-- NEW ROOM ALERT BANNER -->
         <div id="new-room-alert-banner" hidden class="shrink-0 w-full bg-gradient-to-r from-emerald-600 to-green-600 text-[#022C22] px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-extrabold shadow-md">
           <span id="new-room-alert-text" class="truncate">🔔 కొత్త Secret Room ఆన్ అయింది!</span>
           <button id="new-room-alert-join-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-[#022C22] text-emerald-300 text-[11px] font-extrabold shrink-0">Join Now</button>
@@ -183,15 +183,15 @@
             <div id="live-rooms-list" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1.5 pr-0.5 content-start"></div>
           </div>
 
-          <!-- CREATE ROOM FORM -->
+          <!-- CREATE ROOM FORM (STRICT 1-NAME LOCK) -->
           <div id="secret-gate-card" class="lg:col-span-5 shrink-0 lg:self-end rounded-2xl bg-[#26111B] border border-rose-500/40 p-2 shadow-xl flex flex-col gap-1.5 text-white">
             <form id="create-room-form" class="flex flex-col gap-1.5 text-left">
               <div class="rounded-xl bg-amber-500/10 border border-amber-400/60 px-2 py-1">
                 <div class="flex items-center justify-between">
-                  <label class="text-[10px] font-extrabold text-amber-300">✨ మీ Unique పేరు:</label>
-                  <span class="text-[9px] text-rose-200/80">1-Name Lock</span>
+                  <label class="text-[10px] font-extrabold text-amber-300">✨ Unique పేరు (Strict Lock):</label>
+                  <span class="text-[9px] text-rose-200/80">1 Active Name Only</span>
                 </div>
-                <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ పేరు రాయండి (ఉదా: Prakash)" class="w-full mt-0.5 rounded-lg bg-[#14080E] border border-amber-400/50 text-white placeholder-amber-200/35 px-2.5 py-1 text-sm font-extrabold focus:border-amber-300 focus:ring-0">
+                <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ Unique పేరు రాయండి (ఉదా: Prakash)" class="w-full mt-0.5 rounded-lg bg-[#14080E] border border-amber-400/50 text-white placeholder-amber-200/35 px-2.5 py-1 text-sm font-extrabold focus:border-amber-300 focus:ring-0">
               </div>
 
               <input id="room-teaser-input" type="text" maxlength="40" placeholder="💬 1-Line Note (Join అవ్వగానే Burn అవుతుంది)" class="w-full rounded-lg bg-[#14080E] border border-emerald-500/35 text-emerald-200 placeholder-emerald-200/45 px-2.5 py-1.5 text-xs focus:border-emerald-400 focus:ring-0">
@@ -251,7 +251,13 @@
             </div>
           </div>
 
+          <!-- SECRET MSG SOUND+ALERT SWITCH (FIRST OFF, ON = CONTINUOUS SOUND+ALERT, OFF = STOP) -->
           <div class="flex items-center gap-1 shrink-0">
+            <button id="secret-msg-alert-btn" type="button" title="Secret Msg Continuous Sound &amp; Notification (Default OFF)" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
+              <span id="secret-msg-alert-icon">🔕</span>
+              <span id="secret-msg-alert-label">Alert OFF</span>
+            </button>
+
             <button id="live-talk-toggle-btn" type="button" title="Live Voice Talking" class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
               <span>🎙️</span>
               <span id="live-talk-label">Live Talk</span>
@@ -267,6 +273,12 @@
               💥
             </button>
           </div>
+        </div>
+
+        <!-- CONTINUOUS SECRET MSG NOTIFICATION BAR (WHEN ALERT IS ON) -->
+        <div id="secret-msg-notif-bar" hidden class="shrink-0 w-full bg-amber-400 text-[#1C1917] px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-extrabold shadow">
+          <span id="secret-msg-notif-text" class="truncate">🔔 కొత్త Secret Msg వచ్చింది!</span>
+          <button id="secret-msg-notif-dismiss" type="button" class="px-2 py-0.5 rounded-full bg-[#1C1917] text-amber-300 text-[10px] font-extrabold shrink-0">OK</button>
         </div>
 
         <div id="live-talk-banner" hidden class="shrink-0 w-full bg-emerald-950/95 border-b border-emerald-400/40 px-3 py-1.5 flex items-center justify-between gap-2 text-xs text-emerald-200">
@@ -622,6 +634,90 @@
       let latestAlertRoomId = '';
 
       /* ======================================================================
+         SECRET MSG SOUND + CONTINUOUS ALERT SWITCH (FIRST = OFF)
+         ====================================================================== */
+      let isSecretMsgAlertOn = false; // Default OFF as requested ("off lo untadhi first")
+      let secretContinuousBeepTimer = null;
+      let pendingSecretAlertCount = 0;
+
+      const secretMsgAlertBtn = document.getElementById('secret-msg-alert-btn');
+      const secretMsgAlertIcon = document.getElementById('secret-msg-alert-icon');
+      const secretMsgAlertLabel = document.getElementById('secret-msg-alert-label');
+      const secretMsgNotifBar = document.getElementById('secret-msg-notif-bar');
+      const secretMsgNotifText = document.getElementById('secret-msg-notif-text');
+
+      function stopContinuousSecretBeep() {
+        clearInterval(secretContinuousBeepTimer);
+        secretContinuousBeepTimer = null;
+      }
+
+      function triggerSecretAlertBeepOnce() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } catch (e) {}
+      }
+
+      function startContinuousSecretAlert(senderName, previewText) {
+        if (!isSecretMsgAlertOn) return;
+        pendingSecretAlertCount++;
+        secretMsgNotifBar.hidden = false;
+        secretMsgNotifText.textContent = `🔔 ${senderName}: ${previewText || 'కొత్త Secret Msg!'}`;
+        triggerSecretAlertBeepOnce();
+
+        stopContinuousSecretBeep();
+        secretContinuousBeepTimer = setInterval(() => {
+          if (!isSecretMsgAlertOn || pendingSecretAlertCount <= 0) {
+            stopContinuousSecretBeep();
+            return;
+          }
+          triggerSecretAlertBeepOnce();
+        }, 2200);
+      }
+
+      function updateSecretMsgAlertButtonUI() {
+        if (isSecretMsgAlertOn) {
+          secretMsgAlertIcon.textContent = '🔔';
+          secretMsgAlertLabel.textContent = 'Alert ON';
+          secretMsgAlertBtn.className = 'px-2.5 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
+        } else {
+          secretMsgAlertIcon.textContent = '🔕';
+          secretMsgAlertLabel.textContent = 'Alert OFF';
+          secretMsgAlertBtn.className = 'px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
+          pendingSecretAlertCount = 0;
+          secretMsgNotifBar.hidden = true;
+          stopContinuousSecretBeep();
+        }
+      }
+
+      secretMsgAlertBtn.addEventListener('click', () => {
+        isSecretMsgAlertOn = !isSecretMsgAlertOn;
+        updateSecretMsgAlertButtonUI();
+        if (isSecretMsgAlertOn) {
+          triggerSecretAlertBeepOnce();
+          showToast('🔔 Secret Msg Alert ON — కొత్త మెసేజ్ వస్తే సౌండ్ వస్తూనే ఉంటుంది');
+        } else {
+          showToast('🔕 Secret Msg Alert OFF — సౌండ్ ఆగిపోయింది');
+        }
+      });
+
+      document.getElementById('secret-msg-notif-dismiss').addEventListener('click', () => {
+        pendingSecretAlertCount = 0;
+        secretMsgNotifBar.hidden = true;
+        stopContinuousSecretBeep();
+      });
+
+      /* ======================================================================
          1. VIEWPORT LOCK
          ====================================================================== */
       const appRoot = document.getElementById('app-root');
@@ -645,8 +741,12 @@
       syncViewportHeight();
 
       /* ======================================================================
-         2. STRICT AUTH HASH + CIPHER + 10-BACKUP FAST SYNC ENGINE
+         2. STRICT AUTH HASH + CIPHER + MULTI-DEVICE SYNC ENGINE
          ====================================================================== */
+      function normalizeNameKey(name) {
+        return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
       function normalizeWord(word) {
         return (word || '').trim().toLowerCase().replace(/\s+/g, '_');
       }
@@ -720,7 +820,7 @@
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
       }
 
-      setStore('msh_enc_rooms_v21', []);
+      setStore('msh_enc_rooms_v22', []);
 
       const myDeviceId = getStore('msh_device_id', 'dev_' + Math.random().toString(36).slice(2, 9));
       setStore('msh_device_id', myDeviceId);
@@ -728,7 +828,7 @@
 
       function getSessionRoom() {
         try {
-          const raw = sessionStorage.getItem('msh_active_room_v21');
+          const raw = sessionStorage.getItem('msh_active_room_v22');
           return raw ? JSON.parse(raw) : null;
         } catch (e) {
           return null;
@@ -737,8 +837,8 @@
 
       function saveSessionRoom(obj) {
         try {
-          if (obj) sessionStorage.setItem('msh_active_room_v21', JSON.stringify(obj));
-          else sessionStorage.removeItem('msh_active_room_v21');
+          if (obj) sessionStorage.setItem('msh_active_room_v22', JSON.stringify(obj));
+          else sessionStorage.removeItem('msh_active_room_v22');
         } catch (e) {}
       }
 
@@ -766,14 +866,14 @@
           h2 ^= (code + i * 31);
           h2 = Math.imul(h2, 0x85ebca6b);
         }
-        return 'b21_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
+        return 'b22_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
       }
 
       function getBackupTopicUrls(baseKey) {
         const h = fastHash32(baseKey);
         const urls = [];
         for (let i = 0; i < BACKUP_COUNT; i++) {
-          urls.push(`https://ntfy.sh/msh_b21_${i}_${h}`);
+          urls.push(`https://ntfy.sh/msh_b22_${i}_${h}`);
         }
         return urls;
       }
@@ -781,7 +881,7 @@
       function getRadarBackupUrls() {
         const urls = [];
         for (let i = 0; i < BACKUP_COUNT; i++) {
-          urls.push(`https://ntfy.sh/msh_rad21_b${i}`);
+          urls.push(`https://ntfy.sh/msh_rad22_b${i}`);
         }
         return urls;
       }
@@ -806,7 +906,7 @@
         const h = fastHash32(roomId);
         if (gunDb) {
           try {
-            gunDb.get('msh_r21_' + h).get(msgObj.id).put({
+            gunDb.get('msh_r22_' + h).get(msgObj.id).put({
               id: msgObj.id,
               roomId: String(roomId),
               sender: msgObj.sender,
@@ -815,6 +915,7 @@
               cipher: msgObj.cipher || '',
               signalData: msgObj.signalData || '',
               reaction: msgObj.reaction || '',
+              delivered: Boolean(msgObj.delivered),
               capacity: msgObj.capacity || 2,
               lockType: msgObj.lockType || 'mutual',
               ts: msgObj.ts || Date.now(),
@@ -831,7 +932,7 @@
         if (!radarObj || !radarObj.roomId) return;
         if (gunDb) {
           try {
-            gunDb.get('msh_rad21_dir').get(radarObj.roomId).put(radarObj);
+            gunDb.get('msh_rad22_dir').get(radarObj.roomId).put(radarObj);
           } catch (e) {}
         }
         await postToUrlsFast(getRadarBackupUrls(), radarObj);
@@ -882,19 +983,6 @@
         toastEl.textContent = msg; toastEl.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
-      }
-
-      function playAlertTone() {
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const osc = ctx.createOscillator(), g = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(1046, ctx.currentTime);
-          g.gain.setValueAtTime(0.14, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-          osc.connect(g); g.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 0.25);
-        } catch (e) {}
       }
 
       const newRoomAlertBanner = document.getElementById('new-room-alert-banner');
@@ -1021,7 +1109,7 @@
       document.getElementById('public-voice-cancel-btn').addEventListener('click', () => { finishFrozenVoice(false); showToast('✖ Cancelled'); });
 
       /* ======================================================================
-         3. SECRET ROOM ENGINE (STRICT PIN + 10-BACKUP FAST SYNC + LIVE VOICE)
+         3. SECRET ROOM ENGINE
          ====================================================================== */
       let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
       let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
@@ -1268,6 +1356,9 @@
 
       function purgeRoomCompletely(roomId, roomKey) {
         stopLiveTalking();
+        pendingSecretAlertCount = 0;
+        secretMsgNotifBar.hidden = true;
+        stopContinuousSecretBeep();
         if (roomId) {
           delete liveRadarRooms[roomId];
           pushRadarUpdate({
@@ -1282,7 +1373,7 @@
           });
         }
         if (roomId && roomKey) {
-          setStore('msh_enc_rooms_v21', []);
+          setStore('msh_enc_rooms_v22', []);
           pushRoomEvent(roomId, {
             id: 'burn_' + Date.now(),
             roomId: String(roomId),
@@ -1314,15 +1405,15 @@
 
       document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
         const statusEl = document.getElementById('secret-sync-status');
-        if (statusEl) statusEl.textContent = '⟳ Syncing 10x...';
+        if (statusEl) statusEl.textContent = '⟳ Syncing...';
         await Promise.allSettled([
           ...getRadarBackupUrls().map(u => fetch(`${u}/json?poll=1&since=30m`, { cache: 'no-store' }).then(r => r.text()).then(t => t.trim().split('\n').forEach(l => { if (l) { try { const w = JSON.parse(l); if (w && w.message) ingestRadarItem(JSON.parse(w.message)); } catch (e) {} } })).catch(() => null)),
           ...(activeRoomId ? getBackupTopicUrls(activeRoomId).map(u => fetch(`${u}/json?poll=1&since=30m`, { cache: 'no-store' }).then(r => r.text()).then(t => t.trim().split('\n').forEach(l => { if (l) { try { const w = JSON.parse(l); if (w && w.message) ingestIncomingSecretMsg(JSON.parse(w.message)); } catch (e) {} } })).catch(() => null)) : [])
         ]);
         if (activeRoomId) await sendHeartbeatPing();
         renderLiveRoomsRadar();
-        if (statusEl) statusEl.textContent = '⚡ 10x Fast Sync';
-        showToast('✅ 10 Servers Synced!');
+        if (statusEl) statusEl.textContent = '⚡ Multi-Device Sync';
+        showToast('✅ Synced!');
       });
 
       function formatRemainingHours(expiresAt) {
@@ -1344,6 +1435,16 @@
         });
       });
 
+      function isNameCurrentlyLockedByOtherRoom(creatorName) {
+        const targetNorm = normalizeNameKey(creatorName);
+        if (!targetNorm) return false;
+        const now = Date.now();
+        return Object.values(liveRadarRooms).some(r => {
+          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) return false;
+          return normalizeNameKey(r.creatorName) === targetNorm;
+        });
+      }
+
       function ingestRadarItem(r) {
         if (!r || !r.roomId) return;
         const now = Date.now();
@@ -1364,7 +1465,6 @@
             latestAlertRoomId = r.roomId;
             newRoomAlertText.textContent = `🔔 ${r.creatorName} Secret Room క్రియేట్ చేశారు!`;
             newRoomAlertBanner.hidden = false;
-            playAlertTone();
             showToast(`🔔 ${r.creatorName} Online Room!`);
           }
         }
@@ -1372,7 +1472,7 @@
       }
 
       if (gunDb) {
-        try { gunDb.get('msh_rad21_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
+        try { gunDb.get('msh_rad22_dir').map().on((r) => ingestRadarItem(r)); } catch (e) {}
       }
       getRadarBackupUrls().forEach(url => {
         try {
@@ -1408,7 +1508,7 @@
         const allActive = Object.values(liveRadarRooms).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
         const filteredList = q ? allActive.filter(r => (r.creatorName || '').toLowerCase().includes(q)) : allActive;
 
-        if (countBadge) countBadge.textContent = q ? `${filteredList.length} Found` : '● Live';
+        if (countBadge) countBadge.textContent = q ? `${filteredList.length} Found` : `${allActive.length} Active`;
 
         if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
           selectedRadarRoomId = filteredList[0].roomId;
@@ -1424,7 +1524,7 @@
         }
 
         if (!filteredList.length) {
-          container.innerHTML = `<div class="my-auto py-4 text-center text-xs text-rose-200/75 leading-relaxed">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : 'ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!'}</div>`;
+          container.innerHTML = `<div class="my-auto py-4 text-center text-xs text-rose-200/75 leading-relaxed">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : 'ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ Unique పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!'}</div>`;
           return;
         }
 
@@ -1502,10 +1602,7 @@
 
         const enteredKey = buildRoomCompositeKey(word, pin);
         const isCreatorReentering = (r.creatorDevice === myDeviceId);
-        const typedNick = (nickInput.value || '').trim();
-        const joinerName = isCreatorReentering
-          ? r.creatorName
-          : ((typedNick && typedNick.toLowerCase() !== r.creatorName.toLowerCase()) ? typedNick : `Partner-${shortUserCode}`);
+        const joinerName = isCreatorReentering ? r.creatorName : `Partner-${shortUserCode}`;
 
         myNickname = joinerName;
         isCreatorOfActiveRoom = isCreatorReentering;
@@ -1537,15 +1634,19 @@
         e.preventDefault();
         if (!isSecretRoomGlobalOn) return;
         if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
+        const creatorName = nickInput.value.trim();
         const pin = normalizePin(pinInput.value);
         const word = normalizeWord(wordInput.value);
         const teaser = teaserInput.value.trim();
-        const creatorName = nickInput.value.trim();
+
         if (!creatorName) return showToast('మీ Unique పేరు ఎంటర్ చేయండి!');
+        if (isNameCurrentlyLockedByOtherRoom(creatorName)) {
+          return showToast(`🚫 "${creatorName}" పేరుతో ఇప్పటికే Active Room ఉంది! వేరే Unique పేరు పెట్టండి.`);
+        }
         if (!pin || pin.length < 4) return showToast('❌ కనీసం 4 అంకెల PIN పెట్టండి!');
         setStore('msh_my_nickname', creatorName);
 
-        const roomId = 'rm21_' + myDeviceId + '_' + Date.now().toString(36);
+        const roomId = 'rm22_' + myDeviceId + '_' + Date.now().toString(36);
         const compositeKey = buildRoomCompositeKey(word, pin);
         const authHash = computeStrictAuthHash(roomId, word, pin);
         const lockType = document.getElementById('lock-expiry-select').value;
@@ -1568,7 +1669,7 @@
         pinInput.value = ''; teaserInput.value = '';
         updateRoomScreenState();
         sendHeartbeatPing();
-        showToast('🟢 Room Created & 10x Synced!');
+        showToast(`🔒 "${creatorName}" Unique Name Lock తో Room Created!`);
       });
 
       function getOnlineMembersCount() {
@@ -1648,7 +1749,7 @@
         const now = Date.now();
         if (msg.kind === 'burn_room' || msg.burned) {
           if (String(msg.roomId) === String(activeRoomId)) {
-            setStore('msh_enc_rooms_v21', []);
+            setStore('msh_enc_rooms_v22', []);
             renderRoomMessages();
           }
           return;
@@ -1669,21 +1770,28 @@
 
         if (msg.kind === 'heartbeat' || !msg.cipher) return;
 
-        const allMsgs = getStore('msh_enc_rooms_v21', []);
+        const allMsgs = getStore('msh_enc_rooms_v22', []);
         const existingIdx = allMsgs.findIndex(m => m.id === msg.id);
 
         if (existingIdx === -1) {
           allMsgs.push({
             id: msg.id, roomId: String(msg.roomId), sender: msg.sender || 'Partner',
             deviceId: msg.deviceId || '', kind: msg.kind || 'text', cipher: msg.cipher,
-            reaction: msg.reaction || '', expiresAt: msg.expiresAt || (now + SIXTY_SEC_MS),
+            reaction: msg.reaction || '', delivered: true,
+            expiresAt: msg.expiresAt || (now + SIXTY_SEC_MS),
             deleteAt: (msg.deleteAt && msg.deleteAt > 0) ? msg.deleteAt : null
           });
-          setStore('msh_enc_rooms_v21', allMsgs);
+          setStore('msh_enc_rooms_v22', allMsgs);
+
           if (String(msg.roomId) === String(activeRoomId)) {
             if (msg.deviceId !== myDeviceId) {
               hasChattedMutually = true;
               persistCurrentRoomSession();
+              if (isSecretMsgAlertOn) {
+                const plainPreview = decipherWithKey(msg.cipher, activeRoomKey) || '';
+                const labelPreview = msg.kind === 'photo' ? '📷 Photo' : (msg.kind === 'voice' ? '🎙️ Voice' : (msg.kind === 'location' ? '📍 Location' : plainPreview));
+                startContinuousSecretAlert(msg.sender || 'Partner', labelPreview);
+              }
             }
             renderRoomMessages();
           }
@@ -1691,7 +1799,7 @@
           let updated = false;
           if (msg.deleteAt && msg.deleteAt > 0 && !allMsgs[existingIdx].deleteAt) { allMsgs[existingIdx].deleteAt = msg.deleteAt; updated = true; }
           if (msg.reaction !== undefined && msg.reaction !== allMsgs[existingIdx].reaction) { allMsgs[existingIdx].reaction = msg.reaction; updated = true; }
-          if (updated) { setStore('msh_enc_rooms_v21', allMsgs); renderRoomMessages(); }
+          if (updated) { setStore('msh_enc_rooms_v22', allMsgs); renderRoomMessages(); }
         }
       }
 
@@ -1701,7 +1809,7 @@
         const h = fastHash32(roomId);
 
         if (gunDb) {
-          try { gunDb.get('msh_r21_' + h).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
+          try { gunDb.get('msh_r22_' + h).map().on((msg) => ingestIncomingSecretMsg(msg)); } catch (e) {}
         }
         activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
         activeRoomEventSources = [];
@@ -1756,12 +1864,16 @@
         if (activeRoomId && activeRoomKey && isSecretRoomGlobalOn) {
           mainAppHeader.hidden = true; lobbyScreen.hidden = true; roomScreen.hidden = false;
           document.getElementById('active-room-title').textContent = `🔓 ${activeRoomDisplayLabel}`;
+          updateSecretMsgAlertButtonUI();
           connectRealtimeSecretRoom(activeRoomId, activeRoomKey);
           updatePresenceAndMutualGhostUI();
           renderRoomMessages();
           syncViewportHeight();
         } else {
           stopLiveTalking();
+          pendingSecretAlertCount = 0;
+          secretMsgNotifBar.hidden = true;
+          stopContinuousSecretBeep();
           mainAppHeader.hidden = false; lobbyScreen.hidden = false; roomScreen.hidden = true;
           activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
           activeRoomEventSources = [];
@@ -1816,24 +1928,24 @@
       };
 
       window.reactRoomMsg = function (id) {
-        const list = getStore('msh_enc_rooms_v21', []);
+        const list = getStore('msh_enc_rooms_v22', []);
         const item = list.find(m => m.id === id);
         if (!item) return;
         const cycle = ['', '❤️', '😘', '💋', '🔥', '🙈'];
         item.reaction = cycle[(cycle.indexOf(item.reaction || '') + 1) % cycle.length];
-        setStore('msh_enc_rooms_v21', list);
+        setStore('msh_enc_rooms_v22', list);
         pushRoomEvent(activeRoomId, item);
         renderRoomMessages();
       };
 
       window.deleteRoomMsg = function (id) {
-        setStore('msh_enc_rooms_v21', getStore('msh_enc_rooms_v21', []).filter(m => m.id !== id));
+        setStore('msh_enc_rooms_v22', getStore('msh_enc_rooms_v22', []).filter(m => m.id !== id));
         renderRoomMessages();
       };
 
       function renderRoomMessages() {
         const now = Date.now();
-        let allMsgs = getStore('msh_enc_rooms_v21', []);
+        let allMsgs = getStore('msh_enc_rooms_v22', []);
         let changed = false;
 
         allMsgs = allMsgs.filter(m => {
@@ -1849,12 +1961,13 @@
             if (m.deviceId !== myDeviceId && (!m.deleteAt || m.deleteAt === 0)) {
               const burnDuration = (m.kind === 'photo' || m.kind === 'voice' || m.kind === 'location') ? THIRTY_SEC_MS : SIXTY_SEC_MS;
               m.deleteAt = now + burnDuration;
+              m.delivered = true;
               changed = true;
               pushRoomEvent(activeRoomId, m);
             }
           });
         }
-        if (changed) setStore('msh_enc_rooms_v21', allMsgs);
+        if (changed) setStore('msh_enc_rooms_v22', allMsgs);
 
         const feed = document.getElementById('whisper-feed');
         if (!activeRoomKey) return;
@@ -1869,7 +1982,9 @@
           const isMine = (m.deviceId === myDeviceId);
           const decoded = decipherWithKey(m.cipher, activeRoomKey) || '';
           const secsLeft = (m.deleteAt && m.deleteAt > 0) ? Math.max(1, Math.ceil((m.deleteAt - now) / 1000)) : null;
-          const statusTag = secsLeft ? `<span class="burn-badge px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-extrabold">🔥 ${secsLeft}s</span>` : `<span class="text-emerald-400 font-mono text-[10px] font-bold">✓✓ Sent</span>`;
+          const statusTag = secsLeft
+            ? `<span class="burn-badge px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-extrabold">🔥 ${secsLeft}s</span>`
+            : `<span class="text-emerald-300 font-mono text-[10px] font-bold">✓✓ Delivered</span>`;
           const reactPill = m.reaction ? `<span class="mt-0.5 self-end px-1.5 py-0.2 rounded-full bg-black/40 border border-rose-400/40 text-xs shadow">${m.reaction}</span>` : '';
 
           let bodyHtml = '';
@@ -1926,7 +2041,7 @@
           id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           roomId: String(activeRoomId), sender: myNickname || 'Member', deviceId: myDeviceId,
           kind, capacity: selectedCapacity, lockType: activeRoomLockType,
-          cipher: cipherWithKey(plainContent, activeRoomKey), reaction: '',
+          cipher: cipherWithKey(plainContent, activeRoomKey), reaction: '', delivered: false,
           ts: Date.now(), expiresAt: Date.now() + SIXTY_SEC_MS, deleteAt: 0
         };
         seenEventIds.add(msgObj.id);
@@ -1935,8 +2050,8 @@
           hasChattedMutually = true; wasMutualSession = true; persistCurrentRoomSession();
         }
 
-        const allMsgs = getStore('msh_enc_rooms_v21', []);
-        if (!allMsgs.some(m => m.id === msgObj.id)) { allMsgs.push(msgObj); setStore('msh_enc_rooms_v21', allMsgs); }
+        const allMsgs = getStore('msh_enc_rooms_v22', []);
+        if (!allMsgs.some(m => m.id === msgObj.id)) { allMsgs.push(msgObj); setStore('msh_enc_rooms_v22', allMsgs); }
 
         pushRoomEvent(activeRoomId, msgObj);
         renderRoomMessages();
@@ -1969,11 +2084,11 @@
 
       function playBell() {
         if (!isChatPowerOn || !isBellSoundOn) return;
-        playAlertTone();
+        triggerSecretAlertBeepOnce();
       }
 
       let flashMessages = [];
-      const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_public_live_v21';
+      const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_public_live_v22';
 
       function ingestPublicLiveMsg(msg) {
         if (!msg || (!msg.text && !msg.audio) || !msg.id) return;
@@ -2138,7 +2253,7 @@
       };
 
       window.rejectPendingItem = function (id) { setStore('msh_pending_approvals_v9', getStore('msh_pending_approvals_v9', []).filter(x => x.id !== id)); updatePendingBadge(); renderCctvAdmin(); showToast('🗑️ Rejected'); };
-      window.clearAllChatsAdmin = function () { setStore('msh_enc_rooms_v21', []); liveRadarRooms = {}; flashMessages = []; renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast('🧹 All Cleared!'); };
+      window.clearAllChatsAdmin = function () { setStore('msh_enc_rooms_v22', []); liveRadarRooms = {}; flashMessages = []; renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast('🧹 All Cleared!'); };
 
       function renderCctvAdmin() {
         if (!isAdminUnlocked) return;
@@ -2147,7 +2262,7 @@
         if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? '🔐 Secret Room: ON' : '🛑 Secret Room: OFF'; secBtn.className = isSecretRoomGlobalOn ? 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold' : 'px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-extrabold'; }
         const pending = getStore('msh_pending_approvals_v9', []);
         document.getElementById('admin-pending-list').innerHTML = pending.length ? pending.map(p => `<div class="p-2.5 rounded-xl bg-black/40 flex items-center justify-between gap-2"><div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1C1917] font-extrabold uppercase text-[10px]">${p.cat}</span> <strong class="ml-1">${p.f1}</strong> (${p.f2} • ${p.f3})</div><div class="flex gap-1.5 shrink-0"><button onclick="approvePendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">✅ Approve</button><button onclick="rejectPendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold">✖</button></div></div>`).join('') : '<p class="text-white/60">No pending approvals right now.</p>';
-        const rooms = getStore('msh_enc_rooms_v21', []);
+        const rooms = getStore('msh_enc_rooms_v22', []);
         document.getElementById('cctv-love-list').innerHTML = rooms.length ? rooms.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === 'photo' ? '📷 30s Photo' : (w.kind === 'voice' ? '🎙️ 30s Voice' : (w.kind === 'location' ? '📍 30s GPS' : '🔒 Encrypted Room Msg'))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active secret room items</p>';
         document.getElementById('cctv-chat-list').innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${m.senderBadge || ''}] ${m.audio ? '🎙️ Voice' : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active live chat items</p>';
       }
