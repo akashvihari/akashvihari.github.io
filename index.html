@@ -137,7 +137,7 @@
       color: #FFFFFF; padding: 4px 10px; font-size: 11.5px;
     }
     #radar-search-input::placeholder, .dark-input::placeholder { color: rgba(253,230,240,0.42); }
-    #live-rooms-list { min-height: 52px; max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    #live-rooms-list { min-height: 52px; max-height: 115px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .room-row-card {
       padding: 6px 9px; border-radius: 10px;
       background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09);
@@ -175,7 +175,6 @@
       color: #FDE68A; padding: 5px 7px; font-size: 11px; font-weight: 700;
     }
 
-    /* Create Lock & Login PIN పక్కపక్కనే ఉండే బార్ */
     .side-by-side-actions {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px;
     }
@@ -204,8 +203,8 @@
       padding: 5px 8px; display: flex; align-items: center; gap: 5px; overflow-x: auto;
     }
     .quick-emoji-btn, .pub-emoji-btn {
-      padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 12px; flex-shrink: 0;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 12.5px; flex-shrink: 0;
     }
     .pub-emoji-btn { background: #FFFFFF; color: #111C18; border-color: #D1D7DB; }
     .secret-bottom-bar {
@@ -240,9 +239,9 @@
     /* ================= కార్డ్స్, సర్వీసెస్, జాబ్స్, OLX, గేమ్స్ ================= */
     .section-card {
       background: #FFFFFF; border: 1px solid #DDD6C7; border-radius: 16px;
-      padding: 11px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .section-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .section-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .section-hdr h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: #064E3B; }
     .btn-emerald {
       padding: 5px 11px; border-radius: 999px; border: none; background: #064E3B;
@@ -256,14 +255,66 @@
       padding: 5px 11px; border-radius: 999px; border: none; background: #F59E0B;
       color: #1C1917; font-size: 11px; font-weight: 800; text-decoration: none; display: inline-block;
     }
+
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
+
+    /* సర్వీసుల కోసం పెద్ద 2-కాలమ్ కార్డ్ డిజైన్ (Card 2 స్టైల్‌లో స్పష్టంగా & పెద్దగా) */
+    .services-two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .service-big-card {
+      background: linear-gradient(180deg, #FFFBEB 0%, #F8FAFC 100%);
+      border: 1.5px solid #D1FAE5;
+      border-radius: 16px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      min-height: 156px;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.08);
+    }
+    .service-price-tag {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #064E3B;
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .service-big-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.3;
+    }
+    .service-big-desc {
+      font-size: 11.5px;
+      color: #334155;
+      line-height: 1.42;
+    }
+    .service-book-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #064E3B 0%, #059669 100%);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      margin-top: 4px;
+    }
+
     .item-tile {
       background: #F8F5EE; border: 1px solid #E5DFD3; border-radius: 12px;
       padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px;
-    }
-    .service-price-tag {
-      align-self: flex-start; padding: 2px 8px; border-radius: 999px;
-      background: #064E3B; color: #FDE68A; font-size: 11px; font-weight: 800;
     }
     .game-box {
       background: #FCE7F3; border-radius: 14px; padding: 10px;
@@ -285,7 +336,7 @@
 <body>
   <div id="app-root">
 
-    <!-- ================= టాప్ హెడర్ & కొత్త టాబ్ ఆర్డర్ ================= -->
+    <!-- ================= టాప్ హెడర్ & టాబ్స్ ================= -->
     <header id="main-app-header">
       <div class="header-top-row">
         <div class="brand-group">
@@ -307,7 +358,6 @@
         </div>
       </div>
 
-      <!-- ఆర్డర్: 1. Secret Room, 2. Live Chat, 3. Services, 4. Jobs, 5. OLX, 6. Games -->
       <div id="main-tabs-bar" class="no-scrollbar">
         <button data-tab="view-secret" type="button" class="main-tab tab-active-secret">🔐 1. Secret Room</button>
         <button data-tab="view-live" type="button" class="main-tab">⏱️ 2. Live Chat</button>
@@ -319,13 +369,13 @@
       </div>
     </header>
 
-    <!-- ================= 1. సీక్రెట్ రూమ్ (30s msgs, 15m idle, instant burn) ================= -->
+    <!-- ================= 1. సీక్రెట్ రూమ్ (30s msgs, 15m idle/notify/remove, mutual online left = remove) ================= -->
     <section id="view-secret" class="tab-view active-view">
       <div id="secret-lobby-screen">
         <div class="secret-topbar">
           <div style="display:flex;align-items:center;gap:5px;min-width:0;">
             <span style="font-size:11.5px;font-weight:800;color:#FDA4AF;">🔐 Secret Room</span>
-            <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• 30s Wipe • 15m Idle</span>
+            <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• 30s Msg • 15m Auto-Remove</span>
           </div>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button id="manual-sync-radar-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">↻ Sync</button>
@@ -365,7 +415,7 @@
               <div class="nick-box">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <label style="font-size:10.5px;font-weight:800;color:#FCD34D;">✨ Unique పేరు</label>
-                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">15m Idle Auto-Clean</span>
+                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">15m Expiry • Mutual Exit Burn</span>
                 </div>
                 <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ Unique పేరు రాయండి" class="dark-input" style="font-weight:700;">
               </div>
@@ -387,12 +437,11 @@
                   </div>
                 </div>
                 <select id="lock-expiry-select">
-                  <option value="mutual">⏳ Exit / Burn Instant</option>
+                  <option value="mutual">⏳ Mutual Exit Burn</option>
                   <option value="1time">🔥 1-Time Burn</option>
                 </select>
               </div>
 
-              <!-- Create Lock & Login PIN పక్కపక్కనే పెట్టాం -->
               <div class="side-by-side-actions">
                 <button id="create-submit-btn" type="submit">➕ Create Lock</button>
                 <button id="side-login-pin-btn" type="button">🔓 Login PIN</button>
@@ -434,11 +483,16 @@
         <div id="whisper-feed"></div>
 
         <div class="emoji-strip no-scrollbar">
+          <button type="button" data-emoji="❤️" class="quick-emoji-btn">❤️</button>
+          <button type="button" data-emoji="😂" class="quick-emoji-btn">😂</button>
+          <button type="button" data-emoji="👍" class="quick-emoji-btn">👍</button>
+          <button type="button" data-emoji="🔥" class="quick-emoji-btn">🔥</button>
+          <button type="button" data-emoji="🙏" class="quick-emoji-btn">🙏</button>
+          <button type="button" data-emoji="😍" class="quick-emoji-btn">😍</button>
+          <button type="button" data-emoji="✨" class="quick-emoji-btn">✨</button>
           <button type="button" data-emoji="🌸" class="quick-emoji-btn">🌸</button>
           <button type="button" data-emoji="🐶" class="quick-emoji-btn">🐶</button>
           <button type="button" data-emoji="🐱" class="quick-emoji-btn">🐱</button>
-          <button type="button" data-emoji="✨" class="quick-emoji-btn">✨</button>
-          <button type="button" data-emoji="😊" class="quick-emoji-btn">😊</button>
           <button type="button" data-emoji="🤫 Someone near" class="quick-emoji-btn" style="color:#FDE68A;font-size:10.5px;font-weight:700;">🤫 Near</button>
           <button type="button" data-emoji="📞 Call me" class="quick-emoji-btn" style="color:#A7F3D0;font-size:10.5px;font-weight:700;">📞 Call</button>
           <button id="share-live-loc-btn" type="button" class="quick-emoji-btn" style="color:#BAE6FD;font-size:10.5px;font-weight:800;">📍 Location</button>
@@ -464,11 +518,11 @@
       </div>
     </section>
 
-    <!-- ================= 2. లైవ్ చాట్ (60s auto-delete) ================= -->
+    <!-- ================= 2. లైవ్ చాట్ (30s auto-delete + ఎక్కువ కామన్ ఎమోజీలు) ================= -->
     <section id="view-live" class="tab-view">
       <div class="live-subbar">
         <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-          <span style="font-size:11.5px;font-weight:800;color:#064E3B;">⏱️ Live Chat</span>
+          <span style="font-size:11.5px;font-weight:800;color:#064E3B;">⏱️ Live Chat (30s)</span>
           <span id="my-live-badge" style="padding:2px 7px;border-radius:999px;background:#064E3B;color:#FFF;font-size:10px;font-weight:700;font-family:monospace;">🐶 #ID</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
@@ -481,18 +535,26 @@
       <div id="chat-active-wrapper">
         <div id="flash-chat-feed"></div>
         <div class="emoji-strip no-scrollbar" style="background:#E5DFD5;border-top:1px solid #D1D7DB;">
+          <button type="button" data-pub-emoji="❤️" class="pub-emoji-btn">❤️</button>
+          <button type="button" data-pub-emoji="😂" class="pub-emoji-btn">😂</button>
+          <button type="button" data-pub-emoji="👍" class="pub-emoji-btn">👍</button>
+          <button type="button" data-pub-emoji="🔥" class="pub-emoji-btn">🔥</button>
+          <button type="button" data-pub-emoji="🙏" class="pub-emoji-btn">🙏</button>
+          <button type="button" data-pub-emoji="😍" class="pub-emoji-btn">😍</button>
+          <button type="button" data-pub-emoji="✨" class="pub-emoji-btn">✨</button>
+          <button type="button" data-pub-emoji="💯" class="pub-emoji-btn">💯</button>
+          <button type="button" data-pub-emoji="🤔" class="pub-emoji-btn">🤔</button>
+          <button type="button" data-pub-emoji="👏" class="pub-emoji-btn">👏</button>
+          <button type="button" data-pub-emoji="😎" class="pub-emoji-btn">😎</button>
+          <button type="button" data-pub-emoji="🥳" class="pub-emoji-btn">🥳</button>
           <button type="button" data-pub-emoji="🌸" class="pub-emoji-btn">🌸</button>
           <button type="button" data-pub-emoji="🐶" class="pub-emoji-btn">🐶</button>
           <button type="button" data-pub-emoji="🐱" class="pub-emoji-btn">🐱</button>
-          <button type="button" data-pub-emoji="👍" class="pub-emoji-btn">👍</button>
-          <button type="button" data-pub-emoji="😂" class="pub-emoji-btn">😂</button>
-          <button type="button" data-pub-emoji="🔥" class="pub-emoji-btn">🔥</button>
-          <button type="button" data-pub-emoji="✨" class="pub-emoji-btn">✨</button>
         </div>
         <div class="live-input-wrap">
           <form id="flash-chat-form">
             <button id="public-voice-btn" type="button" title="Record Voice" style="width:30px;height:30px;border-radius:999px;border:none;background:#D1FAE5;color:#064E3B;font-size:13px;">🎙️</button>
-            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా ఎమోజీ పంపండి (60s)...">
+            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా ఎమోజీ పంపండి (30s)...">
             <button type="submit" aria-label="Send" style="width:32px;height:32px;border-radius:999px;border:none;background:#008069;color:#FFF;font-size:14px;font-weight:800;">➤</button>
           </form>
           <div id="public-voice-freeze-bar" hidden style="background:#DC2626;border-radius:999px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
@@ -509,17 +571,17 @@
       </div>
     </section>
 
-    <!-- ================= 3. సర్వీసెస్ (మెయిన్ ఇన్‌కమ్ టాబ్ - క్లియర్ ధరలు & నమ్మకం) ================= -->
+    <!-- ================= 3. సర్వీసెస్ & మెటీరియల్స్ (పెద్ద కార్డ్స్ + 2 కాలమ్స్ + లైవ్ అప్‌డేట్స్) ================= -->
     <section id="view-services" class="tab-view">
       <div class="section-card">
         <div class="section-hdr">
           <div>
-            <h2>💻 Online Services (Clear Price &amp; Trust)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">✔ ఇంటి నుంచే సులభంగా • ✔ దాచిన ఛార్జీలు లేవు • ✔ వివరాలు భద్రం</p>
+            <h2>💻 Services &amp; Supplies (Live)</h2>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">✔ 2-Column Big Cards • ✔ Live Price Updates • ✔ Instant WhatsApp</p>
           </div>
-          <a href="https://wa.me/918985240287?text=Hi%20Online%20Service%20kavali" target="_blank" class="btn-emerald" style="background:#15803D;">📲 WhatsApp</a>
+          <a href="https://wa.me/918985240287?text=Hi%20Service%20%2F%20Supply%20kavali" target="_blank" class="btn-emerald" style="background:#15803D;">📲 WhatsApp</a>
         </div>
-        <div id="services-list-grid" class="cards-grid"></div>
+        <div id="services-list-grid" class="services-two-col-grid"></div>
       </div>
     </section>
 
@@ -552,18 +614,18 @@
       </div>
     </section>
 
-    <!-- ================= 6. గేమ్స్ (2 పాత కష్టమైన గేమ్స్ + 2 కిడ్స్ గేమ్స్) ================= -->
+    <!-- ================= 6. గేమ్స్ (2 పాత కష్టమైనవి + 1 కిడ్స్ + 1 కొత్త కష్టమైన Code Breaker) ================= -->
     <section id="view-games" class="tab-view">
       <div class="section-card">
-        <h2 style="margin:0 0 8px;">🎮 Games (2 Hard Old + 2 Kids)</h2>
+        <h2 style="margin:0 0 8px;">🎮 Games (Hard &amp; Kids)</h2>
         <div class="no-scrollbar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;">
           <button type="button" class="study-tab btn-emerald" data-stab="hard1">🔥 1. Box Lock (Hard)</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard2">💎 2. Keypad Trap (Hard)</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard2">💎 2. Keypad Slide (Hard)</button>
           <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="kids1">🍎 3. Kids Emoji</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="kids2">✊ 4. Kids RPS</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard3">🔐 4. Code Breaker (Hard)</button>
         </div>
 
-        <!-- పాత కష్టమైన గేమ్ 1: అన్ని బాక్సులు/డైమండ్స్ క్లోజ్ చేసే గేమ్ (Lights Out / Close All) -->
+        <!-- Hard Game 1: Box Lock -->
         <div id="stab-panel-hard1" class="game-box" style="background:#1F1124;color:#FFF;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:11px;font-weight:800;color:#FDE68A;">💎 అన్నీ క్లోజ్ చేయండి (All OFF)</span>
@@ -573,7 +635,7 @@
           <p id="hard1-status" style="margin:0;font-size:11px;font-weight:700;color:#FBCFE8;">Tap చేస్తే చుట్టుపక్కలవి మారుతాయి • Moves: 0</p>
         </div>
 
-        <!-- పాత కష్టమైన గేమ్ 2: కీప్యాడ్ స్టైల్ 1-8 స్లైడ్ పజిల్ -->
+        <!-- Hard Game 2: Keypad Classic 1-8 Slide -->
         <div id="stab-panel-hard2" style="display:none;background:#091E18;color:#FFF;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:11px;font-weight:800;color:#6EE7B7;">📱 Keypad Classic Slide (1–8)</span>
@@ -583,7 +645,7 @@
           <p id="hard2-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">1 నుండి 8 వరకు వరుసగా పేర్చండి • Moves: 0</p>
         </div>
 
-        <!-- కిడ్స్ గేమ్ 1: Emoji Match -->
+        <!-- Kids Game 1: Emoji Match -->
         <div id="stab-panel-kids1" style="display:none;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:11.5px;font-weight:700;">🍎 Kids Emoji Match</span>
@@ -593,41 +655,45 @@
           <p id="kids1-status" style="margin:0;font-size:11px;font-weight:700;color:#BE185D;">Matches: 0 / 6</p>
         </div>
 
-        <!-- కిడ్స్ గేమ్ 2: Stone-Paper-Scissors -->
-        <div id="stab-panel-kids2" style="display:none;background:#FEF3C7;" class="game-box">
-          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
-            <button type="button" onclick="playKidsRps('✊ Stone')" style="padding:6px 10px;border-radius:9px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✊ Stone</button>
-            <button type="button" onclick="playKidsRps('✋ Paper')" style="padding:6px 10px;border-radius:9px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✋ Paper</button>
-            <button type="button" onclick="playKidsRps('✌️ Scissors')" style="padding:6px 10px;border-radius:999px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✌️ Scissors</button>
+        <!-- Hard Game 3: 4-Digit Code Breaker (Hard Logic) -->
+        <div id="stab-panel-hard3" style="display:none;background:#111827;color:#FFF;" class="game-box">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11px;font-weight:800;color:#93C5FD;">🔐 4-Digit Code Breaker (No Repeat Digits)</span>
+            <button id="reset-hard3-btn" type="button" class="btn-gold">New Code</button>
           </div>
-          <p id="kids2-result" style="margin:0;font-size:11.5px;font-weight:700;color:#064E3B;">Score: 0</p>
+          <form id="codebreaker-form" style="display:flex;gap:6px;width:100%;max-width:240px;">
+            <input id="codebreaker-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits (e.g. 1234)" style="flex:1;min-width:0;border-radius:8px;border:1px solid #4B5563;background:#1F2937;color:#FFF;padding:6px 8px;font-family:monospace;font-weight:800;letter-spacing:2px;text-align:center;">
+            <button type="submit" class="btn-emerald">Check</button>
+          </form>
+          <p id="hard3-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">🎯 Exact = సరైన చోట • 🔄 Misplaced = వేరే చోట</p>
+          <div id="hard3-history" style="width:100%;max-width:260px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:11px;font-family:monospace;"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= అడ్మిన్ ప్యానెల్ (సర్వీసెస్ ధరలు/వివరాలు ఎడిట్ & అప్రూవల్స్) ================= -->
+    <!-- ================= అడ్మిన్ ప్యానెల్ (సర్వీసెస్/మెటీరియల్స్ లైవ్ యాడ్/ఎడిట్ & అప్రూవల్స్) ================= -->
     <section id="view-cctv" class="tab-view">
       <div class="section-card" style="background:#091E18;color:#FFFFFF;border:1.5px solid #F59E0B;">
         <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
           <div>
             <h2 style="color:#F59E0B;">🛡️ Admin Control Center</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Services Price/Details Edit, Approvals &amp; Switches</p>
+            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Services/Supplies (Sand, Brick, etc.), Approvals &amp; Switches</p>
           </div>
           <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe Chats</button>
         </div>
 
-        <!-- అడ్మిన్ నుండి సర్వీసులు & ధరలు యాడ్ / ఎడిట్ చేసే ఫారమ్ -->
+        <!-- అడ్మిన్ నుండి కొత్త సర్వీసులు / మెటీరియల్స్ (Sand, Brick మొదలైనవి) లైవ్ యాడ్ / ఎడిట్ ఫారమ్ -->
         <div class="item-tile" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.4);margin-bottom:8px;">
-          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Service &amp; Price</h3>
+          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Service or Supply (Live)</h3>
           <form id="admin-service-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
             <input id="srv-edit-id" type="hidden">
             <div class="two-col-grid">
-              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: SSC / Police App)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹50 లేదా ₹30 నుండి)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
+              <input id="srv-title-input" type="text" required placeholder="పేరు (ఉదా: Sand / ఇసుక, Brick / ఇటుక)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹4,500 / ట్రాక్టర్)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
             </div>
-            <input id="srv-desc-input" type="text" required placeholder="ఏమేం వస్తాయి / ఏం కావాలి (ఉదా: Form Fill + PDF + WhatsApp Copy)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+            <input id="srv-desc-input" type="text" required placeholder="వివరాలు (ఉదా: Fresh River Sand • Fast Delivery)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
             <div style="display:flex;gap:6px;">
-              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Service</button>
+              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Live</button>
               <button type="button" id="srv-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
             </div>
           </form>
@@ -728,19 +794,19 @@
     const fbApp = initializeApp(FIREBASE_CONFIG);
     const db = getDatabase(fbApp);
 
-    // ================= టైమర్ & కాన్ఫిగరేషన్ నియమాలు (ఫ్యూచర్‌లో ఇక్కడే మార్చవచ్చు) =================
-    const OWNER_PHONE = "918985240287"; // WhatsApp కాంటాక్ట్ నంబర్
-    const ADMIN_PIN = "1430";          // అడ్మిన్ లాగిన్ PIN
+    // ================= టైమర్ & కాన్ఫిగరేషన్ నియమాలు =================
+    const OWNER_PHONE = "918985240287";
+    const ADMIN_PIN = "1430";
     const SESSION_BOOT_TS = Date.now();
 
-    const THIRTY_SEC_MS = 30 * 1000;          // సీక్రెట్ రూమ్ మెసేజ్/ఫోటో/వాయిస్/లొకేషన్ వైప్ టైమ్: 30s
-    const SIXTY_SEC_MS = 60 * 1000;           // లైవ్ చాట్ ఆటో-డిలీట్ టైమ్: 60s
-    const IDLE_ROOM_MS = 15 * 60 * 1000;      // ఖాళీ / నిలిచిపోయిన సీక్రెట్ రూమ్ ఆటో-ఎక్స్‌పైరీ: 15 నిమిషాలు
-    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000; // Jobs & OLX పోస్టుల ఆటో-రిమూవ్ టైమ్: 12 గంటలు
+    const THIRTY_SEC_MS = 30 * 1000;              // సీక్రెట్ రూమ్ లోపల & లైవ్ చాట్ మెసేజ్ లైఫ్: 30 సెకన్లు
+    const IDLE_ROOM_MS = 15 * 60 * 1000;          // సీక్రెట్ రూమ్ నోటిఫికేషన్ & రిమూవ్ టైమ్: 15 నిమిషాలు
+    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;  // Jobs & OLX ఆటో-రిమూవ్: 12 గంటలు
 
     let isAdminUnlocked = false;
     const seenEventIds = new Set();
     const announcedRoomIds = new Set();
+    const warned15MinRoomIds = new Set();
     let latestAlertRoomId = "";
 
     // ================= లోకల్ స్టోరేజ్ హెల్పర్స్ =================
@@ -1006,7 +1072,7 @@
       showToast(`Avatar: ${getMyLiveBadge()}`);
     });
 
-    // ================= సీక్రెట్ రూమ్ లాజిక్ =================
+    // ================= సీక్రెట్ రూమ్ లాజిక్ (15m notice/remove + mutual online left remove) =================
     let isSecretRoomGlobalOn = getStore("msh_secret_global_on", true);
     let isUserSecretPowerOn = getStore("msh_user_secret_power", true);
 
@@ -1053,7 +1119,7 @@
 
     function formatRemainingTime(expiresAt) {
       const diff = (expiresAt || (Date.now() + IDLE_ROOM_MS)) - Date.now();
-      if (diff <= 0) return "Expired";
+      if (diff <= 0) return "Removed";
       const hrs = Math.floor(diff / (60 * 60 * 1000));
       const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
       const secs = Math.floor((diff % (60 * 1000)) / 1000);
@@ -1086,7 +1152,11 @@
       Object.entries(val).forEach(([id, r]) => {
         if (!r || r.expired || r.burned) { remove(ref(db, `rooms/${id}`)).catch(() => {}); return; }
         const exp = r.expiresAt || ((r.updatedAt || now) + IDLE_ROOM_MS);
-        if (now >= exp) { remove(ref(db, `rooms/${id}`)).catch(() => {}); return; }
+        if (now >= exp) {
+          remove(ref(db, `rooms/${id}`)).catch(() => {});
+          remove(ref(db, `roomMessages/${id}`)).catch(() => {});
+          return;
+        }
         r.expiresAt = exp;
         nextMap[id] = r;
 
@@ -1094,11 +1164,19 @@
           announcedRoomIds.add(id);
           latestAlertRoomId = id;
           newRoomAlertExpiresAt = exp;
-          newRoomAlertText.textContent = `🔔 ${r.creatorName} Room Online`;
+          newRoomAlertText.textContent = `🔔 ${r.creatorName} Room Online (15m)`;
           newRoomAlertBanner.hidden = false;
           triggerSecretAlertBeepOnce();
-          fireMobileNotification("🔐 Secret Room", `${r.creatorName} went online`, "msh_room_" + id);
-          showToast(`🔔 ${r.creatorName} Room Created!`);
+          fireMobileNotification("🔐 Secret Room (15m)", `${r.creatorName} room active for 15 mins`, "msh_room_" + id);
+          showToast(`🔔 ${r.creatorName} Room Online (15m)`);
+        }
+
+        // 15 నిమిషాలు పూర్తవడానికి 1 నిమిషం ముందు నోటిఫికేషన్
+        const rem = exp - now;
+        if (rem > 0 && rem <= 60000 && !warned15MinRoomIds.has(id)) {
+          warned15MinRoomIds.add(id);
+          fireMobileNotification("⏳ 15m Room Expiry", `${r.creatorName} room will auto-remove in <1m`, "msh_15m_" + id);
+          showToast(`⏳ ${r.creatorName} room removing soon (15m)`);
         }
       });
 
@@ -1114,7 +1192,7 @@
       if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) openJoinModalForRoom(latestAlertRoomId);
     });
 
-    // 15 నిమిషాల ఖాళీ/నిలిచిపోయిన రూమ్‌ల ఆటో-క్లీన్
+    // 15 నిమిషాల నోటిఫికేషన్ & ఆటో-రిమూవ్
     function sweepIdleRooms() {
       const now = Date.now();
       if (newRoomAlertExpiresAt && now >= newRoomAlertExpiresAt) {
@@ -1126,6 +1204,7 @@
         if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
           delete liveRadarRooms[id];
           remove(ref(db, `rooms/${id}`)).catch(() => {});
+          remove(ref(db, `roomMessages/${id}`)).catch(() => {});
           changed = true;
         }
       });
@@ -1156,7 +1235,7 @@
 
     document.getElementById("manual-sync-radar-btn").addEventListener("click", () => {
       requestMobileNotificationPermission();
-      showToast("✅ Real-Time Sync Active");
+      showToast("✅ Live Sync Active");
       sweepIdleRooms();
       renderLiveRoomsRadar();
     });
@@ -1224,8 +1303,8 @@
         const isFull = (r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
 
         const statusPill = isOnline
-          ? `<span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>`
-          : `<span style="color:#FCD34D;font-family:monospace;font-size:9.5px;font-weight:700;">🟡 ${formatRemainingTime(r.expiresAt)}</span>`;
+          ? `<span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${r.onlineCount || 1}/${r.capacity || 2} • ${formatRemainingTime(r.expiresAt)}</span>`
+          : `<span style="color:#FCD34D;font-family:monospace;font-size:9.5px;font-weight:700;">⏳ ${formatRemainingTime(r.expiresAt)}</span>`;
 
         return `
           <div onclick="selectRadarRoomRow('${r.roomId}')" class="room-row-card ${isSelected ? "selected-room" : ""}">
@@ -1244,7 +1323,6 @@
       }).join("");
     }
 
-    // పక్కనే ఉన్న Login PIN బటన్ క్లిక్ హ్యాండ్లర్
     sideLoginPinBtn.addEventListener("click", () => {
       requestMobileNotificationPermission();
       if (activeRoomId) return showToast("🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!");
@@ -1346,14 +1424,14 @@
       updateRoomScreenState();
       attachRoomMessageListener(activeRoomId);
       sendHeartbeatPing();
-      showToast(`🔒 "${creatorName}" Room Created (15m idle)`);
+      showToast(`🔒 "${creatorName}" Room Created (15m)`);
     });
 
     function getOnlineMembersCount() {
       const now = Date.now();
       let count = 1;
       Object.keys(activeMembersMap).forEach(devId => {
-        if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 35000) count++;
+        if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 20000 && !activeMembersMap[devId].left) count++;
       });
       return count;
     }
@@ -1363,7 +1441,7 @@
       if (totalOnline >= 2) { wasMutualSession = true; persistCurrentRoomSession(); }
 
       const partnerNames = Object.keys(activeMembersMap)
-        .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 35000)
+        .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 20000 && !activeMembersMap[id].left)
         .map(id => activeMembersMap[id].name);
 
       const labelEl = document.getElementById("partner-presence-label");
@@ -1392,15 +1470,16 @@
       else { sendHeartbeatPing(); showToast("👁️ Online Visible"); }
     });
 
-    function sendHeartbeatPing() {
-      if (!activeRoomId || !activeRoomKey || isGhostModeOn) return;
+    function sendHeartbeatPing(isLeaving = false) {
+      if (!activeRoomId || !activeRoomKey) return;
+      if (!isLeaving && isGhostModeOn) return;
       const now = Date.now();
       pushRoomMsgToDb(activeRoomId, {
-        id: "hb_" + myDeviceId + "_" + Math.floor(now / 3000),
+        id: "hb_" + myDeviceId + "_" + (isLeaving ? "exit_" + now : Math.floor(now / 3000)),
         roomId: activeRoomId, sender: myNickname || "Member", deviceId: myDeviceId,
-        kind: "heartbeat", ts: now, expiresAt: now + 40000
+        kind: "heartbeat", left: Boolean(isLeaving), ts: now, expiresAt: now + 30000
       });
-      if (liveRadarRooms[activeRoomId]) {
+      if (!isLeaving && liveRadarRooms[activeRoomId]) {
         const r = { ...liveRadarRooms[activeRoomId], onlineCount: getOnlineMembersCount(), updatedAt: now, expiresAt: now + IDLE_ROOM_MS };
         writeRoomToDb(activeRoomId, r);
       }
@@ -1424,8 +1503,12 @@
             return;
           }
           if (m.deviceId && m.deviceId !== myDeviceId) {
-            activeMembersMap[m.deviceId] = { name: m.sender || "Partner", ts: Math.max(now, m.ts || now) };
-            wasMutualSession = true;
+            if (m.left) {
+              activeMembersMap[m.deviceId] = { name: m.sender || "Partner", ts: now, left: true };
+            } else {
+              activeMembersMap[m.deviceId] = { name: m.sender || "Partner", ts: Math.max(now, m.ts || now), left: false };
+              wasMutualSession = true;
+            }
           }
           if (m.kind === "heartbeat" || !m.cipher) return;
 
@@ -1449,18 +1532,25 @@
       });
     }
 
-    // ఎగ్జిట్ లేదా బర్న్ నొక్కగానే వెంటనే (0s) రూమ్ & మెసేజ్‌లు వైప్ అవుతాయి
+    // ఇద్దరు mutual online ఉండి ఇద్దరూ left అయితే రూమ్ & మెసేజ్‌లు పూర్తిగా తొలగిపోతాయి
     function lockAndExitRoom(toastMsg, forceBurnRoom) {
       const closingRoomId = activeRoomId;
+      sendHeartbeatPing(true);
       const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
-      const partnerHasVisited = Boolean(wasMutualSession || hasChattedMutually || (r && r.partnerJoined) || !isCreatorOfActiveRoom);
+      const partnerCountNow = Object.keys(activeMembersMap).filter(
+        id => id !== myDeviceId && !activeMembersMap[id].left && (Date.now() - activeMembersMap[id].ts) < 20000
+      ).length;
+      const bothMutualLeft = wasMutualSession && partnerCountNow === 0;
 
-      if (forceBurnRoom || activeRoomLockType === "1time" || partnerHasVisited) {
+      if (forceBurnRoom || activeRoomLockType === "1time" || bothMutualLeft || !isCreatorOfActiveRoom) {
         purgeRoomCompletely(closingRoomId);
-        if (!toastMsg) toastMsg = "💥 Instant Burned & Closed";
+        if (!toastMsg) toastMsg = bothMutualLeft ? "🔥 Mutual Left • Room Removed" : "🔒 Room Closed & Cleared";
       } else if (closingRoomId && r) {
-        purgeRoomCompletely(closingRoomId);
-        if (!toastMsg) toastMsg = "🔒 Room Locked & Cleared";
+        r.onlineCount = 0;
+        r.partnerJoined = false;
+        r.updatedAt = Date.now();
+        writeRoomToDb(closingRoomId, r);
+        if (!toastMsg) toastMsg = "🔒 Room Locked";
       }
 
       if (typeof unsubscribeRoomMsgs === "function") { unsubscribeRoomMsgs(); unsubscribeRoomMsgs = null; }
@@ -1525,7 +1615,7 @@
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           sendSecretPayload("photo", canvas.toDataURL("image/jpeg", 0.55));
-          showToast("📷 Photo Sent (30s auto-wipe)");
+          showToast("📷 Photo Sent (30s wipe)");
         };
         img.src = ev.target.result;
       };
@@ -1542,7 +1632,7 @@
     window.reactRoomMsg = function (id) {
       const item = roomMessagesCache.find(m => m.id === id);
       if (!item || !activeRoomId) return;
-      const cycle = ["", "🌸", "🐶", "🐱", "✨", "😊"];
+      const cycle = ["", "❤️", "😂", "👍", "🔥", "✨"];
       item.reaction = cycle[(cycle.indexOf(item.reaction || "") + 1) % cycle.length];
       pushRoomMsgToDb(activeRoomId, item);
       renderRoomMessages();
@@ -1568,7 +1658,7 @@
       });
 
       if (!visibleMsgs.length) {
-        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ పంపండి (30s లో ఆటో-వైప్ అవుతుంది)</div>`;
+        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ పంపండి (30s లోపల ఆటో-వైప్ అవుతుంది)</div>`;
         renderCctvAdmin();
         return;
       }
@@ -1605,7 +1695,6 @@
       renderCctvAdmin();
     }
 
-    // అన్ని సీక్రెట్ రూమ్ మెసేజ్‌లు / ఫోటో / వాయిస్ / లొకేషన్ లకు 30 సెకన్ల వైప్ టైమర్
     function sendSecretPayload(kind, plainContent) {
       requestMobileNotificationPermission();
       if (!plainContent || !activeRoomId || !activeRoomKey) return;
@@ -1632,7 +1721,7 @@
       whisperTextEl.focus();
     });
 
-    // ================= లైవ్ చాట్ లాజిక్ (60s ఆటో-డిలీట్) =================
+    // ================= లైవ్ చాట్ లాజిక్ (30s ఆటో-డిలీట్) =================
     let isChatPowerOn = getStore("msh_chat_power", true), isBellSoundOn = getStore("msh_chat_bell", true);
     const chatPowerBtn = document.getElementById("chat-power-toggle"), chatBellBtn = document.getElementById("chat-bell-toggle");
 
@@ -1683,7 +1772,7 @@
       const feed = document.getElementById("flash-chat-feed");
       if (!feed) return;
       if (!flashMessages.length) {
-        feed.innerHTML = `<div style="margin:auto;background:rgba(255,255,255,0.92);color:#475550;font-size:11px;padding:6px 12px;border-radius:999px;text-align:center;">⏱️ ${getMyLiveBadge()} తో మెసేజ్ పంపండి (60s auto-delete)</div>`;
+        feed.innerHTML = `<div style="margin:auto;background:rgba(255,255,255,0.92);color:#475550;font-size:11px;padding:6px 12px;border-radius:999px;text-align:center;">⏱️ ${getMyLiveBadge()} తో మెసేజ్ పంపండి (30s auto-delete)</div>`;
         return;
       }
       feed.innerHTML = flashMessages.map(m => {
@@ -1704,7 +1793,7 @@
       const msgObj = {
         id: "pub_" + now + "_" + Math.random().toString(36).slice(2, 5),
         deviceId: myDeviceId, senderBadge: getMyLiveBadge(), text: txt || "", audio: audioData || "",
-        ts: now, expiresAt: now + SIXTY_SEC_MS
+        ts: now, expiresAt: now + THIRTY_SEC_MS
       };
       seenEventIds.add(msgObj.id);
       flashMessages.push(msgObj);
@@ -1754,7 +1843,7 @@
           const reader = new FileReader();
           reader.onloadend = () => {
             if (currentTarget === "secret" && activeRoomKey) { sendSecretPayload("voice", reader.result); showToast("🎙️ Voice Sent (30s wipe)!"); }
-            else if (currentTarget === "public") { sendPublicLiveMessage("🎙️ Voice Note", reader.result); showToast("🎙️ Live Voice Sent (60s)!"); }
+            else if (currentTarget === "public") { sendPublicLiveMessage("🎙️ Voice Note", reader.result); showToast("🎙️ Live Voice Sent (30s)!"); }
           };
           reader.readAsDataURL(blob);
         };
@@ -1782,34 +1871,56 @@
     document.getElementById("public-voice-send-btn").addEventListener("click", () => finishFrozenVoice(true));
     document.getElementById("public-voice-cancel-btn").addEventListener("click", () => { finishFrozenVoice(false); showToast("✖ Cancelled"); });
 
-    // ================= సర్వీసెస్ ధరలు & వివరాల డేటా (అడ్మిన్ నుండి సులభంగా మార్చవచ్చు) =================
+    // ================= సర్వీసెస్ & మెటీరియల్స్ (లైవ్ Firebase Sync + పెద్ద 2-కాలమ్ కార్డ్స్) =================
     const DEFAULT_SERVICES = [
       { id: "s1", title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
       { id: "s2", title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
-      { id: "s3", title: "School / Certificate Form", price: "₹35", desc: "Accurate Entry + Zero Spelling Mistake Check" },
-      { id: "s4", title: "Ticket / Bill / Status Help", price: "₹30 నుండి", desc: "Clear Price Before Start • 100% Privacy" }
+      { id: "s3", title: "Sand / ఇసుక Supply", price: "₹4,500", desc: "Tractor / Tipper Delivery • Local Rate Live" },
+      { id: "s4", title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" }
     ];
 
+    let liveServicesList = getStore("msh_services_v1", DEFAULT_SERVICES);
+
+    onValue(ref(db, "services"), (snap) => {
+      const val = snap.val();
+      if (val && typeof val === "object") {
+        const arr = Object.values(val).filter(x => x && x.title && x.price);
+        if (arr.length > 0) {
+          arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          liveServicesList = arr;
+          setStore("msh_services_v1", liveServicesList);
+          renderServices();
+          renderCctvAdmin();
+        }
+      } else {
+        // తొలిసారి DB ఖాళీగా ఉంటే డీఫాల్ట్ ఐటమ్స్ సింక్ చేయండి
+        DEFAULT_SERVICES.forEach((item, idx) => {
+          const payload = { ...item, updatedAt: Date.now() - idx * 1000 };
+          set(ref(db, `services/${item.id}`), payload).catch(() => {});
+        });
+      }
+    });
+
     function getServicesList() {
-      return getStore("msh_services_v1", DEFAULT_SERVICES);
+      return liveServicesList;
     }
 
-    // కస్టమర్‌లకు సర్వీసుల కార్డ్స్ చూపించే ఫంక్షన్
     function renderServices() {
       const list = getServicesList();
       const grid = document.getElementById("services-list-grid");
       if (!grid) return;
       grid.innerHTML = list.map(s => `
-        <div class="item-tile">
-          <span class="service-price-tag">${s.price}</span>
-          <strong style="font-size:12.5px;color:#064E3B;">${s.title}</strong>
-          <span style="font-size:11px;color:#475550;line-height:1.35;">${s.desc}</span>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Service: ${s.title} (${s.price}) - నాకు ఇది కావాలి`)}" target="_blank" class="btn-emerald" style="text-align:center;margin-top:auto;">Book on WhatsApp</a>
+        <div class="service-big-card">
+          <div>
+            <span class="service-price-tag">${s.price}</span>
+            <div class="service-big-title" style="margin-top:6px;">${s.title}</div>
+            <div class="service-big-desc" style="margin-top:4px;">${s.desc}</div>
+          </div>
+          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Service/Supply: ${s.title} (${s.price}) - నాకు ఇది కావాలి`)}" target="_blank" class="service-book-btn">📲 Book / Order</a>
         </div>
       `).join("");
     }
 
-    // అడ్మిన్ ఫారమ్ ద్వారా సర్వీస్ ధర లేదా వివరాలు యాడ్ / ఎడిట్ చేయడం
     const adminServiceForm = document.getElementById("admin-service-form");
     const srvEditIdInput = document.getElementById("srv-edit-id");
     const srvTitleInput = document.getElementById("srv-title-input");
@@ -1824,21 +1935,26 @@
       const desc = srvDescInput.value.trim();
       if (!title || !price || !desc) return;
 
-      const list = getServicesList();
+      const list = [...getServicesList()];
       const editId = srvEditIdInput.value;
+      const itemId = editId || ("srv_" + Date.now());
+      const payload = { id: itemId, title, price, desc, updatedAt: Date.now() };
 
       if (editId) {
         const idx = list.findIndex(x => x.id === editId);
-        if (idx !== -1) list[idx] = { ...list[idx], title, price, desc };
-        showToast("✅ Service Price & Details Updated!");
+        if (idx !== -1) list[idx] = payload;
+        showToast("✅ Live Updated!");
       } else {
-        list.unshift({ id: "srv_" + Date.now(), title, price, desc });
-        showToast("➕ New Service Added!");
+        list.unshift(payload);
+        showToast("➕ Live Added!");
       }
 
-      setStore("msh_services_v1", list);
+      liveServicesList = list;
+      setStore("msh_services_v1", liveServicesList);
+      set(ref(db, `services/${itemId}`), payload).catch(() => {});
+
       srvEditIdInput.value = "";
-      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service & Price";
+      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service or Supply (Live)";
       srvCancelEditBtn.hidden = true;
       adminServiceForm.reset();
       renderServices();
@@ -1847,7 +1963,7 @@
 
     srvCancelEditBtn.addEventListener("click", () => {
       srvEditIdInput.value = "";
-      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service & Price";
+      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service or Supply (Live)";
       srvCancelEditBtn.hidden = true;
       adminServiceForm.reset();
     });
@@ -1865,10 +1981,12 @@
 
     window.deleteServiceItem = function (id) {
       const next = getServicesList().filter(x => x.id !== id);
+      liveServicesList = next;
       setStore("msh_services_v1", next);
+      remove(ref(db, `services/${id}`)).catch(() => {});
       renderServices();
       renderCctvAdmin();
-      showToast("🗑️ Service Removed");
+      showToast("🗑️ Removed Live");
     };
 
     // ================= జాబ్స్ & OLX (12 గంటల ఆటో-రిమూవ్) =================
@@ -1979,7 +2097,6 @@
       if (!isAdminUnlocked) return;
       purgeExpiredPosts();
 
-      // అడ్మిన్ సర్వీసుల లిస్ట్ (Edit / Delete బటన్‌లతో)
       const srvManageEl = document.getElementById("admin-services-manage-list");
       if (srvManageEl) {
         const srvs = getServicesList();
@@ -2005,8 +2122,7 @@
       document.getElementById("cctv-chat-list").innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div style="padding:5px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${m.senderBadge || ""}] ${m.audio ? "🎙️ Voice" : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active live chat items</span>`;
     }
 
-    // ================= 4 గేమ్స్ (2 పాత కష్టమైన గేమ్స్ + 2 కిడ్స్ గేమ్స్) =================
-    // Hard Game 1: అన్ని డైమండ్స్ (💎) క్లోజ్ చేసే గేమ్ (Lights Out / Close All)
+    // ================= 4 గేమ్స్ (Hard 1, Hard 2, Kids 1, Hard 3 Code Breaker) =================
     let boxState = [], boxMoves = 0;
     function initHard1() {
       boxState = Array.from({ length: 9 }, () => Math.random() > 0.35);
@@ -2029,9 +2145,7 @@
     }
     window.toggleHard1 = function (idx) {
       const r = Math.floor(idx / 3), c = idx % 3;
-      const targets = [
-        [r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]
-      ];
+      const targets = [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
       targets.forEach(([nr, nc]) => {
         if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
           const pos = nr * 3 + nc;
@@ -2044,7 +2158,6 @@
     initHard1();
     document.getElementById("reset-hard1-btn").onclick = initHard1;
 
-    // Hard Game 2: కీప్యాడ్ క్లాసిక్ 1-8 స్లైడ్ పజిల్
     let keyTiles = [1, 2, 3, 4, 5, 6, 7, 0, 8], keyMoves = 0;
     function renderHard2() {
       document.getElementById("hard-keypad-board").innerHTML = keyTiles.map((v, i) =>
@@ -2073,7 +2186,6 @@
     };
     renderHard2();
 
-    // Kids Game 1: Emoji Match
     const kidsIcons = ["🍎", "🥭", "🍌", "🍇", "🐶", "🐱"];
     let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
     function initKids1() {
@@ -2093,13 +2205,47 @@
     }
     initKids1(); document.getElementById("reset-kids1-btn").onclick = initKids1;
 
-    // Kids Game 2: Stone-Paper-Scissors
-    let kidsRpsScore = 0;
-    window.playKidsRps = function (u) {
-      const c = ["✊ Stone", "✋ Paper", "✌️ Scissors"], b = c[Math.floor(Math.random() * 3)];
-      if (u !== b) kidsRpsScore++;
-      document.getElementById("kids2-result").textContent = `${u} vs ${b} • Score: ${kidsRpsScore}`;
-    };
+    // Hard Game 3: 4-Digit Code Breaker
+    let secretCodeDigits = [];
+    let codeAttempts = 0;
+    function initHard3() {
+      const pool = ["0","1","2","3","4","5","6","7","8","9"].sort(() => Math.random() - 0.5);
+      secretCodeDigits = pool.slice(0, 4);
+      codeAttempts = 0;
+      document.getElementById("hard3-history").innerHTML = "";
+      document.getElementById("hard3-status").textContent = "🎯 Exact = సరైన చోట • 🔄 Misplaced = వేరే చోట • Tries: 0";
+    }
+    document.getElementById("codebreaker-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("codebreaker-input");
+      const val = inp.value.trim();
+      if (!/^\d{4}$/.test(val)) return showToast("4 అంకెలు ఎంటర్ చేయండి!");
+      const guessArr = val.split("");
+      if (new Set(guessArr).size !== 4) return showToast("4 వేర్వేరు అంకెలు వాడండి!");
+
+      codeAttempts++;
+      let exact = 0, misplaced = 0;
+      for (let i = 0; i < 4; i++) {
+        if (guessArr[i] === secretCodeDigits[i]) exact++;
+        else if (secretCodeDigits.includes(guessArr[i])) misplaced++;
+      }
+
+      const hist = document.getElementById("hard3-history");
+      const row = document.createElement("div");
+      row.style.cssText = "padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;";
+      row.innerHTML = `<span>#${codeAttempts}: <strong>${val}</strong></span><span>🎯${exact} 🔄${misplaced}</span>`;
+      hist.prepend(row);
+      inp.value = "";
+
+      if (exact === 4) {
+        document.getElementById("hard3-status").textContent = `🏆 Code Cracked (${val}) in ${codeAttempts} tries!`;
+        showToast("🏆 Code Cracked!");
+      } else {
+        document.getElementById("hard3-status").textContent = `🎯 Exact: ${exact} • 🔄 Misplaced: ${misplaced} • Tries: ${codeAttempts}`;
+      }
+    });
+    initHard3();
+    document.getElementById("reset-hard3-btn").onclick = initHard3;
 
     document.querySelectorAll(".study-tab").forEach(tab => tab.onclick = () => {
       document.querySelectorAll(".study-tab").forEach(t => { t.className = "study-tab"; t.style.cssText = "padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;"; });
@@ -2114,7 +2260,7 @@
       renderRoomMessages();
       renderLiveRoomsRadar();
       renderFlashChat();
-      if (activeRoomId) { updatePresenceAndMutualGhostUI(); sendHeartbeatPing(); }
+      if (activeRoomId) { updatePresenceAndMutualGhostUI(); sendHeartbeatPing(false); }
     }, 3000);
 
     function renderAllDynamicLists() { renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); renderServices(); renderJobs(); renderOlx(); renderCctvAdmin(); }
