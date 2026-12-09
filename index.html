@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <title>Mana Seva Hub</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -80,12 +79,12 @@
     <header id="main-app-header" class="shrink-0 z-30 w-full bg-royal-emerald text-white px-3 sm:px-5 py-2 flex flex-col gap-1.5 shadow">
       <div class="w-full flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button id="top-pet-avatar-btn" type="button" title="Tap to switch flower / pet icon" class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-100 to-rose-100 border border-saffron-gold flex items-center justify-center text-base shrink-0 shadow active:scale-95 transition">
+          <button id="top-pet-avatar-btn" type="button" title="Switch icon" class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-100 to-rose-100 border border-saffron-gold flex items-center justify-center text-base shrink-0 shadow active:scale-95 transition">
             🌸
           </button>
           <div class="min-w-0 flex items-center gap-2">
             <h1 class="font-headline text-sm sm:text-base font-extrabold leading-none truncate tracking-tight">Mana Seva Hub</h1>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[10px] font-extrabold shrink-0">● LIVE</span>
+            <span id="db-live-pill" class="px-2 py-0.5 rounded-full bg-emerald-tint text-royal-emerald font-mono text-[10px] font-extrabold shrink-0">● LIVE</span>
           </div>
         </div>
 
@@ -128,11 +127,10 @@
       <!-- LOBBY SCREEN -->
       <div id="secret-lobby-screen" class="flex-1 min-h-0 w-full flex flex-col">
 
-        <!-- TOP BAR -->
         <div class="shrink-0 w-full bg-[#210C16] border-b border-rose-500/20 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 text-white">
           <div class="flex items-center gap-1.5 min-w-0">
             <span class="text-xs font-extrabold text-rose-200 truncate">🔐 Secret Room</span>
-            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">• 8h Auto-Clear</span>
+            <span id="secret-sync-status" class="text-[10px] font-mono text-emerald-300 font-bold">• Real-Time • 8h Auto-Clear</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="manual-sync-radar-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold flex items-center gap-0.5 active:scale-95 transition">
@@ -151,14 +149,12 @@
           <button id="new-room-alert-join-btn" type="button" class="px-2.5 py-0.5 rounded-full bg-[#022C22] text-emerald-300 text-[11px] font-extrabold shrink-0">Join</button>
         </div>
 
-        <!-- Global Admin Off Box -->
         <div id="secret-global-off-box" hidden class="w-full p-6 text-center text-white flex flex-col items-center gap-3 my-auto">
           <span class="text-4xl">🛑</span>
           <h2 class="font-headline text-lg font-extrabold text-red-300">Secret Room Paused</h2>
           <p class="text-xs text-rose-100/80">ప్రస్తుతం Secret Room OFF లో ఉంది.</p>
         </div>
 
-        <!-- User Local Off Box -->
         <div id="user-secret-off-box" hidden class="w-full p-6 text-center text-white flex flex-col items-center gap-2.5 my-auto">
           <span class="text-3xl">🔕</span>
           <h2 class="font-headline text-base font-extrabold text-rose-200">Secret Room OFF</h2>
@@ -251,7 +247,7 @@
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
-            <button id="secret-msg-alert-btn" type="button" title="Secret Msg Alert (Default OFF)" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
+            <button id="secret-msg-alert-btn" type="button" title="Secret Msg Alert" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition">
               <span id="secret-msg-alert-icon">🔕</span>
               <span id="secret-msg-alert-label">Alert OFF</span>
             </button>
@@ -288,7 +284,7 @@
 
         <div id="whisper-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5"></div>
 
-        <!-- QUICK EMOJI STRIP -->
+        <!-- QUICK EMOJI & STATUS STRIP -->
         <div class="shrink-0 w-full bg-[#210C16] border-t border-rose-500/20 px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-emoji="🌸" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-base shrink-0 active:scale-90 transition">🌸</button>
           <button type="button" data-emoji="🐶" class="quick-emoji-btn px-2.5 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/40 text-base shrink-0 active:scale-90 transition">🐶</button>
@@ -345,7 +341,7 @@
           <span id="my-live-badge" class="px-2 py-0.5 rounded-full bg-royal-emerald text-white font-mono text-[11px] font-bold truncate">🐶 #ID</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="change-live-avatar-btn" type="button" title="Change Pet / Flower Avatar" class="px-2 py-1 rounded-full bg-white border border-royal-emerald/30 text-xs font-bold">🐾 Avatar</button>
+          <button id="change-live-avatar-btn" type="button" title="Change Avatar" class="px-2 py-1 rounded-full bg-white border border-royal-emerald/30 text-xs font-bold">🐾 Avatar</button>
           <button id="chat-power-toggle" type="button" class="px-2.5 py-1 rounded-full bg-royal-emerald text-white text-xs font-extrabold">● ON</button>
           <button id="chat-bell-toggle" type="button" class="w-8 h-8 rounded-full bg-white border border-royal-emerald/30 text-royal-emerald flex items-center justify-center">
             <span id="chat-bell-icon" class="material-symbols-outlined text-sm">notifications_active</span>
@@ -356,12 +352,23 @@
       <div id="chat-active-wrapper" class="flex-1 min-h-0 w-full flex flex-col">
         <div id="flash-chat-feed" class="flex-1 min-h-0 w-full overflow-y-auto px-3 sm:px-6 py-3 flex flex-col gap-2"></div>
 
+        <!-- QUICK EMOJI BAR FOR LIVE CHAT -->
+        <div class="shrink-0 w-full bg-[#E5DFD5] px-3 py-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-[#D1D7DB]">
+          <button type="button" data-pub-emoji="🌸" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">🌸</button>
+          <button type="button" data-pub-emoji="🐶" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">🐶</button>
+          <button type="button" data-pub-emoji="🐱" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">🐱</button>
+          <button type="button" data-pub-emoji="👍" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">👍</button>
+          <button type="button" data-pub-emoji="😂" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">😂</button>
+          <button type="button" data-pub-emoji="🔥" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">🔥</button>
+          <button type="button" data-pub-emoji="✨" class="pub-emoji-btn px-2 py-0.5 rounded-full bg-white text-sm shrink-0 shadow-2xs">✨</button>
+        </div>
+
         <div class="shrink-0 w-full bg-[#EFEAE2] px-2.5 sm:px-5 py-2 border-t border-[#D1D7DB]">
           <form id="flash-chat-form" class="w-full bg-white rounded-full border border-[#D1D7DB] shadow-md px-2.5 py-1.5 flex items-center gap-1.5">
             <button id="public-voice-btn" type="button" title="Record Voice" class="w-9 h-9 rounded-full bg-emerald-tint text-royal-emerald flex items-center justify-center shrink-0 active:scale-90 transition">
               <span class="material-symbols-outlined text-lg">mic</span>
             </button>
-            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా 🎙️ నొక్కండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
+            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా ఎమోజీ పంపండి..." class="flex-1 min-w-0 border-0 bg-transparent text-[#111C18] py-1.5 px-1 focus:ring-0">
             <button type="submit" aria-label="Send" class="w-10 h-10 rounded-full bg-wa-green text-white flex items-center justify-center shrink-0 shadow active:scale-95 transition">
               <span class="material-symbols-outlined text-xl">arrow_upward</span>
             </button>
@@ -385,9 +392,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 3: JOBS
-         ======================================================================== -->
+    <!-- VIEW 3: JOBS -->
     <section id="view-jobs" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
@@ -402,9 +407,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 4: OLX
-         ======================================================================== -->
+    <!-- VIEW 4: OLX -->
     <section id="view-olx" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
@@ -418,9 +421,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 5: MARRIAGE & MOVIES
-         ======================================================================== -->
+    <!-- VIEW 5: MARRIAGE & MOVIES -->
     <section id="view-marriage" class="tab-view overflow-y-auto p-3 sm:p-5 w-full gap-4">
       <div class="w-full rounded-3xl bg-rose-tint/50 border border-rose-pink/30 p-4 shadow flex flex-col gap-3">
         <div class="flex items-center justify-between">
@@ -444,9 +445,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 6: 6 FUN GAMES
-         ======================================================================== -->
+    <!-- VIEW 6: 6 FUN GAMES -->
     <section id="view-games" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <h2 class="font-headline text-lg font-extrabold text-royal-emerald">🎮 6 Fun Games</h2>
@@ -492,9 +491,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 7: ONLINE SERVICES
-         ======================================================================== -->
+    <!-- VIEW 7: ONLINE SERVICES -->
     <section id="view-services" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-white border border-[#D5CEC0] p-4 shadow flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -510,9 +507,7 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         VIEW 8: ADMIN APPROVAL & CONTROL CENTER
-         ======================================================================== -->
+    <!-- VIEW 8: ADMIN APPROVAL & CONTROL CENTER -->
     <section id="view-cctv" class="tab-view overflow-y-auto p-3 sm:p-5 w-full">
       <div class="w-full rounded-3xl bg-ticker-bg text-white border-2 border-saffron-gold p-4 shadow-xl flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
@@ -604,1811 +599,1451 @@
     <div id="app-toast" hidden class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-emerald-deep text-white border border-saffron-gold shadow-lg text-xs font-bold whitespace-nowrap"></div>
   </div>
 
-  <script>
-    (function () {
-      const OWNER_PHONE = "918985240287";
-      const ADMIN_PIN = "1430";
-      const SESSION_BOOT_TS = Date.now();
-      const SERVER_POOL_SIZE = 10;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase, ref, set, push, remove, onValue, onChildAdded
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-      const THIRTY_SEC_MS = 30 * 1000;
-      const SIXTY_SEC_MS = 60 * 1000;
-      const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
-      const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000;
-      const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;
-      const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    // =========================================================================
+    // REPLACE WITH YOUR FIREBASE REALTIME DATABASE CONFIG
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
 
-      let isAdminUnlocked = false;
-      const seenEventIds = new Set();
-      const announcedRoomIds = new Set();
-      let latestAlertRoomId = '';
+    const hasRealFirebase =
+      FIREBASE_CONFIG.databaseURL &&
+      !FIREBASE_CONFIG.databaseURL.includes("YOUR_PROJECT_ID");
 
-      const memStore = {};
-      function getStore(key, fallback) {
-        if (memStore[key] !== undefined) return memStore[key];
-        try {
-          const v = localStorage.getItem(key);
-          const p = v ? JSON.parse(v) : fallback;
-          memStore[key] = p;
-          return p;
-        } catch (e) {
-          return fallback;
-        }
+    let db = null;
+    if (hasRealFirebase) {
+      const fbApp = initializeApp(FIREBASE_CONFIG);
+      db = getDatabase(fbApp);
+    }
+
+    const dbPill = document.getElementById("db-live-pill");
+    if (dbPill) {
+      dbPill.textContent = hasRealFirebase ? "● DB LIVE" : "● LOCAL ONLY";
+    }
+
+    const OWNER_PHONE = "918985240287";
+    const ADMIN_PIN = "1430";
+    const SESSION_BOOT_TS = Date.now();
+
+    const THIRTY_SEC_MS = 30 * 1000;
+    const SIXTY_SEC_MS = 60 * 1000;
+    const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
+    const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000;
+    const TWENTY_HOURS_MS = 20 * 60 * 60 * 1000;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+    let isAdminUnlocked = false;
+    const seenEventIds = new Set();
+    const announcedRoomIds = new Set();
+    let latestAlertRoomId = "";
+
+    const memStore = {};
+    function getStore(key, fallback) {
+      if (memStore[key] !== undefined) return memStore[key];
+      try {
+        const v = localStorage.getItem(key);
+        const p = v ? JSON.parse(v) : fallback;
+        memStore[key] = p;
+        return p;
+      } catch (e) {
+        return fallback;
       }
-      function setStore(key, val) {
-        memStore[key] = val;
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-      }
+    }
+    function setStore(key, val) {
+      memStore[key] = val;
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
 
-      /* FLOWER / PET TOP BADGE */
-      const TOP_BADGES = ['🌸', '🐶', '🐱', '🌻', '🐰', '🦋'];
-      let topBadgeIdx = getStore('msh_top_badge_idx', 0);
-      const topPetAvatarBtn = document.getElementById('top-pet-avatar-btn');
-      function applyTopBadge() {
-        topPetAvatarBtn.textContent = TOP_BADGES[topBadgeIdx % TOP_BADGES.length];
-      }
+    // Top Flower / Pet Badge
+    const TOP_BADGES = ["🌸", "🐶", "🐱", "🌻", "🐰", "🦋"];
+    let topBadgeIdx = getStore("msh_top_badge_idx", 0);
+    const topPetAvatarBtn = document.getElementById("top-pet-avatar-btn");
+    function applyTopBadge() {
+      topPetAvatarBtn.textContent = TOP_BADGES[topBadgeIdx % TOP_BADGES.length];
+    }
+    applyTopBadge();
+    topPetAvatarBtn.addEventListener("click", () => {
+      topBadgeIdx = (topBadgeIdx + 1) % TOP_BADGES.length;
+      setStore("msh_top_badge_idx", topBadgeIdx);
       applyTopBadge();
-      topPetAvatarBtn.addEventListener('click', () => {
-        topBadgeIdx = (topBadgeIdx + 1) % TOP_BADGES.length;
-        setStore('msh_top_badge_idx', topBadgeIdx);
-        applyTopBadge();
-      });
+    });
 
-      /* ALERT ENGINE */
-      let isSecretMsgAlertOn = false;
-      let secretContinuousBeepTimer = null;
-      let pendingSecretAlertCount = 0;
+    // Toast + Alert Engine
+    const toastEl = document.getElementById("app-toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+    }
 
-      const secretMsgAlertBtn = document.getElementById('secret-msg-alert-btn');
-      const secretMsgAlertIcon = document.getElementById('secret-msg-alert-icon');
-      const secretMsgAlertLabel = document.getElementById('secret-msg-alert-label');
-      const secretMsgNotifBar = document.getElementById('secret-msg-notif-bar');
-      const secretMsgNotifText = document.getElementById('secret-msg-notif-text');
+    let isSecretMsgAlertOn = false;
+    let secretContinuousBeepTimer = null;
+    let pendingSecretAlertCount = 0;
 
-      function requestMobileNotificationPermission() {
-        try {
-          if ('Notification' in window && Notification.permission === 'default') {
-            Notification.requestPermission().catch(() => {});
-          }
-        } catch (e) {}
-      }
+    const secretMsgAlertBtn = document.getElementById("secret-msg-alert-btn");
+    const secretMsgAlertIcon = document.getElementById("secret-msg-alert-icon");
+    const secretMsgAlertLabel = document.getElementById("secret-msg-alert-label");
+    const secretMsgNotifBar = document.getElementById("secret-msg-notif-bar");
+    const secretMsgNotifText = document.getElementById("secret-msg-notif-text");
 
-      function fireMobileNotification(title, body, tagKey) {
-        try {
-          if ('Notification' in window && Notification.permission === 'granted') {
-            if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-              navigator.serviceWorker.ready.then(reg => {
-                reg.showNotification(title, {
-                  body: body || 'New update',
-                  tag: tagKey || ('msh_' + Date.now()),
-                  renotify: true,
-                  vibrate: [180, 80, 180]
-                }).catch(() => {});
-              }).catch(() => {});
-            } else {
-              const n = new Notification(title, { body: body || 'New update', tag: tagKey || undefined });
-              setTimeout(() => n.close(), 4000);
-            }
-          }
-          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-        } catch (e) {}
-      }
+    function requestMobileNotificationPermission() {
+      try {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+      } catch (e) {}
+    }
 
-      function stopContinuousSecretBeep() {
-        clearInterval(secretContinuousBeepTimer);
-        secretContinuousBeepTimer = null;
-      }
+    function fireMobileNotification(title, body, tagKey) {
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          const n = new Notification(title, { body: body || "New update", tag: tagKey || undefined });
+          setTimeout(() => n.close(), 4000);
+        }
+        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+      } catch (e) {}
+    }
 
-      function triggerSecretAlertBeepOnce() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window.__mshAudioCtx) window.__mshAudioCtx = new AudioCtx();
-          const ctx = window.__mshAudioCtx;
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(880, ctx.currentTime);
-          osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
-          gain.gain.setValueAtTime(0.22, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.28);
-        } catch (e) {}
-      }
+    function stopContinuousSecretBeep() {
+      clearInterval(secretContinuousBeepTimer);
+      secretContinuousBeepTimer = null;
+    }
 
-      function startContinuousSecretAlert(senderName, previewText) {
-        fireMobileNotification(`🔐 ${senderName}`, previewText || 'కొత్త Secret Msg!', 'msh_secret_msg');
-        if (!isSecretMsgAlertOn) return;
-        pendingSecretAlertCount++;
-        secretMsgNotifBar.hidden = false;
-        secretMsgNotifText.textContent = `🔔 ${senderName}: ${previewText || 'కొత్త Secret Msg!'}`;
-        triggerSecretAlertBeepOnce();
+    function triggerSecretAlertBeepOnce() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window.__mshAudioCtx) window.__mshAudioCtx = new AudioCtx();
+        const ctx = window.__mshAudioCtx;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.28);
+      } catch (e) {}
+    }
 
-        stopContinuousSecretBeep();
-        secretContinuousBeepTimer = setInterval(() => {
-          if (!isSecretMsgAlertOn || pendingSecretAlertCount <= 0) {
-            stopContinuousSecretBeep();
-            return;
-          }
-          triggerSecretAlertBeepOnce();
-        }, 2000);
-      }
+    function startContinuousSecretAlert(senderName, previewText) {
+      fireMobileNotification(`🔐 ${senderName}`, previewText || "కొత్త Secret Msg!", "msh_secret_msg");
+      if (!isSecretMsgAlertOn) return;
+      pendingSecretAlertCount++;
+      secretMsgNotifBar.hidden = false;
+      secretMsgNotifText.textContent = `🔔 ${senderName}: ${previewText || "కొత్త Secret Msg!"}`;
+      triggerSecretAlertBeepOnce();
 
-      function updateSecretMsgAlertButtonUI() {
-        if (isSecretMsgAlertOn) {
-          secretMsgAlertIcon.textContent = '🔔';
-          secretMsgAlertLabel.textContent = 'Alert ON';
-          secretMsgAlertBtn.className = 'px-2.5 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
-        } else {
-          secretMsgAlertIcon.textContent = '🔕';
-          secretMsgAlertLabel.textContent = 'Alert OFF';
-          secretMsgAlertBtn.className = 'px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
-          pendingSecretAlertCount = 0;
-          secretMsgNotifBar.hidden = true;
+      stopContinuousSecretBeep();
+      secretContinuousBeepTimer = setInterval(() => {
+        if (!isSecretMsgAlertOn || pendingSecretAlertCount <= 0) {
           stopContinuousSecretBeep();
+          return;
         }
-      }
+        triggerSecretAlertBeepOnce();
+      }, 2000);
+    }
 
-      secretMsgAlertBtn.addEventListener('click', () => {
-        requestMobileNotificationPermission();
-        isSecretMsgAlertOn = !isSecretMsgAlertOn;
-        updateSecretMsgAlertButtonUI();
-        if (isSecretMsgAlertOn) {
-          triggerSecretAlertBeepOnce();
-          showToast('🔔 Secret Msg Alert ON');
-        } else {
-          showToast('🔕 Secret Msg Alert OFF');
-        }
-      });
-
-      document.getElementById('secret-msg-notif-dismiss').addEventListener('click', () => {
+    function updateSecretMsgAlertButtonUI() {
+      if (isSecretMsgAlertOn) {
+        secretMsgAlertIcon.textContent = "🔔";
+        secretMsgAlertLabel.textContent = "Alert ON";
+        secretMsgAlertBtn.className = "px-2.5 py-1 rounded-full bg-amber-400 text-[#1C1917] text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition";
+      } else {
+        secretMsgAlertIcon.textContent = "🔕";
+        secretMsgAlertLabel.textContent = "Alert OFF";
+        secretMsgAlertBtn.className = "px-2.5 py-1 rounded-full bg-white/10 border border-white/25 text-rose-200 text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition";
         pendingSecretAlertCount = 0;
         secretMsgNotifBar.hidden = true;
         stopContinuousSecretBeep();
-      });
-
-      /* VIEWPORT LOCK */
-      const appRoot = document.getElementById('app-root');
-      function syncViewportHeight() {
-        if (window.visualViewport) {
-          appRoot.style.height = window.visualViewport.height + 'px';
-          appRoot.style.top = window.visualViewport.offsetTop + 'px';
-        } else {
-          appRoot.style.height = window.innerHeight + 'px';
-        }
-        const wf = document.getElementById('whisper-feed');
-        if (wf) wf.scrollTop = wf.scrollHeight;
-        const ff = document.getElementById('flash-chat-feed');
-        if (ff) ff.scrollTop = ff.scrollHeight;
       }
+    }
+
+    secretMsgAlertBtn.addEventListener("click", () => {
+      requestMobileNotificationPermission();
+      isSecretMsgAlertOn = !isSecretMsgAlertOn;
+      updateSecretMsgAlertButtonUI();
+      if (isSecretMsgAlertOn) {
+        triggerSecretAlertBeepOnce();
+        showToast("🔔 Secret Msg Alert ON");
+      } else {
+        showToast("🔕 Secret Msg Alert OFF");
+      }
+    });
+
+    document.getElementById("secret-msg-notif-dismiss").addEventListener("click", () => {
+      pendingSecretAlertCount = 0;
+      secretMsgNotifBar.hidden = true;
+      stopContinuousSecretBeep();
+    });
+
+    // Viewport Lock
+    const appRoot = document.getElementById("app-root");
+    function syncViewportHeight() {
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', syncViewportHeight);
-        window.visualViewport.addEventListener('scroll', syncViewportHeight);
+        appRoot.style.height = window.visualViewport.height + "px";
+        appRoot.style.top = window.visualViewport.offsetTop + "px";
+      } else {
+        appRoot.style.height = window.innerHeight + "px";
       }
-      window.addEventListener('resize', syncViewportHeight);
-      syncViewportHeight();
+      const wf = document.getElementById("whisper-feed");
+      if (wf) wf.scrollTop = wf.scrollHeight;
+      const ff = document.getElementById("flash-chat-feed");
+      if (ff) ff.scrollTop = ff.scrollHeight;
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncViewportHeight);
+      window.visualViewport.addEventListener("scroll", syncViewportHeight);
+    }
+    window.addEventListener("resize", syncViewportHeight);
+    syncViewportHeight();
 
-      /* CRYPTO + SYNC MESH */
-      function normalizeNameKey(name) {
-        return (name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    // Helpers & Crypto
+    function normalizeNameKey(name) {
+      return (name || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+    function normalizeWord(word) {
+      return (word || "").trim().toLowerCase().replace(/\s+/g, "_");
+    }
+    function normalizePin(pin) {
+      return (pin || "").trim().replace(/\s+/g, "");
+    }
+    function buildRoomCompositeKey(word, pin) {
+      const cleanWord = normalizeWord(word);
+      const cleanPin = normalizePin(pin);
+      return cleanWord ? `${cleanWord}::${cleanPin}` : cleanPin;
+    }
+    function computeStrictAuthHash(roomId, word, pin) {
+      const raw = `${String(roomId || "")}|${normalizeWord(word)}|${normalizePin(pin)}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < raw.length; i++) {
+        const c = raw.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (c * 131 + i);
+        h2 = Math.imul(h2, 0x85ebca6b);
       }
-      function normalizeWord(word) {
-        return (word || '').trim().toLowerCase().replace(/\s+/g, '_');
-      }
-      function normalizePin(pin) {
-        return (pin || '').trim().replace(/\s+/g, '');
-      }
-      function buildRoomCompositeKey(word, pin) {
-        const cleanWord = normalizeWord(word);
-        const cleanPin = normalizePin(pin);
-        return cleanWord ? `${cleanWord}::${cleanPin}` : cleanPin;
-      }
-      function computeStrictAuthHash(roomId, word, pin) {
-        const raw = `${String(roomId || '')}|${normalizeWord(word)}|${normalizePin(pin)}`;
-        let h1 = 0x811c9dc5;
-        let h2 = 0x01000193;
-        for (let i = 0; i < raw.length; i++) {
-          const c = raw.charCodeAt(i);
-          h1 ^= c;
-          h1 = Math.imul(h1, 0x01000193);
-          h2 ^= (c * 131 + i);
-          h2 = Math.imul(h2, 0x85ebca6b);
-        }
-        return 'auth_' + (h1 >>> 0).toString(16) + '_' + (h2 >>> 0).toString(16);
-      }
-      function cipherWithKey(str, key) {
-        const bytes = new TextEncoder().encode(str);
+      return "auth_" + (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16);
+    }
+    function cipherWithKey(str, key) {
+      const bytes = new TextEncoder().encode(str);
+      const keyBytes = new TextEncoder().encode(key);
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+      let bin = "";
+      for (let i = 0; i < out.length; i++) bin += String.fromCharCode(out[i]);
+      return btoa(bin);
+    }
+    function decipherWithKey(b64, key) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         const keyBytes = new TextEncoder().encode(key);
         const out = new Uint8Array(bytes.length);
         for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
-        let bin = '';
-        for (let i = 0; i < out.length; i++) bin += String.fromCharCode(out[i]);
-        return btoa(bin);
+        return new TextDecoder().decode(out);
+      } catch (e) {
+        return null;
       }
-      function decipherWithKey(b64, key) {
-        try {
-          const bin = atob(b64);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          const keyBytes = new TextEncoder().encode(key);
-          const out = new Uint8Array(bytes.length);
-          for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
-          return new TextDecoder().decode(out);
-        } catch (e) {
-          return null;
-        }
-      }
+    }
 
-      setStore('msh_enc_rooms_v23', []);
+    const myDeviceId = getStore("msh_device_id", "dev_" + Math.random().toString(36).slice(2, 9));
+    setStore("msh_device_id", myDeviceId);
+    const shortUserCode = myDeviceId.replace("dev_", "").slice(0, 4).toUpperCase();
 
-      const myDeviceId = getStore('msh_device_id', 'dev_' + Math.random().toString(36).slice(2, 9));
-      setStore('msh_device_id', myDeviceId);
-      const shortUserCode = myDeviceId.replace('dev_', '').slice(0, 4).toUpperCase();
-
-      function getSessionRoom() {
-        try {
-          const raw = sessionStorage.getItem('msh_active_room_v23');
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
-      }
-      function saveSessionRoom(obj) {
-        try {
-          if (obj) sessionStorage.setItem('msh_active_room_v23', JSON.stringify(obj));
-          else sessionStorage.removeItem('msh_active_room_v23');
-        } catch (e) {}
-      }
-
-      function fastHash32(str) {
-        const clean = String(str || '').trim();
-        let h1 = 0x811c9dc5;
-        let h2 = 0x01000193;
-        for (let i = 0; i < clean.length; i++) {
-          const code = clean.charCodeAt(i);
-          h1 ^= code;
-          h1 = Math.imul(h1, 0x01000193);
-          h2 ^= (code + i * 31);
-          h2 = Math.imul(h2, 0x85ebca6b);
-        }
-        return 'c23_' + (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
-      }
-
-      function getBest10RoomUrls(roomId) {
-        const h = fastHash32(roomId);
-        const urls = [];
-        for (let i = 0; i < SERVER_POOL_SIZE; i++) urls.push(`https://ntfy.sh/msh_s${i}_${h}`);
-        return urls;
-      }
-
-      function getBest10RadarUrls() {
-        const urls = [];
-        for (let i = 0; i < SERVER_POOL_SIZE; i++) urls.push(`https://ntfy.sh/msh_rad_s${i}`);
-        return urls;
-      }
-
-      const PUBLIC_LIVE_URL = 'https://ntfy.sh/msh_pub_s0';
-
-      let gunMesh = null;
+    function getSessionRoom() {
       try {
-        if (typeof Gun === 'function') {
-          gunMesh = Gun({
-            peers: [
-              'https://relay.peer.ooo/gun',
-              'https://gun-us.herokuapp.com/gun'
-            ],
-            localStorage: false,
-            radisk: false
-          });
-        }
-      } catch (e) { gunMesh = null; }
-
-      let localBus = null;
+        const raw = sessionStorage.getItem("msh_active_room_v25");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function saveSessionRoom(obj) {
       try {
-        if ('BroadcastChannel' in window) localBus = new BroadcastChannel('msh_fast_bus_v24');
-      } catch (e) { localBus = null; }
+        if (obj) sessionStorage.setItem("msh_active_room_v25", JSON.stringify(obj));
+        else sessionStorage.removeItem("msh_active_room_v25");
+      } catch (e) {}
+    }
 
-      let radarPollOffset = 0;
-      let roomPollOffset = 0;
-
-      function pushToBackupMesh(channelType, channelKey, payloadObj) {
-        const encoded = JSON.stringify(payloadObj);
-        if (localBus) {
-          try { localBus.postMessage({ channelType, channelKey, raw: encoded }); } catch (e) {}
-        }
-        if (gunMesh) {
-          try {
-            const nodeId = payloadObj.id || payloadObj.roomId || ('ev_' + Date.now());
-            gunMesh.get('msh_v24_' + channelType).get(fastHash32(channelKey)).get(nodeId).put({
-              raw: encoded,
-              ts: Date.now()
-            });
-          } catch (e) {}
-        }
-      }
-
-      function attachBackupListeners() {
-        if (localBus) {
-          localBus.onmessage = (ev) => {
-            const d = ev && ev.data;
-            if (!d || !d.raw) return;
-            try {
-              const obj = JSON.parse(d.raw);
-              if (d.channelType === 'radar') ingestRadarItem(obj);
-              else if (d.channelType === 'room') ingestIncomingSecretMsg(obj);
-              else if (d.channelType === 'public') ingestPublicLiveMsg(obj);
-            } catch (e) {}
-          };
-        }
-        if (gunMesh) {
-          try {
-            gunMesh.get('msh_v24_radar').get(fastHash32('radar_pool')).map().on((node) => {
-              if (!node || !node.raw) return;
-              try { ingestRadarItem(JSON.parse(node.raw)); } catch (e) {}
-            });
-            gunMesh.get('msh_v24_public').get(fastHash32('pub_pool')).map().on((node) => {
-              if (!node || !node.raw) return;
-              try { ingestPublicLiveMsg(JSON.parse(node.raw)); } catch (e) {}
-            });
-          } catch (e) {}
-        }
-      }
-
-      let subscribedGunRoomId = '';
-      function subscribeGunRoom(roomId) {
-        if (!gunMesh || !roomId || subscribedGunRoomId === roomId) return;
-        subscribedGunRoomId = roomId;
-        try {
-          gunMesh.get('msh_v24_room').get(fastHash32(roomId)).map().on((node) => {
-            if (!node || !node.raw) return;
-            try { ingestIncomingSecretMsg(JSON.parse(node.raw)); } catch (e) {}
-          });
-        } catch (e) {}
-      }
-
-      async function sendParallelToServers(urls, payloadObj, meta) {
-        const bodyStr = JSON.stringify(payloadObj);
-        if (meta && meta.channelType) {
-          pushToBackupMesh(meta.channelType, meta.channelKey || 'default', payloadObj);
-        }
-        const tasks = urls.map(u =>
-          fetch(u, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-            body: bodyStr
-          }).catch(() => null)
-        );
-        await Promise.allSettled(tasks);
-      }
-
-      async function pollSingleServerUrl(url, onParsedItem) {
-        try {
-          const res = await fetch(`${url}/json?poll=1&since=8h`, { cache: 'no-store' });
-          if (!res.ok) return;
-          const text = await res.text();
-          if (!text) return;
-          text.trim().split('\n').forEach(line => {
-            if (!line) return;
-            try {
-              const w = JSON.parse(line);
-              if (w && w.message) onParsedItem(JSON.parse(w.message));
-            } catch (err) {}
-          });
-        } catch (e) {}
-      }
-
-      async function pushRoomEvent(roomId, msgObj) {
-        if (!roomId || !msgObj) return;
-        await sendParallelToServers(getBest10RoomUrls(roomId), msgObj, { channelType: 'room', channelKey: roomId });
-      }
-
-      async function pushRadarUpdate(radarObj) {
-        if (!radarObj || !radarObj.roomId) return;
-        await sendParallelToServers(getBest10RadarUrls(), radarObj, { channelType: 'radar', channelKey: 'radar_pool' });
-      }
-
-      async function pollRadarServersFast() {
-        const urls = getBest10RadarUrls();
-        for (let k = 0; k < 2; k++) {
-          const u = urls[(radarPollOffset + k) % urls.length];
-          pollSingleServerUrl(u, ingestRadarItem);
-        }
-        radarPollOffset = (radarPollOffset + 2) % urls.length;
-      }
-
-      async function pollRoomServersFast(roomId) {
-        if (!roomId) return;
-        const urls = getBest10RoomUrls(roomId);
-        for (let k = 0; k < 3; k++) {
-          const u = urls[(roomPollOffset + k) % urls.length];
-          pollSingleServerUrl(u, ingestIncomingSecretMsg);
-        }
-        roomPollOffset = (roomPollOffset + 3) % urls.length;
-      }
-
-      async function fullSyncAll10Servers() {
-        const tasks = [
-          ...getBest10RadarUrls().map(u => pollSingleServerUrl(u, ingestRadarItem)),
-          ...(activeRoomId ? getBest10RoomUrls(activeRoomId).map(u => pollSingleServerUrl(u, ingestIncomingSecretMsg)) : []),
-          pollSingleServerUrl(PUBLIC_LIVE_URL, ingestPublicLiveMsg)
-        ];
-        await Promise.allSettled(tasks);
-      }
-
-      attachBackupListeners();
-
-      const toastEl = document.getElementById('app-toast');
-      let toastTimer;
-      function showToast(msg) {
-        toastEl.textContent = msg; toastEl.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
-      }
-
-      const newRoomAlertBanner = document.getElementById('new-room-alert-banner');
-      const newRoomAlertText = document.getElementById('new-room-alert-text');
-      let newRoomAlertExpiresAt = 0;
-
-      document.getElementById('new-room-alert-join-btn').addEventListener('click', () => {
-        if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) {
-          openJoinModalForRoom(latestAlertRoomId);
+    // Navigation & Header Controls
+    window.openView = function (viewId) {
+      requestMobileNotificationPermission();
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active-view", v.id === viewId));
+      document.querySelectorAll(".main-tab").forEach(btn => {
+        const active = btn.dataset.tab === viewId;
+        btn.classList.remove("bg-rose-pink", "bg-wa-green", "bg-saffron-gold", "text-[#1C1917]", "text-white", "bg-white/15", "font-extrabold");
+        if (active) {
+          if (viewId === "view-secret") btn.classList.add("bg-rose-pink", "text-white", "font-extrabold");
+          else if (viewId === "view-live") btn.classList.add("bg-wa-green", "text-white", "font-extrabold");
+          else btn.classList.add("bg-saffron-gold", "text-[#1C1917]", "font-extrabold");
+        } else if (btn.id !== "admin-cctv-tab-btn") {
+          btn.classList.add("bg-white/15", "text-white");
         }
       });
+      syncViewportHeight();
+    };
+    document.querySelectorAll(".main-tab").forEach(btn => btn.addEventListener("click", () => openView(btn.dataset.tab)));
 
-      function sweepEightHourExpirations() {
-        const now = Date.now();
-        if (newRoomAlertExpiresAt && now >= newRoomAlertExpiresAt) {
-          newRoomAlertBanner.hidden = true;
-          latestAlertRoomId = '';
-          newRoomAlertExpiresAt = 0;
-        }
-        let radarChanged = false;
-        Object.keys(liveRadarRooms).forEach(id => {
-          const r = liveRadarRooms[id];
-          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
-            delete liveRadarRooms[id];
-            if (latestAlertRoomId === id) {
-              newRoomAlertBanner.hidden = true;
-              latestAlertRoomId = '';
-              newRoomAlertExpiresAt = 0;
-            }
-            radarChanged = true;
-          }
-        });
-        if (radarChanged) renderLiveRoomsRadar();
-      }
+    function shareSafeWebsiteLink() {
+      const msg = `Mana Seva Hub:\n${window.location.origin}${window.location.pathname}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    document.getElementById("share-site-btn").addEventListener("click", shareSafeWebsiteLink);
+    document.getElementById("direct-safe-share-btn").addEventListener("click", shareSafeWebsiteLink);
 
-      window.openView = function (viewId) {
-        requestMobileNotificationPermission();
-        document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active-view', v.id === viewId));
-        document.querySelectorAll('.main-tab').forEach(btn => {
-          const active = btn.dataset.tab === viewId;
-          btn.classList.remove('bg-rose-pink', 'bg-wa-green', 'bg-saffron-gold', 'text-[#1C1917]', 'text-white', 'bg-white/15', 'font-extrabold');
-          if (active) {
-            if (viewId === 'view-secret') btn.classList.add('bg-rose-pink', 'text-white', 'font-extrabold');
-            else if (viewId === 'view-live') btn.classList.add('bg-wa-green', 'text-white', 'font-extrabold');
-            else btn.classList.add('bg-saffron-gold', 'text-[#1C1917]', 'font-extrabold');
-          } else {
-            if (btn.id !== 'admin-cctv-tab-btn') btn.classList.add('bg-white/15', 'text-white');
-          }
-        });
-        syncViewportHeight();
-      };
-      document.querySelectorAll('.main-tab').forEach(btn => btn.addEventListener('click', () => openView(btn.dataset.tab)));
+    let isFmPlaying = false;
+    const fmAudio = document.getElementById("telugu-fm-audio"), fmPlayBtn = document.getElementById("fm-play");
+    fmPlayBtn.addEventListener("click", () => {
+      if (isFmPlaying) { fmAudio.pause(); isFmPlaying = false; fmPlayBtn.textContent = "📻 FM"; }
+      else { fmAudio.src = "https://stream.zeno.fm/0r0xa792kwzuv"; fmAudio.play().then(() => { isFmPlaying = true; fmPlayBtn.textContent = "⏸️ FM"; }).catch(() => showToast("నెట్ స్లోగా ఉంది")); }
+    });
 
-      function shareSafeWebsiteLink() {
-        const msg = `Mana Seva Hub:\n${window.location.origin}${window.location.pathname}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-      }
-      document.getElementById('share-site-btn').addEventListener('click', shareSafeWebsiteLink);
-      document.getElementById('direct-safe-share-btn').addEventListener('click', shareSafeWebsiteLink);
+    const AVATAR_EMOJIS = ["🐶", "🐱", "🌸", "🌻", "🐰", "🦋", "🦊", "🐼", "🐨", "🐸", "🦄", "🐝", "🦅", "🐬", "🐙", "🦖", "🐲", "🚀", "⚡", "🌟"];
+    let myLiveEmoji = getStore("msh_live_emoji", AVATAR_EMOJIS[Math.floor(Math.random() * AVATAR_EMOJIS.length)]);
+    setStore("msh_live_emoji", myLiveEmoji);
 
-      let isFmPlaying = false;
-      const fmAudio = document.getElementById('telugu-fm-audio'), fmPlayBtn = document.getElementById('fm-play');
-      fmPlayBtn.addEventListener('click', () => {
-        if (isFmPlaying) { fmAudio.pause(); isFmPlaying = false; fmPlayBtn.textContent = '📻 FM'; }
-        else { fmAudio.src = 'https://stream.zeno.fm/0r0xa792kwzuv'; fmAudio.play().then(() => { isFmPlaying = true; fmPlayBtn.textContent = '⏸️ FM'; }).catch(() => showToast('నెట్ స్లోగా ఉంది')); }
-      });
+    function getMyLiveBadge() { return `${myLiveEmoji} #${shortUserCode}`; }
+    function updateMyLiveBadgeUI() {
+      const el = document.getElementById("my-live-badge");
+      if (el) el.textContent = getMyLiveBadge();
+    }
+    updateMyLiveBadgeUI();
 
-      const AVATAR_EMOJIS = ['🐶', '🐱', '🌸', '🌻', '🐰', '🦋', '🦊', '🐼', '🐨', '🐸', '🦄', '🐝', '🦅', '🐬', '🐙', '🦖', '🐲', '🚀', '⚡', '🌟'];
-      let myLiveEmoji = getStore('msh_live_emoji', AVATAR_EMOJIS[Math.floor(Math.random() * AVATAR_EMOJIS.length)]);
-      setStore('msh_live_emoji', myLiveEmoji);
-
-      function getMyLiveBadge() { return `${myLiveEmoji} #${shortUserCode}`; }
-      function updateMyLiveBadgeUI() {
-        const el = document.getElementById('my-live-badge');
-        if (el) el.textContent = getMyLiveBadge();
-      }
+    document.getElementById("change-live-avatar-btn").addEventListener("click", () => {
+      const idx = AVATAR_EMOJIS.indexOf(myLiveEmoji);
+      myLiveEmoji = AVATAR_EMOJIS[(idx + 1) % AVATAR_EMOJIS.length];
+      setStore("msh_live_emoji", myLiveEmoji);
       updateMyLiveBadgeUI();
+      showToast(`Avatar: ${getMyLiveBadge()}`);
+    });
 
-      document.getElementById('change-live-avatar-btn').addEventListener('click', () => {
-        const idx = AVATAR_EMOJIS.indexOf(myLiveEmoji);
-        myLiveEmoji = AVATAR_EMOJIS[(idx + 1) % AVATAR_EMOJIS.length];
-        setStore('msh_live_emoji', myLiveEmoji);
-        updateMyLiveBadgeUI();
-        showToast(`Avatar: ${getMyLiveBadge()}`);
+    // =========================================================================
+    // SECRET ROOM STATE & FIREBASE REALTIME SYNC
+    // =========================================================================
+    let isSecretRoomGlobalOn = getStore("msh_secret_global_on", true);
+    let isUserSecretPowerOn = getStore("msh_user_secret_power", true);
+
+    const savedSession = getSessionRoom();
+    let selectedCapacity = savedSession ? (savedSession.capacity || 2) : 2;
+    let selectedRadarRoomId = "";
+    let activeRoomId = savedSession ? (savedSession.roomId || "") : "";
+    let activeRoomKey = savedSession ? (savedSession.roomKey || "") : "";
+    let activeRoomDisplayLabel = savedSession ? (savedSession.displayLabel || "Secret Room") : "";
+    let activeRoomLockType = savedSession ? (savedSession.lockType || "mutual") : "mutual";
+    let isGhostModeOn = false;
+    let wasMutualSession = savedSession ? Boolean(savedSession.wasMutual) : false;
+    let hasChattedMutually = savedSession ? Boolean(savedSession.hasChattedMutually) : false;
+    let isCreatorOfActiveRoom = savedSession ? Boolean(savedSession.isCreator) : false;
+    let activeMembersMap = {};
+    let liveRadarRooms = {};
+    let roomMessagesCache = [];
+    let pendingJoinTargetRoom = null;
+    let myNickname = savedSession ? (savedSession.nickname || getStore("msh_my_nickname", "")) : getStore("msh_my_nickname", "");
+    let unsubscribeRoomMsgs = null;
+
+    const mainAppHeader = document.getElementById("main-app-header");
+    const lobbyScreen = document.getElementById("secret-lobby-screen");
+    const roomScreen = document.getElementById("secret-room-screen");
+    const nickInput = document.getElementById("room-nickname-input");
+    const teaserInput = document.getElementById("room-teaser-input");
+    const wordInput = document.getElementById("room-word-input");
+    const pinInput = document.getElementById("room-pin-input");
+    const radarSearchInput = document.getElementById("radar-search-input");
+    const ghostModeBtn = document.getElementById("ghost-mode-btn");
+    const bigBandaJoinBtn = document.getElementById("big-banda-join-btn");
+    const bigJoinBtnText = document.getElementById("big-join-btn-text");
+    const userSecretPowerBtn = document.getElementById("user-secret-power-btn");
+
+    nickInput.value = getStore("msh_my_nickname", "");
+
+    function persistCurrentRoomSession() {
+      if (!activeRoomKey || !activeRoomId) { saveSessionRoom(null); return; }
+      saveSessionRoom({
+        roomId: activeRoomId,
+        roomKey: activeRoomKey,
+        displayLabel: activeRoomDisplayLabel,
+        capacity: selectedCapacity,
+        lockType: activeRoomLockType,
+        wasMutual: wasMutualSession,
+        hasChattedMutually: hasChattedMutually,
+        isCreator: isCreatorOfActiveRoom,
+        nickname: myNickname
       });
+    }
 
-      /* HANDS-FREE VOICE RECORDER */
-      let frozenRecorder = null, frozenStream = null, frozenChunks = [], frozenTimerInterval = null, frozenSeconds = 0, frozenTarget = null, shouldSendFrozenAudio = false;
+    function formatRemainingHours(expiresAt) {
+      const diff = (expiresAt || (Date.now() + EIGHT_HOURS_MS)) - Date.now();
+      if (diff <= 0) return "Expired";
+      const hrs = Math.floor(diff / (60 * 60 * 1000));
+      const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+      return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+    }
 
-      function formatTimerSecs(s) {
-        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    function writeRoomToDb(roomId, radarObj) {
+      if (!roomId) return;
+      if (!radarObj || radarObj.expired || radarObj.burned) {
+        delete liveRadarRooms[roomId];
+        if (db) remove(ref(db, `rooms/${roomId}`)).catch(() => {});
+        return;
       }
+      liveRadarRooms[roomId] = radarObj;
+      if (db) set(ref(db, `rooms/${roomId}`), radarObj).catch(() => {});
+    }
 
-      function resetFreezeUI() {
-        clearInterval(frozenTimerInterval);
-        frozenSeconds = 0;
-        document.getElementById('whisper-form').hidden = false;
-        document.getElementById('secret-voice-freeze-bar').hidden = true;
-        document.getElementById('flash-chat-form').hidden = false;
-        document.getElementById('public-voice-freeze-bar').hidden = true;
+    function pushRoomMsgToDb(roomId, msgObj) {
+      if (!roomId || !msgObj) return;
+      if (db) {
+        set(ref(db, `roomMessages/${roomId}/${msgObj.id}`), msgObj).catch(() => {});
       }
+    }
 
-      async function startFrozenVoice(target) {
-        requestMobileNotificationPermission();
-        if (frozenRecorder && frozenRecorder.state !== 'inactive') return;
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast('⚠️ Mic సపోర్ట్ లేదు');
-        try {
-          frozenStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          frozenChunks = []; frozenTarget = target; shouldSendFrozenAudio = false;
-          const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
-          frozenRecorder = mimeType ? new MediaRecorder(frozenStream, { mimeType }) : new MediaRecorder(frozenStream);
-          frozenRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) frozenChunks.push(ev.data); };
-          frozenRecorder.onstop = () => {
-            if (frozenStream) { frozenStream.getTracks().forEach(t => t.stop()); frozenStream = null; }
-            const sendNow = shouldSendFrozenAudio, currentTarget = frozenTarget;
-            resetFreezeUI();
-            if (!sendNow || !frozenChunks.length) return;
-            const blob = new Blob(frozenChunks, { type: frozenRecorder.mimeType || 'audio/webm' });
-            if (blob.size < 250) return showToast('⚠️ వాయిస్ చాలా చిన్నదిగా ఉంది');
-            const reader = new FileReader();
-            reader.onloadend = () => {
-              if (currentTarget === 'secret' && activeRoomKey) { sendSecretPayload('voice', reader.result); showToast('🎙️ Voice Sent!'); }
-              else if (currentTarget === 'public') { sendPublicLiveMessage('🎙️ Voice Note', reader.result); showToast('🎙️ Live Voice Sent!'); }
-            };
-            reader.readAsDataURL(blob);
-          };
-          frozenRecorder.start(250); frozenSeconds = 0;
-          if (target === 'secret') { document.getElementById('whisper-form').hidden = true; document.getElementById('secret-voice-freeze-bar').hidden = false; document.getElementById('secret-voice-timer').textContent = '00:00'; }
-          else { document.getElementById('flash-chat-form').hidden = true; document.getElementById('public-voice-freeze-bar').hidden = false; document.getElementById('public-voice-timer').textContent = '00:00'; }
-          frozenTimerInterval = setInterval(() => {
-            frozenSeconds++;
-            const f = formatTimerSecs(frozenSeconds);
-            if (target === 'secret') document.getElementById('secret-voice-timer').textContent = f;
-            else document.getElementById('public-voice-timer').textContent = f;
-            if (frozenSeconds >= 30) finishFrozenVoice(true);
-          }, 1000);
-        } catch (err) { showToast('🎤 Mic Permission ఇవ్వండి!'); }
-      }
-
-      function finishFrozenVoice(sendFlag) {
-        shouldSendFrozenAudio = sendFlag;
-        if (frozenRecorder && frozenRecorder.state !== 'inactive') frozenRecorder.stop();
-        else resetFreezeUI();
-      }
-
-      document.getElementById('secret-voice-btn').addEventListener('click', () => startFrozenVoice('secret'));
-      document.getElementById('secret-voice-send-btn').addEventListener('click', () => finishFrozenVoice(true));
-      document.getElementById('secret-voice-cancel-btn').addEventListener('click', () => { finishFrozenVoice(false); showToast('✖ Cancelled'); });
-      document.getElementById('public-voice-btn').addEventListener('click', () => startFrozenVoice('public'));
-      document.getElementById('public-voice-send-btn').addEventListener('click', () => finishFrozenVoice(true));
-      document.getElementById('public-voice-cancel-btn').addEventListener('click', () => { finishFrozenVoice(false); showToast('✖ Cancelled'); });
-
-      /* SECRET ROOM ENGINE */
-      let isSecretRoomGlobalOn = getStore('msh_secret_global_on', true);
-      let isUserSecretPowerOn = getStore('msh_user_secret_power', true);
-
-      const savedSession = getSessionRoom();
-
-      let selectedCapacity = savedSession ? (savedSession.capacity || 2) : 2;
-      let selectedRadarRoomId = '';
-      let activeRoomId = savedSession ? (savedSession.roomId || '') : '';
-      let activeRoomKey = savedSession ? (savedSession.roomKey || '') : '';
-      let activeRoomDisplayLabel = savedSession ? (savedSession.displayLabel || 'Secret Room') : '';
-      let activeRoomLockType = savedSession ? (savedSession.lockType || 'mutual') : 'mutual';
-      let activeListenerId = '';
-      let activeRoomEventSources = [];
-      let isGhostModeOn = false;
-      let wasMutualSession = savedSession ? Boolean(savedSession.wasMutual) : false;
-      let hasChattedMutually = savedSession ? Boolean(savedSession.hasChattedMutually) : false;
-      let isCreatorOfActiveRoom = savedSession ? Boolean(savedSession.isCreator) : false;
-      let activeMembersMap = {};
-      let liveRadarRooms = {};
-      let pendingJoinTargetRoom = null;
-      let myNickname = savedSession ? (savedSession.nickname || getStore('msh_my_nickname', '')) : getStore('msh_my_nickname', '');
-
-      /* WebRTC Live Talking */
-      let pc = null;
-      let localVoiceStream = null;
-      let isLiveTalkingOn = false;
-      let isLiveTalkMuted = false;
-      let pendingIceCandidates = [];
-      let incomingTalkPeerName = '';
-
-      const liveTalkBtn = document.getElementById('live-talk-toggle-btn');
-      const liveTalkLabel = document.getElementById('live-talk-label');
-      const liveTalkMuteBtn = document.getElementById('live-talk-mute-btn');
-      const liveTalkBanner = document.getElementById('live-talk-banner');
-      const liveTalkStatusText = document.getElementById('live-talk-status-text');
-      const remoteVoiceAudio = document.getElementById('remote-live-voice-audio');
-
-      const RTC_CONFIG = {
-        iceServers: [
-          { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun2.l.google.com:19302' },
-          { urls: 'stun:stun.cloudflare.com:3478' }
-        ]
-      };
-
-      function createPeerConnection(peerId) {
-        if (pc) { try { pc.close(); } catch (e) {} pc = null; }
-        pendingIceCandidates = [];
-        pc = new RTCPeerConnection(RTC_CONFIG);
-
-        if (localVoiceStream) {
-          localVoiceStream.getTracks().forEach(track => pc.addTrack(track, localVoiceStream));
-        }
-
-        pc.ontrack = (event) => {
-          if (event.streams && event.streams[0]) {
-            remoteVoiceAudio.srcObject = event.streams[0];
-            remoteVoiceAudio.play().catch(() => {});
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED';
-          }
-        };
-
-        pc.onicecandidate = (event) => {
-          if (event.candidate && activeRoomId && activeRoomKey) {
-            sendWebRtcSignal('ice', { candidate: event.candidate, targetDeviceId: peerId });
-          }
-        };
-
-        pc.onconnectionstatechange = () => {
-          if (!pc) return;
-          if (pc.connectionState === 'connected') {
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = '🟢 LIVE VOICE CONNECTED';
-          } else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = '⚠️ Network Block — మళ్ళీ Live Talk నొక్కండి';
-          }
-        };
-
-        return pc;
-      }
-
-      async function sendWebRtcSignal(sigType, payload) {
-        if (!activeRoomId || !activeRoomKey) return;
-        const sigMsg = {
-          id: 'rtc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          roomId: String(activeRoomId),
-          sender: myNickname || 'Member',
-          deviceId: myDeviceId,
-          kind: 'webrtc_signal',
-          signalData: cipherWithKey(JSON.stringify({ sigType, ...payload }), activeRoomKey),
-          ts: Date.now(),
-          expiresAt: Date.now() + 60000
-        };
-        seenEventIds.add(sigMsg.id);
-        await pushRoomEvent(activeRoomId, sigMsg);
-      }
-
-      async function handleIncomingWebRtcSignal(msg) {
-        if (!activeRoomId || !activeRoomKey || msg.deviceId === myDeviceId || !msg.signalData) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 120000) return;
-
-        const decrypted = decipherWithKey(msg.signalData, activeRoomKey);
-        if (!decrypted) return;
-        let data;
-        try { data = JSON.parse(decrypted); } catch (e) { return; }
-        if (data.targetDeviceId && data.targetDeviceId !== myDeviceId) return;
-
-        incomingTalkPeerName = msg.sender || 'Partner';
-
-        if (!isLiveTalkingOn) {
-          if (data.sigType === 'offer' || data.sigType === 'ring') {
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = `🎙️ ${incomingTalkPeerName} Live Voice ఆన్ చేశారు — "Live Talk" నొక్కండి`;
-            fireMobileNotification('🎙️ Live Voice Call', `${incomingTalkPeerName} is calling`, 'msh_rtc_call');
-          }
-          return;
-        }
-
-        try {
-          if (data.sigType === 'offer' && data.offer) {
-            const peer = createPeerConnection(msg.deviceId);
-            await peer.setRemoteDescription(new RTCSessionDescription(data.offer));
-            for (const c of pendingIceCandidates) {
-              await peer.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
-            }
-            pendingIceCandidates = [];
-            const answer = await peer.createAnswer();
-            await peer.setLocalDescription(answer);
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = `🟡 Connecting with ${incomingTalkPeerName}...`;
-            await sendWebRtcSignal('answer', { answer, targetDeviceId: msg.deviceId });
-          } else if (data.sigType === 'answer' && data.answer && pc) {
-            await pc.setRemoteDescription(new RTCSessionDescription(data.answer));
-            for (const c of pendingIceCandidates) {
-              await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
-            }
-            pendingIceCandidates = [];
-            liveTalkBanner.hidden = false;
-            liveTalkStatusText.textContent = `🟢 LIVE VOICE CONNECTED with ${incomingTalkPeerName}`;
-          } else if (data.sigType === 'ice' && data.candidate) {
-            if (pc && pc.remoteDescription && pc.remoteDescription.type) {
-              await pc.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(() => {});
-            } else {
-              pendingIceCandidates.push(data.candidate);
-            }
-          }
-        } catch (err) {}
-      }
-
-      async function startLiveTalking() {
-        requestMobileNotificationPermission();
-        if (!activeRoomId || !activeRoomKey) return;
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          return showToast('⚠️ ఈ బ్రౌజర్‌లో Mic సపోర్ట్ లేదు');
-        }
-        try {
-          localVoiceStream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-          });
-          isLiveTalkingOn = true;
-          isLiveTalkMuted = false;
-          liveTalkLabel.textContent = 'End Talk';
-          liveTalkBtn.className = 'px-2.5 py-1 rounded-full bg-red-600 hover:bg-red-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
-          liveTalkMuteBtn.hidden = false;
-          liveTalkMuteBtn.textContent = '🔊';
-          liveTalkBanner.hidden = false;
-          liveTalkStatusText.textContent = '🟡 Mic ON — Waiting for partner...';
-
-          const partnerIds = Object.keys(activeMembersMap).filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 30000);
-          const targetId = partnerIds[0] || '';
-          const peer = createPeerConnection(targetId);
-          const offer = await peer.createOffer();
-          await peer.setLocalDescription(offer);
-          await sendWebRtcSignal('offer', { offer, targetDeviceId: targetId });
-          showToast('🎙️ Live Voice ON');
-        } catch (e) {
-          showToast('🎤 Mic Permission Allow చేయండి!');
-        }
-      }
-
-      function stopLiveTalking() {
-        isLiveTalkingOn = false;
-        isLiveTalkMuted = false;
-        pendingIceCandidates = [];
-        if (pc) { try { pc.close(); } catch (e) {} pc = null; }
-        if (localVoiceStream) {
-          localVoiceStream.getTracks().forEach(t => t.stop());
-          localVoiceStream = null;
-        }
-        remoteVoiceAudio.srcObject = null;
-        liveTalkLabel.textContent = 'Live Talk';
-        liveTalkBtn.className = 'px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow active:scale-95 transition';
-        liveTalkMuteBtn.hidden = true;
-        liveTalkBanner.hidden = true;
-      }
-
-      liveTalkBtn.addEventListener('click', () => {
-        if (isLiveTalkingOn) { stopLiveTalking(); showToast('🔇 Live Talk Stopped'); }
-        else startLiveTalking();
-      });
-
-      liveTalkMuteBtn.addEventListener('click', () => {
-        if (!localVoiceStream) return;
-        isLiveTalkMuted = !isLiveTalkMuted;
-        localVoiceStream.getAudioTracks().forEach(t => { t.enabled = !isLiveTalkMuted; });
-        liveTalkMuteBtn.textContent = isLiveTalkMuted ? '🔇' : '🔊';
-        showToast(isLiveTalkMuted ? '🔇 Mic Muted' : '🔊 Mic Unmuted');
-      });
-
-      const mainAppHeader = document.getElementById('main-app-header');
-      const lobbyScreen = document.getElementById('secret-lobby-screen');
-      const roomScreen = document.getElementById('secret-room-screen');
-      const nickInput = document.getElementById('room-nickname-input');
-      const teaserInput = document.getElementById('room-teaser-input');
-      const wordInput = document.getElementById('room-word-input');
-      const pinInput = document.getElementById('room-pin-input');
-      const radarSearchInput = document.getElementById('radar-search-input');
-      const ghostModeBtn = document.getElementById('ghost-mode-btn');
-      const bigBandaJoinBtn = document.getElementById('big-banda-join-btn');
-      const bigJoinBtnText = document.getElementById('big-join-btn-text');
-      const userSecretPowerBtn = document.getElementById('user-secret-power-btn');
-
-      nickInput.value = getStore('msh_my_nickname', '');
-
-      function persistCurrentRoomSession() {
-        if (!activeRoomKey || !activeRoomId) { saveSessionRoom(null); return; }
-        saveSessionRoom({
-          roomId: activeRoomId,
-          roomKey: activeRoomKey,
-          displayLabel: activeRoomDisplayLabel,
-          capacity: selectedCapacity,
-          lockType: activeRoomLockType,
-          wasMutual: wasMutualSession,
-          hasChattedMutually: hasChattedMutually,
-          isCreator: isCreatorOfActiveRoom,
-          nickname: myNickname
-        });
-      }
-
-      function purgeRoomCompletely(roomId, roomKey) {
-        stopLiveTalking();
-        pendingSecretAlertCount = 0;
-        secretMsgNotifBar.hidden = true;
-        stopContinuousSecretBeep();
-        if (roomId) {
-          delete liveRadarRooms[roomId];
-          pushRadarUpdate({
-            roomId: roomId,
-            expired: true,
-            burned: true,
-            teaserBurned: true,
-            teaser: '',
-            onlineCount: 0,
-            updatedAt: Date.now(),
-            expiresAt: Date.now() + 1000
-          });
-        }
-        if (roomId && roomKey) {
-          setStore('msh_enc_rooms_v23', []);
-          pushRoomEvent(roomId, {
-            id: 'burn_' + Date.now(),
-            roomId: String(roomId),
-            sender: 'System',
-            deviceId: myDeviceId,
-            kind: 'burn_room',
-            burned: true,
-            cipher: cipherWithKey('BURNED', roomKey),
-            ts: Date.now(),
-            expiresAt: Date.now() + 2000,
-            deleteAt: Date.now() + 100
-          });
-        }
-      }
-
-      function updateUserSecretControlsUI() {
-        userSecretPowerBtn.textContent = isUserSecretPowerOn ? '● ON' : '○ OFF';
-        userSecretPowerBtn.className = isUserSecretPowerOn
-          ? 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold'
-          : 'px-2 py-0.5 rounded-full bg-gray-600 text-white text-[10px] font-bold';
-        updateRoomScreenState();
-      }
-
-      userSecretPowerBtn.addEventListener('click', () => {
-        requestMobileNotificationPermission();
-        isUserSecretPowerOn = !isUserSecretPowerOn;
-        setStore('msh_user_secret_power', isUserSecretPowerOn);
-        updateUserSecretControlsUI();
-      });
-
-      document.getElementById('manual-sync-radar-btn').addEventListener('click', async () => {
-        requestMobileNotificationPermission();
-        await fullSyncAll10Servers();
-        if (activeRoomId) await sendHeartbeatPing();
-        sweepEightHourExpirations();
-        renderLiveRoomsRadar();
-        showToast('✅ Synced');
-      });
-
-      function formatRemainingHours(expiresAt) {
-        const diff = (expiresAt || (Date.now() + EIGHT_HOURS_MS)) - Date.now();
-        if (diff <= 0) return 'Expired';
-        const hrs = Math.floor(diff / (60 * 60 * 1000));
-        const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
-        return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
-      }
-
-      document.querySelectorAll('.cap-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedCapacity = Number(btn.dataset.cap);
-          document.querySelectorAll('.cap-btn').forEach(b => {
-            b.className = b === btn
-              ? 'cap-btn py-0.5 rounded bg-rose-600 text-white text-[11px] font-extrabold'
-              : 'cap-btn py-0.5 rounded bg-white/10 text-rose-200 text-[11px] font-bold';
-          });
-        });
-      });
-
-      function isNameCurrentlyLockedByOtherRoom(creatorName) {
-        const targetNorm = normalizeNameKey(creatorName);
-        if (!targetNorm) return false;
+    // Listen to all Active Rooms in Firebase
+    if (db) {
+      onValue(ref(db, "rooms"), (snap) => {
+        const val = snap.val() || {};
         const now = Date.now();
-        return Object.values(liveRadarRooms).some(r => {
-          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) return false;
-          return normalizeNameKey(r.creatorName) === targetNorm;
-        });
-      }
+        const nextMap = {};
 
-      function ingestRadarItem(r) {
-        if (!r || !r.roomId) return;
-        const now = Date.now();
-        const effectiveExpiry = r.expiresAt ? Math.min(r.expiresAt, (r.updatedAt || now) + EIGHT_HOURS_MS) : ((r.updatedAt || now) + EIGHT_HOURS_MS);
-        r.expiresAt = effectiveExpiry;
+        Object.entries(val).forEach(([id, r]) => {
+          if (!r || r.expired || r.burned) {
+            remove(ref(db, `rooms/${id}`)).catch(() => {});
+            return;
+          }
+          const exp = r.expiresAt || ((r.updatedAt || now) + EIGHT_HOURS_MS);
+          if (now >= exp) {
+            remove(ref(db, `rooms/${id}`)).catch(() => {});
+            return;
+          }
+          r.expiresAt = exp;
+          nextMap[id] = r;
 
-        if (r.expired || r.burned || now >= effectiveExpiry) {
-          delete liveRadarRooms[r.roomId];
-          if (latestAlertRoomId === r.roomId) {
-            newRoomAlertBanner.hidden = true;
-            latestAlertRoomId = '';
-            newRoomAlertExpiresAt = 0;
-          }
-        } else {
-          const existing = liveRadarRooms[r.roomId];
-          const isBrandNewFromOther = !existing && r.creatorDevice && r.creatorDevice !== myDeviceId && (r.updatedAt || now) > (SESSION_BOOT_TS - EIGHT_HOURS_MS);
-          if (!existing || (r.updatedAt || 0) >= (existing.updatedAt || 0)) {
-            liveRadarRooms[r.roomId] = r;
-          }
-          if (isBrandNewFromOther && !announcedRoomIds.has(r.roomId)) {
-            announcedRoomIds.add(r.roomId);
-            latestAlertRoomId = r.roomId;
-            newRoomAlertExpiresAt = effectiveExpiry;
+          const isNewFromOther =
+            r.creatorDevice &&
+            r.creatorDevice !== myDeviceId &&
+            !announcedRoomIds.has(id);
+
+          if (isNewFromOther) {
+            announcedRoomIds.add(id);
+            latestAlertRoomId = id;
+            newRoomAlertExpiresAt = exp;
             newRoomAlertText.textContent = `🔔 ${r.creatorName} Room Online (8h auto-remove)`;
             newRoomAlertBanner.hidden = false;
             triggerSecretAlertBeepOnce();
-            fireMobileNotification('🔐 Secret Room', `${r.creatorName} went online`, 'msh_new_room_' + r.roomId);
+            fireMobileNotification("🔐 Secret Room", `${r.creatorName} went online`, "msh_room_" + id);
+            showToast(`🔔 ${r.creatorName} Room Created!`);
           }
-        }
-        renderLiveRoomsRadar();
-      }
-
-      getBest10RadarUrls().forEach(url => {
-        try {
-          const es = new EventSource(`${url}/sse`);
-          es.onmessage = (ev) => {
-            try {
-              const w = JSON.parse(ev.data);
-              if (w && w.message) ingestRadarItem(JSON.parse(w.message));
-            } catch (e) {}
-          };
-        } catch (e) {}
-      });
-
-      radarSearchInput.addEventListener('input', renderLiveRoomsRadar);
-
-      window.selectRadarRoomRow = function (roomId) {
-        selectedRadarRoomId = roomId;
-        renderLiveRoomsRadar();
-      };
-
-      function renderLiveRoomsRadar() {
-        const now = Date.now();
-        const container = document.getElementById('live-rooms-list');
-        const countBadge = document.getElementById('radar-total-count');
-        if (!container) return;
-
-        Object.keys(liveRadarRooms).forEach(id => {
-          const r = liveRadarRooms[id];
-          if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) delete liveRadarRooms[id];
         });
 
-        const q = (radarSearchInput.value || '').trim().toLowerCase();
-        const allActive = Object.values(liveRadarRooms).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        const filteredList = q ? allActive.filter(r => (r.creatorName || '').toLowerCase().includes(q)) : allActive;
-
-        if (countBadge) countBadge.textContent = q ? `${filteredList.length} Found` : `${allActive.length} Active`;
-
-        if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
-          selectedRadarRoomId = filteredList[0].roomId;
-        } else if (filteredList.length === 0) {
-          selectedRadarRoomId = '';
-        }
-
-        if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) {
-          const sel = liveRadarRooms[selectedRadarRoomId];
-          bigJoinBtnText.textContent = `LOGIN TO ${sel.creatorName.toUpperCase()} (${sel.onlineCount || 1}/${sel.capacity || 2})`;
-        } else {
-          bigJoinBtnText.textContent = `LOGIN WITH PIN`;
-        }
-
-        if (!filteredList.length) {
-          container.innerHTML = `<div class="my-auto py-4 text-center text-xs text-rose-200/75 leading-relaxed">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : 'ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ Unique పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!'}</div>`;
-          return;
-        }
-
-        container.innerHTML = filteredList.map(r => {
-          const isSelected = (r.roomId === selectedRadarRoomId);
-          const isOnline = (now - (r.updatedAt || 0)) < 30000;
-          const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
-          const isFull = (r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
-
-          const statusPill = isOnline
-            ? `<span class="text-emerald-400 font-mono text-[10px] font-extrabold">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>`
-            : `<span class="text-amber-300 font-mono text-[10px] font-bold">🟡 ${formatRemainingHours(r.expiresAt)}</span>`;
-
-          const teaserLine = showTeaser
-            ? `<p onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" class="text-[11px] text-amber-200 truncate mt-0.5">💬 "${r.teaser}"</p>`
-            : '';
-
-          return `
-            <div onclick="selectRadarRoomRow('${r.roomId}')" class="px-2.5 py-1.5 rounded-xl ${isSelected ? 'bg-rose-600/35 border border-emerald-400' : 'bg-white/5 border border-white/10'} flex items-center justify-between gap-2 cursor-pointer transition">
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-white truncate">🔹 ${r.creatorName}</span>
-                  ${statusPill}
-                </div>
-                ${teaserLine}
-              </div>
-              <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? 'disabled' : ''} class="px-2.5 py-1 rounded-full ${isFull ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-emerald-500 hover:bg-emerald-400 text-[#022C22] active:scale-95'} text-[11px] font-extrabold shrink-0 shadow">
-                ${isFull ? '🔒 Full' : '🔓 Login'}
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      bigBandaJoinBtn.addEventListener('click', () => {
-        requestMobileNotificationPermission();
-        if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
-        if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) openJoinModalForRoom(selectedRadarRoomId);
-        else {
-          pendingJoinTargetRoom = null;
-          document.getElementById('join-modal-title').textContent = '🔓 Login with Secret PIN';
-          document.getElementById('join-word-box').hidden = false;
-          document.getElementById('join-word-input').value = '';
-          document.getElementById('join-pin-input').value = '';
-          document.getElementById('join-pin-modal').showModal();
-        }
+        liveRadarRooms = nextMap;
+        renderLiveRoomsRadar();
       });
+    }
 
-      window.openJoinModalForRoom = function (roomId) {
-        requestMobileNotificationPermission();
-        if (activeRoomId && activeRoomId !== roomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
-        const r = liveRadarRooms[roomId];
-        if (!r) return showToast('⚠️ ఈ రూమ్ అందుబాటులో లేదు!');
-        if ((r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId) return showToast('🚫 Room Full!');
-        pendingJoinTargetRoom = r;
-        document.getElementById('join-modal-title').textContent = `🔓 Login • ${r.creatorName}`;
-        document.getElementById('join-word-box').hidden = !r.hasWord;
-        document.getElementById('join-word-input').value = '';
-        document.getElementById('join-pin-input').value = '';
-        document.getElementById('join-pin-modal').showModal();
-      };
+    const newRoomAlertBanner = document.getElementById("new-room-alert-banner");
+    const newRoomAlertText = document.getElementById("new-room-alert-text");
+    let newRoomAlertExpiresAt = 0;
 
-      document.getElementById('join-pin-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        requestMobileNotificationPermission();
-        const pin = normalizePin(document.getElementById('join-pin-input').value);
-        const word = normalizeWord(document.getElementById('join-word-input').value);
-        const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
+    document.getElementById("new-room-alert-join-btn").addEventListener("click", () => {
+      if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) {
+        openJoinModalForRoom(latestAlertRoomId);
+      }
+    });
 
-        if (!r) return showToast('❌ తప్పు Secret Word లేదా PIN!');
-
-        const expectedHash = computeStrictAuthHash(r.roomId, word, pin);
-        if (r.authHash && expectedHash !== r.authHash) return showToast('❌ తప్పు PIN!');
-
-        const enteredKey = buildRoomCompositeKey(word, pin);
-        const isCreatorReentering = (r.creatorDevice === myDeviceId);
-        const joinerName = isCreatorReentering ? r.creatorName : `Partner-${shortUserCode}`;
-
-        myNickname = joinerName;
-        isCreatorOfActiveRoom = isCreatorReentering;
-        activeRoomId = r.roomId;
-        activeRoomKey = enteredKey;
-        activeRoomDisplayLabel = r.hasWord ? `${r.creatorName} (${word})` : `${r.creatorName}'s Room`;
-        selectedCapacity = r.capacity || 2;
-        activeRoomLockType = r.lockType || 'mutual';
-        wasMutualSession = Boolean(r.partnerJoined) || !isCreatorReentering;
-        hasChattedMutually = false;
+    function sweepEightHourExpirations() {
+      const now = Date.now();
+      if (newRoomAlertExpiresAt && now >= newRoomAlertExpiresAt) {
         newRoomAlertBanner.hidden = true;
-        latestAlertRoomId = '';
+        latestAlertRoomId = "";
         newRoomAlertExpiresAt = 0;
-
-        r.partnerJoined = true;
-        r.teaserBurned = true;
-        r.teaser = '';
-        r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
-        r.updatedAt = Date.now();
-        r.expiresAt = Math.min(r.expiresAt || (Date.now() + EIGHT_HOURS_MS), Date.now() + EIGHT_HOURS_MS);
-        liveRadarRooms[r.roomId] = r;
-        pushRadarUpdate(r);
-
-        persistCurrentRoomSession();
-        document.getElementById('join-pin-modal').close();
-        updateRoomScreenState();
-        subscribeGunRoom(activeRoomId);
-        sendHeartbeatPing();
-        pollRoomServersFast(activeRoomId);
-        showToast('🔓 Room Connected');
+      }
+      let changed = false;
+      Object.keys(liveRadarRooms).forEach(id => {
+        const r = liveRadarRooms[id];
+        if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) {
+          delete liveRadarRooms[id];
+          if (db) remove(ref(db, `rooms/${id}`)).catch(() => {});
+          changed = true;
+        }
       });
+      if (changed) renderLiveRoomsRadar();
+    }
 
-      document.getElementById('create-room-form').addEventListener('submit', e => {
-        e.preventDefault();
-        requestMobileNotificationPermission();
-        if (!isSecretRoomGlobalOn) return;
-        if (activeRoomId) return showToast('🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!');
-        const creatorName = nickInput.value.trim();
-        const pin = normalizePin(pinInput.value);
-        const word = normalizeWord(wordInput.value);
-        const teaser = teaserInput.value.trim();
-
-        if (!creatorName) return showToast('మీ Unique పేరు ఎంటర్ చేయండి!');
-        if (isNameCurrentlyLockedByOtherRoom(creatorName)) {
-          return showToast(`🚫 "${creatorName}" పేరుతో ఇప్పటికే Active Room ఉంది!`);
-        }
-        if (!pin || pin.length < 4) return showToast('❌ కనీసం 4 అంకెల PIN పెట్టండి!');
-        setStore('msh_my_nickname', creatorName);
-
-        const roomId = 'rm23_' + myDeviceId + '_' + Date.now().toString(36);
-        const compositeKey = buildRoomCompositeKey(word, pin);
-        const authHash = computeStrictAuthHash(roomId, word, pin);
-        const lockType = document.getElementById('lock-expiry-select').value;
-        const now = Date.now();
-
-        const radarObj = {
-          roomId, authHash, creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
-          teaser, teaserBurned: false, partnerJoined: false, capacity: selectedCapacity,
-          onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + EIGHT_HOURS_MS
-        };
-        announcedRoomIds.add(roomId);
-        liveRadarRooms[roomId] = radarObj;
-        pushRadarUpdate(radarObj);
-
-        myNickname = creatorName; isCreatorOfActiveRoom = true; activeRoomId = roomId; activeRoomKey = compositeKey;
-        activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
-        activeRoomLockType = lockType; wasMutualSession = false; hasChattedMutually = false;
-
-        persistCurrentRoomSession();
-        pinInput.value = ''; teaserInput.value = '';
-        updateRoomScreenState();
-        subscribeGunRoom(activeRoomId);
-        sendHeartbeatPing();
-        showToast(`🔒 "${creatorName}" Room Created (8h Auto-Remove)`);
-      });
-
-      function getOnlineMembersCount() {
-        const now = Date.now();
-        let count = 1;
-        Object.keys(activeMembersMap).forEach(devId => {
-          if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 30000) count++;
-        });
-        return count;
+    function purgeRoomCompletely(roomId) {
+      pendingSecretAlertCount = 0;
+      secretMsgNotifBar.hidden = true;
+      stopContinuousSecretBeep();
+      roomMessagesCache = [];
+      if (roomId) {
+        writeRoomToDb(roomId, { expired: true, burned: true });
+        if (db) remove(ref(db, `roomMessages/${roomId}`)).catch(() => {});
       }
+    }
 
-      function updatePresenceAndMutualGhostUI() {
-        const totalOnline = getOnlineMembersCount();
-        if (totalOnline >= 2) {
-          wasMutualSession = true;
-          persistCurrentRoomSession();
-        }
+    function updateUserSecretControlsUI() {
+      userSecretPowerBtn.textContent = isUserSecretPowerOn ? "● ON" : "○ OFF";
+      userSecretPowerBtn.className = isUserSecretPowerOn
+        ? "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold"
+        : "px-2 py-0.5 rounded-full bg-gray-600 text-white text-[10px] font-bold";
+      updateRoomScreenState();
+    }
 
-        const partnerNames = Object.keys(activeMembersMap)
-          .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 30000)
-          .map(id => activeMembersMap[id].name);
-
-        const labelEl = document.getElementById('partner-presence-label');
-        if (labelEl) {
-          labelEl.innerHTML = partnerNames.length > 0
-            ? `<span class="text-emerald-400">🟢🟢 ${totalOnline}/${selectedCapacity} Online (${partnerNames.join(', ')})</span>`
-            : `<span class="text-amber-300">🟡 1/${selectedCapacity} Online • Waiting...</span>`;
-        }
-
-        if (totalOnline >= 2) {
-          ghostModeBtn.disabled = false;
-          if (isGhostModeOn) {
-            ghostModeBtn.className = 'px-2 py-1 rounded-full bg-purple-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow cursor-pointer';
-            document.getElementById('ghost-icon').textContent = '👻'; document.getElementById('ghost-label').textContent = 'Ghost ON';
-          } else {
-            ghostModeBtn.className = 'px-2 py-1 rounded-full bg-emerald-600/30 border border-emerald-400 text-emerald-200 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer';
-            document.getElementById('ghost-icon').textContent = '👁️'; document.getElementById('ghost-label').textContent = 'Visible';
-          }
-        } else {
-          isGhostModeOn = false; ghostModeBtn.disabled = true;
-          ghostModeBtn.className = 'px-2 py-1 rounded-full bg-white/5 border border-white/15 text-white/40 text-[11px] font-extrabold flex items-center gap-1 cursor-not-allowed';
-          document.getElementById('ghost-icon').textContent = '🔒'; document.getElementById('ghost-label').textContent = 'Ghost';
-        }
-      }
-
-      ghostModeBtn.addEventListener('click', () => {
-        if (getOnlineMembersCount() < 2) return showToast('🔒 ఇద్దరు ఉన్నప్పుడు మాత్రమే Ghost Mode!');
-        isGhostModeOn = !isGhostModeOn;
-        updatePresenceAndMutualGhostUI();
-        if (isGhostModeOn) showToast('👻 Ghost Mode ON');
-        else { sendHeartbeatPing(); showToast('👁️ Online Visible'); }
-      });
-
-      function sendHeartbeatPing() {
-        if (!activeRoomId || !activeRoomKey || isGhostModeOn) return;
-        const now = Date.now();
-        pushRoomEvent(activeRoomId, {
-          id: 'hb_' + myDeviceId + '_' + Math.floor(now / 2000),
-          roomId: activeRoomId, sender: myNickname || 'Member', deviceId: myDeviceId,
-          kind: 'heartbeat', capacity: selectedCapacity, lockType: activeRoomLockType,
-          cipher: cipherWithKey('PING', activeRoomKey), ts: now, expiresAt: now + 35000
-        });
-
-        if (activeRoomId && liveRadarRooms[activeRoomId]) {
-          const r = liveRadarRooms[activeRoomId];
-          r.onlineCount = getOnlineMembersCount();
-          r.updatedAt = now;
-          liveRadarRooms[activeRoomId] = r;
-          pushRadarUpdate(r);
-        }
-      }
-
-      function ingestIncomingSecretMsg(msg) {
-        if (!msg || !msg.id || !msg.roomId) return;
-        if (msg.ts && msg.ts < SESSION_BOOT_TS - 120000) return;
-
-        const now = Date.now();
-        if (msg.kind === 'burn_room' || msg.burned) {
-          if (String(msg.roomId) === String(activeRoomId)) {
-            setStore('msh_enc_rooms_v23', []);
-            renderRoomMessages();
-          }
-          return;
-        }
-        if (msg.expiresAt && now >= msg.expiresAt) return;
-        if (msg.deleteAt && msg.deleteAt > 0 && now >= msg.deleteAt) return;
-
-        if (String(msg.roomId) === String(activeRoomId) && msg.deviceId !== myDeviceId) {
-          activeMembersMap[msg.deviceId] = { name: msg.sender || 'Partner', ts: now };
-          wasMutualSession = true;
-          updatePresenceAndMutualGhostUI();
-        }
-
-        if (msg.kind === 'webrtc_signal') {
-          handleIncomingWebRtcSignal(msg);
-          return;
-        }
-
-        if (msg.kind === 'heartbeat' || !msg.cipher) return;
-
-        const allMsgs = getStore('msh_enc_rooms_v23', []);
-        const existingIdx = allMsgs.findIndex(m => m.id === msg.id);
-
-        if (existingIdx === -1) {
-          allMsgs.push({
-            id: msg.id, roomId: String(msg.roomId), sender: msg.sender || 'Partner',
-            deviceId: msg.deviceId || '', kind: msg.kind || 'text', cipher: msg.cipher,
-            reaction: msg.reaction || '', delivered: true,
-            expiresAt: msg.expiresAt || (now + SIXTY_SEC_MS),
-            deleteAt: (msg.deleteAt && msg.deleteAt > 0) ? msg.deleteAt : null
-          });
-          setStore('msh_enc_rooms_v23', allMsgs);
-
-          if (String(msg.roomId) === String(activeRoomId)) {
-            if (msg.deviceId !== myDeviceId) {
-              hasChattedMutually = true;
-              persistCurrentRoomSession();
-              const plainPreview = decipherWithKey(msg.cipher, activeRoomKey) || '';
-              const labelPreview = msg.kind === 'photo' ? '📷 Photo' : (msg.kind === 'voice' ? '🎙️ Voice' : (msg.kind === 'location' ? '📍 Location' : plainPreview));
-              startContinuousSecretAlert(msg.sender || 'Partner', labelPreview);
-            }
-            renderRoomMessages();
-          }
-        } else {
-          let updated = false;
-          if (msg.deleteAt && msg.deleteAt > 0 && !allMsgs[existingIdx].deleteAt) { allMsgs[existingIdx].deleteAt = msg.deleteAt; updated = true; }
-          if (msg.reaction !== undefined && msg.reaction !== allMsgs[existingIdx].reaction) { allMsgs[existingIdx].reaction = msg.reaction; updated = true; }
-          if (updated) { setStore('msh_enc_rooms_v23', allMsgs); renderRoomMessages(); }
-        }
-      }
-
-      function connectRealtimeSecretRoom(roomId, compositeKey) {
-        if (!roomId || !compositeKey || activeListenerId === roomId) return;
-        activeListenerId = roomId;
-        subscribeGunRoom(roomId);
-
-        activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
-        activeRoomEventSources = [];
-        getBest10RoomUrls(roomId).forEach(url => {
-          try {
-            const es = new EventSource(`${url}/sse`);
-            es.onmessage = (ev) => {
-              try {
-                const w = JSON.parse(ev.data);
-                if (w && w.message) ingestIncomingSecretMsg(JSON.parse(w.message));
-              } catch (e) {}
-            };
-            activeRoomEventSources.push(es);
-          } catch (e) {}
-        });
-
-        pollRoomServersFast(roomId);
-        sendHeartbeatPing();
-      }
-
-      function lockAndExitRoom(toastMsg, forceBurnRoom) {
-        const closingRoomId = activeRoomId, closingRoomKey = activeRoomKey;
-        const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
-        const partnerHasVisited = Boolean(wasMutualSession || hasChattedMutually || (r && r.partnerJoined) || !isCreatorOfActiveRoom);
-
-        if (forceBurnRoom || activeRoomLockType === '1time' || partnerHasVisited) {
-          purgeRoomCompletely(closingRoomId, closingRoomKey);
-          if (!toastMsg) toastMsg = '💥 Room Closed & Burned';
-        } else if (closingRoomId && r) {
-          r.onlineCount = Math.max(0, (r.onlineCount || 1) - 1);
-          r.updatedAt = Date.now();
-          liveRadarRooms[closingRoomId] = r;
-          pushRadarUpdate(r);
-          if (!toastMsg) toastMsg = '🔒 Room Locked';
-        }
-
-        activeRoomId = ''; activeRoomKey = ''; activeMembersMap = {};
-        isGhostModeOn = false; wasMutualSession = false; hasChattedMutually = false;
-        isCreatorOfActiveRoom = false; subscribedGunRoomId = '';
-        saveSessionRoom(null);
-        updateRoomScreenState();
-        renderLiveRoomsRadar();
-        if (toastMsg) showToast(toastMsg);
-      }
-
-      function updateRoomScreenState() {
-        document.getElementById('secret-global-off-box').hidden = isSecretRoomGlobalOn;
-        document.getElementById('user-secret-off-box').hidden = !(isSecretRoomGlobalOn && !isUserSecretPowerOn && !activeRoomKey);
-        document.getElementById('secret-lobby-scroll').hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
-        document.getElementById('bottom-join-dock').hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
-
-        if (activeRoomId && activeRoomKey && isSecretRoomGlobalOn) {
-          mainAppHeader.hidden = true; lobbyScreen.hidden = true; roomScreen.hidden = false;
-          document.getElementById('active-room-title').textContent = `🔓 ${activeRoomDisplayLabel}`;
-          updateSecretMsgAlertButtonUI();
-          connectRealtimeSecretRoom(activeRoomId, activeRoomKey);
-          updatePresenceAndMutualGhostUI();
-          renderRoomMessages();
-          syncViewportHeight();
-        } else {
-          stopLiveTalking();
-          pendingSecretAlertCount = 0;
-          secretMsgNotifBar.hidden = true;
-          stopContinuousSecretBeep();
-          mainAppHeader.hidden = false; lobbyScreen.hidden = false; roomScreen.hidden = true;
-          activeRoomEventSources.forEach(es => { try { es.close(); } catch (e) {} });
-          activeRoomEventSources = [];
-          activeListenerId = '';
-          renderLiveRoomsRadar();
-          syncViewportHeight();
-        }
-      }
-
-      document.getElementById('exit-room-btn').addEventListener('click', () => lockAndExitRoom('', false));
-      document.getElementById('bottom-back-room-btn').addEventListener('click', () => lockAndExitRoom('', false));
-      document.getElementById('burn-room-now-btn').addEventListener('click', () => lockAndExitRoom('💥 Room Burned', true));
-
-      document.querySelectorAll('.quick-emoji-btn').forEach(btn => btn.addEventListener('click', () => sendSecretPayload('text', btn.dataset.emoji)));
-
-      document.getElementById('share-live-loc-btn').addEventListener('click', () => {
-        if (!navigator.geolocation) return showToast('📍 GPS సపోర్ట్ లేదు');
-        showToast('📍 Fetching GPS...');
-        navigator.geolocation.getCurrentPosition(pos => {
-          const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-          sendSecretPayload('location', mapsUrl);
-          showToast('📍 Live Location Sent');
-        }, () => showToast('📍 Location Permission ఇవ్వండి!'));
-      });
-
-      const secretPhotoBtn = document.getElementById('secret-photo-btn'), secretPhotoInput = document.getElementById('secret-photo-input');
-      secretPhotoBtn.addEventListener('click', () => secretPhotoInput.click());
-      secretPhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || !activeRoomKey) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement('canvas');
-            const scale = Math.min(1, 260 / img.width);
-            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            sendSecretPayload('photo', canvas.toDataURL('image/jpeg', 0.6));
-            showToast('📷 Photo Sent');
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-        secretPhotoInput.value = '';
-      });
-
-      window.openPhotoZoom = function (ev, imgSrc) {
-        ev.stopPropagation();
-        document.getElementById('zoomed-secret-img').src = imgSrc;
-        document.getElementById('photo-zoom-modal').showModal();
-      };
-
-      window.reactRoomMsg = function (id) {
-        const list = getStore('msh_enc_rooms_v23', []);
-        const item = list.find(m => m.id === id);
-        if (!item) return;
-        const cycle = ['', '🌸', '🐶', '🐱', '✨', '😊'];
-        item.reaction = cycle[(cycle.indexOf(item.reaction || '') + 1) % cycle.length];
-        setStore('msh_enc_rooms_v23', list);
-        pushRoomEvent(activeRoomId, item);
-        renderRoomMessages();
-      };
-
-      window.deleteRoomMsg = function (id) {
-        setStore('msh_enc_rooms_v23', getStore('msh_enc_rooms_v23', []).filter(m => m.id !== id));
-        renderRoomMessages();
-      };
-
-      function renderRoomMessages() {
-        const now = Date.now();
-        let allMsgs = getStore('msh_enc_rooms_v23', []);
-        let changed = false;
-
-        allMsgs = allMsgs.filter(m => {
-          if (m.burned || m.kind === 'burn_room') { changed = true; return false; }
-          if (m.deleteAt && m.deleteAt > 0 && now >= m.deleteAt) { changed = true; return false; }
-          if (m.expiresAt && now >= m.expiresAt) { changed = true; return false; }
-          return true;
-        });
-
-        const roomMsgs = allMsgs.filter(m => String(m.roomId) === String(activeRoomId));
-        if (activeRoomId && activeRoomKey) {
-          roomMsgs.forEach(m => {
-            if (m.deviceId !== myDeviceId && (!m.deleteAt || m.deleteAt === 0)) {
-              const burnDuration = (m.kind === 'photo' || m.kind === 'voice' || m.kind === 'location') ? THIRTY_SEC_MS : SIXTY_SEC_MS;
-              m.deleteAt = now + burnDuration;
-              m.delivered = true;
-              changed = true;
-              pushRoomEvent(activeRoomId, m);
-            }
-          });
-        }
-        if (changed) setStore('msh_enc_rooms_v23', allMsgs);
-
-        const feed = document.getElementById('whisper-feed');
-        if (!activeRoomKey) return;
-
-        if (!roomMsgs.length) {
-          feed.innerHTML = `<div class="my-auto mx-auto max-w-xs bg-[#280D1A]/90 border border-rose-500/30 text-rose-100 text-xs px-4 py-3.5 rounded-2xl shadow-lg text-center leading-relaxed">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ పంపండి లేదా <strong>🎙️ Live Talk</strong> నొక్కండి.</div>`;
-          renderCctvAdmin();
-          return;
-        }
-
-        feed.innerHTML = roomMsgs.map(m => {
-          const isMine = (m.deviceId === myDeviceId);
-          const decoded = decipherWithKey(m.cipher, activeRoomKey) || '';
-          const secsLeft = (m.deleteAt && m.deleteAt > 0) ? Math.max(1, Math.ceil((m.deleteAt - now) / 1000)) : null;
-          const statusTag = secsLeft
-            ? `<span class="burn-badge px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-extrabold">🔥 ${secsLeft}s</span>`
-            : `<span class="text-emerald-300 font-mono text-[10px] font-bold">✓✓</span>`;
-          const reactPill = m.reaction ? `<span class="mt-0.5 self-end px-1.5 py-0.2 rounded-full bg-black/40 border border-rose-400/40 text-xs shadow">${m.reaction}</span>` : '';
-
-          let bodyHtml = '';
-          if (m.kind === 'photo' && decoded.startsWith('data:image')) {
-            bodyHtml = `<div onclick="openPhotoZoom(event, '${decoded}')" class="relative mt-0.5 w-36 h-28 rounded-xl overflow-hidden border border-rose-400/40 bg-black/50 cursor-zoom-in"><img src="${decoded}" alt="Photo" class="w-full h-full object-cover select-none"><span class="absolute bottom-1 right-1 px-1.5 py-0.2 rounded-full bg-black/80 text-amber-300 font-mono text-[9px] font-extrabold">${secsLeft ? `🔥 ${secsLeft}s` : '🔍 30s'}</span></div>`;
-          } else if (m.kind === 'voice' && decoded.startsWith('data:audio')) {
-            bodyHtml = `<div onclick="event.stopPropagation()" class="mt-1 flex items-center gap-1.5 bg-black/35 rounded-xl px-2 py-1"><audio controls preload="metadata" src="${decoded}" class="h-8 w-48 max-w-full"></audio></div>`;
-          } else if (m.kind === 'location' && decoded.startsWith('https://maps.google.com')) {
-            bodyHtml = `<a href="${decoded}" target="_blank" onclick="event.stopPropagation()" class="mt-1 px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow"><span>📍 Open Location</span></a>`;
-          } else {
-            const isEmojiOnly = /^[\p{Emoji}\s]{1,6}$/u.test(decoded);
-            bodyHtml = `<p class="${isEmojiOnly ? 'text-3xl py-0.5' : 'text-sm sm:text-base'} leading-snug break-words whitespace-pre-wrap">${decoded || '🔒 Encrypted'}</p>`;
-          }
-
-          return `
-            <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? 'self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none' : 'self-start bg-[#2A111D] border border-rose-500/30 text-rose-50 rounded-tl-none'} max-w-[85%] rounded-2xl px-3 py-1.5 shadow-md flex flex-col gap-0.5 cursor-pointer transition">
-              <div class="flex items-center justify-between gap-2.5 text-[10px] font-extrabold ${isMine ? 'text-rose-100' : 'text-rose-300'}">
-                <span>${isMine ? 'You' : m.sender}</span>
-                ${statusTag}
-              </div>
-              ${bodyHtml}
-              ${reactPill}
-            </div>
-          `;
-        }).join('');
-
-        feed.scrollTop = feed.scrollHeight;
-        renderCctvAdmin();
-      }
-
-      setInterval(() => {
-        sweepEightHourExpirations();
-        renderRoomMessages();
-        renderLiveRoomsRadar();
-        if (activeRoomId) updatePresenceAndMutualGhostUI();
-      }, 1000);
-
-      setInterval(() => {
-        pollRadarServersFast();
-        if (activeRoomId) {
-          pollRoomServersFast(activeRoomId);
-          sendHeartbeatPing();
-        }
-      }, 1500);
-
+    userSecretPowerBtn.addEventListener("click", () => {
+      requestMobileNotificationPermission();
+      isUserSecretPowerOn = !isUserSecretPowerOn;
+      setStore("msh_user_secret_power", isUserSecretPowerOn);
       updateUserSecretControlsUI();
-      fullSyncAll10Servers();
+    });
 
-      const whisperForm = document.getElementById('whisper-form'), whisperTextEl = document.getElementById('whisper-text');
+    document.getElementById("manual-sync-radar-btn").addEventListener("click", () => {
+      requestMobileNotificationPermission();
+      if (!hasRealFirebase) {
+        showToast("⚠️ Firebase Database URL సెట్ చేయండి — అప్పుడే వేరే ఫోన్లకు sync అవుతుంది");
+      } else {
+        showToast("✅ Real-Time Sync Active");
+      }
+      sweepEightHourExpirations();
+      renderLiveRoomsRadar();
+    });
 
-      function sendSecretPayload(kind, plainContent) {
-        requestMobileNotificationPermission();
-        if (!plainContent || !activeRoomId || !activeRoomKey) return;
-        const msgObj = {
-          id: 'rm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          roomId: String(activeRoomId), sender: myNickname || 'Member', deviceId: myDeviceId,
-          kind, capacity: selectedCapacity, lockType: activeRoomLockType,
-          cipher: cipherWithKey(plainContent, activeRoomKey), reaction: '', delivered: false,
-          ts: Date.now(), expiresAt: Date.now() + SIXTY_SEC_MS, deleteAt: 0
-        };
-        seenEventIds.add(msgObj.id);
+    document.querySelectorAll(".cap-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCapacity = Number(btn.dataset.cap);
+        document.querySelectorAll(".cap-btn").forEach(b => {
+          b.className = b === btn
+            ? "cap-btn py-0.5 rounded bg-rose-600 text-white text-[11px] font-extrabold"
+            : "cap-btn py-0.5 rounded bg-white/10 text-rose-200 text-[11px] font-bold";
+        });
+      });
+    });
 
-        if (getOnlineMembersCount() >= 2) {
-          hasChattedMutually = true; wasMutualSession = true; persistCurrentRoomSession();
-        }
+    function isNameCurrentlyLockedByOtherRoom(creatorName) {
+      const targetNorm = normalizeNameKey(creatorName);
+      if (!targetNorm) return false;
+      const now = Date.now();
+      return Object.values(liveRadarRooms).some(r => {
+        if (!r || r.expired || r.burned || (r.expiresAt && now >= r.expiresAt)) return false;
+        return normalizeNameKey(r.creatorName) === targetNorm;
+      });
+    }
 
-        const allMsgs = getStore('msh_enc_rooms_v23', []);
-        if (!allMsgs.some(m => m.id === msgObj.id)) { allMsgs.push(msgObj); setStore('msh_enc_rooms_v23', allMsgs); }
+    radarSearchInput.addEventListener("input", renderLiveRoomsRadar);
 
-        pushRoomEvent(activeRoomId, msgObj);
-        renderRoomMessages();
+    window.selectRadarRoomRow = function (roomId) {
+      selectedRadarRoomId = roomId;
+      renderLiveRoomsRadar();
+    };
+
+    function renderLiveRoomsRadar() {
+      const now = Date.now();
+      const container = document.getElementById("live-rooms-list");
+      const countBadge = document.getElementById("radar-total-count");
+      if (!container) return;
+
+      const q = (radarSearchInput.value || "").trim().toLowerCase();
+      const allActive = Object.values(liveRadarRooms)
+        .filter(r => r && !r.expired && !r.burned && (!r.expiresAt || now < r.expiresAt))
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const filteredList = q ? allActive.filter(r => (r.creatorName || "").toLowerCase().includes(q)) : allActive;
+
+      if (countBadge) countBadge.textContent = q ? `${filteredList.length} Found` : `${allActive.length} Active`;
+
+      if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
+        selectedRadarRoomId = filteredList[0].roomId;
+      } else if (filteredList.length === 0) {
+        selectedRadarRoomId = "";
       }
 
-      whisperForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const plainText = whisperTextEl.value.trim();
-        if (!plainText || !activeRoomKey) return;
-        sendSecretPayload('text', plainText);
-        whisperTextEl.value = ''; whisperTextEl.focus();
+      if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) {
+        const sel = liveRadarRooms[selectedRadarRoomId];
+        bigJoinBtnText.textContent = `LOGIN TO ${sel.creatorName.toUpperCase()} (${sel.onlineCount || 1}/${sel.capacity || 2})`;
+      } else {
+        bigJoinBtnText.textContent = "LOGIN WITH PIN";
+      }
+
+      if (!filteredList.length) {
+        container.innerHTML = `<div class="my-auto py-4 text-center text-xs text-rose-200/75 leading-relaxed">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : "ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు.<br>కింద మీ Unique పేరు &amp; PIN కొట్టి <strong>Create Lock</strong> నొక్కండి!"}</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredList.map(r => {
+        const isSelected = (r.roomId === selectedRadarRoomId);
+        const isOnline = (now - (r.updatedAt || 0)) < 35000;
+        const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
+        const isFull = (r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
+
+        const statusPill = isOnline
+          ? `<span class="text-emerald-400 font-mono text-[10px] font-extrabold">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>`
+          : `<span class="text-amber-300 font-mono text-[10px] font-bold">🟡 ${formatRemainingHours(r.expiresAt)}</span>`;
+
+        const teaserLine = showTeaser
+          ? `<p onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" class="text-[11px] text-amber-200 truncate mt-0.5">💬 "${r.teaser}"</p>`
+          : "";
+
+        return `
+          <div onclick="selectRadarRoomRow('${r.roomId}')" class="px-2.5 py-1.5 rounded-xl ${isSelected ? "bg-rose-600/35 border border-emerald-400" : "bg-white/5 border border-white/10"} flex items-center justify-between gap-2 cursor-pointer transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-white truncate">🔹 ${r.creatorName}</span>
+                ${statusPill}
+              </div>
+              ${teaserLine}
+            </div>
+            <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? "disabled" : ""} class="px-2.5 py-1 rounded-full ${isFull ? "bg-gray-600 text-gray-300 cursor-not-allowed" : "bg-emerald-500 hover:bg-emerald-400 text-[#022C22] active:scale-95"} text-[11px] font-extrabold shrink-0 shadow">
+              ${isFull ? "🔒 Full" : "🔓 Login"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    bigBandaJoinBtn.addEventListener("click", () => {
+      requestMobileNotificationPermission();
+      if (activeRoomId) return showToast("🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!");
+      if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) openJoinModalForRoom(selectedRadarRoomId);
+      else {
+        pendingJoinTargetRoom = null;
+        document.getElementById("join-modal-title").textContent = "🔓 Login with Secret PIN";
+        document.getElementById("join-word-box").hidden = false;
+        document.getElementById("join-word-input").value = "";
+        document.getElementById("join-pin-input").value = "";
+        document.getElementById("join-pin-modal").showModal();
+      }
+    });
+
+    window.openJoinModalForRoom = function (roomId) {
+      requestMobileNotificationPermission();
+      if (activeRoomId && activeRoomId !== roomId) return showToast("🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!");
+      const r = liveRadarRooms[roomId];
+      if (!r) return showToast("⚠️ ఈ రూమ్ అందుబాటులో లేదు!");
+      if ((r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId) return showToast("🚫 Room Full!");
+      pendingJoinTargetRoom = r;
+      document.getElementById("join-modal-title").textContent = `🔓 Login • ${r.creatorName}`;
+      document.getElementById("join-word-box").hidden = !r.hasWord;
+      document.getElementById("join-word-input").value = "";
+      document.getElementById("join-pin-input").value = "";
+      document.getElementById("join-pin-modal").showModal();
+    };
+
+    document.getElementById("join-pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      requestMobileNotificationPermission();
+      const pin = normalizePin(document.getElementById("join-pin-input").value);
+      const word = normalizeWord(document.getElementById("join-word-input").value);
+      const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
+
+      if (!r) return showToast("❌ తప్పు Secret Word లేదా PIN!");
+
+      const expectedHash = computeStrictAuthHash(r.roomId, word, pin);
+      if (r.authHash && expectedHash !== r.authHash) return showToast("❌ తప్పు PIN!");
+
+      const enteredKey = buildRoomCompositeKey(word, pin);
+      const isCreatorReentering = (r.creatorDevice === myDeviceId);
+      const joinerName = isCreatorReentering ? r.creatorName : `Partner-${shortUserCode}`;
+
+      myNickname = joinerName;
+      isCreatorOfActiveRoom = isCreatorReentering;
+      activeRoomId = r.roomId;
+      activeRoomKey = enteredKey;
+      activeRoomDisplayLabel = r.hasWord ? `${r.creatorName} (${word})` : `${r.creatorName}'s Room`;
+      selectedCapacity = r.capacity || 2;
+      activeRoomLockType = r.lockType || "mutual";
+      wasMutualSession = Boolean(r.partnerJoined) || !isCreatorReentering;
+      hasChattedMutually = false;
+      newRoomAlertBanner.hidden = true;
+      latestAlertRoomId = "";
+      newRoomAlertExpiresAt = 0;
+
+      r.partnerJoined = true;
+      r.teaserBurned = true;
+      r.teaser = "";
+      r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
+      r.updatedAt = Date.now();
+      r.expiresAt = Math.min(r.expiresAt || (Date.now() + EIGHT_HOURS_MS), Date.now() + EIGHT_HOURS_MS);
+      writeRoomToDb(r.roomId, r);
+
+      persistCurrentRoomSession();
+      document.getElementById("join-pin-modal").close();
+      updateRoomScreenState();
+      attachRoomMessageListener(activeRoomId);
+      sendHeartbeatPing();
+      showToast("🔓 Room Connected!");
+    });
+
+    document.getElementById("create-room-form").addEventListener("submit", e => {
+      e.preventDefault();
+      requestMobileNotificationPermission();
+      if (!isSecretRoomGlobalOn) return;
+      if (activeRoomId) return showToast("🚫 ముందు పాత రూమ్ నుండి Lock/Exit అవ్వండి!");
+      const creatorName = nickInput.value.trim();
+      const pin = normalizePin(pinInput.value);
+      const word = normalizeWord(wordInput.value);
+      const teaser = teaserInput.value.trim();
+
+      if (!creatorName) return showToast("మీ Unique పేరు ఎంటర్ చేయండి!");
+      if (isNameCurrentlyLockedByOtherRoom(creatorName)) {
+        return showToast(`🚫 "${creatorName}" పేరుతో ఇప్పటికే Active Room ఉంది!`);
+      }
+      if (!pin || pin.length < 4) return showToast("❌ కనీసం 4 అంకెల PIN పెట్టండి!");
+      setStore("msh_my_nickname", creatorName);
+
+      const roomId = "rm_" + myDeviceId + "_" + Date.now().toString(36);
+      const compositeKey = buildRoomCompositeKey(word, pin);
+      const authHash = computeStrictAuthHash(roomId, word, pin);
+      const lockType = document.getElementById("lock-expiry-select").value;
+      const now = Date.now();
+
+      const radarObj = {
+        roomId, authHash, creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
+        teaser, teaserBurned: false, partnerJoined: false, capacity: selectedCapacity,
+        onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + EIGHT_HOURS_MS
+      };
+      announcedRoomIds.add(roomId);
+      writeRoomToDb(roomId, radarObj);
+
+      myNickname = creatorName;
+      isCreatorOfActiveRoom = true;
+      activeRoomId = roomId;
+      activeRoomKey = compositeKey;
+      activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
+      activeRoomLockType = lockType;
+      wasMutualSession = false;
+      hasChattedMutually = false;
+
+      persistCurrentRoomSession();
+      pinInput.value = "";
+      teaserInput.value = "";
+      updateRoomScreenState();
+      attachRoomMessageListener(activeRoomId);
+      sendHeartbeatPing();
+      showToast(`🔒 "${creatorName}" Room Created (8h Auto-Remove)`);
+    });
+
+    function getOnlineMembersCount() {
+      const now = Date.now();
+      let count = 1;
+      Object.keys(activeMembersMap).forEach(devId => {
+        if (devId !== myDeviceId && (now - activeMembersMap[devId].ts) < 35000) count++;
+      });
+      return count;
+    }
+
+    function updatePresenceAndMutualGhostUI() {
+      const totalOnline = getOnlineMembersCount();
+      if (totalOnline >= 2) {
+        wasMutualSession = true;
+        persistCurrentRoomSession();
+      }
+
+      const partnerNames = Object.keys(activeMembersMap)
+        .filter(id => id !== myDeviceId && (Date.now() - activeMembersMap[id].ts) < 35000)
+        .map(id => activeMembersMap[id].name);
+
+      const labelEl = document.getElementById("partner-presence-label");
+      if (labelEl) {
+        labelEl.innerHTML = partnerNames.length > 0
+          ? `<span class="text-emerald-400">🟢🟢 ${totalOnline}/${selectedCapacity} Online (${partnerNames.join(", ")})</span>`
+          : `<span class="text-amber-300">🟡 1/${selectedCapacity} Online • Waiting...</span>`;
+      }
+
+      if (totalOnline >= 2) {
+        ghostModeBtn.disabled = false;
+        if (isGhostModeOn) {
+          ghostModeBtn.className = "px-2 py-1 rounded-full bg-purple-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow cursor-pointer";
+          document.getElementById("ghost-icon").textContent = "👻";
+          document.getElementById("ghost-label").textContent = "Ghost ON";
+        } else {
+          ghostModeBtn.className = "px-2 py-1 rounded-full bg-emerald-600/30 border border-emerald-400 text-emerald-200 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer";
+          document.getElementById("ghost-icon").textContent = "👁️";
+          document.getElementById("ghost-label").textContent = "Visible";
+        }
+      } else {
+        isGhostModeOn = false;
+        ghostModeBtn.disabled = true;
+        ghostModeBtn.className = "px-2 py-1 rounded-full bg-white/5 border border-white/15 text-white/40 text-[11px] font-extrabold flex items-center gap-1 cursor-not-allowed";
+        document.getElementById("ghost-icon").textContent = "🔒";
+        document.getElementById("ghost-label").textContent = "Ghost";
+      }
+    }
+
+    ghostModeBtn.addEventListener("click", () => {
+      if (getOnlineMembersCount() < 2) return showToast("🔒 ఇద్దరు ఉన్నప్పుడు మాత్రమే Ghost Mode!");
+      isGhostModeOn = !isGhostModeOn;
+      updatePresenceAndMutualGhostUI();
+      if (isGhostModeOn) showToast("👻 Ghost Mode ON");
+      else { sendHeartbeatPing(); showToast("👁️ Online Visible"); }
+    });
+
+    function sendHeartbeatPing() {
+      if (!activeRoomId || !activeRoomKey || isGhostModeOn) return;
+      const now = Date.now();
+      pushRoomMsgToDb(activeRoomId, {
+        id: "hb_" + myDeviceId + "_" + Math.floor(now / 3000),
+        roomId: activeRoomId,
+        sender: myNickname || "Member",
+        deviceId: myDeviceId,
+        kind: "heartbeat",
+        ts: now,
+        expiresAt: now + 40000
       });
 
-      /* PUBLIC 60-SEC LIVE CHAT */
-      let isChatPowerOn = getStore('msh_chat_power', true), isBellSoundOn = getStore('msh_chat_bell', true);
-      const chatPowerBtn = document.getElementById('chat-power-toggle'), chatBellBtn = document.getElementById('chat-bell-toggle'), chatBellIcon = document.getElementById('chat-bell-icon');
-
-      function updateChatUI() {
-        chatPowerBtn.textContent = isChatPowerOn ? '● ON' : '○ OFF';
-        chatPowerBtn.className = isChatPowerOn ? 'px-2.5 py-1 rounded-full bg-royal-emerald text-white text-xs font-extrabold' : 'px-2.5 py-1 rounded-full bg-gray-400 text-white text-xs font-bold';
-        document.getElementById('chat-active-wrapper').hidden = !isChatPowerOn;
-        document.getElementById('chat-off-placeholder').hidden = isChatPowerOn;
-        chatBellIcon.textContent = isBellSoundOn ? 'notifications_active' : 'notifications_off';
+      if (liveRadarRooms[activeRoomId]) {
+        const r = { ...liveRadarRooms[activeRoomId] };
+        r.onlineCount = getOnlineMembersCount();
+        r.updatedAt = now;
+        writeRoomToDb(activeRoomId, r);
       }
-      updateChatUI();
-      chatPowerBtn.addEventListener('click', () => { isChatPowerOn = !isChatPowerOn; setStore('msh_chat_power', isChatPowerOn); updateChatUI(); });
-      chatBellBtn.addEventListener('click', () => { requestMobileNotificationPermission(); isBellSoundOn = !isBellSoundOn; setStore('msh_chat_bell', isBellSoundOn); updateChatUI(); showToast(isBellSoundOn ? '🔔 Bell ON' : '🔇 Muted'); });
+    }
 
-      function playBell() {
-        if (!isChatPowerOn || !isBellSoundOn) return;
-        triggerSecretAlertBeepOnce();
+    function attachRoomMessageListener(roomId) {
+      if (typeof unsubscribeRoomMsgs === "function") {
+        unsubscribeRoomMsgs();
+        unsubscribeRoomMsgs = null;
       }
+      roomMessagesCache = [];
+      if (!db || !roomId) return;
 
-      let flashMessages = [];
-
-      function ingestPublicLiveMsg(msg) {
-        if (!msg || (!msg.text && !msg.audio) || !msg.id) return;
-        if (seenEventIds.has(msg.id)) return;
-        seenEventIds.add(msg.id);
-        if (msg.expiresAt && Date.now() >= msg.expiresAt) return;
-        if (!flashMessages.some(m => m.id === msg.id)) {
-          flashMessages.push(msg);
-          if (msg.deviceId !== myDeviceId) {
-            playBell();
-            fireMobileNotification(`⏱️ ${msg.senderBadge || 'Live Chat'}`, msg.audio ? '🎙️ Voice Note' : msg.text, 'msh_pub_msg');
-          }
-          renderFlashChat();
-        }
-      }
-
-      try {
-        const pubStream = new EventSource(`${PUBLIC_LIVE_URL}/sse`);
-        pubStream.onmessage = (ev) => {
-          try { const w = JSON.parse(ev.data); if (w && w.message) ingestPublicLiveMsg(JSON.parse(w.message)); } catch (e) {}
-        };
-      } catch (e) {}
-
-      function renderFlashChat() {
+      const rRef = ref(db, `roomMessages/${roomId}`);
+      unsubscribeRoomMsgs = onValue(rRef, (snap) => {
+        const val = snap.val() || {};
         const now = Date.now();
-        flashMessages = flashMessages.filter(m => m.expiresAt > now);
-        const feed = document.getElementById('flash-chat-feed');
-        if (!flashMessages.length) {
-          feed.innerHTML = `<div class="my-auto mx-auto bg-white/95 text-[#475550] text-xs px-4 py-2 rounded-full shadow-xs text-center">⏱️ మీ ID (${getMyLiveBadge()}) తో టెక్స్ట్ లేదా 🎙️ వాయిస్ పంపండి (60s)</div>`;
-          return;
-        }
-        feed.innerHTML = flashMessages.map(m => {
-          const isMine = (m.deviceId === myDeviceId);
-          const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
-          const badge = m.senderBadge || '🐶 #USER';
-          const bodyContent = m.audio ? `<audio controls preload="metadata" src="${m.audio}" class="h-8 w-48 max-w-full mt-1"></audio>` : `<span class="text-sm sm:text-base break-words whitespace-pre-wrap leading-snug text-[#111C18]">${m.text}</span>`;
-          return `<div class="${isMine ? 'self-end bg-wa-bubble rounded-tr-none' : 'self-start bg-white rounded-tl-none'} max-w-[82%] rounded-2xl px-3.5 py-2 shadow-sm flex flex-col gap-0.5"><div class="flex items-center justify-between gap-3 text-[10px] font-extrabold ${isMine ? 'text-royal-emerald' : 'text-rose-pink'}"><span>${isMine ? `${badge} (You)` : badge}</span><span class="font-mono text-wa-green">${secs}s ✓✓</span></div>${bodyContent}</div>`;
-        }).join('');
-        feed.scrollTop = feed.scrollHeight;
+        const list = [];
+
+        Object.entries(val).forEach(([msgId, m]) => {
+          if (!m) return;
+          if (m.burned || m.kind === "burn_room") {
+            remove(ref(db, `roomMessages/${roomId}/${msgId}`)).catch(() => {});
+            return;
+          }
+          if (m.expiresAt && now >= m.expiresAt) {
+            remove(ref(db, `roomMessages/${roomId}/${msgId}`)).catch(() => {});
+            return;
+          }
+          if (m.deleteAt && m.deleteAt > 0 && now >= m.deleteAt) {
+            remove(ref(db, `roomMessages/${roomId}/${msgId}`)).catch(() => {});
+            return;
+          }
+
+          if (m.deviceId && m.deviceId !== myDeviceId) {
+            activeMembersMap[m.deviceId] = { name: m.sender || "Partner", ts: Math.max(now, m.ts || now) };
+            wasMutualSession = true;
+          }
+
+          if (m.kind === "heartbeat" || !m.cipher) return;
+
+          const isBrandNew = !seenEventIds.has(m.id) && (m.ts || now) > (SESSION_BOOT_TS - 120000);
+          seenEventIds.add(m.id);
+
+          if (isBrandNew && m.deviceId !== myDeviceId) {
+            hasChattedMutually = true;
+            persistCurrentRoomSession();
+            const plainPreview = decipherWithKey(m.cipher, activeRoomKey) || "";
+            const labelPreview = m.kind === "photo" ? "📷 Photo" : (m.kind === "voice" ? "🎙️ Voice" : (m.kind === "location" ? "📍 Location" : plainPreview));
+            startContinuousSecretAlert(m.sender || "Partner", labelPreview);
+          }
+
+          list.push(m);
+        });
+
+        list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        roomMessagesCache = list;
+        updatePresenceAndMutualGhostUI();
+        renderRoomMessages();
+      });
+    }
+
+    function lockAndExitRoom(toastMsg, forceBurnRoom) {
+      const closingRoomId = activeRoomId;
+      const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
+      const partnerHasVisited = Boolean(wasMutualSession || hasChattedMutually || (r && r.partnerJoined) || !isCreatorOfActiveRoom);
+
+      if (forceBurnRoom || activeRoomLockType === "1time" || partnerHasVisited) {
+        purgeRoomCompletely(closingRoomId);
+        if (!toastMsg) toastMsg = "💥 Room Closed & Burned";
+      } else if (closingRoomId && r) {
+        const nextR = { ...r, onlineCount: Math.max(0, (r.onlineCount || 1) - 1), updatedAt: Date.now() };
+        writeRoomToDb(closingRoomId, nextR);
+        if (!toastMsg) toastMsg = "🔒 Room Locked";
       }
 
-      function sendPublicLiveMessage(txt, audioData) {
-        requestMobileNotificationPermission();
-        const msgObj = { id: 'pub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), deviceId: myDeviceId, senderBadge: getMyLiveBadge(), text: txt || '', audio: audioData || '', expiresAt: Date.now() + SIXTY_SEC_MS };
-        seenEventIds.add(msgObj.id);
-        flashMessages.push(msgObj);
-        sendParallelToServers([PUBLIC_LIVE_URL], msgObj, { channelType: 'public', channelKey: 'pub_pool' });
-        playBell();
+      if (typeof unsubscribeRoomMsgs === "function") {
+        unsubscribeRoomMsgs();
+        unsubscribeRoomMsgs = null;
+      }
+
+      activeRoomId = "";
+      activeRoomKey = "";
+      activeMembersMap = {};
+      roomMessagesCache = [];
+      isGhostModeOn = false;
+      wasMutualSession = false;
+      hasChattedMutually = false;
+      isCreatorOfActiveRoom = false;
+      saveSessionRoom(null);
+      updateRoomScreenState();
+      renderLiveRoomsRadar();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function updateRoomScreenState() {
+      document.getElementById("secret-global-off-box").hidden = isSecretRoomGlobalOn;
+      document.getElementById("user-secret-off-box").hidden = !(isSecretRoomGlobalOn && !isUserSecretPowerOn && !activeRoomKey);
+      document.getElementById("secret-lobby-scroll").hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
+      document.getElementById("bottom-join-dock").hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
+
+      if (activeRoomId && activeRoomKey && isSecretRoomGlobalOn) {
+        mainAppHeader.hidden = true;
+        lobbyScreen.hidden = true;
+        roomScreen.hidden = false;
+        document.getElementById("active-room-title").textContent = `🔓 ${activeRoomDisplayLabel}`;
+        updateSecretMsgAlertButtonUI();
+        attachRoomMessageListener(activeRoomId);
+        updatePresenceAndMutualGhostUI();
+        renderRoomMessages();
+        syncViewportHeight();
+      } else {
+        pendingSecretAlertCount = 0;
+        secretMsgNotifBar.hidden = true;
+        stopContinuousSecretBeep();
+        mainAppHeader.hidden = false;
+        lobbyScreen.hidden = false;
+        roomScreen.hidden = true;
+        renderLiveRoomsRadar();
+        syncViewportHeight();
+      }
+    }
+
+    document.getElementById("exit-room-btn").addEventListener("click", () => lockAndExitRoom("", false));
+    document.getElementById("bottom-back-room-btn").addEventListener("click", () => lockAndExitRoom("", false));
+    document.getElementById("burn-room-now-btn").addEventListener("click", () => lockAndExitRoom("💥 Room Burned", true));
+
+    document.querySelectorAll(".quick-emoji-btn").forEach(btn =>
+      btn.addEventListener("click", () => sendSecretPayload("text", btn.dataset.emoji))
+    );
+
+    document.getElementById("share-live-loc-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) return showToast("📍 GPS సపోర్ట్ లేదు");
+      showToast("📍 Fetching GPS...");
+      navigator.geolocation.getCurrentPosition(pos => {
+        const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+        sendSecretPayload("location", mapsUrl);
+        showToast("📍 Live Location Sent");
+      }, () => showToast("📍 Location Permission ఇవ్వండి!"));
+    });
+
+    const secretPhotoBtn = document.getElementById("secret-photo-btn"), secretPhotoInput = document.getElementById("secret-photo-input");
+    secretPhotoBtn.addEventListener("click", () => secretPhotoInput.click());
+    secretPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activeRoomKey) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 260 / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          sendSecretPayload("photo", canvas.toDataURL("image/jpeg", 0.6));
+          showToast("📷 Photo Sent");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      secretPhotoInput.value = "";
+    });
+
+    window.openPhotoZoom = function (ev, imgSrc) {
+      ev.stopPropagation();
+      document.getElementById("zoomed-secret-img").src = imgSrc;
+      document.getElementById("photo-zoom-modal").showModal();
+    };
+
+    window.reactRoomMsg = function (id) {
+      const item = roomMessagesCache.find(m => m.id === id);
+      if (!item || !activeRoomId) return;
+      const cycle = ["", "🌸", "🐶", "🐱", "✨", "😊"];
+      item.reaction = cycle[(cycle.indexOf(item.reaction || "") + 1) % cycle.length];
+      pushRoomMsgToDb(activeRoomId, item);
+      renderRoomMessages();
+    };
+
+    window.deleteRoomMsg = function (id) {
+      roomMessagesCache = roomMessagesCache.filter(m => m.id !== id);
+      if (db && activeRoomId) remove(ref(db, `roomMessages/${activeRoomId}/${id}`)).catch(() => {});
+      renderRoomMessages();
+    };
+
+    function renderRoomMessages() {
+      const feed = document.getElementById("whisper-feed");
+      if (!activeRoomKey || !feed) return;
+
+      const now = Date.now();
+      const visibleMsgs = roomMessagesCache.filter(m => {
+        if (m.burned || m.kind === "burn_room") return false;
+        if (m.deleteAt && m.deleteAt > 0 && now >= m.deleteAt) return false;
+        if (m.expiresAt && now >= m.expiresAt) return false;
+        return true;
+      });
+
+      if (!visibleMsgs.length) {
+        feed.innerHTML = `<div class="my-auto mx-auto max-w-xs bg-[#280D1A]/90 border border-rose-500/30 text-rose-100 text-xs px-4 py-3.5 rounded-2xl shadow-lg text-center leading-relaxed">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ లేదా ఎమోజీ పంపండి — రియల్-టైమ్‌లో వెళ్తుంది!</div>`;
+        renderCctvAdmin();
+        return;
+      }
+
+      feed.innerHTML = visibleMsgs.map(m => {
+        const isMine = (m.deviceId === myDeviceId);
+        const decoded = decipherWithKey(m.cipher, activeRoomKey) || "";
+        const secsLeft = (m.deleteAt && m.deleteAt > 0) ? Math.max(1, Math.ceil((m.deleteAt - now) / 1000)) : null;
+        const statusTag = secsLeft
+          ? `<span class="burn-badge px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-extrabold">🔥 ${secsLeft}s</span>`
+          : `<span class="text-emerald-300 font-mono text-[10px] font-bold">✓✓</span>`;
+        const reactPill = m.reaction ? `<span class="mt-0.5 self-end px-1.5 py-0.2 rounded-full bg-black/40 border border-rose-400/40 text-xs shadow">${m.reaction}</span>` : "";
+
+        let bodyHtml = "";
+        if (m.kind === "photo" && decoded.startsWith("data:image")) {
+          bodyHtml = `<div onclick="openPhotoZoom(event, '${decoded}')" class="relative mt-0.5 w-36 h-28 rounded-xl overflow-hidden border border-rose-400/40 bg-black/50 cursor-zoom-in"><img src="${decoded}" alt="Photo" class="w-full h-full object-cover select-none"></div>`;
+        } else if (m.kind === "voice" && decoded.startsWith("data:audio")) {
+          bodyHtml = `<div onclick="event.stopPropagation()" class="mt-1 flex items-center gap-1.5 bg-black/35 rounded-xl px-2 py-1"><audio controls preload="metadata" src="${decoded}" class="h-8 w-48 max-w-full"></audio></div>`;
+        } else if (m.kind === "location" && decoded.startsWith("https://maps.google.com")) {
+          bodyHtml = `<a href="${decoded}" target="_blank" onclick="event.stopPropagation()" class="mt-1 px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow"><span>📍 Open Location</span></a>`;
+        } else {
+          const isEmojiOnly = /^[\p{Emoji}\s]{1,6}$/u.test(decoded);
+          bodyHtml = `<p class="${isEmojiOnly ? "text-3xl py-0.5" : "text-sm sm:text-base"} leading-snug break-words whitespace-pre-wrap">${decoded || "🔒 Encrypted"}</p>`;
+        }
+
+        return `
+          <div onclick="reactRoomMsg('${m.id}')" class="${isMine ? "self-end bg-gradient-to-br from-rose-600 to-pink-700 text-white rounded-tr-none" : "self-start bg-[#2A111D] border border-rose-500/30 text-rose-50 rounded-tl-none"} max-w-[85%] rounded-2xl px-3 py-1.5 shadow-md flex flex-col gap-0.5 cursor-pointer transition">
+            <div class="flex items-center justify-between gap-2.5 text-[10px] font-extrabold ${isMine ? "text-rose-100" : "text-rose-300"}">
+              <span>${isMine ? "You" : m.sender}</span>
+              ${statusTag}
+            </div>
+            ${bodyHtml}
+            ${reactPill}
+          </div>
+        `;
+      }).join("");
+
+      feed.scrollTop = feed.scrollHeight;
+      renderCctvAdmin();
+    }
+
+    function sendSecretPayload(kind, plainContent) {
+      requestMobileNotificationPermission();
+      if (!plainContent || !activeRoomId || !activeRoomKey) return;
+      const now = Date.now();
+      const msgObj = {
+        id: "rm_" + now + "_" + Math.random().toString(36).slice(2, 6),
+        roomId: String(activeRoomId),
+        sender: myNickname || "Member",
+        deviceId: myDeviceId,
+        kind,
+        cipher: cipherWithKey(plainContent, activeRoomKey),
+        reaction: "",
+        delivered: true,
+        ts: now,
+        expiresAt: now + SIXTY_SEC_MS,
+        deleteAt: now + SIXTY_SEC_MS
+      };
+      seenEventIds.add(msgObj.id);
+      roomMessagesCache.push(msgObj);
+      renderRoomMessages();
+      pushRoomMsgToDb(activeRoomId, msgObj);
+    }
+
+    const whisperForm = document.getElementById("whisper-form"), whisperTextEl = document.getElementById("whisper-text");
+    whisperForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const plainText = whisperTextEl.value.trim();
+      if (!plainText || !activeRoomKey) return;
+      sendSecretPayload("text", plainText);
+      whisperTextEl.value = "";
+      whisperTextEl.focus();
+    });
+
+    // =========================================================================
+    // VIEW 2: PUBLIC 60-SEC LIVE CHAT (REAL-TIME FIREBASE SYNC)
+    // =========================================================================
+    let isChatPowerOn = getStore("msh_chat_power", true), isBellSoundOn = getStore("msh_chat_bell", true);
+    const chatPowerBtn = document.getElementById("chat-power-toggle"), chatBellBtn = document.getElementById("chat-bell-toggle"), chatBellIcon = document.getElementById("chat-bell-icon");
+
+    function updateChatUI() {
+      chatPowerBtn.textContent = isChatPowerOn ? "● ON" : "○ OFF";
+      chatPowerBtn.className = isChatPowerOn ? "px-2.5 py-1 rounded-full bg-royal-emerald text-white text-xs font-extrabold" : "px-2.5 py-1 rounded-full bg-gray-400 text-white text-xs font-bold";
+      document.getElementById("chat-active-wrapper").hidden = !isChatPowerOn;
+      document.getElementById("chat-off-placeholder").hidden = isChatPowerOn;
+      chatBellIcon.textContent = isBellSoundOn ? "notifications_active" : "notifications_off";
+    }
+    updateChatUI();
+    chatPowerBtn.addEventListener("click", () => { isChatPowerOn = !isChatPowerOn; setStore("msh_chat_power", isChatPowerOn); updateChatUI(); });
+    chatBellBtn.addEventListener("click", () => { requestMobileNotificationPermission(); isBellSoundOn = !isBellSoundOn; setStore("msh_chat_bell", isBellSoundOn); updateChatUI(); showToast(isBellSoundOn ? "🔔 Bell ON" : "🔇 Muted"); });
+
+    function playBell() {
+      if (!isChatPowerOn || !isBellSoundOn) return;
+      triggerSecretAlertBeepOnce();
+    }
+
+    let flashMessages = [];
+
+    if (db) {
+      onValue(ref(db, "liveChat"), (snap) => {
+        const val = snap.val() || {};
+        const now = Date.now();
+        const nextList = [];
+
+        Object.entries(val).forEach(([id, m]) => {
+          if (!m || (!m.text && !m.audio)) return;
+          if (m.expiresAt && now >= m.expiresAt) {
+            remove(ref(db, `liveChat/${id}`)).catch(() => {});
+            return;
+          }
+          const isNewFromOther = !seenEventIds.has(m.id) && m.deviceId !== myDeviceId && (m.ts || now) > (SESSION_BOOT_TS - 120000);
+          seenEventIds.add(m.id);
+
+          if (isNewFromOther) {
+            playBell();
+            fireMobileNotification(`⏱️ ${m.senderBadge || "Live Chat"}`, m.audio ? "🎙️ Voice Note" : m.text, "msh_pub_" + m.id);
+          }
+          nextList.push(m);
+        });
+
+        nextList.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        flashMessages = nextList;
         renderFlashChat();
         renderCctvAdmin();
-      }
-
-      const flashForm = document.getElementById('flash-chat-form'), flashInputEl = document.getElementById('flash-chat-input');
-      flashForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const txt = flashInputEl.value.trim();
-        if (!txt) return;
-        sendPublicLiveMessage(txt, '');
-        flashInputEl.value = ''; flashInputEl.focus();
       });
-      setInterval(() => {
-        renderFlashChat();
-        pollSingleServerUrl(PUBLIC_LIVE_URL, ingestPublicLiveMsg);
-      }, 1500);
+    }
+
+    function renderFlashChat() {
+      const now = Date.now();
+      flashMessages = flashMessages.filter(m => m.expiresAt > now);
+      const feed = document.getElementById("flash-chat-feed");
+      if (!feed) return;
+      if (!flashMessages.length) {
+        feed.innerHTML = `<div class="my-auto mx-auto bg-white/95 text-[#475550] text-xs px-4 py-2 rounded-full shadow-xs text-center">⏱️ మీ ID (${getMyLiveBadge()}) తో టెక్స్ట్ లేదా ఎమోజీ పంపండి (60s)</div>`;
+        return;
+      }
+      feed.innerHTML = flashMessages.map(m => {
+        const isMine = (m.deviceId === myDeviceId);
+        const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+        const badge = m.senderBadge || "🐶 #USER";
+        const bodyContent = m.audio
+          ? `<audio controls preload="metadata" src="${m.audio}" class="h-8 w-48 max-w-full mt-1"></audio>`
+          : `<span class="text-sm sm:text-base break-words whitespace-pre-wrap leading-snug text-[#111C18]">${m.text}</span>`;
+        return `<div class="${isMine ? "self-end bg-wa-bubble rounded-tr-none" : "self-start bg-white rounded-tl-none"} max-w-[82%] rounded-2xl px-3.5 py-2 shadow-sm flex flex-col gap-0.5"><div class="flex items-center justify-between gap-3 text-[10px] font-extrabold ${isMine ? "text-royal-emerald" : "text-rose-pink"}"><span>${isMine ? `${badge} (You)` : badge}</span><span class="font-mono text-wa-green">${secs}s ✓✓</span></div>${bodyContent}</div>`;
+      }).join("");
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendPublicLiveMessage(txt, audioData) {
+      requestMobileNotificationPermission();
+      const now = Date.now();
+      const msgObj = {
+        id: "pub_" + now + "_" + Math.random().toString(36).slice(2, 5),
+        deviceId: myDeviceId,
+        senderBadge: getMyLiveBadge(),
+        text: txt || "",
+        audio: audioData || "",
+        ts: now,
+        expiresAt: now + SIXTY_SEC_MS
+      };
+      seenEventIds.add(msgObj.id);
+      flashMessages.push(msgObj);
       renderFlashChat();
+      renderCctvAdmin();
+      playBell();
+      if (db) set(ref(db, `liveChat/${msgObj.id}`), msgObj).catch(() => {});
+    }
 
-      /* SERVICES + ADMIN */
-      const savedNotice = getStore('msh_top_notice', 'ONLINE');
-      document.getElementById('admin-notice-input').value = savedNotice;
+    document.querySelectorAll(".pub-emoji-btn").forEach(btn => {
+      btn.addEventListener("click", () => sendPublicLiveMessage(btn.dataset.pubEmoji, ""));
+    });
 
-      const DEFAULT_JOBS = [{ id: 'j1', title: 'Site Security Guard (12 Hr)', pay: 'Local • Shift Duty', area: 'Local', expiresAt: Date.now() + TWENTY_HOURS_MS }];
-      const DEFAULT_OLX = [{ id: 'o1', title: 'Exam Prep Books Set', price: '₹350', area: 'Town', expiresAt: Date.now() + TWENTY_FOUR_HOURS_MS }];
-      const DEFAULT_MARRIAGE = [{ id: 'm1', name: 'Profile (28)', qual: 'Graduate • Working', contact: 'Town', expiresAt: Date.now() + TWENTY_FOUR_HOURS_MS }];
-      const DEFAULT_MOVIES = [{ id: 'mv1', title: 'Latest Telugu Releases', info: 'HD Request', link: 'https://www.youtube.com/results?search_query=latest+telugu+movies+2026', expiresAt: Date.now() + THIRTEEN_HOURS_MS }];
+    const flashForm = document.getElementById("flash-chat-form"), flashInputEl = document.getElementById("flash-chat-input");
+    flashForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const txt = flashInputEl.value.trim();
+      if (!txt) return;
+      sendPublicLiveMessage(txt, "");
+      flashInputEl.value = "";
+      flashInputEl.focus();
+    });
 
-      function purgeExpiredPosts() {
-        const now = Date.now();
-        ['msh_jobs_v9', 'msh_olx_v9', 'msh_marriage_v9', 'msh_movies_v9', 'msh_pending_approvals_v9'].forEach(key => {
-          const list = getStore(key, null);
-          if (Array.isArray(list)) {
-            const valid = list.filter(item => !item.expiresAt || item.expiresAt > now);
-            if (valid.length !== list.length) setStore(key, valid);
-          }
-        });
-      }
+    // Hands-Free Voice Recorder
+    let frozenRecorder = null, frozenStream = null, frozenChunks = [], frozenTimerInterval = null, frozenSeconds = 0, frozenTarget = null, shouldSendFrozenAudio = false;
 
-      function renderJobs() {
-        purgeExpiredPosts();
-        const q = (document.getElementById('job-search-input')?.value || '').toLowerCase();
-        const jobs = getStore('msh_jobs_v9', DEFAULT_JOBS).filter(j => !q || `${j.title} ${j.pay}`.toLowerCase().includes(q));
-        document.getElementById('jobs-list-grid').innerHTML = jobs.map(j => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(j.expiresAt)}</span><h3 class="text-sm font-extrabold mt-0.5">${j.title}</h3><p class="text-xs text-royal-emerald font-bold">${j.pay}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Job Apply: ' + j.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply</a></div>`).join('');
-      }
-      document.getElementById('job-search-input').addEventListener('input', renderJobs);
+    function formatTimerSecs(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+    function resetFreezeUI() {
+      clearInterval(frozenTimerInterval);
+      frozenSeconds = 0;
+      document.getElementById("whisper-form").hidden = false;
+      document.getElementById("secret-voice-freeze-bar").hidden = true;
+      document.getElementById("flash-chat-form").hidden = false;
+      document.getElementById("public-voice-freeze-bar").hidden = true;
+    }
 
-      function renderOlx() {
-        purgeExpiredPosts();
-        const list = getStore('msh_olx_v9', DEFAULT_OLX);
-        document.getElementById('olx-grid').innerHTML = list.map(it => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(it.expiresAt)}</span><h3 class="text-sm font-extrabold mt-0.5">${it.title}</h3><p class="text-xs text-royal-emerald font-bold">${it.price} • ${it.area}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('OLX: ' + it.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Contact</a></div>`).join('');
-      }
+    async function startFrozenVoice(target) {
+      requestMobileNotificationPermission();
+      if (frozenRecorder && frozenRecorder.state !== "inactive") return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast("⚠️ Mic సపోర్ట్ లేదు");
+      try {
+        frozenStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        frozenChunks = []; frozenTarget = target; shouldSendFrozenAudio = false;
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "";
+        frozenRecorder = mimeType ? new MediaRecorder(frozenStream, { mimeType }) : new MediaRecorder(frozenStream);
+        frozenRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) frozenChunks.push(ev.data); };
+        frozenRecorder.onstop = () => {
+          if (frozenStream) { frozenStream.getTracks().forEach(t => t.stop()); frozenStream = null; }
+          const sendNow = shouldSendFrozenAudio, currentTarget = frozenTarget;
+          resetFreezeUI();
+          if (!sendNow || !frozenChunks.length) return;
+          const blob = new Blob(frozenChunks, { type: frozenRecorder.mimeType || "audio/webm" });
+          if (blob.size < 250) return showToast("⚠️ వాయిస్ చాలా చిన్నదిగా ఉంది");
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            if (currentTarget === "secret" && activeRoomKey) { sendSecretPayload("voice", reader.result); showToast("🎙️ Voice Sent!"); }
+            else if (currentTarget === "public") { sendPublicLiveMessage("🎙️ Voice Note", reader.result); showToast("🎙️ Live Voice Sent!"); }
+          };
+          reader.readAsDataURL(blob);
+        };
+        frozenRecorder.start(250); frozenSeconds = 0;
+        if (target === "secret") { document.getElementById("whisper-form").hidden = true; document.getElementById("secret-voice-freeze-bar").hidden = false; document.getElementById("secret-voice-timer").textContent = "00:00"; }
+        else { document.getElementById("flash-chat-form").hidden = true; document.getElementById("public-voice-freeze-bar").hidden = false; document.getElementById("public-voice-timer").textContent = "00:00"; }
+        frozenTimerInterval = setInterval(() => {
+          frozenSeconds++;
+          const f = formatTimerSecs(frozenSeconds);
+          if (target === "secret") document.getElementById("secret-voice-timer").textContent = f;
+          else document.getElementById("public-voice-timer").textContent = f;
+          if (frozenSeconds >= 30) finishFrozenVoice(true);
+        }, 1000);
+      } catch (err) { showToast("🎤 Mic Permission ఇవ్వండి!"); }
+    }
 
-      function renderMarriage() {
-        purgeExpiredPosts();
-        const list = getStore('msh_marriage_v9', DEFAULT_MARRIAGE);
-        document.getElementById('marriage-grid').innerHTML = list.map(m => `<div class="p-2.5 rounded-2xl bg-white border border-rose-pink/30 text-center flex flex-col gap-1"><span class="text-[9px] font-mono text-rose-pink">⏳ ${formatRemainingHours(m.expiresAt)}</span><p class="text-xs font-extrabold text-[#831843]">${m.name}</p><p class="text-[11px]">${m.qual}</p><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent('Marriage: ' + m.name)}" target="_blank" class="py-1 rounded-full bg-rose-pink text-white text-[11px] font-bold">Contact</a></div>`).join('');
-      }
+    function finishFrozenVoice(sendFlag) {
+      shouldSendFrozenAudio = sendFlag;
+      if (frozenRecorder && frozenRecorder.state !== "inactive") frozenRecorder.stop();
+      else resetFreezeUI();
+    }
 
-      function renderMovies() {
-        purgeExpiredPosts();
-        const list = getStore('msh_movies_v9', DEFAULT_MOVIES);
-        document.getElementById('movies-grid').innerHTML = list.map(mv => `<div class="p-3 rounded-2xl bg-white/10 flex flex-col gap-1.5"><div class="flex justify-between items-center"><p class="text-xs font-bold text-saffron-gold">🎬 ${mv.title}</p><span class="text-[10px] font-mono text-amber-200">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || 'https://wa.me/' + OWNER_PHONE}" target="_blank" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold self-start">Watch / Ask</a></div>`).join('');
-      }
+    document.getElementById("secret-voice-btn").addEventListener("click", () => startFrozenVoice("secret"));
+    document.getElementById("secret-voice-send-btn").addEventListener("click", () => finishFrozenVoice(true));
+    document.getElementById("secret-voice-cancel-btn").addEventListener("click", () => { finishFrozenVoice(false); showToast("✖ Cancelled"); });
+    document.getElementById("public-voice-btn").addEventListener("click", () => startFrozenVoice("public"));
+    document.getElementById("public-voice-send-btn").addEventListener("click", () => finishFrozenVoice(true));
+    document.getElementById("public-voice-cancel-btn").addEventListener("click", () => { finishFrozenVoice(false); showToast("✖ Cancelled"); });
 
-      let postCat = 'olx';
-      const upModal = document.getElementById('universal-post-modal');
-      function openPost(cat, title, expiryText) { postCat = cat; document.getElementById('up-modal-title').textContent = title; document.getElementById('up-expiry-hint').textContent = expiryText; upModal.showModal(); }
-      document.getElementById('open-job-post-btn').onclick = () => openPost('job', 'Post Local Job', '⏳ Auto-removes after 20 Hours');
-      document.getElementById('open-public-olx-btn').onclick = () => openPost('olx', 'Post OLX Item', '⏳ Auto-removes after 24 Hours');
-      document.getElementById('open-marriage-post-btn').onclick = () => openPost('marriage', 'Add Marriage Profile', '⏳ Auto-removes after 24 Hours');
-      document.getElementById('open-movie-post-btn').onclick = () => openPost('movie', 'Add / Request Movie', '⏳ Auto-removes after 13 Hours');
+    // =========================================================================
+    // SERVICES + ADMIN + GAMES
+    // =========================================================================
+    const savedNotice = getStore("msh_top_notice", "ONLINE");
+    document.getElementById("admin-notice-input").value = savedNotice;
 
-      document.getElementById('universal-post-form').onsubmit = e => {
-        e.preventDefault();
-        const f1 = document.getElementById('up-f1').value, f2 = document.getElementById('up-f2').value, f3 = document.getElementById('up-f3').value;
-        const ttl = postCat === 'job' ? TWENTY_HOURS_MS : (postCat === 'movie' ? THIRTEEN_HOURS_MS : TWENTY_FOUR_HOURS_MS);
-        const pending = getStore('msh_pending_approvals_v9', []);
-        pending.unshift({ id: 'p_' + Date.now(), cat: postCat, f1, f2, f3, expiresAt: Date.now() + ttl });
-        setStore('msh_pending_approvals_v9', pending);
-        updatePendingBadge(); upModal.close(); e.target.reset();
-        showToast('✅ Sent for Approval');
-      };
+    const DEFAULT_JOBS = [{ id: "j1", title: "Site Security Guard (12 Hr)", pay: "Local • Shift Duty", area: "Local", expiresAt: Date.now() + TWENTY_HOURS_MS }];
+    const DEFAULT_OLX = [{ id: "o1", title: "Exam Prep Books Set", price: "₹350", area: "Town", expiresAt: Date.now() + TWENTY_FOUR_HOURS_MS }];
+    const DEFAULT_MARRIAGE = [{ id: "m1", name: "Profile (28)", qual: "Graduate • Working", contact: "Town", expiresAt: Date.now() + TWENTY_FOUR_HOURS_MS }];
+    const DEFAULT_MOVIES = [{ id: "mv1", title: "Latest Telugu Releases", info: "HD Request", link: "https://www.youtube.com/results?search_query=latest+telugu+movies+2026", expiresAt: Date.now() + THIRTEEN_HOURS_MS }];
 
-      function updatePendingBadge() {
-        const pending = getStore('msh_pending_approvals_v9', []);
-        const dot = document.getElementById('admin-pending-dot');
-        if (dot) dot.hidden = pending.length === 0;
-      }
-      updatePendingBadge();
-
-      const cctvTabBtn = document.getElementById('admin-cctv-tab-btn');
-      document.getElementById('admin-toggle-btn').addEventListener('click', () => {
-        if (isAdminUnlocked) { isAdminUnlocked = false; document.getElementById('admin-lock-icon').textContent = 'lock'; document.getElementById('admin-status-text').textContent = 'Admin'; cctvTabBtn.hidden = true; openView('view-secret'); renderAllDynamicLists(); }
-        else if (prompt('Admin Password:') === ADMIN_PIN) { isAdminUnlocked = true; document.getElementById('admin-lock-icon').textContent = 'lock_open'; document.getElementById('admin-status-text').textContent = 'ON'; cctvTabBtn.hidden = false; openView('view-cctv'); renderAllDynamicLists(); }
-        else showToast('❌ తప్పు పాస్‌వర్డ్!');
+    function purgeExpiredPosts() {
+      const now = Date.now();
+      ["msh_jobs_v9", "msh_olx_v9", "msh_marriage_v9", "msh_movies_v9", "msh_pending_approvals_v9"].forEach(key => {
+        const list = getStore(key, null);
+        if (Array.isArray(list)) {
+          const valid = list.filter(item => !item.expiresAt || item.expiresAt > now);
+          if (valid.length !== list.length) setStore(key, valid);
+        }
       });
+    }
 
-      document.getElementById('admin-secret-power-btn').addEventListener('click', () => {
-        isSecretRoomGlobalOn = !isSecretRoomGlobalOn; setStore('msh_secret_global_on', isSecretRoomGlobalOn);
-        updateRoomScreenState(); renderCctvAdmin(); showToast(isSecretRoomGlobalOn ? '🔐 Secret Room ON' : '🛑 Secret Room OFF');
-      });
+    function renderJobs() {
+      purgeExpiredPosts();
+      const q = (document.getElementById("job-search-input")?.value || "").toLowerCase();
+      const jobs = getStore("msh_jobs_v9", DEFAULT_JOBS).filter(j => !q || `${j.title} ${j.pay}`.toLowerCase().includes(q));
+      document.getElementById("jobs-list-grid").innerHTML = jobs.map(j => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(j.expiresAt)}</span><h3 class="text-sm font-extrabold mt-0.5">${j.title}</h3><p class="text-xs text-royal-emerald font-bold">${j.pay}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Apply</a></div>`).join("");
+    }
+    document.getElementById("job-search-input").addEventListener("input", renderJobs);
 
-      document.getElementById('admin-notice-save-btn').addEventListener('click', () => {
-        const txt = document.getElementById('admin-notice-input').value.trim() || 'ONLINE';
-        setStore('msh_top_notice', txt); showToast('📢 Updated');
-      });
+    function renderOlx() {
+      purgeExpiredPosts();
+      const list = getStore("msh_olx_v9", DEFAULT_OLX);
+      document.getElementById("olx-grid").innerHTML = list.map(it => `<div class="p-3 rounded-2xl bg-[#F8F5EE] border flex flex-col gap-2"><div><span class="text-[10px] font-mono text-rose-pink font-bold">⏳ ${formatRemainingHours(it.expiresAt)}</span><h3 class="text-sm font-extrabold mt-0.5">${it.title}</h3><p class="text-xs text-royal-emerald font-bold">${it.price} • ${it.area}</p></div><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title)}" target="_blank" class="py-1.5 rounded-full bg-royal-emerald text-white text-xs font-bold text-center">Contact</a></div>`).join("");
+    }
 
-      window.approvePendingItem = function (id) {
-        const pending = getStore('msh_pending_approvals_v9', []);
-        const idx = pending.findIndex(x => x.id === id);
-        if (idx === -1) return;
-        const item = pending[idx]; pending.splice(idx, 1); setStore('msh_pending_approvals_v9', pending);
-        if (item.cat === 'job') { const l = getStore('msh_jobs_v9', DEFAULT_JOBS); l.unshift({ id: item.id, title: item.f1, pay: `${item.f2} • ${item.f3}`, area: item.f3, expiresAt: item.expiresAt }); setStore('msh_jobs_v9', l); }
-        else if (item.cat === 'olx') { const l = getStore('msh_olx_v9', DEFAULT_OLX); l.unshift({ id: item.id, title: item.f1, price: item.f2, area: item.f3, expiresAt: item.expiresAt }); setStore('msh_olx_v9', l); }
-        else if (item.cat === 'marriage') { const l = getStore('msh_marriage_v9', DEFAULT_MARRIAGE); l.unshift({ id: item.id, name: item.f1, qual: item.f2, contact: item.f3, expiresAt: item.expiresAt }); setStore('msh_marriage_v9', l); }
-        else if (item.cat === 'movie') { const l = getStore('msh_movies_v9', DEFAULT_MOVIES); l.unshift({ id: item.id, title: item.f1, info: item.f2, link: '', expiresAt: item.expiresAt }); setStore('msh_movies_v9', l); }
-        updatePendingBadge(); renderAllDynamicLists(); showToast('✅ Approved');
-      };
+    function renderMarriage() {
+      purgeExpiredPosts();
+      const list = getStore("msh_marriage_v9", DEFAULT_MARRIAGE);
+      document.getElementById("marriage-grid").innerHTML = list.map(m => `<div class="p-2.5 rounded-2xl bg-white border border-rose-pink/30 text-center flex flex-col gap-1"><span class="text-[9px] font-mono text-rose-pink">⏳ ${formatRemainingHours(m.expiresAt)}</span><p class="text-xs font-extrabold text-[#831843]">${m.name}</p><p class="text-[11px]">${m.qual}</p><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Marriage: " + m.name)}" target="_blank" class="py-1 rounded-full bg-rose-pink text-white text-[11px] font-bold">Contact</a></div>`).join("");
+    }
 
-      window.rejectPendingItem = function (id) { setStore('msh_pending_approvals_v9', getStore('msh_pending_approvals_v9', []).filter(x => x.id !== id)); updatePendingBadge(); renderCctvAdmin(); showToast('🗑️ Rejected'); };
-      window.clearAllChatsAdmin = function () { setStore('msh_enc_rooms_v23', []); liveRadarRooms = {}; flashMessages = []; renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast('🧹 All Cleared'); };
+    function renderMovies() {
+      purgeExpiredPosts();
+      const list = getStore("msh_movies_v9", DEFAULT_MOVIES);
+      document.getElementById("movies-grid").innerHTML = list.map(mv => `<div class="p-3 rounded-2xl bg-white/10 flex flex-col gap-1.5"><div class="flex justify-between items-center"><p class="text-xs font-bold text-saffron-gold">🎬 ${mv.title}</p><span class="text-[10px] font-mono text-amber-200">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || "https://wa.me/" + OWNER_PHONE}" target="_blank" class="px-3 py-1 rounded-full bg-saffron-gold text-[#1C1917] text-xs font-bold self-start">Watch / Ask</a></div>`).join("");
+    }
 
-      function renderCctvAdmin() {
-        if (!isAdminUnlocked) return;
-        purgeExpiredPosts();
-        const secBtn = document.getElementById('admin-secret-power-btn');
-        if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? '🔐 Secret Room: ON' : '🛑 Secret Room: OFF'; secBtn.className = isSecretRoomGlobalOn ? 'px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold' : 'px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-extrabold'; }
-        const pending = getStore('msh_pending_approvals_v9', []);
-        document.getElementById('admin-pending-list').innerHTML = pending.length ? pending.map(p => `<div class="p-2.5 rounded-xl bg-black/40 flex items-center justify-between gap-2"><div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1C1917] font-extrabold uppercase text-[10px]">${p.cat}</span> <strong class="ml-1">${p.f1}</strong> (${p.f2} • ${p.f3})</div><div class="flex gap-1.5 shrink-0"><button onclick="approvePendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">✅ Approve</button><button onclick="rejectPendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold">✖</button></div></div>`).join('') : '<p class="text-white/60">No pending approvals</p>';
-        const rooms = getStore('msh_enc_rooms_v23', []);
-        document.getElementById('cctv-love-list').innerHTML = rooms.length ? rooms.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === 'photo' ? '📷 30s Photo' : (w.kind === 'voice' ? '🎙️ 30s Voice' : (w.kind === 'location' ? '📍 30s GPS' : '🔒 Encrypted Msg'))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active secret room items</p>';
-        document.getElementById('cctv-chat-list').innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${m.senderBadge || ''}] ${m.audio ? '🎙️ Voice' : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join('') : '<p class="text-white/60">No active live chat items</p>';
+    let postCat = "olx";
+    const upModal = document.getElementById("universal-post-modal");
+    function openPost(cat, title, expiryText) { postCat = cat; document.getElementById("up-modal-title").textContent = title; document.getElementById("up-expiry-hint").textContent = expiryText; upModal.showModal(); }
+    document.getElementById("open-job-post-btn").onclick = () => openPost("job", "Post Local Job", "⏳ Auto-removes after 20 Hours");
+    document.getElementById("open-public-olx-btn").onclick = () => openPost("olx", "Post OLX Item", "⏳ Auto-removes after 24 Hours");
+    document.getElementById("open-marriage-post-btn").onclick = () => openPost("marriage", "Add Marriage Profile", "⏳ Auto-removes after 24 Hours");
+    document.getElementById("open-movie-post-btn").onclick = () => openPost("movie", "Add / Request Movie", "⏳ Auto-removes after 13 Hours");
+
+    document.getElementById("universal-post-form").onsubmit = e => {
+      e.preventDefault();
+      const f1 = document.getElementById("up-f1").value, f2 = document.getElementById("up-f2").value, f3 = document.getElementById("up-f3").value;
+      const ttl = postCat === "job" ? TWENTY_HOURS_MS : (postCat === "movie" ? THIRTEEN_HOURS_MS : TWENTY_FOUR_HOURS_MS);
+      const pending = getStore("msh_pending_approvals_v9", []);
+      pending.unshift({ id: "p_" + Date.now(), cat: postCat, f1, f2, f3, expiresAt: Date.now() + ttl });
+      setStore("msh_pending_approvals_v9", pending);
+      updatePendingBadge(); upModal.close(); e.target.reset();
+      showToast("✅ Sent for Approval");
+    };
+
+    function updatePendingBadge() {
+      const pending = getStore("msh_pending_approvals_v9", []);
+      const dot = document.getElementById("admin-pending-dot");
+      if (dot) dot.hidden = pending.length === 0;
+    }
+    updatePendingBadge();
+
+    const cctvTabBtn = document.getElementById("admin-cctv-tab-btn");
+    document.getElementById("admin-toggle-btn").addEventListener("click", () => {
+      if (isAdminUnlocked) { isAdminUnlocked = false; document.getElementById("admin-lock-icon").textContent = "lock"; document.getElementById("admin-status-text").textContent = "Admin"; cctvTabBtn.hidden = true; openView("view-secret"); renderAllDynamicLists(); }
+      else if (prompt("Admin Password:") === ADMIN_PIN) { isAdminUnlocked = true; document.getElementById("admin-lock-icon").textContent = "lock_open"; document.getElementById("admin-status-text").textContent = "ON"; cctvTabBtn.hidden = false; openView("view-cctv"); renderAllDynamicLists(); }
+      else showToast("❌ తప్పు పాస్‌వర్డ్!");
+    });
+
+    document.getElementById("admin-secret-power-btn").addEventListener("click", () => {
+      isSecretRoomGlobalOn = !isSecretRoomGlobalOn; setStore("msh_secret_global_on", isSecretRoomGlobalOn);
+      updateRoomScreenState(); renderCctvAdmin(); showToast(isSecretRoomGlobalOn ? "🔐 Secret Room ON" : "🛑 Secret Room OFF");
+    });
+
+    document.getElementById("admin-notice-save-btn").addEventListener("click", () => {
+      const txt = document.getElementById("admin-notice-input").value.trim() || "ONLINE";
+      setStore("msh_top_notice", txt); showToast("📢 Updated");
+    });
+
+    window.approvePendingItem = function (id) {
+      const pending = getStore("msh_pending_approvals_v9", []);
+      const idx = pending.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = pending[idx]; pending.splice(idx, 1); setStore("msh_pending_approvals_v9", pending);
+      if (item.cat === "job") { const l = getStore("msh_jobs_v9", DEFAULT_JOBS); l.unshift({ id: item.id, title: item.f1, pay: `${item.f2} • ${item.f3}`, area: item.f3, expiresAt: item.expiresAt }); setStore("msh_jobs_v9", l); }
+      else if (item.cat === "olx") { const l = getStore("msh_olx_v9", DEFAULT_OLX); l.unshift({ id: item.id, title: item.f1, price: item.f2, area: item.f3, expiresAt: item.expiresAt }); setStore("msh_olx_v9", l); }
+      else if (item.cat === "marriage") { const l = getStore("msh_marriage_v9", DEFAULT_MARRIAGE); l.unshift({ id: item.id, name: item.f1, qual: item.f2, contact: item.f3, expiresAt: item.expiresAt }); setStore("msh_marriage_v9", l); }
+      else if (item.cat === "movie") { const l = getStore("msh_movies_v9", DEFAULT_MOVIES); l.unshift({ id: item.id, title: item.f1, info: item.f2, link: "", expiresAt: item.expiresAt }); setStore("msh_movies_v9", l); }
+      updatePendingBadge(); renderAllDynamicLists(); showToast("✅ Approved");
+    };
+
+    window.rejectPendingItem = function (id) { setStore("msh_pending_approvals_v9", getStore("msh_pending_approvals_v9", []).filter(x => x.id !== id)); updatePendingBadge(); renderCctvAdmin(); showToast("🗑️ Rejected"); };
+    window.clearAllChatsAdmin = function () {
+      roomMessagesCache = [];
+      liveRadarRooms = {};
+      flashMessages = [];
+      if (db) {
+        remove(ref(db, "rooms")).catch(() => {});
+        remove(ref(db, "roomMessages")).catch(() => {});
+        remove(ref(db, "liveChat")).catch(() => {});
       }
+      renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); showToast("🧹 All Cleared");
+    };
 
-      /* 6 GAMES */
-      const kidsIcons = ['🍎', '🥭', '🍌', '🍇', '🐶', '🐱'];
-      let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
-      function initKidsGame() {
-        kidsCards = [...kidsIcons, ...kidsIcons].sort(() => Math.random() - 0.5); kidsFlipped = []; kidsMatches = 0;
-        document.getElementById('kids-status').textContent = 'Matches: 0 / 6';
-        const b = document.getElementById('kids-board');
-        b.innerHTML = kidsCards.map((_, i) => `<button type="button" data-i="${i}" class="k-btn h-9 rounded-lg bg-rose-pink text-white font-bold">?</button>`).join('');
-        b.querySelectorAll('.k-btn').forEach(btn => btn.onclick = () => {
-          const i = Number(btn.dataset.i); if (btn.textContent !== '?' || kidsFlipped.length === 2) return;
-          btn.textContent = kidsCards[i]; btn.className = 'k-btn h-9 rounded-lg bg-white border font-bold'; kidsFlipped.push({ i, btn });
-          if (kidsFlipped.length === 2) {
-            const [x, y] = kidsFlipped;
-            if (kidsCards[x.i] === kidsCards[y.i]) { kidsMatches++; kidsFlipped = []; document.getElementById('kids-status').textContent = `Matches: ${kidsMatches} / 6`; }
-            else setTimeout(() => { [x, y].forEach(z => { z.btn.textContent = '?'; z.btn.className = 'k-btn h-9 rounded-lg bg-rose-pink text-white font-bold'; }); kidsFlipped = []; }, 500);
-          }
-        });
-      }
-      initKidsGame(); document.getElementById('reset-kids-btn').onclick = initKidsGame;
+    function renderCctvAdmin() {
+      if (!isAdminUnlocked) return;
+      purgeExpiredPosts();
+      const secBtn = document.getElementById("admin-secret-power-btn");
+      if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? "🔐 Secret Room: ON" : "🛑 Secret Room: OFF"; secBtn.className = isSecretRoomGlobalOn ? "px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold" : "px-3 py-1.5 rounded-full bg-red-600 text-white text-xs font-extrabold"; }
+      const pending = getStore("msh_pending_approvals_v9", []);
+      document.getElementById("admin-pending-list").innerHTML = pending.length ? pending.map(p => `<div class="p-2.5 rounded-xl bg-black/40 flex items-center justify-between gap-2"><div><span class="px-1.5 py-0.5 rounded bg-amber-400 text-[#1C1917] font-extrabold uppercase text-[10px]">${p.cat}</span> <strong class="ml-1">${p.f1}</strong> (${p.f2} • ${p.f3})</div><div class="flex gap-1.5 shrink-0"><button onclick="approvePendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white font-bold">✅ Approve</button><button onclick="rejectPendingItem('${p.id}')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold">✖</button></div></div>`).join("") : "<p class=\"text-white/60\">No pending approvals</p>";
+      document.getElementById("cctv-love-list").innerHTML = roomMessagesCache.length ? roomMessagesCache.map(w => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${w.sender}] ${w.kind === "photo" ? "📷 30s Photo" : (w.kind === "voice" ? "🎙️ 30s Voice" : (w.kind === "location" ? "📍 30s GPS" : "🔒 Encrypted Msg"))}</span><button onclick="deleteRoomMsg('${w.id}')" class="text-red-400 font-bold">Del</button></div>`).join("") : "<p class=\"text-white/60\">No active secret room items</p>";
+      document.getElementById("cctv-chat-list").innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div class="p-2 rounded bg-white/10 flex justify-between"><span>[${m.senderBadge || ""}] ${m.audio ? "🎙️ Voice" : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" class="text-red-400 font-bold">Del</button></div>`).join("") : "<p class=\"text-white/60\">No active live chat items</p>";
+    }
 
-      let tttGrid = Array(9).fill('');
-      function renderTtt() { document.getElementById('ttt-board').innerHTML = tttGrid.map((v, i) => `<button type="button" onclick="playTtt(${i})" class="rounded-lg bg-white border font-extrabold text-lg">${v}</button>`).join(''); }
-      window.playTtt = function (i) { if (tttGrid[i]) return; tttGrid[i] = 'X'; const e = tttGrid.map((v, idx) => v === '' ? idx : -1).filter(x => x !== -1); if (e.length) tttGrid[e[0]] = 'O'; renderTtt(); };
-      document.getElementById('reset-ttt-btn').onclick = () => { tttGrid = Array(9).fill(''); renderTtt(); }; renderTtt();
-
-      let rpsScore = 0;
-      window.playRps = function (u) { const c = ['✊ Stone', '✋ Paper', '✌️ Scissors'], b = c[Math.floor(Math.random() * 3)]; if (u !== b) rpsScore++; document.getElementById('rps-result').textContent = `${u} vs ${b} • Score: ${rpsScore}`; };
-
-      let tiles = [1, 2, 3, 4, 5, 6, 7, 0, 8];
-      function renderPuzzle() { document.getElementById('puzzle-board').innerHTML = tiles.map((v, i) => v === 0 ? `<div class="bg-emerald-deep rounded"></div>` : `<button type="button" onclick="moveTile(${i})" class="bg-saffron-gold rounded font-bold">${v}</button>`).join(''); }
-      window.moveTile = function (i) { const z = tiles.indexOf(0); if ([z-1,z+1,z-3,z+3].includes(i)) { [tiles[z], tiles[i]] = [tiles[i], tiles[z]]; renderPuzzle(); } };
-      document.getElementById('shuffle-puzzle-btn').onclick = () => { tiles.sort(() => Math.random() - 0.5); renderPuzzle(); }; renderPuzzle();
-
-      let fmScore = 0;
-      function nextFm() { const a = Math.floor(Math.random() * 20) + 5, b = Math.floor(Math.random() * 15) + 2, ans = a + b; document.getElementById('fm-question').textContent = `${a} + ${b} = ?`; document.getElementById('fm-options').innerHTML = [ans, ans + 2, ans - 1, ans + 4].sort(() => Math.random() - 0.5).map(o => `<button type="button" onclick="checkFm(${o === ans})" class="py-1.5 rounded-lg bg-white border font-mono font-bold">${o}</button>`).join(''); }
-      window.checkFm = function (ok) { if (ok) fmScore++; document.getElementById('fm-score').textContent = 'Score: ' + fmScore; nextFm(); }; nextFm();
-
-      document.getElementById('quiz-q-text').textContent = 'విజయనగరం జిల్లాలోని తాటిపూడి రిజర్వాయర్ ఏ నదిపై ఉంది?';
-      document.getElementById('quiz-options-grid').innerHTML = ['A. గోస్తనీ నది', 'B. నాగావళి'].map((o, i) => `<button type="button" onclick="document.getElementById('quiz-feedback').textContent='${i === 0 ? '✅ Correct!' : '❌ Wrong!'}'" class="py-1.5 px-2 rounded-lg bg-white border text-xs font-bold">${o}</button>`).join('');
-
-      document.querySelectorAll('.study-tab').forEach(tab => tab.onclick = () => {
-        document.querySelectorAll('.study-tab').forEach(t => { t.classList.remove('bg-royal-emerald', 'text-white'); t.classList.add('bg-[#F1ECE1]'); });
-        tab.classList.add('bg-royal-emerald', 'text-white'); tab.classList.remove('bg-[#F1ECE1]');
-        document.querySelectorAll('.game-box').forEach(b => b.style.display = 'none');
-        document.getElementById('stab-panel-' + tab.dataset.stab).style.display = 'flex';
+    // 6 Games
+    const kidsIcons = ["🍎", "🥭", "🍌", "🍇", "🐶", "🐱"];
+    let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
+    function initKidsGame() {
+      kidsCards = [...kidsIcons, ...kidsIcons].sort(() => Math.random() - 0.5); kidsFlipped = []; kidsMatches = 0;
+      document.getElementById("kids-status").textContent = "Matches: 0 / 6";
+      const b = document.getElementById("kids-board");
+      b.innerHTML = kidsCards.map((_, i) => `<button type="button" data-i="${i}" class="k-btn h-9 rounded-lg bg-rose-pink text-white font-bold">?</button>`).join("");
+      b.querySelectorAll(".k-btn").forEach(btn => btn.onclick = () => {
+        const i = Number(btn.dataset.i); if (btn.textContent !== "?" || kidsFlipped.length === 2) return;
+        btn.textContent = kidsCards[i]; btn.className = "k-btn h-9 rounded-lg bg-white border font-bold"; kidsFlipped.push({ i, btn });
+        if (kidsFlipped.length === 2) {
+          const [x, y] = kidsFlipped;
+          if (kidsCards[x.i] === kidsCards[y.i]) { kidsMatches++; kidsFlipped = []; document.getElementById("kids-status").textContent = `Matches: ${kidsMatches} / 6`; }
+          else setTimeout(() => { [x, y].forEach(z => { z.btn.textContent = "?"; z.btn.className = "k-btn h-9 rounded-lg bg-rose-pink text-white font-bold"; }); kidsFlipped = []; }, 500);
+        }
       });
+    }
+    initKidsGame(); document.getElementById("reset-kids-btn").onclick = initKidsGame;
 
-      function renderAllDynamicLists() { renderRoomMessages(); renderLiveRoomsRadar(); renderJobs(); renderOlx(); renderMarriage(); renderMovies(); renderCctvAdmin(); }
-      setInterval(renderAllDynamicLists, 30000);
-      renderAllDynamicLists();
-    })();
+    let tttGrid = Array(9).fill("");
+    function renderTtt() { document.getElementById("ttt-board").innerHTML = tttGrid.map((v, i) => `<button type="button" onclick="playTtt(${i})" class="rounded-lg bg-white border font-extrabold text-lg">${v}</button>`).join(""); }
+    window.playTtt = function (i) { if (tttGrid[i]) return; tttGrid[i] = "X"; const e = tttGrid.map((v, idx) => v === "" ? idx : -1).filter(x => x !== -1); if (e.length) tttGrid[e[0]] = "O"; renderTtt(); };
+    document.getElementById("reset-ttt-btn").onclick = () => { tttGrid = Array(9).fill(""); renderTtt(); }; renderTtt();
+
+    let rpsScore = 0;
+    window.playRps = function (u) { const c = ["✊ Stone", "✋ Paper", "✌️ Scissors"], b = c[Math.floor(Math.random() * 3)]; if (u !== b) rpsScore++; document.getElementById("rps-result").textContent = `${u} vs ${b} • Score: ${rpsScore}`; };
+
+    let tiles = [1, 2, 3, 4, 5, 6, 7, 0, 8];
+    function renderPuzzle() { document.getElementById("puzzle-board").innerHTML = tiles.map((v, i) => v === 0 ? `<div class="bg-emerald-deep rounded"></div>` : `<button type="button" onclick="moveTile(${i})" class="bg-saffron-gold rounded font-bold">${v}</button>`).join(""); }
+    window.moveTile = function (i) { const z = tiles.indexOf(0); if ([z-1,z+1,z-3,z+3].includes(i)) { [tiles[z], tiles[i]] = [tiles[i], tiles[z]]; renderPuzzle(); } };
+    document.getElementById("shuffle-puzzle-btn").onclick = () => { tiles.sort(() => Math.random() - 0.5); renderPuzzle(); }; renderPuzzle();
+
+    let fmScore = 0;
+    function nextFm() { const a = Math.floor(Math.random() * 20) + 5, b = Math.floor(Math.random() * 15) + 2, ans = a + b; document.getElementById("fm-question").textContent = `${a} + ${b} = ?`; document.getElementById("fm-options").innerHTML = [ans, ans + 2, ans - 1, ans + 4].sort(() => Math.random() - 0.5).map(o => `<button type="button" onclick="checkFm(${o === ans})" class="py-1.5 rounded-lg bg-white border font-mono font-bold">${o}</button>`).join(""); }
+    window.checkFm = function (ok) { if (ok) fmScore++; document.getElementById("fm-score").textContent = "Score: " + fmScore; nextFm(); }; nextFm();
+
+    document.getElementById("quiz-q-text").textContent = "విజయనగరం జిల్లాలోని తాటిపూడి రిజర్వాయర్ ఏ నదిపై ఉంది?";
+    document.getElementById("quiz-options-grid").innerHTML = ["A. గోస్తనీ నది", "B. నాగావళి"].map((o, i) => `<button type="button" onclick="document.getElementById('quiz-feedback').textContent='${i === 0 ? "✅ Correct!" : "❌ Wrong!"}'" class="py-1.5 px-2 rounded-lg bg-white border text-xs font-bold">${o}</button>`).join("");
+
+    document.querySelectorAll(".study-tab").forEach(tab => tab.onclick = () => {
+      document.querySelectorAll(".study-tab").forEach(t => { t.classList.remove("bg-royal-emerald", "text-white"); t.classList.add("bg-[#F1ECE1]"); });
+      tab.classList.add("bg-royal-emerald", "text-white"); tab.classList.remove("bg-[#F1ECE1]");
+      document.querySelectorAll(".game-box").forEach(b => b.style.display = "none");
+      document.getElementById("stab-panel-" + tab.dataset.stab).style.display = "flex";
+    });
+
+    setInterval(() => {
+      sweepEightHourExpirations();
+      renderRoomMessages();
+      renderLiveRoomsRadar();
+      renderFlashChat();
+      if (activeRoomId) {
+        updatePresenceAndMutualGhostUI();
+        sendHeartbeatPing();
+      }
+    }, 3000);
+
+    function renderAllDynamicLists() { renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); renderJobs(); renderOlx(); renderMarriage(); renderMovies(); renderCctvAdmin(); }
+    setInterval(renderAllDynamicLists, 30000);
+    updateUserSecretControlsUI();
+    renderAllDynamicLists();
   </script>
 </body>
 </html>
