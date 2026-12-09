@@ -4,31 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <title>Mana Seva Hub</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script>
-    if (window.tailwind) {
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              'royal-emerald': '#064E3B',
-              'emerald-deep': '#022C22',
-              'emerald-tint': '#D1FAE5',
-              'saffron-gold': '#F59E0B',
-              'saffron-tint': '#FEF3C7',
-              'rose-pink': '#BE185D',
-              'rose-tint': '#FCE7F3',
-              'warm-ivory': '#F8F5EE',
-              'ticker-bg': '#091E18',
-              'wa-bubble': '#D9FDD3',
-              'wa-green': '#008069',
-            }
-          }
-        }
-      };
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -36,74 +12,105 @@
       margin: 0; padding: 0;
       width: 100%; height: 100%;
       overflow: hidden;
-      background: #F8F5EE;
+      background: #0F0A0E;
       color: #111C18;
-      font-family: "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
       -webkit-text-size-adjust: 100%;
       touch-action: manipulation;
     }
     input, textarea, select {
-      font-size: 16px !important;
+      font-size: 13px;
       font-family: inherit;
+      outline: none;
     }
-    button, a { cursor: pointer; font-family: inherit; }
+    button, a { cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+    button:active { transform: scale(0.97); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* App Shell & Header */
+    /* App Shell */
     #app-root {
       position: fixed; inset: 0;
       width: 100%; height: 100dvh;
       display: flex; flex-direction: column;
-      overflow: hidden; background: #F8F5EE;
+      overflow: hidden; background: #F5F2EB;
     }
+
+    /* Sleek Compact Header */
     #main-app-header {
       flex-shrink: 0; z-index: 30; width: 100%;
-      background: #064E3B; color: #FFFFFF;
-      padding: 8px 12px; display: flex; flex-direction: column; gap: 6px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      background: linear-gradient(180deg, #064E3B 0%, #04392B 100%);
+      color: #FFFFFF;
+      padding: 6px 10px 5px;
+      display: flex; flex-direction: column; gap: 5px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 14px rgba(2,44,34,0.28);
     }
     .header-top-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-group {
+      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
+    }
     #top-pet-avatar-btn {
-      width: 32px; height: 32px; border-radius: 999px;
-      background: #FEF3C7; border: 1.5px solid #F59E0B;
-      display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 999px;
+      background: rgba(254,243,199,0.95); border: 1.5px solid #F59E0B;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+      padding: 0;
     }
     #main-app-header h1 {
-      margin: 0; font-size: 15px; font-weight: 800; color: #FFFFFF; white-space: nowrap;
+      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px;
+      color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     #db-live-pill {
-      padding: 2px 8px; border-radius: 999px; background: #D1FAE5; color: #064E3B;
-      font-size: 10px; font-weight: 800; font-family: "Spline Sans Mono", monospace; white-space: nowrap;
+      padding: 1.5px 6px; border-radius: 999px;
+      background: rgba(16,185,129,0.22); border: 1px solid rgba(110,231,183,0.45);
+      color: #A7F3D0; font-size: 9px; font-weight: 700;
+      font-family: "Spline Sans Mono", monospace; white-space: nowrap; flex-shrink: 0;
     }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .header-actions {
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
     #fm-play {
-      padding: 4px 10px; border-radius: 999px; background: #F59E0B; color: #1C1917;
-      border: none; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #18120B;
+      border: none; font-size: 10px; font-weight: 800; line-height: 1.2;
     }
     .hdr-icon-btn {
-      width: 28px; height: 28px; border-radius: 999px; background: rgba(255,255,255,0.16);
-      color: #FFFFFF; border: none; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 13px; text-decoration: none;
+      width: 24px; height: 24px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.14);
+      color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; text-decoration: none; padding: 0;
     }
     #admin-toggle-btn {
-      padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(245,158,11,0.6); color: #FDE68A; font-size: 11px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.22); border: 1px solid rgba(251,191,36,0.5);
+      color: #FDE68A; font-size: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 3px; line-height: 1.2;
     }
+
+    /* Compact Pill Tabs */
     #main-tabs-bar {
-      display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px;
     }
     .main-tab {
-      flex-shrink: 0; padding: 5px 11px; border-radius: 999px; border: none;
-      background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 12px; font-weight: 700;
+      flex-shrink: 0; padding: 4px 9.5px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.88);
+      font-size: 11px; font-weight: 700; transition: all 0.15s ease;
     }
-    .main-tab.tab-active-secret { background: #BE185D; color: #FFFFFF; font-weight: 800; }
-    .main-tab.tab-active-live { background: #008069; color: #FFFFFF; font-weight: 800; }
-    .main-tab.tab-active-gold { background: #F59E0B; color: #1C1917; font-weight: 800; }
+    .main-tab.tab-active-secret {
+      background: linear-gradient(135deg, #E11D48, #BE185D);
+      border-color: rgba(253,164,175,0.5); color: #FFFFFF; font-weight: 800;
+    }
+    .main-tab.tab-active-live {
+      background: linear-gradient(135deg, #059669, #008069);
+      border-color: rgba(110,231,183,0.5); color: #FFFFFF; font-weight: 800;
+    }
+    .main-tab.tab-active-gold {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      border-color: transparent; color: #18120B; font-weight: 800;
+    }
 
     /* Tab Views */
     .tab-view { display: none; width: 100%; flex: 1; min-height: 0; }
@@ -114,190 +121,218 @@
     #view-games.active-view,
     #view-services.active-view,
     #view-cctv.active-view {
-      overflow-y: auto; padding: 12px; gap: 12px; display: block;
+      overflow-y: auto; padding: 10px; gap: 10px; display: block;
     }
 
-    /* Secret Room */
+    /* Secret Room Aesthetic */
     #view-secret {
-      background: #160A11;
-      background-image: radial-gradient(rgba(244, 63, 94, 0.15) 1px, transparent 1px);
-      background-size: 18px 18px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(225,29,72,0.16), transparent 42%),
+        radial-gradient(circle at 15% 90%, rgba(16,185,129,0.09), transparent 45%),
+        #12080E;
       color: #FFFFFF;
     }
     #secret-lobby-screen, #secret-room-screen {
       flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
     }
     .secret-topbar {
-      flex-shrink: 0; background: #210C16; border-bottom: 1px solid rgba(244,63,94,0.25);
-      padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
+      background: rgba(26,11,19,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(244,63,94,0.2);
+      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     #new-room-alert-banner {
-      flex-shrink: 0; background: linear-gradient(90deg, #10B981, #22C55E); color: #022C22;
-      padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12px; font-weight: 800;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #10B981, #34D399); color: #022C22;
+      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; font-weight: 800;
     }
     #secret-lobby-scroll {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 10px;
+      flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .radar-box, .gate-card {
-      background: #241019; border: 1px solid rgba(244,63,94,0.35); border-radius: 16px;
-      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+      background: rgba(34,15,25,0.88);
+      border: 1px solid rgba(251,113,133,0.24);
+      border-radius: 14px;
+      padding: 8px 9px;
+      display: flex; flex-direction: column; gap: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     }
     .radar-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     #radar-search-input {
-      flex: 1; min-width: 0; border-radius: 999px; background: #13070D;
-      border: 1px solid rgba(244,63,94,0.35); color: #FFFFFF; padding: 5px 10px; font-size: 12px;
+      flex: 1; min-width: 0; border-radius: 999px;
+      background: rgba(12,5,9,0.85); border: 1px solid rgba(251,113,133,0.28);
+      color: #FFFFFF; padding: 4px 10px; font-size: 11.5px;
+    }
+    #radar-search-input::placeholder, .dark-input::placeholder {
+      color: rgba(253,230,240,0.42);
     }
     #live-rooms-list {
-      min-height: 84px; max-height: 170px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 6px;
+      min-height: 54px; max-height: 116px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px;
     }
     .room-row-card {
-      padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 9px; border-radius: 10px;
+      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: all 0.14s ease;
     }
-    .room-row-card.selected-room { background: rgba(190,24,93,0.32); border-color: #34D399; }
+    .room-row-card.selected-room {
+      background: linear-gradient(90deg, rgba(225,29,72,0.24), rgba(190,24,93,0.14));
+      border-color: rgba(52,211,153,0.75);
+    }
     .nick-box {
-      background: rgba(245,158,11,0.12); border: 1px solid rgba(251,191,36,0.5);
-      border-radius: 12px; padding: 7px 10px; display: flex; flex-direction: column; gap: 4px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(225,29,72,0.08));
+      border: 1px solid rgba(251,191,36,0.42);
+      border-radius: 10px; padding: 5px 8px; display: flex; flex-direction: column; gap: 3px;
     }
     .dark-input {
-      width: 100%; border-radius: 10px; background: #13070D;
-      border: 1px solid rgba(244,63,94,0.35); color: #FFFFFF; padding: 7px 10px; font-size: 13px;
+      width: 100%; border-radius: 9px;
+      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.28);
+      color: #FFFFFF; padding: 6px 9px; font-size: 12.5px;
+      transition: border-color 0.15s ease;
     }
+    .dark-input:focus { border-color: #FB7185; }
     .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .cap-wrap {
-      background: #13070D; border: 1px solid rgba(244,63,94,0.28); border-radius: 10px;
-      padding: 5px 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.24);
+      border-radius: 9px; padding: 4px 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
     }
-    .cap-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
+    .cap-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: 1; }
     .cap-btn {
-      padding: 3px 0; border-radius: 6px; border: none; background: rgba(255,255,255,0.12);
-      color: #FBCFE8; font-size: 11px; font-weight: 800;
+      padding: 2.5px 0; border-radius: 6px; border: none;
+      background: rgba(255,255,255,0.1); color: #FBCFE8; font-size: 11px; font-weight: 800;
     }
     .cap-btn.cap-active { background: #E11D48; color: #FFFFFF; }
     #lock-expiry-select {
-      width: 100%; border-radius: 10px; background: #13070D;
-      border: 1px solid rgba(244,63,94,0.28); color: #FDE68A; padding: 6px 8px; font-size: 11px; font-weight: 700;
+      width: 100%; border-radius: 9px;
+      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.24);
+      color: #FDE68A; padding: 5px 7px; font-size: 11px; font-weight: 700;
     }
     #create-submit-btn {
-      width: 100%; padding: 9px 14px; border-radius: 999px; border: none;
-      background: linear-gradient(90deg, #E11D48, #DB2777); color: #FFFFFF;
-      font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(225,29,72,0.35);
+      width: 100%; padding: 8px 12px; border-radius: 999px; border: none;
+      background: linear-gradient(90deg, #E11D48 0%, #DB2777 100%);
+      color: #FFFFFF; font-size: 12px; font-weight: 800; letter-spacing: 0.2px;
+      box-shadow: 0 4px 14px rgba(225,29,72,0.35);
     }
+
+    /* Bottom Dock */
     #bottom-join-dock {
-      flex-shrink: 0; background: #210C16; border-top: 1px solid rgba(52,211,153,0.45);
-      padding: 7px 12px; display: flex; align-items: center; gap: 8px;
+      flex-shrink: 0;
+      background: rgba(24,10,18,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(52,211,153,0.35);
+      padding: 6px 10px; display: flex; align-items: center; gap: 7px;
     }
     #big-banda-join-btn {
-      flex: 1; padding: 9px 12px; border-radius: 12px; border: none;
-      background: linear-gradient(90deg, #10B981, #22C55E); color: #022C22;
-      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex: 1; padding: 8px 12px; border-radius: 11px; border: none;
+      background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+      color: #022C22; font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 3px 12px rgba(16,185,129,0.28);
     }
     #direct-safe-share-btn {
-      width: 36px; height: 36px; border-radius: 12px; border: none;
-      background: #15803D; color: #FFFFFF; font-size: 14px; font-weight: 800; flex-shrink: 0;
+      width: 33px; height: 33px; border-radius: 11px;
+      border: 1px solid rgba(110,231,183,0.35);
+      background: rgba(21,128,61,0.85); color: #FFFFFF; font-size: 13px; font-weight: 800; flex-shrink: 0;
     }
 
     /* Unlocked Secret Room */
     .secret-room-hdr {
-      flex-shrink: 0; background: #280D1A; border-bottom: 1px solid rgba(244,63,94,0.35);
-      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      flex-shrink: 0; background: #240B17; border-bottom: 1px solid rgba(244,63,94,0.3);
+      padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     #whisper-feed {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
+      flex: 1; min-height: 0; overflow-y: auto; padding: 10px;
+      display: flex; flex-direction: column; gap: 7px;
     }
     .emoji-strip {
-      flex-shrink: 0; background: #210C16; border-top: 1px solid rgba(244,63,94,0.22);
-      padding: 6px 8px; display: flex; align-items: center; gap: 6px; overflow-x: auto;
+      flex-shrink: 0; background: #1C0A13; border-top: 1px solid rgba(244,63,94,0.2);
+      padding: 5px 8px; display: flex; align-items: center; gap: 5px; overflow-x: auto;
     }
     .quick-emoji-btn, .pub-emoji-btn {
-      padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 13px; flex-shrink: 0;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 12px; flex-shrink: 0;
     }
     .pub-emoji-btn { background: #FFFFFF; color: #111C18; border-color: #D1D7DB; }
     .secret-bottom-bar {
-      flex-shrink: 0; background: #1C0A12; border-top: 1px solid rgba(244,63,94,0.25);
-      padding: 8px 10px; display: flex; align-items: center; gap: 6px;
+      flex-shrink: 0; background: #170810; border-top: 1px solid rgba(244,63,94,0.22);
+      padding: 6px 8px; display: flex; align-items: center; gap: 6px;
     }
     #whisper-form {
-      flex: 1; min-width: 0; background: #2A111D; border: 1px solid rgba(244,63,94,0.45);
-      border-radius: 999px; padding: 4px 6px; display: flex; align-items: center; gap: 4px;
+      flex: 1; min-width: 0; background: #260E1A; border: 1px solid rgba(251,113,133,0.38);
+      border-radius: 999px; padding: 3px 5px; display: flex; align-items: center; gap: 4px;
     }
     #whisper-text {
-      flex: 1; min-width: 0; border: none; background: transparent; color: #FFFFFF; padding: 6px;
+      flex: 1; min-width: 0; border: none; background: transparent; color: #FFFFFF; padding: 4px 6px;
     }
 
     /* Live Chat */
     #view-live {
       background-color: #EFEAE2;
-      background-image: radial-gradient(#d4cdc3 0.75px, transparent 0.75px);
-      background-size: 16px 16px;
+      background-image: radial-gradient(#cfc7bc 0.7px, transparent 0.7px);
+      background-size: 15px 15px;
     }
     .live-subbar {
-      flex-shrink: 0; background: #D1FAE5; border-bottom: 1px solid rgba(6,78,59,0.25);
-      padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0; background: #D1FAE5; border-bottom: 1px solid rgba(6,78,59,0.22);
+      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     #chat-active-wrapper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     #flash-chat-feed {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
+      flex: 1; min-height: 0; overflow-y: auto; padding: 10px;
+      display: flex; flex-direction: column; gap: 7px;
     }
     .live-input-wrap {
-      flex-shrink: 0; background: #EFEAE2; border-top: 1px solid #D1D7DB; padding: 8px 10px;
+      flex-shrink: 0; background: #EFEAE2; border-top: 1px solid #D1D7DB; padding: 6px 8px;
     }
     #flash-chat-form {
       background: #FFFFFF; border: 1px solid #D1D7DB; border-radius: 999px;
-      padding: 4px 8px; display: flex; align-items: center; gap: 6px;
+      padding: 3px 6px; display: flex; align-items: center; gap: 5px;
     }
     #flash-chat-input {
-      flex: 1; min-width: 0; border: none; background: transparent; color: #111C18; padding: 6px;
+      flex: 1; min-width: 0; border: none; background: transparent; color: #111C18; padding: 4px 6px;
     }
 
-    /* Cards & Sections */
+    /* Section Cards */
     .section-card {
-      background: #FFFFFF; border: 1px solid #D5CEC0; border-radius: 20px;
-      padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      background: #FFFFFF; border: 1px solid #DDD6C7; border-radius: 16px;
+      padding: 11px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .section-hdr {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
     }
-    .section-hdr h2 { margin: 0; font-size: 17px; font-weight: 800; color: #064E3B; }
+    .section-hdr h2 { margin: 0; font-size: 14.5px; font-weight: 800; color: #064E3B; }
     .btn-emerald {
-      padding: 6px 14px; border-radius: 999px; border: none; background: #064E3B;
-      color: #FFFFFF; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-block;
+      padding: 5px 11px; border-radius: 999px; border: none; background: #064E3B;
+      color: #FFFFFF; font-size: 11px; font-weight: 700; text-decoration: none; display: inline-block;
     }
     .btn-rose {
-      padding: 6px 14px; border-radius: 999px; border: none; background: #BE185D;
-      color: #FFFFFF; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-block;
+      padding: 5px 11px; border-radius: 999px; border: none; background: #BE185D;
+      color: #FFFFFF; font-size: 11px; font-weight: 700; text-decoration: none; display: inline-block;
     }
     .btn-gold {
-      padding: 6px 14px; border-radius: 999px; border: none; background: #F59E0B;
-      color: #1C1917; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-block;
+      padding: 5px 11px; border-radius: 999px; border: none; background: #F59E0B;
+      color: #1C1917; font-size: 11px; font-weight: 800; text-decoration: none; display: inline-block;
     }
     .cards-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px;
     }
     .item-tile {
-      background: #F8F5EE; border: 1px solid #E2DDD2; border-radius: 14px;
-      padding: 10px; display: flex; flex-direction: column; gap: 6px;
+      background: #F8F5EE; border: 1px solid #E5DFD3; border-radius: 12px;
+      padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px;
     }
     .game-box {
-      background: #FCE7F3; border-radius: 16px; padding: 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px;
+      background: #FCE7F3; border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 8px;
     }
-    #kids-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; max-width: 240px; }
-    #ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 150px; height: 150px; }
-    #puzzle-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 140px; height: 140px; background: #091E18; padding: 6px; border-radius: 12px; }
-    #fm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 240px; }
+    #kids-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; max-width: 220px; }
+    #ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 138px; height: 138px; }
+    #puzzle-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 132px; height: 132px; background: #091E18; padding: 5px; border-radius: 10px; }
+    #fm-options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; max-width: 220px; }
     #quiz-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
 
-    dialog {
-      border: none; padding: 16px; margin: auto;
-    }
-    dialog::backdrop { background: rgba(0,0,0,0.65); }
+    dialog { border: none; padding: 14px; margin: auto; }
+    dialog::backdrop { background: rgba(0,0,0,0.68); backdrop-filter: blur(2px); }
 
     @keyframes pulseBurn {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -314,24 +349,24 @@
 <body>
   <div id="app-root">
 
-    <!-- CLEAN TOP HEADER -->
+    <!-- SLEEK COMPACT HEADER -->
     <header id="main-app-header">
       <div class="header-top-row">
         <div class="brand-group">
           <button id="top-pet-avatar-btn" type="button" title="Switch icon">🌸</button>
           <h1>Mana Seva Hub</h1>
-          <span id="db-live-pill">● DB LIVE</span>
+          <span id="db-live-pill">● LIVE</span>
         </div>
 
         <div class="header-actions">
           <button id="fm-play" type="button">📻 FM</button>
           <audio id="telugu-fm-audio" preload="none" crossorigin="anonymous"></audio>
-          <button id="share-site-btn" type="button" aria-label="Share" class="hdr-icon-btn" style="background:#15803D;">➤</button>
+          <button id="share-site-btn" type="button" aria-label="Share" class="hdr-icon-btn" style="background:rgba(21,128,61,0.85);">➤</button>
           <a href="tel:+918985240287" aria-label="Call" class="hdr-icon-btn">📞</a>
           <button id="admin-toggle-btn" type="button">
             <span id="admin-lock-icon">🔒</span>
             <span id="admin-status-text">Admin</span>
-            <span id="admin-pending-dot" hidden style="width:8px;height:8px;border-radius:999px;background:#EF4444;display:inline-block;"></span>
+            <span id="admin-pending-dot" hidden style="width:6px;height:6px;border-radius:999px;background:#EF4444;display:inline-block;"></span>
           </button>
         </div>
       </div>
@@ -356,31 +391,30 @@
       <!-- LOBBY SCREEN -->
       <div id="secret-lobby-screen">
         <div class="secret-topbar">
-          <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-            <span style="font-size:12px;font-weight:800;color:#FBCFE8;">🔐 Secret Room</span>
-            <span id="secret-sync-status" style="font-size:10px;color:#6EE7B7;font-weight:700;">• Real-Time • 8h Auto-Clear</span>
+          <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+            <span style="font-size:11.5px;font-weight:800;color:#FDA4AF;">🔐 Secret Room</span>
+            <span id="secret-sync-status" style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• Sync • 8h Auto-Clear</span>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button id="manual-sync-radar-btn" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:10px;font-weight:800;">↻ Sync</button>
-            <button id="user-secret-power-btn" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:10px;font-weight:800;">● ON</button>
+          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <button id="manual-sync-radar-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">↻ Sync</button>
+            <button id="user-secret-power-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">● ON</button>
           </div>
         </div>
 
-        <!-- NEW ROOM ALERT BANNER -->
         <div id="new-room-alert-banner" hidden>
           <span id="new-room-alert-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔔 కొత్త Secret Room ఆన్ అయింది!</span>
-          <button id="new-room-alert-join-btn" type="button" style="padding:3px 10px;border-radius:999px;border:none;background:#022C22;color:#6EE7B7;font-size:11px;font-weight:800;flex-shrink:0;">Join</button>
+          <button id="new-room-alert-join-btn" type="button" style="padding:2.5px 9px;border-radius:999px;border:none;background:#022C22;color:#6EE7B7;font-size:10.5px;font-weight:800;flex-shrink:0;">Join</button>
         </div>
 
-        <div id="secret-global-off-box" hidden style="padding:24px;text-align:center;margin:auto;">
-          <div style="font-size:36px;">🛑</div>
-          <h2 style="margin:6px 0;font-size:17px;color:#FCA5A5;">Secret Room Paused</h2>
-          <p style="font-size:12px;color:#FECDD3;">ప్రస్తుతం Secret Room OFF లో ఉంది.</p>
+        <div id="secret-global-off-box" hidden style="padding:20px;text-align:center;margin:auto;">
+          <div style="font-size:30px;">🛑</div>
+          <h2 style="margin:6px 0;font-size:15px;color:#FCA5A5;">Secret Room Paused</h2>
+          <p style="font-size:11.5px;color:#FECDD3;">ప్రస్తుతం Secret Room OFF లో ఉంది.</p>
         </div>
 
-        <div id="user-secret-off-box" hidden style="padding:24px;text-align:center;margin:auto;">
-          <div style="font-size:32px;">🔕</div>
-          <h2 style="margin:6px 0;font-size:15px;color:#FBCFE8;">Secret Room OFF</h2>
+        <div id="user-secret-off-box" hidden style="padding:20px;text-align:center;margin:auto;">
+          <div style="font-size:28px;">🔕</div>
+          <h2 style="margin:6px 0;font-size:14px;color:#FBCFE8;">Secret Room OFF</h2>
           <button type="button" onclick="document.getElementById('user-secret-power-btn').click()" class="btn-rose">Turn ON</button>
         </div>
 
@@ -388,33 +422,33 @@
         <div id="secret-lobby-scroll" class="no-scrollbar">
           <div id="live-rooms-radar-wrapper" class="radar-box">
             <div class="radar-header">
-              <span style="font-size:12px;font-weight:800;color:#FBCFE8;white-space:nowrap;">● Active Rooms</span>
+              <span style="font-size:11px;font-weight:800;color:#FDA4AF;white-space:nowrap;">● Active Rooms</span>
               <input id="radar-search-input" type="search" placeholder="🔍 పేరు వెతకండి...">
-              <span id="radar-total-count" style="padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6EE7B7;font-size:10px;font-weight:800;white-space:nowrap;">0 Active</span>
+              <span id="radar-total-count" style="padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.35);color:#6EE7B7;font-size:9.5px;font-weight:800;white-space:nowrap;">0 Active</span>
             </div>
             <div id="live-rooms-list" class="no-scrollbar"></div>
           </div>
 
           <div id="secret-gate-card" class="gate-card">
-            <form id="create-room-form" style="display:flex;flex-direction:column;gap:8px;">
+            <form id="create-room-form" style="display:flex;flex-direction:column;gap:6px;">
               <div class="nick-box">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <label style="font-size:11px;font-weight:800;color:#FCD34D;">✨ Unique పేరు</label>
-                  <span style="font-size:10px;color:#FBCFE8;">1 Active Name Only</span>
+                  <label style="font-size:10.5px;font-weight:800;color:#FCD34D;">✨ Unique పేరు</label>
+                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">1 Active Name Only</span>
                 </div>
-                <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ Unique పేరు రాయండి" class="dark-input" style="font-weight:800;">
+                <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ Unique పేరు రాయండి" class="dark-input" style="font-weight:700;padding:5.5px 8.5px;">
               </div>
 
-              <input id="room-teaser-input" type="text" maxlength="40" placeholder="💬 1-Line Note (Join అవ్వగానే Burn అవుతుంది)" class="dark-input" style="color:#A7F3D0;">
+              <input id="room-teaser-input" type="text" maxlength="40" placeholder="💬 1-Line Note (Join అవ్వగానే Burn అవుతుంది)" class="dark-input" style="color:#A7F3D0;padding:5.5px 8.5px;font-size:11.5px;">
 
               <div class="two-col-grid">
-                <input id="room-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (Opt)" class="dark-input" style="color:#FDE68A;">
-                <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="dark-input" style="color:#FDA4AF;font-weight:800;letter-spacing:2px;">
+                <input id="room-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (Opt)" class="dark-input" style="color:#FDE68A;padding:5.5px 8px;font-size:11.5px;">
+                <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="dark-input" style="color:#FDA4AF;font-weight:800;letter-spacing:1.5px;padding:5.5px 8px;font-size:11.5px;">
               </div>
 
               <div class="two-col-grid">
                 <div class="cap-wrap">
-                  <span style="font-size:11px;font-weight:700;color:#FBCFE8;">👥</span>
+                  <span style="font-size:10.5px;font-weight:700;color:#FBCFE8;">👥</span>
                   <div class="cap-btns">
                     <button type="button" data-cap="2" class="cap-btn cap-active">2</button>
                     <button type="button" data-cap="3" class="cap-btn">3</button>
@@ -445,30 +479,30 @@
       <!-- UNLOCKED SECRET ROOM SCREEN -->
       <div id="secret-room-screen" hidden>
         <div class="secret-room-hdr">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <button id="exit-room-btn" type="button" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:800;flex-shrink:0;">🔒 Lock</button>
+          <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+            <button id="exit-room-btn" type="button" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">🔒 Lock</button>
             <div style="min-width:0;">
-              <p id="active-room-title" style="margin:0;font-size:13px;font-weight:800;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔓 Secret Room</p>
-              <p id="partner-presence-label" style="margin:0;font-size:10px;font-weight:700;color:#FCD34D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟡 1/2 Online • Waiting...</p>
+              <p id="active-room-title" style="margin:0;font-size:12px;font-weight:800;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔓 Secret Room</p>
+              <p id="partner-presence-label" style="margin:0;font-size:9.5px;font-weight:700;color:#FCD34D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟡 1/2 Online • Waiting...</p>
             </div>
           </div>
 
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-            <button id="secret-msg-alert-btn" type="button" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.1);color:#FBCFE8;font-size:10px;font-weight:800;">
+            <button id="secret-msg-alert-btn" type="button" style="padding:3.5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#FBCFE8;font-size:9.5px;font-weight:800;">
               <span id="secret-msg-alert-icon">🔕</span>
               <span id="secret-msg-alert-label">Alert OFF</span>
             </button>
-            <button id="ghost-mode-btn" type="button" style="padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);font-size:10px;font-weight:800;">
+            <button id="ghost-mode-btn" type="button" style="padding:3.5px 7px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);font-size:9.5px;font-weight:800;">
               <span id="ghost-icon">🔒</span>
               <span id="ghost-label">Ghost</span>
             </button>
-            <button id="burn-room-now-btn" type="button" title="Burn Room Now" style="padding:4px 8px;border-radius:999px;border:1px solid rgba(251,191,36,0.5);background:rgba(245,158,11,0.2);color:#FCD34D;font-size:11px;font-weight:800;">💥</button>
+            <button id="burn-room-now-btn" type="button" title="Burn Room Now" style="padding:3.5px 7px;border-radius:999px;border:1px solid rgba(251,191,36,0.45);background:rgba(245,158,11,0.18);color:#FCD34D;font-size:10.5px;font-weight:800;">💥</button>
           </div>
         </div>
 
-        <div id="secret-msg-notif-bar" hidden style="flex-shrink:0;background:#FBBF24;color:#1C1917;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;">
+        <div id="secret-msg-notif-bar" hidden style="flex-shrink:0;background:#FBBF24;color:#1C1917;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;">
           <span id="secret-msg-notif-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔔 కొత్త Secret Msg వచ్చింది!</span>
-          <button id="secret-msg-notif-dismiss" type="button" style="padding:2px 10px;border-radius:999px;border:none;background:#1C1917;color:#FDE68A;font-size:10px;font-weight:800;">OK</button>
+          <button id="secret-msg-notif-dismiss" type="button" style="padding:2px 9px;border-radius:999px;border:none;background:#1C1917;color:#FDE68A;font-size:9.5px;font-weight:800;">OK</button>
         </div>
 
         <div id="whisper-feed"></div>
@@ -480,27 +514,27 @@
           <button type="button" data-emoji="✨" class="quick-emoji-btn">✨</button>
           <button type="button" data-emoji="😊" class="quick-emoji-btn">😊</button>
           <button type="button" data-emoji="🤗" class="quick-emoji-btn">🤗</button>
-          <button type="button" data-emoji="🤫 Someone near" class="quick-emoji-btn" style="color:#FDE68A;font-size:11px;font-weight:700;">🤫 Near</button>
-          <button type="button" data-emoji="📞 Call me" class="quick-emoji-btn" style="color:#A7F3D0;font-size:11px;font-weight:700;">📞 Call</button>
-          <button id="share-live-loc-btn" type="button" class="quick-emoji-btn" style="color:#BAE6FD;font-size:11px;font-weight:800;">📍 Location</button>
+          <button type="button" data-emoji="🤫 Someone near" class="quick-emoji-btn" style="color:#FDE68A;font-size:10.5px;font-weight:700;">🤫 Near</button>
+          <button type="button" data-emoji="📞 Call me" class="quick-emoji-btn" style="color:#A7F3D0;font-size:10.5px;font-weight:700;">📞 Call</button>
+          <button id="share-live-loc-btn" type="button" class="quick-emoji-btn" style="color:#BAE6FD;font-size:10.5px;font-weight:800;">📍 Location</button>
         </div>
 
         <div class="secret-bottom-bar">
           <form id="whisper-form">
             <input id="secret-photo-input" type="file" accept="image/*" hidden>
-            <button id="secret-photo-btn" type="button" title="Send Photo" style="width:32px;height:32px;border-radius:999px;border:none;background:rgba(244,63,94,0.25);color:#FBCFE8;font-size:14px;">📷</button>
-            <button id="secret-voice-btn" type="button" title="Record Voice" style="width:32px;height:32px;border-radius:999px;border:none;background:rgba(245,158,11,0.25);color:#FCD34D;font-size:14px;">🎙️</button>
+            <button id="secret-photo-btn" type="button" title="Send Photo" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(244,63,94,0.22);color:#FBCFE8;font-size:12px;">📷</button>
+            <button id="secret-voice-btn" type="button" title="Record Voice" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(245,158,11,0.22);color:#FCD34D;font-size:12px;">🎙️</button>
             <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="మెసేజ్ రాయండి...">
-            <button type="submit" aria-label="Send" style="width:34px;height:34px;border-radius:999px;border:none;background:#E11D48;color:#FFF;font-size:15px;font-weight:800;">➤</button>
+            <button type="submit" aria-label="Send" style="width:30px;height:30px;border-radius:999px;border:none;background:#E11D48;color:#FFF;font-size:13px;font-weight:800;">➤</button>
           </form>
 
-          <div id="secret-voice-freeze-bar" hidden style="flex:1;background:#450A0A;border:2px solid #EF4444;border-radius:999px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
-            <button id="secret-voice-cancel-btn" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:rgba(255,255,255,0.16);color:#FFF;font-size:11px;font-weight:800;">✖</button>
-            <span id="secret-voice-timer" class="rec-dot" style="font-family:monospace;font-size:12px;font-weight:800;color:#FCA5A5;">00:00</span>
-            <button id="secret-voice-send-btn" type="button" style="padding:4px 12px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:11px;font-weight:800;">✅ Send</button>
+          <div id="secret-voice-freeze-bar" hidden style="flex:1;background:#450A0A;border:1.5px solid #EF4444;border-radius:999px;padding:4px 9px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
+            <button id="secret-voice-cancel-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:rgba(255,255,255,0.16);color:#FFF;font-size:10.5px;font-weight:800;">✖</button>
+            <span id="secret-voice-timer" class="rec-dot" style="font-family:monospace;font-size:11.5px;font-weight:800;color:#FCA5A5;">00:00</span>
+            <button id="secret-voice-send-btn" type="button" style="padding:3.5px 11px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:10.5px;font-weight:800;">✅ Send</button>
           </div>
 
-          <button id="bottom-back-room-btn" type="button" style="padding:8px 12px;border-radius:999px;border:1px solid rgba(251,113,133,0.45);background:rgba(255,255,255,0.14);color:#FFF;font-size:11px;font-weight:800;flex-shrink:0;">← Back</button>
+          <button id="bottom-back-room-btn" type="button" style="padding:6.5px 10px;border-radius:999px;border:1px solid rgba(251,113,133,0.4);background:rgba(255,255,255,0.12);color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">← Back</button>
         </div>
       </div>
     </section>
@@ -510,14 +544,14 @@
          ======================================================================== -->
     <section id="view-live" class="tab-view">
       <div class="live-subbar">
-        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-          <span style="font-size:12px;font-weight:800;color:#064E3B;">⏱️ Live Chat</span>
-          <span id="my-live-badge" style="padding:2px 8px;border-radius:999px;background:#064E3B;color:#FFF;font-size:11px;font-weight:700;font-family:monospace;">🐶 #ID</span>
+        <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+          <span style="font-size:11.5px;font-weight:800;color:#064E3B;">⏱️ Live Chat</span>
+          <span id="my-live-badge" style="padding:2px 7px;border-radius:999px;background:#064E3B;color:#FFF;font-size:10px;font-weight:700;font-family:monospace;">🐶 #ID</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button id="change-live-avatar-btn" type="button" style="padding:4px 9px;border-radius:999px;border:1px solid rgba(6,78,59,0.3);background:#FFF;font-size:11px;font-weight:700;">🐾 Avatar</button>
-          <button id="chat-power-toggle" type="button" style="padding:4px 10px;border-radius:999px;border:none;background:#064E3B;color:#FFF;font-size:11px;font-weight:800;">● ON</button>
-          <button id="chat-bell-toggle" type="button" style="width:30px;height:30px;border-radius:999px;border:1px solid rgba(6,78,59,0.3);background:#FFF;color:#064E3B;font-size:14px;">🔔</button>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+          <button id="change-live-avatar-btn" type="button" style="padding:3px 8px;border-radius:999px;border:1px solid rgba(6,78,59,0.28);background:#FFF;font-size:10.5px;font-weight:700;">🐾 Avatar</button>
+          <button id="chat-power-toggle" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:#064E3B;color:#FFF;font-size:10.5px;font-weight:800;">● ON</button>
+          <button id="chat-bell-toggle" type="button" style="width:26px;height:26px;border-radius:999px;border:1px solid rgba(6,78,59,0.28);background:#FFF;color:#064E3B;font-size:12px;">🔔</button>
         </div>
       </div>
 
@@ -536,21 +570,21 @@
 
         <div class="live-input-wrap">
           <form id="flash-chat-form">
-            <button id="public-voice-btn" type="button" title="Record Voice" style="width:34px;height:34px;border-radius:999px;border:none;background:#D1FAE5;color:#064E3B;font-size:15px;">🎙️</button>
+            <button id="public-voice-btn" type="button" title="Record Voice" style="width:30px;height:30px;border-radius:999px;border:none;background:#D1FAE5;color:#064E3B;font-size:13px;">🎙️</button>
             <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ లేదా ఎమోజీ పంపండి...">
-            <button type="submit" aria-label="Send" style="width:36px;height:36px;border-radius:999px;border:none;background:#008069;color:#FFF;font-size:16px;font-weight:800;">➤</button>
+            <button type="submit" aria-label="Send" style="width:32px;height:32px;border-radius:999px;border:none;background:#008069;color:#FFF;font-size:14px;font-weight:800;">➤</button>
           </form>
 
-          <div id="public-voice-freeze-bar" hidden style="background:#DC2626;border-radius:999px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
-            <button id="public-voice-cancel-btn" type="button" style="padding:4px 10px;border-radius:999px;border:none;background:rgba(0,0,0,0.25);color:#FFF;font-size:11px;font-weight:800;">✖ Cancel</button>
-            <span id="public-voice-timer" class="rec-dot" style="font-family:monospace;font-size:12px;font-weight:800;">00:00</span>
-            <button id="public-voice-send-btn" type="button" style="padding:5px 14px;border-radius:999px;border:none;background:#FFF;color:#064E3B;font-size:11px;font-weight:800;">✅ Send Voice</button>
+          <div id="public-voice-freeze-bar" hidden style="background:#DC2626;border-radius:999px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
+            <button id="public-voice-cancel-btn" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:rgba(0,0,0,0.25);color:#FFF;font-size:10.5px;font-weight:800;">✖ Cancel</button>
+            <span id="public-voice-timer" class="rec-dot" style="font-family:monospace;font-size:11.5px;font-weight:800;">00:00</span>
+            <button id="public-voice-send-btn" type="button" style="padding:4px 12px;border-radius:999px;border:none;background:#FFF;color:#064E3B;font-size:10.5px;font-weight:800;">✅ Send Voice</button>
           </div>
         </div>
       </div>
 
-      <div id="chat-off-placeholder" hidden style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:8px;">
-        <p style="margin:0;font-size:14px;font-weight:700;">Live Chat ప్రస్తుతం OFF లో ఉంది</p>
+      <div id="chat-off-placeholder" hidden style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:8px;">
+        <p style="margin:0;font-size:13px;font-weight:700;">Live Chat ప్రస్తుతం OFF లో ఉంది</p>
         <button type="button" onclick="document.getElementById('chat-power-toggle').click()" class="btn-emerald">Turn ON Chat</button>
       </div>
     </section>
@@ -561,11 +595,11 @@
         <div class="section-hdr">
           <div>
             <h2>💼 Local Jobs &amp; Interviews</h2>
-            <p style="margin:2px 0 0;font-size:11px;color:#475550;">⏳ కొత్త పోస్టులు <strong>20 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">⏳ కొత్త పోస్టులు <strong>20 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
           </div>
           <button id="open-job-post-btn" type="button" class="btn-emerald">+ Post Job</button>
         </div>
-        <input id="job-search-input" type="search" placeholder="ఉద్యోగం వెతకండి..." style="width:100%;padding:8px 14px;border-radius:999px;background:#F8F5EE;border:1px solid #D5CEC0;margin-bottom:10px;">
+        <input id="job-search-input" type="search" placeholder="ఉద్యోగం వెతకండి..." style="width:100%;padding:6px 12px;border-radius:999px;background:#F8F5EE;border:1px solid #D5CEC0;margin-bottom:8px;font-size:12px;">
         <div id="jobs-list-grid" class="cards-grid"></div>
       </div>
     </section>
@@ -576,7 +610,7 @@
         <div class="section-hdr">
           <div>
             <h2>🛒 OLX Buy &amp; Sell (24h Fresh)</h2>
-            <p style="margin:2px 0 0;font-size:11px;color:#475550;">⏳ కొత్త ప్రకటనలు <strong>24 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">⏳ కొత్త ప్రకటనలు <strong>24 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
           </div>
           <button id="open-public-olx-btn" type="button" class="btn-emerald">+ Post Item</button>
         </div>
@@ -586,11 +620,11 @@
 
     <!-- VIEW 5: MARRIAGE & MOVIES -->
     <section id="view-marriage" class="tab-view">
-      <div class="section-card" style="background:#FFF1F5;border-color:rgba(190,24,93,0.3);">
+      <div class="section-card" style="background:#FFF1F5;border-color:rgba(190,24,93,0.28);">
         <div class="section-hdr">
           <div>
             <h2 style="color:#831843;">💍 Marriage Bureau</h2>
-            <p style="margin:2px 0 0;font-size:11px;color:#831843;">⏳ ప్రొఫైల్స్ <strong>24 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#831843;">⏳ ప్రొఫైల్స్ <strong>24 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
           </div>
           <button id="open-marriage-post-btn" type="button" class="btn-rose">+ Add Profile</button>
         </div>
@@ -601,7 +635,7 @@
         <div class="section-hdr">
           <div>
             <h2 style="color:#F59E0B;">🎬 Movies List &amp; Request</h2>
-            <p style="margin:2px 0 0;font-size:11px;color:#FDE68A;">⏳ మూవీ రిక్వెస్ట్‌లు <strong>13 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#FDE68A;">⏳ మూవీ రిక్వెస్ట్‌లు <strong>13 గంటల్లో</strong> ఆటో రిమూవ్ అవుతాయి</p>
           </div>
           <button id="open-movie-post-btn" type="button" class="btn-gold">+ Add / Ask</button>
         </div>
@@ -612,45 +646,45 @@
     <!-- VIEW 6: 6 FUN GAMES -->
     <section id="view-games" class="tab-view">
       <div class="section-card">
-        <h2 style="margin:0 0 8px;font-size:17px;font-weight:800;color:#064E3B;">🎮 6 Fun Games</h2>
-        <div class="no-scrollbar" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+        <h2 style="margin:0 0 8px;">🎮 6 Fun Games</h2>
+        <div class="no-scrollbar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;">
           <button type="button" class="study-tab btn-emerald" data-stab="kids">1. Emoji</button>
-          <button type="button" class="study-tab" style="padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;" data-stab="ttt">2. X-O</button>
-          <button type="button" class="study-tab" style="padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;" data-stab="rps">3. Stone-Paper</button>
-          <button type="button" class="study-tab" style="padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;" data-stab="puzzle">4. Puzzle</button>
-          <button type="button" class="study-tab" style="padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;" data-stab="fastmath">5. Fast Math</button>
-          <button type="button" class="study-tab" style="padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;" data-stab="gk">6. Quiz</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="ttt">2. X-O</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="rps">3. Stone-Paper</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="puzzle">4. Puzzle</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="fastmath">5. Fast Math</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="gk">6. Quiz</button>
         </div>
 
         <div id="stab-panel-kids" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;font-weight:700;">🍎 Emoji Match</span>
+            <span style="font-size:11.5px;font-weight:700;">🍎 Emoji Match</span>
             <button id="reset-kids-btn" type="button" class="btn-rose">Restart</button>
           </div>
           <div id="kids-board"></div>
-          <p id="kids-status" style="margin:0;font-size:12px;font-weight:700;color:#BE185D;">Matches: 0 / 6</p>
+          <p id="kids-status" style="margin:0;font-size:11px;font-weight:700;color:#BE185D;">Matches: 0 / 6</p>
         </div>
 
         <div id="stab-panel-ttt" style="display:none;background:#D1FAE5;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;font-weight:700;">⭕ Tic-Tac-Toe</span>
+            <span style="font-size:11.5px;font-weight:700;">⭕ Tic-Tac-Toe</span>
             <button id="reset-ttt-btn" type="button" class="btn-emerald">New</button>
           </div>
           <div id="ttt-board"></div>
         </div>
 
         <div id="stab-panel-rps" style="display:none;background:#FEF3C7;" class="game-box">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-            <button type="button" onclick="playRps('✊ Stone')" style="padding:8px 12px;border-radius:10px;border:1px solid #D5CEC0;background:#FFF;font-size:12px;font-weight:700;">✊ Stone</button>
-            <button type="button" onclick="playRps('✋ Paper')" style="padding:8px 12px;border-radius:10px;border:1px solid #D5CEC0;background:#FFF;font-size:12px;font-weight:700;">✋ Paper</button>
-            <button type="button" onclick="playRps('✌️ Scissors')" style="padding:8px 12px;border-radius:10px;border:1px solid #D5CEC0;background:#FFF;font-size:12px;font-weight:700;">✌️ Scissors</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" onclick="playRps('✊ Stone')" style="padding:6px 10px;border-radius:9px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✊ Stone</button>
+            <button type="button" onclick="playRps('✋ Paper')" style="padding:6px 10px;border-radius:9px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✋ Paper</button>
+            <button type="button" onclick="playRps('✌️ Scissors')" style="padding:6px 10px;border-radius:9px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">✌️ Scissors</button>
           </div>
-          <p id="rps-result" style="margin:0;font-size:12px;font-weight:700;color:#064E3B;">Score: 0</p>
+          <p id="rps-result" style="margin:0;font-size:11.5px;font-weight:700;color:#064E3B;">Score: 0</p>
         </div>
 
         <div id="stab-panel-puzzle" style="display:none;background:#FEF3C7;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;font-weight:700;">🧠 1–8 Puzzle</span>
+            <span style="font-size:11.5px;font-weight:700;">🧠 1–8 Puzzle</span>
             <button id="shuffle-puzzle-btn" type="button" class="btn-gold">Shuffle</button>
           </div>
           <div id="puzzle-board"></div>
@@ -658,17 +692,17 @@
 
         <div id="stab-panel-fastmath" style="display:none;background:#D1FAE5;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;font-weight:700;">⚡ Fast Math</span>
-            <span id="fm-score" style="font-size:12px;font-weight:700;">Score: 0</span>
+            <span style="font-size:11.5px;font-weight:700;">⚡ Fast Math</span>
+            <span id="fm-score" style="font-size:11.5px;font-weight:700;">Score: 0</span>
           </div>
-          <p id="fm-question" style="margin:4px 0;font-family:monospace;font-size:18px;font-weight:800;">12 + 15 = ?</p>
+          <p id="fm-question" style="margin:2px 0;font-family:monospace;font-size:16px;font-weight:800;">12 + 15 = ?</p>
           <div id="fm-options"></div>
         </div>
 
         <div id="stab-panel-gk" style="display:none;background:#D1FAE5;align-items:stretch;" class="game-box">
-          <p id="quiz-q-text" style="margin:0;font-size:12px;font-weight:700;"></p>
+          <p id="quiz-q-text" style="margin:0;font-size:11.5px;font-weight:700;"></p>
           <div id="quiz-options-grid"></div>
-          <p id="quiz-feedback" style="margin:0;font-size:12px;font-weight:700;"></p>
+          <p id="quiz-feedback" style="margin:0;font-size:11.5px;font-weight:700;"></p>
         </div>
       </div>
     </section>
@@ -691,90 +725,90 @@
 
     <!-- VIEW 8: ADMIN APPROVAL & CONTROL CENTER -->
     <section id="view-cctv" class="tab-view">
-      <div class="section-card" style="background:#091E18;color:#FFFFFF;border:2px solid #F59E0B;">
-        <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:10px;">
+      <div class="section-card" style="background:#091E18;color:#FFFFFF;border:1.5px solid #F59E0B;">
+        <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
           <div>
             <h2 style="color:#F59E0B;">🛡️ Admin Approval &amp; Control</h2>
-            <p style="margin:2px 0 0;font-size:11px;color:#A7F3D0;">Approvals, Switches &amp; Auto-Expiry Monitoring</p>
+            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Approvals, Switches &amp; Auto-Expiry Monitoring</p>
           </div>
-          <button type="button" onclick="clearAllChatsAdmin()" style="padding:6px 12px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:12px;font-weight:700;">🧹 Wipe All Chats</button>
+          <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe All Chats</button>
         </div>
 
-        <div class="cards-grid" style="margin-bottom:10px;">
+        <div class="cards-grid" style="margin-bottom:8px;">
           <div class="item-tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);">
-            <p style="margin:0;font-size:12px;font-weight:800;color:#FCD34D;">⚡ Room &amp; Chat Switches</p>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <p style="margin:0;font-size:11px;font-weight:800;color:#FCD34D;">⚡ Room &amp; Chat Switches</p>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button id="admin-secret-power-btn" type="button" class="btn-emerald">🔐 Secret Room: ON</button>
               <button type="button" onclick="document.getElementById('chat-power-toggle').click(); renderCctvAdmin();" class="btn-emerald" style="background:#008069;">⏱️ Toggle Public Chat</button>
             </div>
           </div>
 
           <div class="item-tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);">
-            <p style="margin:0;font-size:12px;font-weight:800;color:#FCD34D;">📢 Top Notice Tag</p>
-            <div style="display:flex;gap:6px;">
-              <input id="admin-notice-input" type="text" placeholder="ఉదా: LIVE" style="flex:1;min-width:0;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#FFF;padding:6px 10px;font-size:12px;">
+            <p style="margin:0;font-size:11px;font-weight:800;color:#FCD34D;">📢 Top Notice Tag</p>
+            <div style="display:flex;gap:5px;">
+              <input id="admin-notice-input" type="text" placeholder="ఉదా: LIVE" style="flex:1;min-width:0;border-radius:8px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:#FFF;padding:5px 8px;font-size:11px;">
               <button id="admin-notice-save-btn" type="button" class="btn-gold">Set</button>
             </div>
           </div>
         </div>
 
-        <div class="item-tile" style="background:rgba(245,158,11,0.1);border-color:rgba(251,191,36,0.4);margin-bottom:10px;">
-          <h3 style="margin:0;font-size:12px;font-weight:800;color:#FCD34D;">✅ Pending Approvals</h3>
-          <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="item-tile" style="background:rgba(245,158,11,0.1);border-color:rgba(251,191,36,0.38);margin-bottom:8px;">
+          <h3 style="margin:0;font-size:11px;font-weight:800;color:#FCD34D;">✅ Pending Approvals</h3>
+          <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:5px;"></div>
         </div>
 
         <div class="cards-grid">
           <div class="item-tile" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);">
-            <h3 style="margin:0;font-size:12px;font-weight:800;color:#FDA4AF;">🔐 Active Secret Room Feed</h3>
-            <div id="cctv-love-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <h3 style="margin:0;font-size:11px;font-weight:800;color:#FDA4AF;">🔐 Active Secret Room Feed</h3>
+            <div id="cctv-love-list" style="display:flex;flex-direction:column;gap:5px;"></div>
           </div>
           <div class="item-tile" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);">
-            <h3 style="margin:0;font-size:12px;font-weight:800;color:#6EE7B7;">⏱️ Active Public Live Chat</h3>
-            <div id="cctv-chat-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <h3 style="margin:0;font-size:11px;font-weight:800;color:#6EE7B7;">⏱️ Active Public Live Chat</h3>
+            <div id="cctv-chat-list" style="display:flex;flex-direction:column;gap:5px;"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PIN LOGIN POPUP -->
-    <dialog id="join-pin-modal" style="width:calc(100% - 24px);max-width:360px;border-radius:20px;background:#241019;border:2px solid rgba(52,211,153,0.6);color:#FFF;">
-      <form id="join-pin-form" style="display:flex;flex-direction:column;gap:10px;">
+    <dialog id="join-pin-modal" style="width:calc(100% - 24px);max-width:330px;border-radius:16px;background:#241019;border:1.5px solid rgba(52,211,153,0.6);color:#FFF;">
+      <form id="join-pin-form" style="display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3 id="join-modal-title" style="margin:0;font-size:15px;font-weight:800;color:#6EE7B7;">🔓 Login to Secret Room</h3>
-          <button type="button" onclick="document.getElementById('join-pin-modal').close()" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(255,255,255,0.12);color:#FFF;">✕</button>
+          <h3 id="join-modal-title" style="margin:0;font-size:13.5px;font-weight:800;color:#6EE7B7;">🔓 Login to Secret Room</h3>
+          <button type="button" onclick="document.getElementById('join-pin-modal').close()" style="width:24px;height:24px;border-radius:999px;border:none;background:rgba(255,255,255,0.12);color:#FFF;font-size:11px;">✕</button>
         </div>
         <div id="join-word-box" hidden>
           <input id="join-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word" class="dark-input" style="color:#FDE68A;">
         </div>
-        <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 సరైన Secret PIN కొట్టండి" class="dark-input" style="color:#6EE7B7;font-family:monospace;font-size:18px;font-weight:800;letter-spacing:3px;">
-        <button type="submit" style="width:100%;padding:10px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:13px;font-weight:800;">🔓 Verify PIN &amp; Enter</button>
+        <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 సరైన Secret PIN కొట్టండి" class="dark-input" style="color:#6EE7B7;font-family:monospace;font-size:15px;font-weight:800;letter-spacing:2px;">
+        <button type="submit" style="width:100%;padding:8px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:12px;font-weight:800;">🔓 Verify PIN &amp; Enter</button>
       </form>
     </dialog>
 
     <!-- FULLSCREEN PHOTO PREVIEW MODAL -->
-    <dialog id="photo-zoom-modal" style="width:calc(100% - 24px);max-width:420px;border-radius:20px;background:#1A0B12;border:1px solid rgba(244,63,94,0.4);color:#FFF;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-        <img id="zoomed-secret-img" src="" alt="Preview" style="max-height:65dvh;width:auto;border-radius:14px;">
+    <dialog id="photo-zoom-modal" style="width:calc(100% - 24px);max-width:380px;border-radius:16px;background:#1A0B12;border:1px solid rgba(244,63,94,0.4);color:#FFF;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <img id="zoomed-secret-img" src="" alt="Preview" style="max-height:65dvh;width:auto;border-radius:12px;">
         <button type="button" onclick="document.getElementById('photo-zoom-modal').close()" class="btn-rose" style="width:100%;">Close Preview</button>
       </div>
     </dialog>
 
     <!-- UNIVERSAL POST MODAL -->
-    <dialog id="universal-post-modal" style="width:calc(100% - 24px);max-width:420px;border-radius:18px;background:#FFF;">
-      <form id="universal-post-form" style="display:flex;flex-direction:column;gap:8px;">
-        <h3 id="up-modal-title" style="margin:0;font-weight:800;color:#064E3B;">Post</h3>
-        <p id="up-expiry-hint" style="margin:0;font-size:11px;color:#BE185D;font-weight:700;"></p>
-        <input id="up-f1" type="text" required placeholder="Title" style="border-radius:10px;border:1px solid #D5CEC0;padding:8px 10px;">
-        <input id="up-f2" type="text" required placeholder="Details / Pay / Price" style="border-radius:10px;border:1px solid #D5CEC0;padding:8px 10px;">
-        <input id="up-f3" type="text" required placeholder="Area / Phone" style="border-radius:10px;border:1px solid #D5CEC0;padding:8px 10px;">
-        <div style="display:flex;gap:8px;">
-          <button type="submit" class="btn-emerald" style="flex:1;padding:9px;">Send for Approval</button>
-          <button type="button" onclick="document.getElementById('universal-post-modal').close()" style="padding:9px 14px;border-radius:999px;border:none;background:#E5E7EB;font-size:12px;font-weight:700;">Close</button>
+    <dialog id="universal-post-modal" style="width:calc(100% - 24px);max-width:380px;border-radius:16px;background:#FFF;">
+      <form id="universal-post-form" style="display:flex;flex-direction:column;gap:7px;">
+        <h3 id="up-modal-title" style="margin:0;font-size:14px;font-weight:800;color:#064E3B;">Post</h3>
+        <p id="up-expiry-hint" style="margin:0;font-size:10.5px;color:#BE185D;font-weight:700;"></p>
+        <input id="up-f1" type="text" required placeholder="Title" style="border-radius:9px;border:1px solid #D5CEC0;padding:7px 9px;">
+        <input id="up-f2" type="text" required placeholder="Details / Pay / Price" style="border-radius:9px;border:1px solid #D5CEC0;padding:7px 9px;">
+        <input id="up-f3" type="text" required placeholder="Area / Phone" style="border-radius:9px;border:1px solid #D5CEC0;padding:7px 9px;">
+        <div style="display:flex;gap:6px;margin-top:2px;">
+          <button type="submit" class="btn-emerald" style="flex:1;padding:8px;">Send for Approval</button>
+          <button type="button" onclick="document.getElementById('universal-post-modal').close()" style="padding:8px 12px;border-radius:999px;border:none;background:#E5E7EB;font-size:11px;font-weight:700;">Close</button>
         </div>
       </form>
     </dialog>
 
-    <div id="app-toast" hidden style="position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:60;padding:6px 14px;border-radius:999px;background:#022C22;color:#FFF;border:1px solid #F59E0B;font-size:12px;font-weight:700;white-space:nowrap;"></div>
+    <div id="app-toast" hidden style="position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:60;padding:5px 12px;border-radius:999px;background:#022C22;color:#FFF;border:1px solid #F59E0B;font-size:11px;font-weight:700;white-space:nowrap;"></div>
   </div>
 
   <script type="module">
@@ -799,6 +833,7 @@
     const ADMIN_PIN = "1430";
     const SESSION_BOOT_TS = Date.now();
 
+    const THIRTY_SEC_MS = 30 * 1000;
     const SIXTY_SEC_MS = 60 * 1000;
     const EIGHT_HOURS_MS = 8 * 60 * 60 * 1000;
     const THIRTEEN_HOURS_MS = 13 * 60 * 60 * 1000;
@@ -842,7 +877,7 @@
       toastEl.textContent = msg;
       toastEl.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
+      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
     }
 
     let isSecretMsgAlertOn = false;
@@ -1155,7 +1190,7 @@
           announcedRoomIds.add(id);
           latestAlertRoomId = id;
           newRoomAlertExpiresAt = exp;
-          newRoomAlertText.textContent = `🔔 ${r.creatorName} Room Online (8h auto-remove)`;
+          newRoomAlertText.textContent = `🔔 ${r.creatorName} Room Online`;
           newRoomAlertBanner.hidden = false;
           triggerSecretAlertBeepOnce();
           fireMobileNotification("🔐 Secret Room", `${r.creatorName} went online`, "msh_room_" + id);
@@ -1216,7 +1251,7 @@
 
     document.getElementById("manual-sync-radar-btn").addEventListener("click", () => {
       requestMobileNotificationPermission();
-      showToast("✅ Real-Time Firebase Sync Active");
+      showToast("✅ Real-Time Sync Active");
       sweepEightHourExpirations();
       renderLiveRoomsRadar();
     });
@@ -1273,7 +1308,7 @@
       }
 
       if (!filteredList.length) {
-        container.innerHTML = `<div style="margin:auto;padding:10px;text-align:center;font-size:12px;color:#FBCFE8;">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : "ప్రస్తుతం యాక్టివ్ రూమ్స్ లేవు. కింద మీ పేరు & PIN కొట్టి Create Lock నొక్కండి!"}</div>`;
+        container.innerHTML = `<div style="margin:auto;padding:8px;text-align:center;font-size:11px;color:rgba(251,207,232,0.72);">${q ? `🚫 "${q}" పేరుతో రూమ్ లేదు.` : "యాక్టివ్ రూమ్స్ లేవు • కింద పేరు & PIN తో Create Lock నొక్కండి"}</div>`;
         return;
       }
 
@@ -1284,8 +1319,8 @@
         const isFull = (r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
 
         const statusPill = isOnline
-          ? `<span style="color:#34D399;font-family:monospace;font-size:10px;font-weight:800;">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>`
-          : `<span style="color:#FCD34D;font-family:monospace;font-size:10px;font-weight:700;">🟡 ${formatRemainingHours(r.expiresAt)}</span>`;
+          ? `<span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>`
+          : `<span style="color:#FCD34D;font-family:monospace;font-size:9.5px;font-weight:700;">🟡 ${formatRemainingHours(r.expiresAt)}</span>`;
 
         return `
           <div onclick="selectRadarRoomRow('${r.roomId}')" class="room-row-card ${isSelected ? "selected-room" : ""}">
@@ -1294,9 +1329,9 @@
                 <span style="font-size:12px;font-weight:800;color:#FFF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔹 ${r.creatorName}</span>
                 ${statusPill}
               </div>
-              ${showTeaser ? `<p style="margin:2px 0 0;font-size:11px;color:#FDE68A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💬 "${r.teaser}"</p>` : ""}
+              ${showTeaser ? `<p style="margin:2px 0 0;font-size:10.5px;color:#FDE68A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💬 "${r.teaser}"</p>` : ""}
             </div>
-            <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? "disabled" : ""} style="padding:5px 10px;border-radius:999px;border:none;background:${isFull ? "#4B5563" : "#10B981"};color:${isFull ? "#E5E7EB" : "#022C22"};font-size:11px;font-weight:800;flex-shrink:0;">
+            <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? "disabled" : ""} style="padding:4px 9px;border-radius:999px;border:none;background:${isFull ? "#4B5563" : "#10B981"};color:${isFull ? "#E5E7EB" : "#022C22"};font-size:10.5px;font-weight:800;flex-shrink:0;">
               ${isFull ? "🔒 Full" : "🔓 Login"}
             </button>
           </div>
@@ -1405,7 +1440,7 @@
       updateRoomScreenState();
       attachRoomMessageListener(activeRoomId);
       sendHeartbeatPing();
-      showToast(`🔒 "${creatorName}" Room Created (8h Auto-Remove)`);
+      showToast(`🔒 "${creatorName}" Room Created`);
     });
 
     function getOnlineMembersCount() {
@@ -1623,7 +1658,7 @@
       const visibleMsgs = roomMessagesCache.filter(m => !m.burned && m.kind !== "burn_room" && (!m.deleteAt || now < m.deleteAt) && (!m.expiresAt || now < m.expiresAt));
 
       if (!visibleMsgs.length) {
-        feed.innerHTML = `<div style="margin:auto;max-width:280px;background:#280D1A;border:1px solid rgba(244,63,94,0.35);color:#FCE7F3;font-size:12px;padding:12px 16px;border-radius:16px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ లేదా ఎమోజీ పంపండి — రియల్-టైమ్‌లో వెళ్తుంది!</div>`;
+        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ లేదా ఎమోజీ పంపండి (30s auto-clear)</div>`;
         renderCctvAdmin();
         return;
       }
@@ -1632,27 +1667,27 @@
         const isMine = (m.deviceId === myDeviceId);
         const decoded = decipherWithKey(m.cipher, activeRoomKey) || "";
         const secsLeft = (m.deleteAt && m.deleteAt > 0) ? Math.max(1, Math.ceil((m.deleteAt - now) / 1000)) : null;
-        const statusTag = secsLeft ? `<span class="burn-badge" style="padding:1px 6px;border-radius:999px;background:#E11D48;color:#FFF;font-family:monospace;font-size:10px;font-weight:800;">🔥 ${secsLeft}s</span>` : `<span style="color:#6EE7B7;font-size:10px;font-weight:700;">✓✓</span>`;
+        const statusTag = secsLeft ? `<span class="burn-badge" style="padding:1px 6px;border-radius:999px;background:#E11D48;color:#FFF;font-family:monospace;font-size:9.5px;font-weight:800;">🔥 ${secsLeft}s</span>` : `<span style="color:#6EE7B7;font-size:9.5px;font-weight:700;">✓✓</span>`;
 
         let bodyHtml = "";
         if (m.kind === "photo" && decoded.startsWith("data:image")) {
-          bodyHtml = `<img onclick="openPhotoZoom(event, '${decoded}')" src="${decoded}" alt="Photo" style="margin-top:4px;max-width:160px;max-height:130px;border-radius:10px;">`;
+          bodyHtml = `<img onclick="openPhotoZoom(event, '${decoded}')" src="${decoded}" alt="Photo" style="margin-top:4px;max-width:150px;max-height:120px;border-radius:10px;">`;
         } else if (m.kind === "voice" && decoded.startsWith("data:audio")) {
-          bodyHtml = `<audio onclick="event.stopPropagation()" controls preload="metadata" src="${decoded}" style="height:32px;max-width:210px;margin-top:4px;"></audio>`;
+          bodyHtml = `<audio onclick="event.stopPropagation()" controls preload="metadata" src="${decoded}" style="height:30px;max-width:200px;margin-top:4px;"></audio>`;
         } else if (m.kind === "location" && decoded.startsWith("https://maps.google.com")) {
-          bodyHtml = `<a href="${decoded}" target="_blank" onclick="event.stopPropagation()" style="margin-top:4px;padding:6px 10px;border-radius:10px;background:#0284C7;color:#FFF;font-size:12px;font-weight:800;text-decoration:none;display:inline-block;">📍 Open Location</a>`;
+          bodyHtml = `<a href="${decoded}" target="_blank" onclick="event.stopPropagation()" style="margin-top:4px;padding:5px 9px;border-radius:9px;background:#0284C7;color:#FFF;font-size:11px;font-weight:800;text-decoration:none;display:inline-block;">📍 Open Location</a>`;
         } else {
-          bodyHtml = `<p style="margin:2px 0 0;font-size:14px;line-height:1.35;word-break:break-word;white-space:pre-wrap;">${decoded || "🔒 Encrypted"}</p>`;
+          bodyHtml = `<p style="margin:2px 0 0;font-size:13px;line-height:1.35;word-break:break-word;white-space:pre-wrap;">${decoded || "🔒 Encrypted"}</p>`;
         }
 
         return `
-          <div onclick="reactRoomMsg('${m.id}')" style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:85%;border-radius:16px;padding:7px 11px;background:${isMine ? "#BE185D" : "#2A111D"};border:${isMine ? "none" : "1px solid rgba(244,63,94,0.3)"};color:#FFF;">
-            <div style="display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;color:#FBCFE8;">
+          <div onclick="reactRoomMsg('${m.id}')" style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:85%;border-radius:14px;padding:6px 10px;background:${isMine ? "#BE185D" : "#28101B"};border:${isMine ? "none" : "1px solid rgba(244,63,94,0.28)"};color:#FFF;">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;color:#FBCFE8;">
               <span>${isMine ? "You" : m.sender}</span>
               ${statusTag}
             </div>
             ${bodyHtml}
-            ${m.reaction ? `<div style="text-align:right;font-size:13px;margin-top:2px;">${m.reaction}</div>` : ""}
+            ${m.reaction ? `<div style="text-align:right;font-size:12px;margin-top:2px;">${m.reaction}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1668,7 +1703,7 @@
         id: "rm_" + now + "_" + Math.random().toString(36).slice(2, 6),
         roomId: String(activeRoomId), sender: myNickname || "Member", deviceId: myDeviceId,
         kind, cipher: cipherWithKey(plainContent, activeRoomKey),
-        reaction: "", delivered: true, ts: now, expiresAt: now + SIXTY_SEC_MS, deleteAt: now + SIXTY_SEC_MS
+        reaction: "", delivered: true, ts: now, expiresAt: now + THIRTY_SEC_MS, deleteAt: now + THIRTY_SEC_MS
       };
       seenEventIds.add(msgObj.id);
       roomMessagesCache.push(msgObj);
@@ -1731,7 +1766,7 @@
       const feed = document.getElementById("flash-chat-feed");
       if (!feed) return;
       if (!flashMessages.length) {
-        feed.innerHTML = `<div style="margin:auto;background:rgba(255,255,255,0.95);color:#475550;font-size:12px;padding:8px 14px;border-radius:999px;text-align:center;">⏱️ మీ ID (${getMyLiveBadge()}) తో టెక్స్ట్ లేదా ఎమోజీ పంపండి (60s)</div>`;
+        feed.innerHTML = `<div style="margin:auto;background:rgba(255,255,255,0.92);color:#475550;font-size:11px;padding:6px 12px;border-radius:999px;text-align:center;">⏱️ ${getMyLiveBadge()} తో టెక్స్ట్ లేదా ఎమోజీ పంపండి (60s)</div>`;
         return;
       }
       feed.innerHTML = flashMessages.map(m => {
@@ -1739,9 +1774,9 @@
         const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
         const badge = m.senderBadge || "🐶 #USER";
         const bodyContent = m.audio
-          ? `<audio controls preload="metadata" src="${m.audio}" style="height:32px;max-width:210px;margin-top:4px;"></audio>`
-          : `<span style="font-size:14px;line-height:1.35;word-break:break-word;white-space:pre-wrap;color:#111C18;">${m.text}</span>`;
-        return `<div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:82%;border-radius:16px;padding:8px 12px;background:${isMine ? "#D9FDD3" : "#FFFFFF"};box-shadow:0 1px 2px rgba(0,0,0,0.1);"><div style="display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:800;color:${isMine ? "#064E3B" : "#BE185D"};"><span>${isMine ? `${badge} (You)` : badge}</span><span style="font-family:monospace;color:#008069;">${secs}s ✓✓</span></div>${bodyContent}</div>`;
+          ? `<audio controls preload="metadata" src="${m.audio}" style="height:30px;max-width:200px;margin-top:4px;"></audio>`
+          : `<span style="font-size:13px;line-height:1.35;word-break:break-word;white-space:pre-wrap;color:#111C18;">${m.text}</span>`;
+        return `<div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:82%;border-radius:14px;padding:6px 10px;background:${isMine ? "#D9FDD3" : "#FFFFFF"};box-shadow:0 1px 2px rgba(0,0,0,0.08);"><div style="display:flex;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;color:${isMine ? "#064E3B" : "#BE185D"};"><span>${isMine ? `${badge} (You)` : badge}</span><span style="font-family:monospace;color:#008069;">${secs}s ✓✓</span></div>${bodyContent}</div>`;
       }).join("");
       feed.scrollTop = feed.scrollHeight;
     }
@@ -1854,26 +1889,26 @@
       purgeExpiredPosts();
       const q = (document.getElementById("job-search-input")?.value || "").toLowerCase();
       const jobs = getStore("msh_jobs_v9", DEFAULT_JOBS).filter(j => !q || `${j.title} ${j.pay}`.toLowerCase().includes(q));
-      document.getElementById("jobs-list-grid").innerHTML = jobs.map(j => `<div class="item-tile"><span style="font-size:10px;font-family:monospace;color:#BE185D;font-weight:700;">⏳ ${formatRemainingHours(j.expiresAt)}</span><strong style="font-size:13px;">${j.title}</strong><span style="font-size:12px;color:#064E3B;font-weight:700;">${j.pay}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Apply</a></div>`).join("");
+      document.getElementById("jobs-list-grid").innerHTML = jobs.map(j => `<div class="item-tile"><span style="font-size:9.5px;font-family:monospace;color:#BE185D;font-weight:700;">⏳ ${formatRemainingHours(j.expiresAt)}</span><strong style="font-size:12px;">${j.title}</strong><span style="font-size:11px;color:#064E3B;font-weight:700;">${j.pay}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Apply</a></div>`).join("");
     }
     document.getElementById("job-search-input").addEventListener("input", renderJobs);
 
     function renderOlx() {
       purgeExpiredPosts();
       const list = getStore("msh_olx_v9", DEFAULT_OLX);
-      document.getElementById("olx-grid").innerHTML = list.map(it => `<div class="item-tile"><span style="font-size:10px;font-family:monospace;color:#BE185D;font-weight:700;">⏳ ${formatRemainingHours(it.expiresAt)}</span><strong style="font-size:13px;">${it.title}</strong><span style="font-size:12px;color:#064E3B;font-weight:700;">${it.price} • ${it.area}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Contact</a></div>`).join("");
+      document.getElementById("olx-grid").innerHTML = list.map(it => `<div class="item-tile"><span style="font-size:9.5px;font-family:monospace;color:#BE185D;font-weight:700;">⏳ ${formatRemainingHours(it.expiresAt)}</span><strong style="font-size:12px;">${it.title}</strong><span style="font-size:11px;color:#064E3B;font-weight:700;">${it.price} • ${it.area}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Contact</a></div>`).join("");
     }
 
     function renderMarriage() {
       purgeExpiredPosts();
       const list = getStore("msh_marriage_v9", DEFAULT_MARRIAGE);
-      document.getElementById("marriage-grid").innerHTML = list.map(m => `<div class="item-tile" style="background:#FFF;border-color:rgba(190,24,93,0.3);text-align:center;"><span style="font-size:9px;font-family:monospace;color:#BE185D;">⏳ ${formatRemainingHours(m.expiresAt)}</span><strong style="font-size:12px;color:#831843;">${m.name}</strong><span style="font-size:11px;">${m.qual}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Marriage: " + m.name)}" target="_blank" class="btn-rose">Contact</a></div>`).join("");
+      document.getElementById("marriage-grid").innerHTML = list.map(m => `<div class="item-tile" style="background:#FFF;border-color:rgba(190,24,93,0.28);text-align:center;"><span style="font-size:9px;font-family:monospace;color:#BE185D;">⏳ ${formatRemainingHours(m.expiresAt)}</span><strong style="font-size:11.5px;color:#831843;">${m.name}</strong><span style="font-size:10.5px;">${m.qual}</span><a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Marriage: " + m.name)}" target="_blank" class="btn-rose">Contact</a></div>`).join("");
     }
 
     function renderMovies() {
       purgeExpiredPosts();
       const list = getStore("msh_movies_v9", DEFAULT_MOVIES);
-      document.getElementById("movies-grid").innerHTML = list.map(mv => `<div class="item-tile" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.15);"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;color:#F59E0B;">🎬 ${mv.title}</strong><span style="font-size:10px;font-family:monospace;color:#FDE68A;">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || "https://wa.me/" + OWNER_PHONE}" target="_blank" class="btn-gold" style="align-self:flex-start;">Watch / Ask</a></div>`).join("");
+      document.getElementById("movies-grid").innerHTML = list.map(mv => `<div class="item-tile" style="background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.14);"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;color:#F59E0B;">🎬 ${mv.title}</strong><span style="font-size:9.5px;font-family:monospace;color:#FDE68A;">⏳ ${formatRemainingHours(mv.expiresAt)}</span></div><a href="${mv.link || "https://wa.me/" + OWNER_PHONE}" target="_blank" class="btn-gold" style="align-self:flex-start;">Watch / Ask</a></div>`).join("");
     }
 
     let postCat = "olx";
@@ -1944,9 +1979,9 @@
       const secBtn = document.getElementById("admin-secret-power-btn");
       if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? "🔐 Secret Room: ON" : "🛑 Secret Room: OFF"; secBtn.style.background = isSecretRoomGlobalOn ? "#059669" : "#DC2626"; }
       const pending = getStore("msh_pending_approvals_v9", []);
-      document.getElementById("admin-pending-list").innerHTML = pending.length ? pending.map(p => `<div style="padding:8px;border-radius:10px;background:rgba(0,0,0,0.4);display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><strong style="color:#FCD34D;">[${p.cat}]</strong> ${p.f1} (${p.f2})</div><div style="display:flex;gap:4px;"><button onclick="approvePendingItem('${p.id}')" class="btn-emerald">✅</button><button onclick="rejectPendingItem('${p.id}')" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">✖</button></div></div>`).join("") : `<span style="opacity:0.65;">No pending approvals</span>`;
-      document.getElementById("cctv-love-list").innerHTML = roomMessagesCache.length ? roomMessagesCache.map(w => `<div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${w.sender}] ${w.kind}</span><button onclick="deleteRoomMsg('${w.id}')" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active secret room items</span>`;
-      document.getElementById("cctv-chat-list").innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${m.senderBadge || ""}] ${m.audio ? "🎙️ Voice" : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active live chat items</span>`;
+      document.getElementById("admin-pending-list").innerHTML = pending.length ? pending.map(p => `<div style="padding:7px;border-radius:9px;background:rgba(0,0,0,0.4);display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><strong style="color:#FCD34D;">[${p.cat}]</strong> ${p.f1} (${p.f2})</div><div style="display:flex;gap:4px;"><button onclick="approvePendingItem('${p.id}')" class="btn-emerald">✅</button><button onclick="rejectPendingItem('${p.id}')" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:700;">✖</button></div></div>`).join("") : `<span style="opacity:0.65;">No pending approvals</span>`;
+      document.getElementById("cctv-love-list").innerHTML = roomMessagesCache.length ? roomMessagesCache.map(w => `<div style="padding:5px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${w.sender}] ${w.kind}</span><button onclick="deleteRoomMsg('${w.id}')" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active secret room items</span>`;
+      document.getElementById("cctv-chat-list").innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div style="padding:5px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${m.senderBadge || ""}] ${m.audio ? "🎙️ Voice" : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active live chat items</span>`;
     }
 
     // 6 Games
@@ -1956,7 +1991,7 @@
       kidsCards = [...kidsIcons, ...kidsIcons].sort(() => Math.random() - 0.5); kidsFlipped = []; kidsMatches = 0;
       document.getElementById("kids-status").textContent = "Matches: 0 / 6";
       const b = document.getElementById("kids-board");
-      b.innerHTML = kidsCards.map((_, i) => `<button type="button" data-i="${i}" style="height:36px;border-radius:8px;border:none;background:#BE185D;color:#FFF;font-weight:700;">?</button>`).join("");
+      b.innerHTML = kidsCards.map((_, i) => `<button type="button" data-i="${i}" style="height:32px;border-radius:7px;border:none;background:#BE185D;color:#FFF;font-weight:700;font-size:12px;">?</button>`).join("");
       b.querySelectorAll("button").forEach(btn => btn.onclick = () => {
         const i = Number(btn.dataset.i); if (btn.textContent !== "?" || kidsFlipped.length === 2) return;
         btn.textContent = kidsCards[i]; btn.style.background = "#FFF"; btn.style.color = "#111"; kidsFlipped.push({ i, btn });
@@ -1970,7 +2005,7 @@
     initKidsGame(); document.getElementById("reset-kids-btn").onclick = initKidsGame;
 
     let tttGrid = Array(9).fill("");
-    function renderTtt() { document.getElementById("ttt-board").innerHTML = tttGrid.map((v, i) => `<button type="button" onclick="playTtt(${i})" style="border-radius:8px;border:1px solid #D5CEC0;background:#FFF;font-weight:800;font-size:18px;">${v}</button>`).join(""); }
+    function renderTtt() { document.getElementById("ttt-board").innerHTML = tttGrid.map((v, i) => `<button type="button" onclick="playTtt(${i})" style="border-radius:7px;border:1px solid #D5CEC0;background:#FFF;font-weight:800;font-size:16px;">${v}</button>`).join(""); }
     window.playTtt = function (i) { if (tttGrid[i]) return; tttGrid[i] = "X"; const e = tttGrid.map((v, idx) => v === "" ? idx : -1).filter(x => x !== -1); if (e.length) tttGrid[e[0]] = "O"; renderTtt(); };
     document.getElementById("reset-ttt-btn").onclick = () => { tttGrid = Array(9).fill(""); renderTtt(); }; renderTtt();
 
@@ -1978,19 +2013,19 @@
     window.playRps = function (u) { const c = ["✊ Stone", "✋ Paper", "✌️ Scissors"], b = c[Math.floor(Math.random() * 3)]; if (u !== b) rpsScore++; document.getElementById("rps-result").textContent = `${u} vs ${b} • Score: ${rpsScore}`; };
 
     let tiles = [1, 2, 3, 4, 5, 6, 7, 0, 8];
-    function renderPuzzle() { document.getElementById("puzzle-board").innerHTML = tiles.map((v, i) => v === 0 ? `<div style="background:#022C22;border-radius:6px;"></div>` : `<button type="button" onclick="moveTile(${i})" style="background:#F59E0B;border:none;border-radius:6px;font-weight:800;">${v}</button>`).join(""); }
+    function renderPuzzle() { document.getElementById("puzzle-board").innerHTML = tiles.map((v, i) => v === 0 ? `<div style="background:#022C22;border-radius:5px;"></div>` : `<button type="button" onclick="moveTile(${i})" style="background:#F59E0B;border:none;border-radius:5px;font-weight:800;font-size:12px;">${v}</button>`).join(""); }
     window.moveTile = function (i) { const z = tiles.indexOf(0); if ([z-1,z+1,z-3,z+3].includes(i)) { [tiles[z], tiles[i]] = [tiles[i], tiles[z]]; renderPuzzle(); } };
     document.getElementById("shuffle-puzzle-btn").onclick = () => { tiles.sort(() => Math.random() - 0.5); renderPuzzle(); }; renderPuzzle();
 
     let fmScore = 0;
-    function nextFm() { const a = Math.floor(Math.random() * 20) + 5, b = Math.floor(Math.random() * 15) + 2, ans = a + b; document.getElementById("fm-question").textContent = `${a} + ${b} = ?`; document.getElementById("fm-options").innerHTML = [ans, ans + 2, ans - 1, ans + 4].sort(() => Math.random() - 0.5).map(o => `<button type="button" onclick="checkFm(${o === ans})" style="padding:7px;border-radius:8px;border:1px solid #D5CEC0;background:#FFF;font-family:monospace;font-weight:800;">${o}</button>`).join(""); }
+    function nextFm() { const a = Math.floor(Math.random() * 20) + 5, b = Math.floor(Math.random() * 15) + 2, ans = a + b; document.getElementById("fm-question").textContent = `${a} + ${b} = ?`; document.getElementById("fm-options").innerHTML = [ans, ans + 2, ans - 1, ans + 4].sort(() => Math.random() - 0.5).map(o => `<button type="button" onclick="checkFm(${o === ans})" style="padding:6px;border-radius:7px;border:1px solid #D5CEC0;background:#FFF;font-family:monospace;font-weight:800;font-size:12px;">${o}</button>`).join(""); }
     window.checkFm = function (ok) { if (ok) fmScore++; document.getElementById("fm-score").textContent = "Score: " + fmScore; nextFm(); }; nextFm();
 
     document.getElementById("quiz-q-text").textContent = "విజయనగరం జిల్లాలోని తాటిపూడి రిజర్వాయర్ ఏ నదిపై ఉంది?";
-    document.getElementById("quiz-options-grid").innerHTML = ["A. గోస్తనీ నది", "B. నాగావళి"].map((o, i) => `<button type="button" onclick="document.getElementById('quiz-feedback').textContent='${i === 0 ? "✅ Correct!" : "❌ Wrong!"}'" style="padding:7px;border-radius:8px;border:1px solid #D5CEC0;background:#FFF;font-size:12px;font-weight:700;">${o}</button>`).join("");
+    document.getElementById("quiz-options-grid").innerHTML = ["A. గోస్తనీ నది", "B. నాగావళి"].map((o, i) => `<button type="button" onclick="document.getElementById('quiz-feedback').textContent='${i === 0 ? "✅ Correct!" : "❌ Wrong!"}'" style="padding:6px;border-radius:7px;border:1px solid #D5CEC0;background:#FFF;font-size:11px;font-weight:700;">${o}</button>`).join("");
 
     document.querySelectorAll(".study-tab").forEach(tab => tab.onclick = () => {
-      document.querySelectorAll(".study-tab").forEach(t => { t.className = "study-tab"; t.style.cssText = "padding:6px 12px;border-radius:999px;border:none;background:#F1ECE1;font-size:12px;font-weight:700;"; });
+      document.querySelectorAll(".study-tab").forEach(t => { t.className = "study-tab"; t.style.cssText = "padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;"; });
       tab.className = "study-tab btn-emerald"; tab.style.cssText = "";
       document.querySelectorAll(".game-box").forEach(b => b.style.display = "none");
       document.getElementById("stab-panel-" + tab.dataset.stab).style.display = "flex";
