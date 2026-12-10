@@ -236,7 +236,7 @@
     }
     #flash-chat-input { flex: 1; min-width: 0; border: none; background: transparent; color: #111C18; padding: 4px 6px; }
 
-    /* ================= కార్డ్స్, సర్వీసెస్, జాబ్స్, OLX, గేమ్స్ ================= */
+    /* ================= కార్డ్స్, సర్వీసెస్, డౌన్ సెక్షన్, గేమ్స్ ================= */
     .section-card {
       background: #FFFFFF; border: 1px solid #DDD6C7; border-radius: 16px;
       padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -258,7 +258,7 @@
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
 
-    /* సర్వీసుల కోసం పెద్ద 2-కాలమ్ కార్డ్ డిజైన్ (Card 2 స్టైల్‌లో స్పష్టంగా & పెద్దగా) */
+    /* సర్వీసుల కోసం పెద్ద 2-కాలమ్ కార్డ్ డిజైన్ */
     .services-two-col-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -273,7 +273,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 7px;
-      min-height: 156px;
+      min-height: 158px;
       box-shadow: 0 4px 12px rgba(6, 78, 59, 0.08);
     }
     .service-price-tag {
@@ -312,6 +312,36 @@
       margin-top: 4px;
     }
 
+    /* Down Section (Network Marketing / Mediator / Sand / Brick / Own Ideas) */
+    .down-ideas-card {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      border: 1.5px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 12px;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.07);
+    }
+    .down-idea-item {
+      background: #FFFFFF;
+      border: 1px solid #D1FAE5;
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .down-tag {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
     .item-tile {
       background: #F8F5EE; border: 1px solid #E5DFD3; border-radius: 12px;
       padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px;
@@ -322,7 +352,6 @@
     }
     #hard-box-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 144px; height: 144px; }
     #hard-keypad-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 138px; height: 138px; background: #091E18; padding: 5px; border-radius: 10px; }
-    #kids-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; max-width: 220px; }
 
     dialog { border: none; padding: 14px; margin: auto; }
     dialog::backdrop { background: rgba(0,0,0,0.68); backdrop-filter: blur(2px); }
@@ -369,7 +398,7 @@
       </div>
     </header>
 
-    <!-- ================= 1. సీక్రెట్ రూమ్ (30s msgs, 15m idle/notify/remove, mutual online left = remove) ================= -->
+    <!-- ================= 1. సీక్రెట్ రూమ్ (30s msgs, 15m idle/notify/remove, mutual online left remove) ================= -->
     <section id="view-secret" class="tab-view active-view">
       <div id="secret-lobby-screen">
         <div class="secret-topbar">
@@ -571,17 +600,28 @@
       </div>
     </section>
 
-    <!-- ================= 3. సర్వీసెస్ & మెటీరియల్స్ (పెద్ద కార్డ్స్ + 2 కాలమ్స్ + లైవ్ అప్‌డేట్స్) ================= -->
+    <!-- ================= 3. సర్వీసెస్ + డౌన్ సెక్షన్ (పెద్ద 2-కాలమ్ కార్డ్స్ + Live Own Ideas) ================= -->
     <section id="view-services" class="tab-view">
       <div class="section-card">
         <div class="section-hdr">
           <div>
-            <h2>💻 Services &amp; Supplies (Live)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">✔ 2-Column Big Cards • ✔ Live Price Updates • ✔ Instant WhatsApp</p>
+            <h2>💻 Services (School, Students &amp; Elders)</h2>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">✔ MeeSeva అవసరం లేని ఇంటర్నెట్ సేవలు • ✔ Wiki/Admission PDFs • ✔ 2-Col Big Cards</p>
           </div>
-          <a href="https://wa.me/918985240287?text=Hi%20Service%20%2F%20Supply%20kavali" target="_blank" class="btn-emerald" style="background:#15803D;">📲 WhatsApp</a>
+          <a href="https://wa.me/918985240287?text=Hi%20Service%20kavali" target="_blank" class="btn-emerald" style="background:#15803D;">📲 WhatsApp</a>
         </div>
         <div id="services-list-grid" class="services-two-col-grid"></div>
+      </div>
+
+      <!-- Down Section: Network Marketing / Mediator / Sand / Brick / Own Time Ideas (Live Sync) -->
+      <div class="down-ideas-card">
+        <div class="section-hdr" style="margin-bottom:8px;">
+          <div>
+            <h2 style="color:#064E3B;">🚀 Network Marketing &amp; Own Ideas (Live)</h2>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#334155;">మీ టైమ్‌కి తగ్గట్టు ఇసుక / ఇటుక / మీడియేటర్ / నెట్‌వర్క్ మార్కెటింగ్ వివరాలు — Admin నుండి Live మారతాయి</p>
+          </div>
+        </div>
+        <div id="down-ideas-grid" class="services-two-col-grid"></div>
       </div>
     </section>
 
@@ -614,90 +654,100 @@
       </div>
     </section>
 
-    <!-- ================= 6. గేమ్స్ (2 పాత కష్టమైనవి + 1 కిడ్స్ + 1 కొత్త కష్టమైన Code Breaker) ================= -->
+    <!-- ================= 6. గేమ్స్ (Emoji గేమ్ తీసేసి — స్కోరింగ్‌తో కూడిన సులభంగా అర్థమయ్యే Hard Games) ================= -->
     <section id="view-games" class="tab-view">
       <div class="section-card">
-        <h2 style="margin:0 0 8px;">🎮 Games (Hard &amp; Kids)</h2>
+        <h2 style="margin:0 0 8px;">🎮 Hard Logic Games (With Score)</h2>
         <div class="no-scrollbar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;">
-          <button type="button" class="study-tab btn-emerald" data-stab="hard1">🔥 1. Box Lock (Hard)</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard2">💎 2. Keypad Slide (Hard)</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="kids1">🍎 3. Kids Emoji</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard3">🔐 4. Code Breaker (Hard)</button>
+          <button type="button" class="study-tab btn-emerald" data-stab="hard1">🔥 1. Box Lock (Score)</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard2">💎 2. Keypad Slide (Score)</button>
+          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#F1ECE1;font-size:11px;font-weight:700;" data-stab="hard3">🔐 3. Code Breaker (Score)</button>
         </div>
 
-        <!-- Hard Game 1: Box Lock -->
+        <!-- Hard Game 1: Box Lock + Score -->
         <div id="stab-panel-hard1" class="game-box" style="background:#1F1124;color:#FFF;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11px;font-weight:800;color:#FDE68A;">💎 అన్నీ క్లోజ్ చేయండి (All OFF)</span>
-            <button id="reset-hard1-btn" type="button" class="btn-gold">Reset</button>
+            <span id="hard1-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
+            <button id="reset-hard1-btn" type="button" class="btn-gold">New Board</button>
           </div>
+          <div style="font-size:10.5px;color:#FDE68A;text-align:center;">నియమం: 💎 నొక్కితే పక్కవి మారుతాయి. అన్నింటినీ "·" (OFF) చేస్తే +100 Score!</div>
           <div id="hard-box-board"></div>
-          <p id="hard1-status" style="margin:0;font-size:11px;font-weight:700;color:#FBCFE8;">Tap చేస్తే చుట్టుపక్కలవి మారుతాయి • Moves: 0</p>
+          <p id="hard1-status" style="margin:0;font-size:11px;font-weight:700;color:#FBCFE8;">OFF: 0/9 • Moves: 0</p>
         </div>
 
-        <!-- Hard Game 2: Keypad Classic 1-8 Slide -->
+        <!-- Hard Game 2: Keypad Classic 1-8 Slide + Score -->
         <div id="stab-panel-hard2" style="display:none;background:#091E18;color:#FFF;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11px;font-weight:800;color:#6EE7B7;">📱 Keypad Classic Slide (1–8)</span>
+            <span id="hard2-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
             <button id="shuffle-hard2-btn" type="button" class="btn-emerald">Shuffle</button>
           </div>
+          <div style="font-size:10.5px;color:#FDE68A;text-align:center;">నియమం: ఖాళీ జాగా పక్కనున్న నంబర్‌ను నొక్కి 1 నుండి 8 వరకు వరుసగా పేర్చండి (+150 Score).</div>
           <div id="hard-keypad-board"></div>
-          <p id="hard2-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">1 నుండి 8 వరకు వరుసగా పేర్చండి • Moves: 0</p>
+          <p id="hard2-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">1–8 Order • Moves: 0</p>
         </div>
 
-        <!-- Kids Game 1: Emoji Match -->
-        <div id="stab-panel-kids1" style="display:none;" class="game-box">
-          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11.5px;font-weight:700;">🍎 Kids Emoji Match</span>
-            <button id="reset-kids1-btn" type="button" class="btn-rose">Restart</button>
-          </div>
-          <div id="kids-board"></div>
-          <p id="kids1-status" style="margin:0;font-size:11px;font-weight:700;color:#BE185D;">Matches: 0 / 6</p>
-        </div>
-
-        <!-- Hard Game 3: 4-Digit Code Breaker (Hard Logic) -->
+        <!-- Hard Game 3: 4-Digit Code Breaker + Score -->
         <div id="stab-panel-hard3" style="display:none;background:#111827;color:#FFF;" class="game-box">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11px;font-weight:800;color:#93C5FD;">🔐 4-Digit Code Breaker (No Repeat Digits)</span>
+            <span id="hard3-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
             <button id="reset-hard3-btn" type="button" class="btn-gold">New Code</button>
           </div>
+          <div style="font-size:10.5px;color:#93C5FD;text-align:center;">నియమం: 4 వేర్వేరు అంకెలు ఊహించండి. 🎯 = కరెక్ట్ ప్లేస్, 🔄 = వేరే ప్లేస్.</div>
           <form id="codebreaker-form" style="display:flex;gap:6px;width:100%;max-width:240px;">
             <input id="codebreaker-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits (e.g. 1234)" style="flex:1;min-width:0;border-radius:8px;border:1px solid #4B5563;background:#1F2937;color:#FFF;padding:6px 8px;font-family:monospace;font-weight:800;letter-spacing:2px;text-align:center;">
             <button type="submit" class="btn-emerald">Check</button>
           </form>
-          <p id="hard3-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">🎯 Exact = సరైన చోట • 🔄 Misplaced = వేరే చోట</p>
+          <p id="hard3-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">Tries: 0 • Max Win: +200 Score</p>
           <div id="hard3-history" style="width:100%;max-width:260px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:11px;font-family:monospace;"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= అడ్మిన్ ప్యానెల్ (సర్వీసెస్/మెటీరియల్స్ లైవ్ యాడ్/ఎడిట్ & అప్రూవల్స్) ================= -->
+    <!-- ================= అడ్మిన్ ప్యానెల్ (Services + Down Section Live Add/Edit/Delete & Approvals) ================= -->
     <section id="view-cctv" class="tab-view">
       <div class="section-card" style="background:#091E18;color:#FFFFFF;border:1.5px solid #F59E0B;">
         <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
           <div>
             <h2 style="color:#F59E0B;">🛡️ Admin Control Center</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Services/Supplies (Sand, Brick, etc.), Approvals &amp; Switches</p>
+            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Services + Down Section (Network Marketing / Mediator / Sand / Brick)</p>
           </div>
           <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe Chats</button>
         </div>
 
-        <!-- అడ్మిన్ నుండి కొత్త సర్వీసులు / మెటీరియల్స్ (Sand, Brick మొదలైనవి) లైవ్ యాడ్ / ఎడిట్ ఫారమ్ -->
+        <!-- 1. Top Services Live Add / Edit -->
         <div class="item-tile" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.4);margin-bottom:8px;">
-          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Service or Supply (Live)</h3>
+          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Service Card (Live)</h3>
           <form id="admin-service-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
             <input id="srv-edit-id" type="hidden">
             <div class="two-col-grid">
-              <input id="srv-title-input" type="text" required placeholder="పేరు (ఉదా: Sand / ఇసుక, Brick / ఇటుక)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹4,500 / ట్రాక్టర్)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
+              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: School Admission)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹50 లేదా ₹30)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
             </div>
-            <input id="srv-desc-input" type="text" required placeholder="వివరాలు (ఉదా: Fresh River Sand • Fast Delivery)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+            <input id="srv-desc-input" type="text" required placeholder="వివరాలు (ఉదా: Wiki PDF + Form Fill + WhatsApp)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
             <div style="display:flex;gap:6px;">
-              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Live</button>
+              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Service Live</button>
               <button type="button" id="srv-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
             </div>
           </form>
           <div id="admin-services-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;"></div>
+        </div>
+
+        <!-- 2. Down Section Live Add / Edit (Network Marketing / Mediator / Sand / Brick / Own Ideas) -->
+        <div class="item-tile" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.45);margin-bottom:8px;">
+          <h3 id="admin-down-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#FDE68A;">🚀 Down Section: Network Marketing / Mediator / Sand / Brick (Live)</h3>
+          <form id="admin-down-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+            <input id="down-edit-id" type="hidden">
+            <div class="two-col-grid">
+              <input id="down-title-input" type="text" required placeholder="పేరు (ఉదా: Sand / Brick / Network Plan)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+              <input id="down-tag-input" type="text" required placeholder="ట్యాగ్ / రేట్ (ఉదా: Mediator / ₹4,500)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
+            </div>
+            <input id="down-desc-input" type="text" required placeholder="వివరాలు (ఆ టైమ్‌కి మీకు కావాల్సిన ప్లాన్ లేదా సప్లై వివరాలు)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+            <div style="display:flex;gap:6px;">
+              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Down Card Live</button>
+              <button type="button" id="down-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
+            </div>
+          </form>
+          <div id="admin-down-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;"></div>
         </div>
 
         <div class="cards-grid" style="margin-bottom:8px;">
@@ -1072,7 +1122,7 @@
       showToast(`Avatar: ${getMyLiveBadge()}`);
     });
 
-    // ================= సీక్రెట్ రూమ్ లాజిక్ (15m notice/remove + mutual online left remove) =================
+    // ================= సీక్రెట్ రూమ్ లాజిక్ =================
     let isSecretRoomGlobalOn = getStore("msh_secret_global_on", true);
     let isUserSecretPowerOn = getStore("msh_user_secret_power", true);
 
@@ -1171,7 +1221,6 @@
           showToast(`🔔 ${r.creatorName} Room Online (15m)`);
         }
 
-        // 15 నిమిషాలు పూర్తవడానికి 1 నిమిషం ముందు నోటిఫికేషన్
         const rem = exp - now;
         if (rem > 0 && rem <= 60000 && !warned15MinRoomIds.has(id)) {
           warned15MinRoomIds.add(id);
@@ -1192,7 +1241,6 @@
       if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) openJoinModalForRoom(latestAlertRoomId);
     });
 
-    // 15 నిమిషాల నోటిఫికేషన్ & ఆటో-రిమూవ్
     function sweepIdleRooms() {
       const now = Date.now();
       if (newRoomAlertExpiresAt && now >= newRoomAlertExpiresAt) {
@@ -1382,7 +1430,7 @@
       document.getElementById("join-pin-modal").close();
       updateRoomScreenState();
       attachRoomMessageListener(activeRoomId);
-      sendHeartbeatPing();
+      sendHeartbeatPing(false);
       showToast("🔓 Room Connected!");
     });
 
@@ -1423,7 +1471,7 @@
       pinInput.value = ""; teaserInput.value = "";
       updateRoomScreenState();
       attachRoomMessageListener(activeRoomId);
-      sendHeartbeatPing();
+      sendHeartbeatPing(false);
       showToast(`🔒 "${creatorName}" Room Created (15m)`);
     });
 
@@ -1467,7 +1515,7 @@
       isGhostModeOn = !isGhostModeOn;
       updatePresenceAndMutualGhostUI();
       if (isGhostModeOn) showToast("👻 Ghost Mode ON");
-      else { sendHeartbeatPing(); showToast("👁️ Online Visible"); }
+      else { sendHeartbeatPing(false); showToast("👁️ Online Visible"); }
     });
 
     function sendHeartbeatPing(isLeaving = false) {
@@ -1532,7 +1580,6 @@
       });
     }
 
-    // ఇద్దరు mutual online ఉండి ఇద్దరూ left అయితే రూమ్ & మెసేజ్‌లు పూర్తిగా తొలగిపోతాయి
     function lockAndExitRoom(toastMsg, forceBurnRoom) {
       const closingRoomId = activeRoomId;
       sendHeartbeatPing(true);
@@ -1871,15 +1918,21 @@
     document.getElementById("public-voice-send-btn").addEventListener("click", () => finishFrozenVoice(true));
     document.getElementById("public-voice-cancel-btn").addEventListener("click", () => { finishFrozenVoice(false); showToast("✖ Cancelled"); });
 
-    // ================= సర్వీసెస్ & మెటీరియల్స్ (లైవ్ Firebase Sync + పెద్ద 2-కాలమ్ కార్డ్స్) =================
+    // ================= సర్వీసెస్ & DOWN SECTION (Live Firebase Sync) =================
     const DEFAULT_SERVICES = [
-      { id: "s1", title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
-      { id: "s2", title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
-      { id: "s3", title: "Sand / ఇసుక Supply", price: "₹4,500", desc: "Tractor / Tipper Delivery • Local Rate Live" },
-      { id: "s4", title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" }
+      { id: "s1", title: "School Admission & Form", price: "₹50", desc: "Online Admission Form + Photo/Doc Format + WhatsApp Copy" },
+      { id: "s2", title: "Wiki / Study Notes PDF", price: "₹40", desc: "School/College Topic Notes & Wikipedia Summary Clean PDF" },
+      { id: "s3", title: "Elders Form & Bill Help", price: "₹35", desc: "పెద్దవాళ్ళకి ఫామ్స్, అప్లికేషన్లు, బిల్/బుకింగ్ సాయం (No MeeSeva)" },
+      { id: "s4", title: "Resume & Doc PDF Pack", price: "₹45", desc: "Scan/Merge PDF + Bio-Data / Letter Ready Fast" }
+    ];
+
+    const DEFAULT_DOWN_IDEAS = [
+      { id: "d1", title: "Network Marketing Guide", tag: "Own Plan", desc: "మీ టైమ్‌కి తగ్గట్టు నెట్‌వర్క్ మార్కెటింగ్ & టీమ్ బిల్డింగ్ వివరాలు" },
+      { id: "d2", title: "Sand & Brick Mediator", tag: "Supply Link", desc: "ఇసుక / ఇటుక / లోకల్ సప్లైస్ మీడియేటర్ — ఆ టైమ్‌కి తగ్గ రేట్ అప్‌డేట్స్" }
     ];
 
     let liveServicesList = getStore("msh_services_v1", DEFAULT_SERVICES);
+    let liveDownList = getStore("msh_down_ideas_v1", DEFAULT_DOWN_IDEAS);
 
     onValue(ref(db, "services"), (snap) => {
       const val = snap.val();
@@ -1893,17 +1946,32 @@
           renderCctvAdmin();
         }
       } else {
-        // తొలిసారి DB ఖాళీగా ఉంటే డీఫాల్ట్ ఐటమ్స్ సింక్ చేయండి
         DEFAULT_SERVICES.forEach((item, idx) => {
-          const payload = { ...item, updatedAt: Date.now() - idx * 1000 };
-          set(ref(db, `services/${item.id}`), payload).catch(() => {});
+          set(ref(db, `services/${item.id}`), { ...item, updatedAt: Date.now() - idx * 1000 }).catch(() => {});
         });
       }
     });
 
-    function getServicesList() {
-      return liveServicesList;
-    }
+    onValue(ref(db, "downIdeas"), (snap) => {
+      const val = snap.val();
+      if (val && typeof val === "object") {
+        const arr = Object.values(val).filter(x => x && x.title && x.tag);
+        if (arr.length > 0) {
+          arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          liveDownList = arr;
+          setStore("msh_down_ideas_v1", liveDownList);
+          renderDownIdeas();
+          renderCctvAdmin();
+        }
+      } else {
+        DEFAULT_DOWN_IDEAS.forEach((item, idx) => {
+          set(ref(db, `downIdeas/${item.id}`), { ...item, updatedAt: Date.now() - idx * 1000 }).catch(() => {});
+        });
+      }
+    });
+
+    function getServicesList() { return liveServicesList; }
+    function getDownIdeasList() { return liveDownList; }
 
     function renderServices() {
       const list = getServicesList();
@@ -1916,11 +1984,28 @@
             <div class="service-big-title" style="margin-top:6px;">${s.title}</div>
             <div class="service-big-desc" style="margin-top:4px;">${s.desc}</div>
           </div>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Service/Supply: ${s.title} (${s.price}) - నాకు ఇది కావాలి`)}" target="_blank" class="service-book-btn">📲 Book / Order</a>
+          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Service: ${s.title} (${s.price}) - నాకు ఇది కావాలి`)}" target="_blank" class="service-book-btn">📲 Book on WhatsApp</a>
         </div>
       `).join("");
     }
 
+    function renderDownIdeas() {
+      const list = getDownIdeasList();
+      const grid = document.getElementById("down-ideas-grid");
+      if (!grid) return;
+      grid.innerHTML = list.map(d => `
+        <div class="down-idea-item">
+          <div>
+            <span class="down-tag">${d.tag}</span>
+            <div class="service-big-title" style="margin-top:6px;">${d.title}</div>
+            <div class="service-big-desc" style="margin-top:4px;">${d.desc}</div>
+          </div>
+          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Info: ${d.title} [${d.tag}] - వివరాలు చెప్పండి`)}" target="_blank" class="service-book-btn" style="background:linear-gradient(90deg,#B45309 0%,#D97706 100%);">💬 Ask Details</a>
+        </div>
+      `).join("");
+    }
+
+    // Admin Top Service Form
     const adminServiceForm = document.getElementById("admin-service-form");
     const srvEditIdInput = document.getElementById("srv-edit-id");
     const srvTitleInput = document.getElementById("srv-title-input");
@@ -1943,10 +2028,10 @@
       if (editId) {
         const idx = list.findIndex(x => x.id === editId);
         if (idx !== -1) list[idx] = payload;
-        showToast("✅ Live Updated!");
+        showToast("✅ Service Updated Live!");
       } else {
         list.unshift(payload);
-        showToast("➕ Live Added!");
+        showToast("➕ Service Added Live!");
       }
 
       liveServicesList = list;
@@ -1954,7 +2039,7 @@
       set(ref(db, `services/${itemId}`), payload).catch(() => {});
 
       srvEditIdInput.value = "";
-      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service or Supply (Live)";
+      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service Card (Live)";
       srvCancelEditBtn.hidden = true;
       adminServiceForm.reset();
       renderServices();
@@ -1963,7 +2048,7 @@
 
     srvCancelEditBtn.addEventListener("click", () => {
       srvEditIdInput.value = "";
-      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service or Supply (Live)";
+      document.getElementById("admin-srv-form-title").textContent = "💰 Add / Edit Service Card (Live)";
       srvCancelEditBtn.hidden = true;
       adminServiceForm.reset();
     });
@@ -1971,10 +2056,7 @@
     window.editServiceItem = function (id) {
       const s = getServicesList().find(x => x.id === id);
       if (!s) return;
-      srvEditIdInput.value = s.id;
-      srvTitleInput.value = s.title;
-      srvPriceInput.value = s.price;
-      srvDescInput.value = s.desc;
+      srvEditIdInput.value = s.id; srvTitleInput.value = s.title; srvPriceInput.value = s.price; srvDescInput.value = s.desc;
       document.getElementById("admin-srv-form-title").textContent = `✏️ Editing: ${s.title}`;
       srvCancelEditBtn.hidden = false;
     };
@@ -1984,9 +2066,73 @@
       liveServicesList = next;
       setStore("msh_services_v1", next);
       remove(ref(db, `services/${id}`)).catch(() => {});
-      renderServices();
+      renderServices(); renderCctvAdmin();
+      showToast("🗑️ Service Removed Live");
+    };
+
+    // Admin Down Section Form (Network Marketing / Mediator / Sand / Brick / Own Ideas)
+    const adminDownForm = document.getElementById("admin-down-form");
+    const downEditIdInput = document.getElementById("down-edit-id");
+    const downTitleInput = document.getElementById("down-title-input");
+    const downTagInput = document.getElementById("down-tag-input");
+    const downDescInput = document.getElementById("down-desc-input");
+    const downCancelEditBtn = document.getElementById("down-cancel-edit-btn");
+
+    adminDownForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = downTitleInput.value.trim();
+      const tag = downTagInput.value.trim();
+      const desc = downDescInput.value.trim();
+      if (!title || !tag || !desc) return;
+
+      const list = [...getDownIdeasList()];
+      const editId = downEditIdInput.value;
+      const itemId = editId || ("down_" + Date.now());
+      const payload = { id: itemId, title, tag, desc, updatedAt: Date.now() };
+
+      if (editId) {
+        const idx = list.findIndex(x => x.id === editId);
+        if (idx !== -1) list[idx] = payload;
+        showToast("✅ Down Card Updated Live!");
+      } else {
+        list.unshift(payload);
+        showToast("➕ Down Card Added Live!");
+      }
+
+      liveDownList = list;
+      setStore("msh_down_ideas_v1", liveDownList);
+      set(ref(db, `downIdeas/${itemId}`), payload).catch(() => {});
+
+      downEditIdInput.value = "";
+      document.getElementById("admin-down-form-title").textContent = "🚀 Down Section: Network Marketing / Mediator / Sand / Brick (Live)";
+      downCancelEditBtn.hidden = true;
+      adminDownForm.reset();
+      renderDownIdeas();
       renderCctvAdmin();
-      showToast("🗑️ Removed Live");
+    });
+
+    downCancelEditBtn.addEventListener("click", () => {
+      downEditIdInput.value = "";
+      document.getElementById("admin-down-form-title").textContent = "🚀 Down Section: Network Marketing / Mediator / Sand / Brick (Live)";
+      downCancelEditBtn.hidden = true;
+      adminDownForm.reset();
+    });
+
+    window.editDownItem = function (id) {
+      const d = getDownIdeasList().find(x => x.id === id);
+      if (!d) return;
+      downEditIdInput.value = d.id; downTitleInput.value = d.title; downTagInput.value = d.tag; downDescInput.value = d.desc;
+      document.getElementById("admin-down-form-title").textContent = `✏️ Editing Down: ${d.title}`;
+      downCancelEditBtn.hidden = false;
+    };
+
+    window.deleteDownItem = function (id) {
+      const next = getDownIdeasList().filter(x => x.id !== id);
+      liveDownList = next;
+      setStore("msh_down_ideas_v1", next);
+      remove(ref(db, `downIdeas/${id}`)).catch(() => {});
+      renderDownIdeas(); renderCctvAdmin();
+      showToast("🗑️ Down Card Removed Live");
     };
 
     // ================= జాబ్స్ & OLX (12 గంటల ఆటో-రిమూవ్) =================
@@ -2114,6 +2260,23 @@
         `).join("");
       }
 
+      const downManageEl = document.getElementById("admin-down-manage-list");
+      if (downManageEl) {
+        const downs = getDownIdeasList();
+        downManageEl.innerHTML = downs.map(d => `
+          <div style="padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.38);display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="min-width:0;">
+              <strong style="color:#FDE68A;">${d.title}</strong> — <span style="color:#FBBF24;font-weight:800;">[${d.tag}]</span>
+              <div style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.desc}</div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <button onclick="editDownItem('${d.id}')" class="btn-gold" style="padding:3px 8px;font-size:10px;">Edit</button>
+              <button onclick="deleteDownItem('${d.id}')" style="padding:3px 7px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10px;font-weight:700;">Del</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
       const secBtn = document.getElementById("admin-secret-power-btn");
       if (secBtn) { secBtn.textContent = isSecretRoomGlobalOn ? "🔐 Secret: ON" : "🛑 Secret: OFF"; secBtn.style.background = isSecretRoomGlobalOn ? "#059669" : "#DC2626"; }
       const pending = getStore("msh_pending_approvals_v12", []);
@@ -2122,14 +2285,17 @@
       document.getElementById("cctv-chat-list").innerHTML = flashMessages.length ? flashMessages.map((m, i) => `<div style="padding:5px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;"><span>[${m.senderBadge || ""}] ${m.audio ? "🎙️ Voice" : m.text}</span><button onclick="flashMessages.splice(${i},1);renderFlashChat();renderCctvAdmin();" style="border:none;background:none;color:#F87171;font-weight:700;">Del</button></div>`).join("") : `<span style="opacity:0.65;">No active live chat items</span>`;
     }
 
-    // ================= 4 గేమ్స్ (Hard 1, Hard 2, Kids 1, Hard 3 Code Breaker) =================
-    let boxState = [], boxMoves = 0;
+    // ================= 3 HARD LOGIC GAMES WITH SCORING (Emoji game తీసేసాం) =================
+    let hard1Score = getStore("msh_g1_score", 0);
+    let boxState = [], boxMoves = 0, boxSolved = false;
     function initHard1() {
       boxState = Array.from({ length: 9 }, () => Math.random() > 0.35);
       boxMoves = 0;
+      boxSolved = false;
       renderHard1();
     }
     function renderHard1() {
+      document.getElementById("hard1-score-badge").textContent = `🏆 Score: ${hard1Score}`;
       const board = document.getElementById("hard-box-board");
       board.innerHTML = boxState.map((on, i) => `
         <button type="button" onclick="toggleHard1(${i})" style="border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:${on ? "#E11D48" : "#182923"};color:${on ? "#FFF" : "#6EE7B7"};font-size:15px;font-weight:800;">
@@ -2137,16 +2303,20 @@
         </button>
       `).join("");
       const closedCount = boxState.filter(x => !x).length;
-      if (closedCount === 9) {
-        document.getElementById("hard1-status").textContent = `🏆 Super! అన్నీ క్లోజ్ అయ్యాయి (${boxMoves} moves)`;
+      if (closedCount === 9 && !boxSolved) {
+        boxSolved = true;
+        hard1Score += 100;
+        setStore("msh_g1_score", hard1Score);
+        document.getElementById("hard1-score-badge").textContent = `🏆 Score: ${hard1Score}`;
+        document.getElementById("hard1-status").textContent = `🏆 +100 Score! Solved in ${boxMoves} moves`;
+        showToast("🏆 +100 Score!");
       } else {
-        document.getElementById("hard1-status").textContent = `Closed: ${closedCount}/9 • Moves: ${boxMoves}`;
+        document.getElementById("hard1-status").textContent = `OFF: ${closedCount}/9 • Moves: ${boxMoves}`;
       }
     }
     window.toggleHard1 = function (idx) {
       const r = Math.floor(idx / 3), c = idx % 3;
-      const targets = [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]];
-      targets.forEach(([nr, nc]) => {
+      [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
         if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
           const pos = nr * 3 + nc;
           boxState[pos] = !boxState[pos];
@@ -2158,17 +2328,26 @@
     initHard1();
     document.getElementById("reset-hard1-btn").onclick = initHard1;
 
-    let keyTiles = [1, 2, 3, 4, 5, 6, 7, 0, 8], keyMoves = 0;
+    let hard2Score = getStore("msh_g2_score", 0);
+    let keyTiles = [1, 2, 3, 4, 5, 6, 7, 0, 8], keyMoves = 0, keySolved = false;
     function renderHard2() {
+      document.getElementById("hard2-score-badge").textContent = `🏆 Score: ${hard2Score}`;
       document.getElementById("hard-keypad-board").innerHTML = keyTiles.map((v, i) =>
         v === 0
           ? `<div style="background:#022C22;border-radius:6px;"></div>`
           : `<button type="button" onclick="moveKeyTile(${i})" style="background:#F59E0B;color:#18120B;border:none;border-radius:6px;font-weight:800;font-size:13px;">${v}</button>`
       ).join("");
       const solved = keyTiles.slice(0, 8).every((val, idx) => val === idx + 1);
-      document.getElementById("hard2-status").textContent = solved
-        ? `🏆 Solved in ${keyMoves} moves!`
-        : `1–8 Order • Moves: ${keyMoves}`;
+      if (solved && !keySolved) {
+        keySolved = true;
+        hard2Score += 150;
+        setStore("msh_g2_score", hard2Score);
+        document.getElementById("hard2-score-badge").textContent = `🏆 Score: ${hard2Score}`;
+        document.getElementById("hard2-status").textContent = `🏆 +150 Score! Solved in ${keyMoves} moves`;
+        showToast("🏆 +150 Score!");
+      } else {
+        document.getElementById("hard2-status").textContent = `1–8 Order • Moves: ${keyMoves}`;
+      }
     }
     window.moveKeyTile = function (i) {
       const z = keyTiles.indexOf(0);
@@ -2182,41 +2361,25 @@
     document.getElementById("shuffle-hard2-btn").onclick = () => {
       keyTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0].sort(() => Math.random() - 0.5);
       keyMoves = 0;
+      keySolved = false;
       renderHard2();
     };
     renderHard2();
 
-    const kidsIcons = ["🍎", "🥭", "🍌", "🍇", "🐶", "🐱"];
-    let kidsCards = [], kidsFlipped = [], kidsMatches = 0;
-    function initKids1() {
-      kidsCards = [...kidsIcons, ...kidsIcons].sort(() => Math.random() - 0.5); kidsFlipped = []; kidsMatches = 0;
-      document.getElementById("kids1-status").textContent = "Matches: 0 / 6";
-      const b = document.getElementById("kids-board");
-      b.innerHTML = kidsCards.map((_, i) => `<button type="button" data-i="${i}" style="height:32px;border-radius:7px;border:none;background:#BE185D;color:#FFF;font-weight:700;font-size:12px;">?</button>`).join("");
-      b.querySelectorAll("button").forEach(btn => btn.onclick = () => {
-        const i = Number(btn.dataset.i); if (btn.textContent !== "?" || kidsFlipped.length === 2) return;
-        btn.textContent = kidsCards[i]; btn.style.background = "#FFF"; btn.style.color = "#111"; kidsFlipped.push({ i, btn });
-        if (kidsFlipped.length === 2) {
-          const [x, y] = kidsFlipped;
-          if (kidsCards[x.i] === kidsCards[y.i]) { kidsMatches++; kidsFlipped = []; document.getElementById("kids1-status").textContent = `Matches: ${kidsMatches} / 6`; }
-          else setTimeout(() => { [x, y].forEach(z => { z.btn.textContent = "?"; z.btn.style.background = "#BE185D"; z.btn.style.color = "#FFF"; }); kidsFlipped = []; }, 500);
-        }
-      });
-    }
-    initKids1(); document.getElementById("reset-kids1-btn").onclick = initKids1;
-
-    // Hard Game 3: 4-Digit Code Breaker
-    let secretCodeDigits = [];
-    let codeAttempts = 0;
+    let hard3Score = getStore("msh_g3_score", 0);
+    let secretCodeDigits = [], codeAttempts = 0, codeCracked = false;
     function initHard3() {
       const pool = ["0","1","2","3","4","5","6","7","8","9"].sort(() => Math.random() - 0.5);
       secretCodeDigits = pool.slice(0, 4);
       codeAttempts = 0;
+      codeCracked = false;
+      document.getElementById("hard3-score-badge").textContent = `🏆 Score: ${hard3Score}`;
       document.getElementById("hard3-history").innerHTML = "";
-      document.getElementById("hard3-status").textContent = "🎯 Exact = సరైన చోట • 🔄 Misplaced = వేరే చోట • Tries: 0";
+      document.getElementById("hard3-status").textContent = "Tries: 0 • Max Win: +200 Score";
     }
     document.getElementById("codebreaker-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (codeCracked) return showToast("New Code నొక్కి మళ్ళీ ఆడండి!");
       const inp = document.getElementById("codebreaker-input");
       const val = inp.value.trim();
       if (!/^\d{4}$/.test(val)) return showToast("4 అంకెలు ఎంటర్ చేయండి!");
@@ -2238,8 +2401,13 @@
       inp.value = "";
 
       if (exact === 4) {
-        document.getElementById("hard3-status").textContent = `🏆 Code Cracked (${val}) in ${codeAttempts} tries!`;
-        showToast("🏆 Code Cracked!");
+        codeCracked = true;
+        const pts = Math.max(50, 220 - codeAttempts * 20);
+        hard3Score += pts;
+        setStore("msh_g3_score", hard3Score);
+        document.getElementById("hard3-score-badge").textContent = `🏆 Score: ${hard3Score}`;
+        document.getElementById("hard3-status").textContent = `🏆 +${pts} Score! Code (${val}) cracked in ${codeAttempts} tries`;
+        showToast(`🏆 +${pts} Score!`);
       } else {
         document.getElementById("hard3-status").textContent = `🎯 Exact: ${exact} • 🔄 Misplaced: ${misplaced} • Tries: ${codeAttempts}`;
       }
@@ -2263,7 +2431,7 @@
       if (activeRoomId) { updatePresenceAndMutualGhostUI(); sendHeartbeatPing(false); }
     }, 3000);
 
-    function renderAllDynamicLists() { renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); renderServices(); renderJobs(); renderOlx(); renderCctvAdmin(); }
+    function renderAllDynamicLists() { renderRoomMessages(); renderLiveRoomsRadar(); renderFlashChat(); renderServices(); renderDownIdeas(); renderJobs(); renderOlx(); renderCctvAdmin(); }
     setInterval(renderAllDynamicLists, 30000);
     updateUserSecretControlsUI();
     renderAllDynamicLists();
