@@ -266,6 +266,15 @@
       background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
       padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px;
     }
+    .olx-thumb-img {
+      width: 100%; height: 96px; object-fit: cover;
+      border-radius: 8px; background: #E2E8F0; border: 1px solid #CBD5E1;
+    }
+    .olx-thumb-placeholder {
+      width: 100%; height: 96px; border-radius: 8px;
+      background: #ECFDF5; border: 1px dashed #6EE7B7;
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
 
     /* ================= లైవ్ చాట్ ================= */
     #view-live {
@@ -295,7 +304,7 @@
     }
     .pub-emoji-btn { background: #FFFFFF; color: #111C18; border-color: #D1D7DB; }
 
-    /* ================= సీక్రెట్ రూమ్ (సెకండరీ ప్రైవేట్ ట్యాబ్) ================= */
+    /* ================= సీక్రెట్ రూమ్ (Max 50 Members + Unlimited 30s Wipe) ================= */
     #view-secret {
       background:
         radial-gradient(circle at 85% 10%, rgba(225,29,72,0.16), transparent 42%),
@@ -359,7 +368,7 @@
     .cap-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: 1; }
     .cap-btn {
       padding: 2.5px 0; border-radius: 6px; border: none;
-      background: rgba(255,255,255,0.1); color: #FBCFE8; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.1); color: #FBCFE8; font-size: 10.5px; font-weight: 800;
     }
     .cap-btn.cap-active { background: #E11D48; color: #FFFFFF; }
     #lock-expiry-select {
@@ -529,7 +538,7 @@
         <div class="section-hdr">
           <div>
             <h2>💼 Local Jobs (7 Days Live)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">అన్ని ఫోన్లలో లైవ్‌లో కనిపిస్తాయి • Admin అప్రూవల్ తర్వాత పబ్లిష్ అవుతాయి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">అన్ని ఫోన్లలో లైవ్‌లో కనిపిస్తాయి • Admin అప్రూవల్ తర్వాత 7 రోజులు ఉంటాయి</p>
           </div>
           <button id="open-job-post-btn" type="button" class="btn-emerald">+ Post Job</button>
         </div>
@@ -538,13 +547,13 @@
       </div>
     </section>
 
-    <!-- ================= 3. OLX BUY & SELL (Firebase Live Sync • 7 Days Fresh) ================= -->
+    <!-- ================= 3. OLX BUY & SELL (Direct Auto-Compress Photo • 7 Days Live) ================= -->
     <section id="view-olx" class="tab-view">
       <div class="section-card">
         <div class="section-hdr">
           <div>
             <h2>🛒 Local OLX Buy &amp; Sell (7 Days Live)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">పాత పుస్తకాలు, బైక్స్, ఫోన్లు లేదా సప్లైస్ పోస్ట్ చేయండి</p>
+            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">డైరెక్ట్ ఫోటో (ఆటో-కంప్రెస్) తో పోస్ట్ చేయండి • Verify in person before payment</p>
           </div>
           <button id="open-public-olx-btn" type="button" class="btn-emerald">+ Post Item</button>
         </div>
@@ -557,7 +566,7 @@
       <div class="section-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <h2 style="margin:0;font-size:14px;color:#064E3B;">🎮 Hard Logic Games</h2>
-          <span id="total-best-score-badge" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🏅 Best: 0</span>
+          <span id="total-best-score-badge" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🏅 Total Score: 0</span>
         </div>
 
         <div class="no-scrollbar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;">
@@ -650,13 +659,13 @@
       </div>
     </section>
 
-    <!-- ================= 6. SECRET ROOM (సెకండరీ ప్రైవేట్ ట్యాబ్) ================= -->
+    <!-- ================= 6. SECRET ROOM (Max 50 Members • Unlimited Msg • 30s Wipe) ================= -->
     <section id="view-secret" class="tab-view">
       <div id="secret-lobby-screen">
         <div class="secret-topbar">
           <div style="display:flex;align-items:center;gap:5px;min-width:0;">
             <span style="font-size:11.5px;font-weight:800;color:#FDA4AF;">🔐 Secret Room</span>
-            <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• 30s Auto-Wipe • PIN Lock</span>
+            <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• Max 50 • Unlimited Msg • 30s Wipe</span>
           </div>
           <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
             <button id="manual-sync-radar-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">↻ Sync</button>
@@ -695,8 +704,8 @@
             <form id="create-room-form" style="display:flex;flex-direction:column;gap:6px;">
               <div class="nick-box">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <label style="font-size:10.5px;font-weight:800;color:#FCD34D;">✨ మీ Unique పేరు</label>
-                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">15m Temporary Room</span>
+                  <label style="font-size:10.5px;font-weight:800;color:#FCD34D;">✨ మీ పేరు</label>
+                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">Up to 50 Members • 30s Msg Wipe</span>
                 </div>
                 <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ పేరు రాయండి" class="dark-input" style="font-weight:700;">
               </div>
@@ -710,15 +719,15 @@
 
               <div class="two-col-grid">
                 <div class="cap-wrap">
-                  <span style="font-size:10.5px;font-weight:700;color:#FBCFE8;">👥</span>
+                  <span style="font-size:10px;font-weight:700;color:#FBCFE8;">👥 Cap:</span>
                   <div class="cap-btns">
-                    <button type="button" data-cap="2" class="cap-btn cap-active">2</button>
-                    <button type="button" data-cap="3" class="cap-btn">3</button>
-                    <button type="button" data-cap="4" class="cap-btn">4</button>
+                    <button type="button" data-cap="10" class="cap-btn">10</button>
+                    <button type="button" data-cap="25" class="cap-btn">25</button>
+                    <button type="button" data-cap="50" class="cap-btn cap-active">50</button>
                   </div>
                 </div>
                 <select id="lock-expiry-select">
-                  <option value="mutual">⏳ Both Exit Auto-Clear</option>
+                  <option value="mutual">⏳ Active Room (15m)</option>
                   <option value="1time">🔥 1-Time Auto-Clear</option>
                 </select>
               </div>
@@ -735,10 +744,10 @@
       <div id="secret-room-screen" hidden>
         <div class="secret-room-hdr">
           <div style="display:flex;align-items:center;gap:7px;min-width:0;">
-            <button id="exit-room-btn" type="button" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">🔒 Lock</button>
+            <button id="exit-room-btn" type="button" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">🔒 Exit</button>
             <div style="min-width:0;">
               <p id="active-room-title" style="margin:0;font-size:12px;font-weight:800;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔓 Secret Room</p>
-              <p id="partner-presence-label" style="margin:0;font-size:9.5px;font-weight:700;color:#FCD34D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟡 1/2 Online • Waiting...</p>
+              <p id="partner-presence-label" style="margin:0;font-size:9.5px;font-weight:700;color:#34D399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟢 1/50 Members • Unlimited 30s Msg</p>
             </div>
           </div>
 
@@ -746,10 +755,6 @@
             <button id="secret-msg-alert-btn" type="button" style="padding:3.5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#FBCFE8;font-size:9.5px;font-weight:800;">
               <span id="secret-msg-alert-icon">🔕</span>
               <span id="secret-msg-alert-label">Alert OFF</span>
-            </button>
-            <button id="ghost-mode-btn" type="button" style="padding:3.5px 7px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);font-size:9.5px;font-weight:800;">
-              <span id="ghost-icon">🔒</span>
-              <span id="ghost-label">Hide</span>
             </button>
             <button id="burn-room-now-btn" type="button" title="Clear Room Now" style="padding:3.5px 7px;border-radius:999px;border:1px solid rgba(251,191,36,0.45);background:rgba(245,158,11,0.18);color:#FCD34D;font-size:10.5px;font-weight:800;">💥</button>
           </div>
@@ -778,16 +783,9 @@
           <form id="whisper-form">
             <input id="secret-photo-input" type="file" accept="image/*" hidden>
             <button id="secret-photo-btn" type="button" title="Send Photo" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(244,63,94,0.22);color:#FBCFE8;font-size:12px;">📷</button>
-            <button id="secret-voice-btn" type="button" title="Record Voice" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(245,158,11,0.22);color:#FCD34D;font-size:12px;">🎙️</button>
-            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="మెసేజ్ రాయండి (30s wipe)...">
+            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="Unlimited msg • 30s auto-delete...">
             <button type="submit" aria-label="Send" style="width:30px;height:30px;border-radius:999px;border:none;background:#E11D48;color:#FFF;font-size:13px;font-weight:800;">➤</button>
           </form>
-
-          <div id="secret-voice-freeze-bar" hidden style="flex:1;background:#450A0A;border:1.5px solid #EF4444;border-radius:999px;padding:4px 9px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
-            <button id="secret-voice-cancel-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:rgba(255,255,255,0.16);color:#FFF;font-size:10.5px;font-weight:800;">✖</button>
-            <span id="secret-voice-timer" class="rec-dot" style="font-family:monospace;font-size:11.5px;font-weight:800;color:#FCA5A5;">00:00</span>
-            <button id="secret-voice-send-btn" type="button" style="padding:3.5px 11px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:10.5px;font-weight:800;">✅ Send</button>
-          </div>
 
           <button id="bottom-back-room-btn" type="button" style="padding:6.5px 10px;border-radius:999px;border:1px solid rgba(251,113,133,0.4);background:rgba(255,255,255,0.12);color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">← Back</button>
         </div>
@@ -882,9 +880,16 @@
       <form id="universal-post-form" style="display:flex;flex-direction:column;gap:7px;">
         <h3 id="up-modal-title" style="margin:0;font-size:14px;font-weight:800;color:#064E3B;">Post</h3>
         <p id="up-expiry-hint" style="margin:0;font-size:10.5px;color:#059669;font-weight:700;"></p>
-        <input id="up-f1" type="text" required placeholder="Title" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
-        <input id="up-f2" type="text" required placeholder="Details / Pay / Price" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
-        <input id="up-f3" type="text" required placeholder="Area / Phone" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
+        <input id="up-f1" type="text" required placeholder="Title (ఉదా: Study Books / Delivery Helper)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
+        <input id="up-f2" type="text" required placeholder="Price / Pay (ఉదా: ₹300 లేదా ₹450/day)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
+        <input id="up-f3" type="text" required placeholder="Area & Phone (ఉదా: S Kota • 98xxxxxx)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
+
+        <div id="up-photo-wrap" hidden style="background:#F8FAFC;border:1px dashed #94A3B8;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px;">
+          <label style="font-size:11px;font-weight:700;color:#0F172A;">📷 Direct Photo (Auto-Compress అవుతుంది - Optional)</label>
+          <input id="up-photo-file" type="file" accept="image/*" style="font-size:11px;">
+          <img id="up-photo-preview" src="" alt="Preview" hidden style="width:100%;height:86px;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;">
+        </div>
+
         <div style="display:flex;gap:6px;margin-top:2px;">
           <button type="submit" class="btn-emerald" style="flex:1;padding:8px;">Send for Approval</button>
           <button type="button" onclick="document.getElementById('universal-post-modal').close()" style="padding:8px 12px;border-radius:999px;border:none;background:#E5E7EB;font-size:11px;font-weight:700;">Close</button>
@@ -948,6 +953,24 @@
       toastEl.hidden = false;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+    }
+
+    // ================= ఇమేజ్ ఆటో-కంప్రెస్ హెల్పర్ (OLX & Secret Photo) =================
+    function compressImageDataUrl(rawDataUrl, maxWidth = 320, quality = 0.52) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve("");
+        img.src = rawDataUrl;
+      });
     }
 
     // ================= నోటిఫికేషన్స్ & సౌండ్ =================
@@ -1211,13 +1234,14 @@
       `).join("");
     }
 
-    // ================= 2 & 3. JOBS & OLX (Firebase Live Sync • 7 Days Fresh) =================
+    // ================= 2 & 3. JOBS & OLX (Firebase Live Sync • 7 Days • Auto-Compress Photo) =================
     const DEFAULT_JOBS = [{ id: "j1", title: "Local Delivery / Helper", pay: "₹450/day • Local", area: "Town", expiresAt: Date.now() + SEVEN_DAYS_MS }];
-    const DEFAULT_OLX = [{ id: "o1", title: "Study Books & Guide Set", price: "₹300", area: "Local", expiresAt: Date.now() + SEVEN_DAYS_MS }];
+    const DEFAULT_OLX = [{ id: "o1", title: "Study Books & Guide Set", price: "₹300", area: "Local", photo: "", expiresAt: Date.now() + SEVEN_DAYS_MS }];
 
     let liveJobsList = getStore("msh_jobs_v12", DEFAULT_JOBS);
     let liveOlxList = getStore("msh_olx_v12", DEFAULT_OLX);
     let livePendingList = getStore("msh_pending_approvals_v12", []);
+    let compressedOlxPhotoData = "";
 
     onValue(ref(db, "publicJobs"), (snap) => {
       const val = snap.val();
@@ -1280,21 +1304,57 @@
     document.getElementById("job-search-input").addEventListener("input", renderJobs);
 
     function renderOlx() {
-      document.getElementById("olx-grid").innerHTML = liveOlxList.map(it => `
-        <div class="item-tile">
-          <span style="font-size:9.5px;font-family:monospace;color:#059669;font-weight:700;">⏳ ${formatRemainingTime(it.expiresAt)}</span>
-          <strong style="font-size:12px;">${it.title}</strong>
-          <span style="font-size:11px;color:#064E3B;font-weight:700;">${it.price} • ${it.area}</span>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Contact</a>
-        </div>
-      `).join("");
+      document.getElementById("olx-grid").innerHTML = liveOlxList.map(it => {
+        const imgBlock = (it.photo && it.photo.startsWith("data:image"))
+          ? `<img onclick="openPhotoZoom(event, '${it.photo}')" src="${it.photo}" alt="${it.title}" class="olx-thumb-img">`
+          : `<div class="olx-thumb-placeholder">🛒</div>`;
+        return `
+          <div class="item-tile">
+            ${imgBlock}
+            <span style="font-size:9.5px;font-family:monospace;color:#059669;font-weight:700;">⏳ ${formatRemainingTime(it.expiresAt)}</span>
+            <strong style="font-size:12px;">${it.title}</strong>
+            <span style="font-size:11px;color:#064E3B;font-weight:700;">${it.price} • ${it.area}</span>
+            <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX Item: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-emerald" style="text-align:center;">Contact</a>
+          </div>
+        `;
+      }).join("");
     }
 
     let postCat = "olx";
     const upModal = document.getElementById("universal-post-modal");
-    function openPost(cat, title, expiryText) { postCat = cat; document.getElementById("up-modal-title").textContent = title; document.getElementById("up-expiry-hint").textContent = expiryText; upModal.showModal(); }
+    const upPhotoWrap = document.getElementById("up-photo-wrap");
+    const upPhotoFile = document.getElementById("up-photo-file");
+    const upPhotoPreview = document.getElementById("up-photo-preview");
+
+    upPhotoFile.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { compressedOlxPhotoData = ""; upPhotoPreview.hidden = true; return; }
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const comp = await compressImageDataUrl(ev.target.result, 320, 0.52);
+        compressedOlxPhotoData = comp;
+        if (comp) {
+          upPhotoPreview.src = comp;
+          upPhotoPreview.hidden = false;
+          showToast("📷 Photo Auto-Compressed!");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openPost(cat, title, expiryText) {
+      postCat = cat;
+      compressedOlxPhotoData = "";
+      upPhotoFile.value = "";
+      upPhotoPreview.hidden = true;
+      upPhotoWrap.hidden = (cat !== "olx");
+      document.getElementById("up-modal-title").textContent = title;
+      document.getElementById("up-expiry-hint").textContent = expiryText;
+      upModal.showModal();
+    }
+
     document.getElementById("open-job-post-btn").onclick = () => openPost("job", "Post Local Job", "✅ Admin అప్రూవల్ తర్వాత 7 రోజులు లైవ్‌లో ఉంటుంది");
-    document.getElementById("open-public-olx-btn").onclick = () => openPost("olx", "Post OLX Item", "✅ Admin అప్రూవల్ తర్వాత 7 రోజులు లైవ్‌లో ఉంటుంది");
+    document.getElementById("open-public-olx-btn").onclick = () => openPost("olx", "Post OLX Item", "✅ ఫోటో ఆటో-కంప్రెస్ అయ్యి 7 రోజులు లైవ్‌లో ఉంటుంది");
 
     document.getElementById("universal-post-form").onsubmit = e => {
       e.preventDefault();
@@ -1302,10 +1362,16 @@
       const f2 = document.getElementById("up-f2").value.trim();
       const f3 = document.getElementById("up-f3").value.trim();
       const pid = "p_" + Date.now();
-      const payload = { id: pid, cat: postCat, f1, f2, f3, expiresAt: Date.now() + SEVEN_DAYS_MS };
+      const payload = {
+        id: pid, cat: postCat, f1, f2, f3,
+        photo: postCat === "olx" ? compressedOlxPhotoData : "",
+        expiresAt: Date.now() + SEVEN_DAYS_MS
+      };
       set(ref(db, `pendingApprovals/${pid}`), payload).catch(() => {});
       upModal.close();
       e.target.reset();
+      compressedOlxPhotoData = "";
+      upPhotoPreview.hidden = true;
       showToast("✅ Sent for Admin Approval!");
     };
 
@@ -1453,7 +1519,7 @@
       document.getElementById("stab-panel-" + tab.dataset.stab).style.display = "flex";
     });
 
-    // ================= 5 & 6. LIVE CHAT & SECRET ROOM =================
+    // ================= 5. LIVE CHAT (30s Auto-Delete) =================
     const myDeviceId = getStore("msh_device_id", "dev_" + Math.random().toString(36).slice(2, 9));
     setStore("msh_device_id", myDeviceId);
     const shortUserCode = myDeviceId.replace("dev_", "").slice(0, 4).toUpperCase();
@@ -1485,9 +1551,7 @@
 
     let flashMessages = [];
     onValue(ref(db, "liveChat"), (snap) => {
-      const val = snap.val() || {};
-      const now = Date.now();
-      const nextList = [];
+      const val = snap.val() || {}, now = Date.now(), nextList = [];
       Object.entries(val).forEach(([id, m]) => {
         if (!m || (!m.text && !m.audio)) return;
         if (m.expiresAt && now >= m.expiresAt) { remove(ref(db, `liveChat/${id}`)).catch(() => {}); return; }
@@ -1545,8 +1609,53 @@
       inp.value = "";
     });
 
-    // ================= SECRET ROOM LOGIC =================
-    function normalizeNameKey(name) { return (name || "").trim().toLowerCase().replace(/\s+/g, " "); }
+    // Public Voice Note
+    let pubRecorder = null, pubStream = null, pubChunks = [], pubTimer = null, pubSecs = 0, pubSendFlag = false;
+    function resetPubVoiceUI() {
+      clearInterval(pubTimer); pubSecs = 0;
+      document.getElementById("flash-chat-form").hidden = false;
+      document.getElementById("public-voice-freeze-bar").hidden = true;
+    }
+    document.getElementById("public-voice-btn").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast("⚠️ Mic సపోర్ట్ లేదు");
+      try {
+        pubStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        pubChunks = []; pubSendFlag = false; pubSecs = 0;
+        pubRecorder = new MediaRecorder(pubStream);
+        pubRecorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) pubChunks.push(ev.data); };
+        pubRecorder.onstop = () => {
+          if (pubStream) { pubStream.getTracks().forEach(t => t.stop()); pubStream = null; }
+          const shouldSend = pubSendFlag;
+          resetPubVoiceUI();
+          if (!shouldSend || !pubChunks.length) return;
+          const blob = new Blob(pubChunks, { type: pubRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => sendPublicLiveMessage("🎙️ Voice Note", reader.result);
+          reader.readAsDataURL(blob);
+        };
+        pubRecorder.start(250);
+        document.getElementById("flash-chat-form").hidden = true;
+        document.getElementById("public-voice-freeze-bar").hidden = false;
+        document.getElementById("public-voice-timer").textContent = "00:00";
+        pubTimer = setInterval(() => {
+          pubSecs++;
+          document.getElementById("public-voice-timer").textContent = `00:${String(pubSecs).padStart(2, "0")}`;
+          if (pubSecs >= 25) { pubSendFlag = true; if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop(); }
+        }, 1000);
+      } catch (e) { showToast("🎤 Mic Permission ఇవ్వండి!"); }
+    });
+    document.getElementById("public-voice-send-btn").addEventListener("click", () => {
+      pubSendFlag = true;
+      if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop();
+      else resetPubVoiceUI();
+    });
+    document.getElementById("public-voice-cancel-btn").addEventListener("click", () => {
+      pubSendFlag = false;
+      if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop();
+      else resetPubVoiceUI();
+    });
+
+    // ================= 6. SECRET ROOM (Max 50 Members • Unlimited Msg • 30s Wipe) =================
     function normalizeWord(word) { return (word || "").trim().toLowerCase().replace(/\s+/g, "_"); }
     function normalizePin(pin) { return (pin || "").trim().replace(/\s+/g, ""); }
     function buildRoomCompositeKey(word, pin) {
@@ -1583,8 +1692,8 @@
 
     let isSecretRoomGlobalOn = getStore("msh_secret_global_on", true);
     let isUserSecretPowerOn = getStore("msh_user_secret_power", true);
-    let selectedCapacity = 2, selectedRadarRoomId = "", activeRoomId = "", activeRoomKey = "", activeRoomDisplayLabel = "", activeRoomLockType = "mutual";
-    let isGhostModeOn = false, wasMutualSession = false, isCreatorOfActiveRoom = false;
+    let selectedCapacity = 50, selectedRadarRoomId = "", activeRoomId = "", activeRoomKey = "", activeRoomDisplayLabel = "", activeRoomLockType = "mutual";
+    let isCreatorOfActiveRoom = false;
     let activeMembersMap = {}, liveRadarRooms = {}, roomMessagesCache = [], pendingJoinTargetRoom = null;
     let myNickname = getStore("msh_my_nickname", ""), unsubscribeRoomMsgs = null;
 
@@ -1601,6 +1710,17 @@
       set(ref(db, `rooms/${roomId}`), radarObj).catch(() => {});
     }
 
+    function getRoomActiveMemberCount(roomId, fallbackRoomObj) {
+      const now = Date.now();
+      const ids = new Set();
+      if (fallbackRoomObj && fallbackRoomObj.creatorDevice) ids.add(fallbackRoomObj.creatorDevice);
+      if (roomId === activeRoomId) ids.add(myDeviceId);
+      Object.entries(activeMembersMap).forEach(([devId, info]) => {
+        if (!info.left && (now - info.ts) < 25000) ids.add(devId);
+      });
+      return Math.max(1, ids.size);
+    }
+
     onValue(ref(db, "rooms"), (snap) => {
       const val = snap.val() || {}, now = Date.now(), nextMap = {};
       Object.entries(val).forEach(([id, r]) => {
@@ -1612,10 +1732,11 @@
           return;
         }
         r.expiresAt = exp;
+        r.capacity = Math.min(50, Number(r.capacity) || 50);
         nextMap[id] = r;
         if (r.creatorDevice && r.creatorDevice !== myDeviceId && !announcedRoomIds.has(id)) {
           announcedRoomIds.add(id); latestAlertRoomId = id;
-          document.getElementById("new-room-alert-text").textContent = `🔔 ${r.creatorName} Room Online`;
+          document.getElementById("new-room-alert-text").textContent = `🔔 ${r.creatorName} Room Online (Max ${r.capacity})`;
           document.getElementById("new-room-alert-banner").hidden = false;
           triggerSecretAlertBeepOnce();
         }
@@ -1630,7 +1751,7 @@
 
     document.querySelectorAll(".cap-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        selectedCapacity = Number(btn.dataset.cap);
+        selectedCapacity = Math.min(50, Number(btn.dataset.cap));
         document.querySelectorAll(".cap-btn").forEach(b => b.classList.toggle("cap-active", b === btn));
       });
     });
@@ -1656,25 +1777,27 @@
         : "🔓 Login PIN";
 
       if (!filteredList.length) {
-        container.innerHTML = `<div style="margin:auto;padding:8px;text-align:center;font-size:11px;color:rgba(251,207,232,0.72);">యాక్టివ్ రూమ్స్ లేవు • పేరు & PIN కొట్టి Create Room నొక్కండి</div>`;
+        container.innerHTML = `<div style="margin:auto;padding:8px;text-align:center;font-size:11px;color:rgba(251,207,232,0.72);">యాక్టివ్ రూమ్స్ లేవు • పేరు & PIN కొట్టి Create Room నొక్కండి (Max 50)</div>`;
         return;
       }
 
       container.innerHTML = filteredList.map(r => {
         const isSelected = (r.roomId === selectedRadarRoomId);
-        const showTeaser = r.teaser && !r.teaserBurned && !r.partnerJoined;
-        const isFull = (r.onlineCount || 1) >= (r.capacity || 2) && r.creatorDevice !== myDeviceId;
+        const cap = Math.min(50, Number(r.capacity) || 50);
+        const curCount = Number(r.onlineCount) || 1;
+        const isFull = curCount >= cap && r.creatorDevice !== myDeviceId;
+        const showTeaser = r.teaser && !r.teaserBurned && curCount <= 1;
         return `
           <div onclick="selectRadarRoomRow('${r.roomId}')" class="room-row-card ${isSelected ? "selected-room" : ""}">
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;gap:6px;">
                 <span style="font-size:12px;font-weight:800;color:#FFF;">🔹 ${r.creatorName}</span>
-                <span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${r.onlineCount || 1}/${r.capacity || 2}</span>
+                <span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${curCount}/${cap}</span>
               </div>
               ${showTeaser ? `<p style="margin:2px 0 0;font-size:10.5px;color:#FDE68A;">💬 "${r.teaser}"</p>` : ""}
             </div>
             <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? "disabled" : ""} style="padding:4px 9px;border-radius:999px;border:none;background:${isFull ? "#4B5563" : "#10B981"};color:${isFull ? "#E5E7EB" : "#022C22"};font-size:10.5px;font-weight:800;">
-              ${isFull ? "🔒 Full" : "🔓 Login"}
+              ${isFull ? "🚫 Full (50)" : "🔓 Join"}
             </button>
           </div>
         `;
@@ -1694,8 +1817,13 @@
     window.openJoinModalForRoom = function (roomId) {
       const r = liveRadarRooms[roomId];
       if (!r) return showToast("⚠️ రూమ్ అందుబాటులో లేదు!");
+      const cap = Math.min(50, Number(r.capacity) || 50);
+      const curCount = Number(r.onlineCount) || 1;
+      if (curCount >= cap && r.creatorDevice !== myDeviceId) {
+        return showToast(`🚫 Room Full (${cap}/${cap})! కొత్త వాళ్ళకి ఎంట్రీ లేదు.`);
+      }
       pendingJoinTargetRoom = r;
-      document.getElementById("join-modal-title").textContent = `🔓 Login • ${r.creatorName}`;
+      document.getElementById("join-modal-title").textContent = `🔓 Join • ${r.creatorName} (${curCount}/${cap})`;
       document.getElementById("join-word-box").hidden = !r.hasWord;
       document.getElementById("join-word-input").value = "";
       document.getElementById("join-pin-input").value = "";
@@ -1709,19 +1837,25 @@
       const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
       if (!r || (r.authHash && computeStrictAuthHash(r.roomId, word, pin) !== r.authHash)) return showToast("❌ తప్పు PIN లేదా Secret Word!");
 
+      const cap = Math.min(50, Number(r.capacity) || 50);
       const isCreatorReentering = (r.creatorDevice === myDeviceId);
-      myNickname = isCreatorReentering ? r.creatorName : `Partner-${shortUserCode}`;
+      const curCount = Number(r.onlineCount) || 1;
+      if (!isCreatorReentering && curCount >= cap) {
+        return showToast(`🚫 Room Full (${cap}/${cap})!`);
+      }
+
+      const savedNick = document.getElementById("room-nickname-input").value.trim();
+      myNickname = isCreatorReentering ? r.creatorName : (savedNick || `Member-${shortUserCode}`);
       isCreatorOfActiveRoom = isCreatorReentering;
       activeRoomId = r.roomId;
       activeRoomKey = buildRoomCompositeKey(word, pin);
       activeRoomDisplayLabel = r.hasWord ? `${r.creatorName} (${word})` : `${r.creatorName}'s Room`;
-      selectedCapacity = r.capacity || 2;
+      selectedCapacity = cap;
       activeRoomLockType = r.lockType || "mutual";
-      wasMutualSession = Boolean(r.partnerJoined) || !isCreatorReentering;
       document.getElementById("new-room-alert-banner").hidden = true;
 
-      r.partnerJoined = true; r.teaserBurned = true; r.teaser = "";
-      r.onlineCount = Math.min(r.capacity || 2, (r.onlineCount || 1) + (!isCreatorReentering ? 1 : 0));
+      r.teaserBurned = true; r.teaser = "";
+      r.onlineCount = Math.min(cap, isCreatorReentering ? Math.max(1, curCount) : curCount + 1);
       r.updatedAt = Date.now(); r.expiresAt = Date.now() + IDLE_ROOM_MS;
       writeRoomToDb(r.roomId, r);
 
@@ -1743,11 +1877,12 @@
 
       const roomId = "rm_" + myDeviceId + "_" + Date.now().toString(36);
       const lockType = document.getElementById("lock-expiry-select").value;
+      const cap = Math.min(50, selectedCapacity || 50);
       const now = Date.now();
       const radarObj = {
         roomId, authHash: computeStrictAuthHash(roomId, word, pin),
         creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
-        teaser, teaserBurned: false, partnerJoined: false, capacity: selectedCapacity,
+        teaser, teaserBurned: false, capacity: cap,
         onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + IDLE_ROOM_MS
       };
       announcedRoomIds.add(roomId);
@@ -1756,7 +1891,7 @@
       myNickname = creatorName; isCreatorOfActiveRoom = true; activeRoomId = roomId;
       activeRoomKey = buildRoomCompositeKey(word, pin);
       activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
-      activeRoomLockType = lockType; wasMutualSession = false;
+      activeRoomLockType = lockType; selectedCapacity = cap;
 
       document.getElementById("room-pin-input").value = "";
       document.getElementById("room-teaser-input").value = "";
@@ -1767,7 +1902,6 @@
 
     function sendHeartbeatPing(isLeaving = false) {
       if (!activeRoomId || !activeRoomKey) return;
-      if (!isLeaving && isGhostModeOn) return;
       const now = Date.now();
       const hb = {
         id: "hb_" + myDeviceId + "_" + (isLeaving ? "exit_" + now : Math.floor(now / 3000)),
@@ -1775,6 +1909,15 @@
         kind: "heartbeat", left: Boolean(isLeaving), ts: now, expiresAt: now + 30000
       };
       set(ref(db, `roomMessages/${activeRoomId}/${hb.id}`), hb).catch(() => {});
+    }
+
+    function updateRoomMemberCounterLabel() {
+      const labelEl = document.getElementById("partner-presence-label");
+      if (!labelEl || !activeRoomId) return;
+      const r = liveRadarRooms[activeRoomId];
+      const cap = Math.min(50, Number(r?.capacity) || selectedCapacity || 50);
+      const count = Math.min(cap, getRoomActiveMemberCount(activeRoomId, r));
+      labelEl.textContent = `🟢 ${count}/${cap} Members • Unlimited 30s Msg`;
     }
 
     function attachRoomMessageListener(roomId) {
@@ -1790,20 +1933,20 @@
             return;
           }
           if (m.deviceId && m.deviceId !== myDeviceId) {
-            activeMembersMap[m.deviceId] = { name: m.sender || "Partner", ts: now, left: Boolean(m.left) };
-            if (!m.left) wasMutualSession = true;
+            activeMembersMap[m.deviceId] = { name: m.sender || "Member", ts: now, left: Boolean(m.left) };
           }
           if (m.kind === "heartbeat" || !m.cipher) return;
           const isBrandNew = !seenEventIds.has(m.id) && (m.ts || now) > (SESSION_BOOT_TS - 120000);
           seenEventIds.add(m.id);
           if (isBrandNew && m.deviceId !== myDeviceId) {
             const plainPreview = decipherWithKey(m.cipher, activeRoomKey) || "";
-            startContinuousSecretAlert(m.sender || "Partner", m.kind === "text" ? plainPreview : `New ${m.kind}`);
+            startContinuousSecretAlert(m.sender || "Member", m.kind === "text" ? plainPreview : `New ${m.kind}`);
           }
           list.push(m);
         });
         list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
         roomMessagesCache = list;
+        updateRoomMemberCounterLabel();
         renderRoomMessages();
       });
     }
@@ -1811,10 +1954,21 @@
     function lockAndExitRoom(toastMsg, forceBurnRoom) {
       const closingRoomId = activeRoomId;
       sendHeartbeatPing(true);
-      if (forceBurnRoom || activeRoomLockType === "1time" || !isCreatorOfActiveRoom) {
+      const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
+      if (forceBurnRoom) {
         if (closingRoomId) {
           writeRoomToDb(closingRoomId, { expired: true, burned: true });
           remove(ref(db, `roomMessages/${closingRoomId}`)).catch(() => {});
+        }
+      } else if (closingRoomId && r) {
+        const nextCount = Math.max(1, (Number(r.onlineCount) || 1) - (isCreatorOfActiveRoom ? 0 : 1));
+        if (isCreatorOfActiveRoom && nextCount <= 1 && activeRoomLockType === "1time") {
+          writeRoomToDb(closingRoomId, { expired: true, burned: true });
+          remove(ref(db, `roomMessages/${closingRoomId}`)).catch(() => {});
+        } else {
+          r.onlineCount = nextCount;
+          r.updatedAt = Date.now();
+          writeRoomToDb(closingRoomId, r);
         }
       }
       if (typeof unsubscribeRoomMsgs === "function") { unsubscribeRoomMsgs(); unsubscribeRoomMsgs = null; }
@@ -1834,6 +1988,7 @@
         document.getElementById("secret-room-screen").hidden = false;
         document.getElementById("active-room-title").textContent = `🔓 ${activeRoomDisplayLabel}`;
         updateSecretMsgAlertButtonUI();
+        updateRoomMemberCounterLabel();
         renderRoomMessages();
       } else {
         stopContinuousSecretBeep();
@@ -1844,8 +1999,8 @@
       }
     }
 
-    document.getElementById("exit-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Locked", false));
-    document.getElementById("bottom-back-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Locked", false));
+    document.getElementById("exit-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Exited", false));
+    document.getElementById("bottom-back-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Exited", false));
     document.getElementById("burn-room-now-btn").addEventListener("click", () => lockAndExitRoom("💥 Room Cleared", true));
 
     document.getElementById("user-secret-power-btn").addEventListener("click", () => {
@@ -1873,17 +2028,12 @@
       const file = e.target.files && e.target.files[0];
       if (!file || !activeRoomKey) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 240 / img.width);
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          sendSecretPayload("photo", canvas.toDataURL("image/jpeg", 0.55));
-        };
-        img.src = ev.target.result;
+      reader.onload = async ev => {
+        const comp = await compressImageDataUrl(ev.target.result, 260, 0.52);
+        if (comp) {
+          sendSecretPayload("photo", comp);
+          showToast("📷 Photo Sent (30s wipe)");
+        }
       };
       reader.readAsDataURL(file);
       secretPhotoInput.value = "";
@@ -1901,7 +2051,7 @@
       const now = Date.now();
       const visibleMsgs = roomMessagesCache.filter(m => !m.burned && (!m.expiresAt || now < m.expiresAt));
       if (!visibleMsgs.length) {
-        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>మెసేజ్ పంపండి (30s లోపల ఆటో-వైప్ అవుతుంది)</div>`;
+        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>Unlimited messages • ప్రతి మెసేజ్ 30s లో డిలీట్ అవుతుంది</div>`;
         return;
       }
       feed.innerHTML = visibleMsgs.map(m => {
@@ -1911,8 +2061,6 @@
         let bodyHtml = "";
         if (m.kind === "photo" && decoded.startsWith("data:image")) {
           bodyHtml = `<img onclick="openPhotoZoom(event, '${decoded}')" src="${decoded}" alt="Photo" style="margin-top:4px;max-width:150px;max-height:120px;border-radius:10px;">`;
-        } else if (m.kind === "voice" && decoded.startsWith("data:audio")) {
-          bodyHtml = `<audio controls preload="metadata" src="${decoded}" style="height:30px;max-width:200px;margin-top:4px;"></audio>`;
         } else if (m.kind === "location" && decoded.startsWith("https://maps.google.com")) {
           bodyHtml = `<a href="${decoded}" target="_blank" style="margin-top:4px;padding:5px 9px;border-radius:9px;background:#0284C7;color:#FFF;font-size:11px;font-weight:800;text-decoration:none;display:inline-block;">📍 Open Location</a>`;
         } else {
@@ -1921,7 +2069,7 @@
         return `
           <div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:85%;border-radius:14px;padding:6px 10px;background:${isMine ? "#BE185D" : "#28101B"};border:${isMine ? "none" : "1px solid rgba(244,63,94,0.28)"};color:#FFF;">
             <div style="display:flex;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;color:#FBCFE8;">
-              <span>${isMine ? "You" : m.sender}</span>
+              <span>${isMine ? `${m.sender} (You)` : m.sender}</span>
               <span class="burn-badge" style="padding:1px 6px;border-radius:999px;background:#E11D48;color:#FFF;font-family:monospace;font-size:9.5px;">🔥 ${secsLeft}s</span>
             </div>
             ${bodyHtml}
@@ -2037,7 +2185,7 @@
       if (item.cat === "job") {
         set(ref(db, `publicJobs/${id}`), { id, title: item.f1, pay: `${item.f2} • ${item.f3}`, area: item.f3, expiresAt: Date.now() + SEVEN_DAYS_MS }).catch(() => {});
       } else {
-        set(ref(db, `publicOlx/${id}`), { id, title: item.f1, price: item.f2, area: item.f3, expiresAt: Date.now() + SEVEN_DAYS_MS }).catch(() => {});
+        set(ref(db, `publicOlx/${id}`), { id, title: item.f1, price: item.f2, area: item.f3, photo: item.photo || "", expiresAt: Date.now() + SEVEN_DAYS_MS }).catch(() => {});
       }
       showToast("✅ Approved & Live (7 Days)");
     };
@@ -2110,7 +2258,7 @@
       `).join("");
 
       document.getElementById("admin-pending-list").innerHTML = livePendingList.length
-        ? livePendingList.map(p => `<div style="padding:7px;border-radius:9px;background:rgba(0,0,0,0.4);display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><strong style="color:#FCD34D;">[${p.cat}]</strong> ${p.f1} (${p.f2})</div><div style="display:flex;gap:4px;"><button onclick="approvePendingItem('${p.id}')" class="btn-emerald">✅</button><button onclick="rejectPendingItem('${p.id}')" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:700;">✖</button></div></div>`).join("")
+        ? livePendingList.map(p => `<div style="padding:7px;border-radius:9px;background:rgba(0,0,0,0.4);display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><strong style="color:#FCD34D;">[${p.cat}]</strong> ${p.f1} (${p.f2}) ${p.photo ? "📷" : ""}</div><div style="display:flex;gap:4px;"><button onclick="approvePendingItem('${p.id}')" class="btn-emerald">✅</button><button onclick="rejectPendingItem('${p.id}')" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:700;">✖</button></div></div>`).join("")
         : `<span style="opacity:0.65;">No pending approvals</span>`;
 
       const secBtn = document.getElementById("admin-secret-power-btn");
@@ -2122,7 +2270,12 @@
       renderRoomMessages();
       renderLiveRoomsRadar();
       renderFlashChat();
-      if (activeRoomId) sendHeartbeatPing(false);
+      renderJobs();
+      renderOlx();
+      if (activeRoomId) {
+        updateRoomMemberCounterLabel();
+        sendHeartbeatPing(false);
+      }
     }, 3000);
 
     renderServices();
