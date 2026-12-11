@@ -163,7 +163,7 @@
     }
     .th-sr { background: #1D4ED8; color: #FFFFFF; width: 22px; }
     .th-srv { background: #0B1B59; color: #FFFFFF; }
-    .th-chg { background: #DC2626; color: #FFFFFF; width: 42px; }
+    .th-chg { background: #DC2626; color: #FFFFFF; width: 46px; }
 
     .rate-row { cursor: pointer; transition: background 0.12s ease; }
     .rate-row:nth-child(even) { background: #F8FAFC; }
@@ -186,33 +186,14 @@
       display: block; font-size: 7.4px; font-weight: 600; color: #475569; margin-top: 1px;
     }
     .td-chg {
-      color: #DC2626; font-weight: 900; font-size: 9.2px; text-align: right;
+      color: #DC2626; font-weight: 900; font-size: 9px; text-align: right;
       font-family: "Spline Sans Mono", monospace; white-space: nowrap; padding-right: 4px !important;
     }
 
-    /* పోస్టర్ కింద Notes + Reliable Seal + Thank You WhatsApp */
-    .rate-poster-footer {
-      background: #FFFFFF; padding: 8px; border-top: 2px solid #0B1B59;
-      display: grid; grid-template-columns: 1.15fr 0.7fr 1.15fr; gap: 6px; align-items: center;
-    }
-    .notes-box { border: 1.5px solid #DC2626; border-radius: 8px; overflow: hidden; font-size: 8px; }
-    .notes-hdr { background: #DC2626; color: #FFFFFF; font-weight: 900; text-align: center; padding: 2px; font-size: 8.5px; }
-    .notes-body { padding: 4px 5px; color: #1E293B; line-height: 1.25; font-weight: 600; }
-    .seal-badge {
-      background: radial-gradient(circle, #1E3A8A 0%, #0B1B59 100%);
-      border: 2px solid #F59E0B; border-radius: 999px;
-      padding: 6px 4px; text-align: center; color: #FDE68A;
-      font-size: 7.8px; font-weight: 900; line-height: 1.2;
-    }
-    .thanks-box {
-      border: 1.5px solid #0B1B59; border-radius: 8px; padding: 5px 4px;
-      text-align: center; background: #FFFBEB; text-decoration: none; display: block;
-    }
-    .thanks-title { color: #DC2626; font-size: 12px; font-weight: 900; font-style: italic; line-height: 1.1; }
-    .thanks-sub { color: #0B1B59; font-size: 8.5px; font-weight: 800; margin-top: 2px; }
+    /* బ్లూ బాటమ్ స్ట్రిప్ (నోట్స్ & స్పేస్ లేకుండా డైరెక్ట్ బ్లూ బార్) */
     .rate-bottom-strip {
       background: #0B1B59; color: #FFFFFF; text-align: center;
-      font-size: 9.5px; font-weight: 800; padding: 4px 6px; letter-spacing: 0.4px;
+      font-size: 9.5px; font-weight: 800; padding: 5px 6px; letter-spacing: 0.4px;
     }
 
     /* ================= DOWN SECTION: OWN IDEAS / NETWORK MARKETING / MEDIATOR ================= */
@@ -304,7 +285,7 @@
     }
     .pub-emoji-btn { background: #FFFFFF; color: #111C18; border-color: #D1D7DB; }
 
-    /* ================= సీక్రెట్ రూమ్ (Max 50 Members + Unlimited 30s Wipe) ================= */
+    /* ================= సీక్రెట్ రూమ్ ================= */
     #view-secret {
       background:
         radial-gradient(circle at 85% 10%, rgba(225,29,72,0.16), transparent 42%),
@@ -454,7 +435,7 @@
       </div>
     </header>
 
-    <!-- ================= 1. SERVICES FIRST (2-Column Rate List + Down Own Ideas) ================= -->
+    <!-- ================= 1. SERVICES FIRST (14 Items: 1-7 Left, 8-14 Right) ================= -->
     <section id="view-services" class="tab-view active-view">
       <div class="rate-poster-shell">
         <div class="rate-poster-banner">
@@ -495,26 +476,6 @@
             </thead>
             <tbody id="rate-table-right-body"></tbody>
           </table>
-        </div>
-
-        <div class="rate-poster-footer">
-          <div class="notes-box">
-            <div class="notes-hdr">IMPORTANT NOTES</div>
-            <div class="notes-body">
-              • Charges are per application / PDF.<br>
-              • Portal / Govt fees (if any) extra.<br>
-              • 15–30 mins WhatsApp delivery.
-            </div>
-          </div>
-
-          <div class="seal-badge">
-            RELIABLE<br>FAST<br>SECURE<br>🔒
-          </div>
-
-          <a href="https://wa.me/918985240287?text=Hi%20Mana%20Seva%20Service%20kavali" target="_blank" class="thanks-box">
-            <div class="thanks-title">Thank You!</div>
-            <div class="thanks-sub">📲 CLICK TO WHATSAPP</div>
-          </a>
         </div>
 
         <div class="rate-bottom-strip">🤝 WE ARE HERE TO SERVE YOU BETTER • DIRECT WHATSAPP SUPPORT 🤝</div>
@@ -798,21 +759,21 @@
         <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
           <div>
             <h2 style="color:#F59E0B;">🛡️ Admin Control Center</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Rate List + Down Section + Jobs &amp; OLX Approvals</p>
+            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Rate List (14) + Down Section + Jobs &amp; OLX Approvals</p>
           </div>
           <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe Chats</button>
         </div>
 
         <!-- 1. Rate List Rows Live Add / Edit -->
         <div class="item-tile" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.4);margin-bottom:8px;">
-          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Rate List Row (Live)</h3>
+          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Rate List Row (Live - 14 Max)</h3>
           <form id="admin-service-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
             <input id="srv-edit-id" type="hidden">
             <div class="two-col-grid">
-              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: 🎓 SCHOOL ADMISSION)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹ 50)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
+              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: RRB RAILWAY)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹150)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
             </div>
-            <input id="srv-desc-input" type="text" required placeholder="చెక్‌లిస్ట్ / నోట్ (ఉదా: Photo + Details on WhatsApp)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+            <input id="srv-desc-input" type="text" required placeholder="నోట్ / Last date (ఉదా: Last date 23.04.2026)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
             <div style="display:flex;gap:6px;">
               <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Row Live</button>
               <button type="button" id="srv-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
@@ -921,6 +882,7 @@
     const OWNER_PHONE = "918985240287";
     const ADMIN_PIN = "1430";
     const SESSION_BOOT_TS = Date.now();
+    const MAX_RATE_ITEMS = 14;
 
     const THIRTY_SEC_MS = 30 * 1000;
     const IDLE_ROOM_MS = 15 * 60 * 1000;
@@ -955,7 +917,6 @@
       toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
     }
 
-    // ================= ఇమేజ్ ఆటో-కంప్రెస్ హెల్పర్ (OLX & Secret Photo) =================
     function compressImageDataUrl(rawDataUrl, maxWidth = 320, quality = 0.52) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -973,7 +934,6 @@
       });
     }
 
-    // ================= నోటిఫికేషన్స్ & సౌండ్ =================
     let isSecretMsgAlertOn = false;
     let secretContinuousBeepTimer = null;
     let pendingSecretAlertCount = 0;
@@ -1093,7 +1053,6 @@
     window.addEventListener("resize", syncViewportHeight);
     syncViewportHeight();
 
-    // ================= ట్యాబ్ నావిగేషన్ =================
     window.openView = function (viewId) {
       requestMobileNotificationPermission();
       document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active-view", v.id === viewId));
@@ -1114,32 +1073,30 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
-    // ================= 1. SERVICES RATE LIST & DOWN OWN IDEAS =================
-    const DEFAULT_SERVICES = [
-      { id: "r01", order: 1, title: "🎓 SCHOOL ADMISSION", price: "₹ 50", desc: "Send Student Photo + Aadhaar + Details" },
-      { id: "r02", order: 2, title: "📚 WIKI / STUDY PDF", price: "₹ 40", desc: "Send Topic Name or Page Photos" },
-      { id: "r03", order: 3, title: "📝 SCHOLARSHIP FORM", price: "₹ 60", desc: "Send Marks Memo + Income/Caste Details" },
-      { id: "r04", order: 4, title: "🎯 EXAM / JOB FORM", price: "₹ 60", desc: "Send Photo + Sign + Qualification Details" },
-      { id: "r05", order: 5, title: "👴 ELDERS FORM HELP", price: "₹ 40", desc: "పెద్దవాళ్ళకి ఫామ్స్ & అప్లికేషన్ సాయం" },
-      { id: "r06", order: 6, title: "📄 RESUME / BIO-DATA", price: "₹ 50", desc: "Send Name, Education, Experience & Photo" },
-      { id: "r07", order: 7, title: "📑 PHOTO TO PDF MERGE", price: "₹ 25", desc: "Send Clear Photos on WhatsApp" },
-      { id: "r08", order: 8, title: "🖼️ PASSPORT PHOTO SET", price: "₹ 30", desc: "Send Selfie / Clear Portrait Photo" },
-      { id: "r09", order: 9, title: "⚡ ELECTRICITY BILL PAY", price: "₹ 20", desc: "Send Service Number (Instant Receipt)", highlight: true },
-      { id: "r10", order: 10, title: "💧 WATER / GAS BOOKING", price: "₹ 20", desc: "Send Consumer ID / Registered Mobile", highlight: true },
-      { id: "r11", order: 11, title: "📱 MOBILE / DTH RECHARGE", price: "₹ 10", desc: "Send Number & Plan Details" },
-      { id: "r12", order: 12, title: "🚗 FASTAG / E-CHALLAN", price: "₹ 30", desc: "Send Vehicle RC Number" },
-      { id: "r13", order: 13, title: "🚌 BUS / TRAIN TICKET", price: "₹ 40", desc: "Send Journey Date, From-To & Names" },
-      { id: "r14", order: 14, title: "✍️ TELUGU / ENG TYPING", price: "₹ 30", desc: "Send Matter Photo or Voice Note" },
-      { id: "r15", order: 15, title: "💳 PAN / ONLINE STATUS", price: "₹ 50", desc: "Send Acknowledgement / Application No." },
-      { id: "r16", order: 16, title: "💬 OTHER INTERNET WORK", price: "ASK", desc: "Any Custom Online Form or PDF Help" }
+    // ================= 1. SERVICES RATE LIST (14 ITEMS: 1-7 LEFT, 8-14 RIGHT) =================
+    const DEFAULT_SERVICES_14 = [
+      { id: "r01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", desc: "Last date 23.04.2026" },
+      { id: "r02", order: 2, title: "SSGD Constable", price: "₹150", desc: "Last date 20.20.27" },
+      { id: "r03", order: 3, title: "Sachi Akayam", price: "₹40", desc: "Last date 23.20.27" },
+      { id: "r04", order: 4, title: "Sand / ఇసుక Supply", price: "₹67,00", desc: "Tractor / Tipper Delivery • Local Rate Live" },
+      { id: "r05", order: 5, title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
+      { id: "r06", order: 6, title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
+      { id: "r07", order: 7, title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" },
+      { id: "r08", order: 8, title: "🎓 School Admission", price: "₹50", desc: "Student Photo + Aadhaar + Details" },
+      { id: "r09", order: 9, title: "📚 Wiki / Study PDF", price: "₹40", desc: "Topic Name or Page Photos PDF" },
+      { id: "r10", order: 10, title: "⚡ Electricity Bill Pay", price: "₹20", desc: "Service Number • Instant Receipt" },
+      { id: "r11", order: 11, title: "💧 Water / Gas Booking", price: "₹20", desc: "Consumer ID / Registered Mobile" },
+      { id: "r12", order: 12, title: "📱 Mobile / DTH Recharge", price: "₹10", desc: "Number & Plan Details" },
+      { id: "r13", order: 13, title: "🚌 Bus / Train Ticket", price: "₹40", desc: "Journey Date, From-To & Names" },
+      { id: "r14", order: 14, title: "💳 PAN / Online Status", price: "₹50", desc: "Acknowledgement / Application No." }
     ];
 
     const DEFAULT_DOWN_IDEAS = [
-      { id: "d1", title: "Network Marketing Plan", tag: "Partner Info", desc: "మీ టైమ్‌కి తగ్గట్టు నెట్‌వర్క్ మార్కెటింగ్ & టీమ్ బిల్డింగ్ వివరాలు" },
-      { id: "d2", title: "Sand & Brick Mediator", tag: "Direct Rate", desc: "ఇసుక / ఇటుక / లోకల్ సప్లైస్ మీడియేటర్ — ఆ టైమ్‌కి తగ్గ రేట్ అప్‌డేట్స్" }
+      { id: "d1", title: "Own Plan", tag: "Partner Info", desc: "మీ టైమ్‌కి తగ్గట్టు నెట్‌వర్క్ మార్కెటింగ్ & టీమ్ బిల్డింగ్ వివరాలు" },
+      { id: "d2", title: "Supply Link", tag: "Direct Rate", desc: "ఇసుక / ఇటుక / లోకల్ సప్లైస్ మీడియేటర్ — ఆ టైమ్‌కి తగ్గ రేట్ అప్‌డేట్స్" }
     ];
 
-    let liveServicesList = getStore("msh_services_v2", DEFAULT_SERVICES);
+    let liveServicesList = getStore("msh_services_14_v1", DEFAULT_SERVICES_14).slice(0, MAX_RATE_ITEMS);
     let liveDownList = getStore("msh_down_ideas_v1", DEFAULT_DOWN_IDEAS);
 
     onValue(ref(db, "services"), (snap) => {
@@ -1148,13 +1105,13 @@
         const arr = Object.values(val).filter(x => x && x.title && x.price);
         if (arr.length > 0) {
           arr.sort((a, b) => (a.order || 999) - (b.order || 999) || (b.updatedAt || 0) - (a.updatedAt || 0));
-          liveServicesList = arr;
-          setStore("msh_services_v2", liveServicesList);
+          liveServicesList = arr.slice(0, MAX_RATE_ITEMS);
+          setStore("msh_services_14_v1", liveServicesList);
           renderServices();
           renderCctvAdmin();
         }
       } else {
-        DEFAULT_SERVICES.forEach((item) => {
+        DEFAULT_SERVICES_14.forEach((item) => {
           set(ref(db, `services/${item.id}`), { ...item, updatedAt: Date.now() }).catch(() => {});
         });
       }
@@ -1179,7 +1136,7 @@
     });
 
     window.bookServiceRow = function (title, price, desc) {
-      const msg = `Hi Mana Seva Hub,\nService: ${title}\nRate: ${price}\nChecklist: ${desc}\nనాకు ఈ పని కావాలి.`;
+      const msg = `Hi Mana Seva Hub,\nService: ${title}\nCharges: ${price}\nDetails: ${desc}\nనాకు ఇది కావాలి.`;
       window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
     };
 
@@ -1190,7 +1147,7 @@
         const safePrice = (s.price || "").replace(/'/g, "\\'");
         const safeDesc = (s.desc || "").replace(/'/g, "\\'");
         return `
-          <tr class="rate-row ${s.highlight ? "row-highlight" : ""}" onclick="bookServiceRow('${safeTitle}', '${safePrice}', '${safeDesc}')">
+          <tr class="rate-row" onclick="bookServiceRow('${safeTitle}', '${safePrice}', '${safeDesc}')">
             <td class="td-sr">${srNo}.</td>
             <td class="td-srv">
               ${s.title}
@@ -1204,17 +1161,21 @@
 
     function renderServices() {
       const q = (document.getElementById("service-search-input")?.value || "").trim().toLowerCase();
+      const baseList = liveServicesList.slice(0, MAX_RATE_ITEMS);
       const filtered = q
-        ? liveServicesList.filter(s => `${s.title} ${s.desc} ${s.price}`.toLowerCase().includes(q))
-        : liveServicesList;
+        ? baseList.filter(s => `${s.title} ${s.desc} ${s.price}`.toLowerCase().includes(q))
+        : baseList;
 
       const leftBody = document.getElementById("rate-table-left-body");
       const rightBody = document.getElementById("rate-table-right-body");
       if (!leftBody || !rightBody) return;
 
-      const mid = Math.ceil(filtered.length / 2);
-      leftBody.innerHTML = buildTableRowsHtml(filtered.slice(0, mid), 1);
-      rightBody.innerHTML = buildTableRowsHtml(filtered.slice(mid), mid + 1);
+      // 1-7 ఎడమవైపు, 8-14 కుడివైపు వచ్చేలా డిస్ట్రిబ్యూషన్
+      const leftItems = filtered.slice(0, 7);
+      const rightItems = filtered.slice(7, 14);
+
+      leftBody.innerHTML = buildTableRowsHtml(leftItems, 1);
+      rightBody.innerHTML = buildTableRowsHtml(rightItems, 8);
     }
 
     document.getElementById("service-search-input").addEventListener("input", renderServices);
@@ -1234,7 +1195,7 @@
       `).join("");
     }
 
-    // ================= 2 & 3. JOBS & OLX (Firebase Live Sync • 7 Days • Auto-Compress Photo) =================
+    // ================= 2 & 3. JOBS & OLX =================
     const DEFAULT_JOBS = [{ id: "j1", title: "Local Delivery / Helper", pay: "₹450/day • Local", area: "Town", expiresAt: Date.now() + SEVEN_DAYS_MS }];
     const DEFAULT_OLX = [{ id: "o1", title: "Study Books & Guide Set", price: "₹300", area: "Local", photo: "", expiresAt: Date.now() + SEVEN_DAYS_MS }];
 
@@ -1609,7 +1570,6 @@
       inp.value = "";
     });
 
-    // Public Voice Note
     let pubRecorder = null, pubStream = null, pubChunks = [], pubTimer = null, pubSecs = 0, pubSendFlag = false;
     function resetPubVoiceUI() {
       clearInterval(pubTimer); pubSecs = 0;
@@ -1655,7 +1615,7 @@
       else resetPubVoiceUI();
     });
 
-    // ================= 6. SECRET ROOM (Max 50 Members • Unlimited Msg • 30s Wipe) =================
+    // ================= 6. SECRET ROOM =================
     function normalizeWord(word) { return (word || "").trim().toLowerCase().replace(/\s+/g, "_"); }
     function normalizePin(pin) { return (pin || "").trim().replace(/\s+/g, ""); }
     function buildRoomCompositeKey(word, pin) {
@@ -2102,7 +2062,7 @@
       inp.value = "";
     });
 
-    // ================= ADMIN CONTROLS (Rate List + Down Section + Approvals) =================
+    // ================= ADMIN CONTROLS =================
     const adminServiceForm = document.getElementById("admin-service-form");
     adminServiceForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -2110,6 +2070,11 @@
       const price = document.getElementById("srv-price-input").value.trim();
       const desc = document.getElementById("srv-desc-input").value.trim();
       const editId = document.getElementById("srv-edit-id").value;
+
+      if (!editId && liveServicesList.length >= MAX_RATE_ITEMS) {
+        return showToast("⚠️ గరిష్టంగా 14 ఐటమ్స్ మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
+      }
+
       const itemId = editId || ("r_" + Date.now());
       const existing = liveServicesList.find(x => x.id === editId);
       const payload = { id: itemId, order: existing ? (existing.order || 50) : (liveServicesList.length + 1), title, price, desc, updatedAt: Date.now() };
@@ -2231,7 +2196,7 @@
 
     function renderCctvAdmin() {
       if (!isAdminUnlocked) return;
-      document.getElementById("admin-services-manage-list").innerHTML = liveServicesList.map((s, idx) => `
+      document.getElementById("admin-services-manage-list").innerHTML = liveServicesList.slice(0, MAX_RATE_ITEMS).map((s, idx) => `
         <div style="padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.38);display:flex;justify-content:space-between;align-items:center;gap:6px;">
           <div style="min-width:0;">
             <strong style="color:#FDE68A;">${idx + 1}. ${s.title}</strong> — <span style="color:#6EE7B7;font-weight:800;">${s.price}</span>
