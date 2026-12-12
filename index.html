@@ -37,21 +37,21 @@
       flex-shrink: 0; z-index: 30; width: 100%;
       background: linear-gradient(180deg, #064E3B 0%, #04392B 100%);
       color: #FFFFFF;
-      padding: 7px 10px 6px;
-      display: flex; flex-direction: column; gap: 6px;
+      padding: 6px 10px 5px;
+      display: flex; flex-direction: column; gap: 5px;
       border-bottom: 1px solid rgba(255,255,255,0.14);
       box-shadow: 0 4px 14px rgba(2,44,34,0.24);
     }
     .header-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .brand-group { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .brand-logo-badge {
-      width: 26px; height: 26px; border-radius: 8px;
+      width: 25px; height: 25px; border-radius: 7px;
       background: linear-gradient(135deg, #FBBF24, #F59E0B);
-      color: #064E3B; font-weight: 900; font-size: 13px;
+      color: #064E3B; font-weight: 900; font-size: 12.5px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     #main-app-header h1 {
-      margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.2px;
+      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px;
       color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     #db-live-pill {
@@ -62,7 +62,7 @@
     }
     .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .hdr-icon-btn {
-      height: 25px; padding: 0 8px; border-radius: 999px;
+      height: 24px; padding: 0 8px; border-radius: 999px;
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16);
       color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
       font-size: 10.5px; font-weight: 700; text-decoration: none; gap: 3px;
@@ -76,7 +76,7 @@
 
     #main-tabs-bar { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
     .main-tab {
-      flex-shrink: 0; padding: 4.5px 10px; border-radius: 999px;
+      flex-shrink: 0; padding: 4px 10px; border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.12);
       background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.92);
       font-size: 11px; font-weight: 700; transition: all 0.15s ease;
@@ -93,66 +93,75 @@
     #view-olx.active-view,
     #view-games.active-view,
     #view-cctv.active-view {
-      overflow-y: auto; padding: 8px; gap: 8px; display: block;
+      overflow-y: auto; padding: 7px 8px; gap: 8px; display: block;
     }
 
-    /* ================= 1. DIGITAL SERVICE RATE LIST పోస్టర్ డిజైన్ ================= */
+    /* ================= 1. COMPACT DIGITAL SERVICE RATE LIST (NO EXTRA GAP, 16 ROWS) ================= */
     .rate-poster-shell {
       background: #FFFFFF;
       border: 2px solid #0B1B59;
-      border-radius: 14px;
+      border-radius: 13px;
       overflow: hidden;
-      box-shadow: 0 6px 20px rgba(11, 27, 89, 0.14);
-      margin-bottom: 10px;
+      box-shadow: 0 5px 16px rgba(11, 27, 89, 0.14);
+      margin-bottom: 9px;
     }
     .rate-poster-banner {
       background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
-      padding: 9px 8px 8px;
-      text-align: center;
-      border-bottom: 2px solid #0B1B59;
+      padding: 6px 8px 6px;
+      border-bottom: 1.5px solid #0B1B59;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .rate-poster-top-tags {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 4px; margin-bottom: 4px;
+      gap: 4px;
     }
     .csc-badge-left {
       background: #0B1B59; color: #FFFFFF;
-      font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 5px;
+      font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .csc-badge-center {
+      font-size: 9px; font-weight: 900; color: #0B1B59;
+      letter-spacing: 0.2px; text-align: center; white-space: nowrap;
     }
     .csc-badge-right {
       background: #15803D; color: #FFFFFF;
-      font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    /* MANA SEVA + DIGITAL SERVICE CENTER ఒకే లైన్‌లో, గ్యాప్ లేకుండా */
+    .rate-brand-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .rate-poster-main-title {
-      margin: 0; font-size: 20px; font-weight: 900; color: #DC2626;
-      letter-spacing: -0.4px; line-height: 1.05;
+      margin: 0; font-size: 17px; font-weight: 900; color: #DC2626;
+      letter-spacing: -0.3px; line-height: 1; white-space: nowrap;
     }
     .rate-poster-pill {
-      margin: 4px auto 0; background: #0B1B59; color: #FFFFFF;
-      font-size: 11px; font-weight: 800; padding: 3.5px 12px;
-      border-radius: 999px; display: inline-block; letter-spacing: 0.4px;
+      margin: 0; background: #0B1B59; color: #FFFFFF;
+      font-size: 9.5px; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap;
     }
     .rate-search-bar-wrap {
       background: #EFF6FF;
-      padding: 5px 8px;
+      padding: 4px 7px;
       border-bottom: 1.5px solid #0B1B59;
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 5px;
     }
     #service-search-input {
       flex: 1; background: #FFFFFF; border: 1px solid #93C5FD;
-      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; color: #0F172A;
-    }
-    .rate-poster-subbar {
-      background: linear-gradient(90deg, #DC2626 0%, #F59E0B 50%, #DC2626 100%);
-      color: #FFFFFF; font-size: 10px; font-weight: 900;
-      text-align: center; padding: 3.5px 6px; letter-spacing: 0.4px;
-      border-bottom: 1.5px solid #0B1B59;
+      border-radius: 999px; padding: 3.5px 10px; font-size: 11px; color: #0F172A;
     }
 
-    /* 2-కాలమ్ టేబుల్ గ్రిడ్ */
+    /* 2-కాలమ్ టేబుల్ గ్రిడ్ (16 రోస్: 1-8 Left, 9-16 Right) */
     .rate-tables-split {
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 3px; background: #0B1B59; padding: 3px;
+      align-items: start;
     }
     .rate-col-table {
       width: 100%; border-collapse: collapse; background: #FFFFFF; table-layout: fixed;
@@ -168,11 +177,10 @@
     .rate-row { cursor: pointer; transition: background 0.12s ease; }
     .rate-row:nth-child(even) { background: #F8FAFC; }
     .rate-row:nth-child(odd) { background: #FFFFFF; }
-    .rate-row.row-highlight { background: #FEF08A !important; }
     .rate-row:active { background: #DBEAFE !important; }
 
     .rate-col-table td {
-      border: 1px solid #CBD5E1; padding: 4px 3px;
+      border: 1px solid #CBD5E1; padding: 3.5px 3px;
       vertical-align: middle; line-height: 1.15;
     }
     .td-sr {
@@ -180,28 +188,28 @@
       font-size: 8.5px; text-align: center; font-family: "Spline Sans Mono", monospace;
     }
     .td-srv {
-      color: #0F172A; font-size: 8.8px; font-weight: 800; word-break: break-word;
+      color: #0F172A; font-size: 8.7px; font-weight: 800; word-break: break-word;
     }
     .td-srv-sub {
-      display: block; font-size: 7.4px; font-weight: 600; color: #475569; margin-top: 1px;
+      display: block; font-size: 7.3px; font-weight: 600; color: #475569; margin-top: 1px;
     }
     .td-chg {
-      color: #DC2626; font-weight: 900; font-size: 9px; text-align: right;
+      color: #DC2626; font-weight: 900; font-size: 8.8px; text-align: right;
       font-family: "Spline Sans Mono", monospace; white-space: nowrap; padding-right: 4px !important;
     }
 
-    /* బ్లూ బాటమ్ స్ట్రిప్ (నోట్స్ & స్పేస్ లేకుండా డైరెక్ట్ బ్లూ బార్) */
+    /* బ్లూ బాటమ్ స్ట్రిప్ */
     .rate-bottom-strip {
       background: #0B1B59; color: #FFFFFF; text-align: center;
-      font-size: 9.5px; font-weight: 800; padding: 5px 6px; letter-spacing: 0.4px;
+      font-size: 9px; font-weight: 800; padding: 4.5px 6px; letter-spacing: 0.3px;
     }
 
     /* ================= DOWN SECTION: OWN IDEAS / NETWORK MARKETING / MEDIATOR ================= */
     .down-ideas-card {
       background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
       border: 2px solid #064E3B;
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 13px;
+      padding: 9px;
       margin-bottom: 10px;
       box-shadow: 0 4px 14px rgba(6, 78, 59, 0.1);
     }
@@ -209,15 +217,15 @@
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
     }
     .down-idea-item {
-      background: #FFFFFF; border: 1.5px solid #A7F3D0; border-radius: 12px;
-      padding: 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      background: #FFFFFF; border: 1.5px solid #A7F3D0; border-radius: 11px;
+      padding: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
     .down-tag {
       align-self: flex-start; padding: 2px 8px; border-radius: 999px;
-      background: #FEF3C7; color: #92400E; font-size: 10px; font-weight: 800;
+      background: #FEF3C7; color: #92400E; font-size: 9.5px; font-weight: 800;
     }
     .service-book-btn {
-      width: 100%; padding: 6px 8px; border-radius: 8px; border: none;
+      width: 100%; padding: 5.5px 8px; border-radius: 8px; border: none;
       background: linear-gradient(90deg, #064E3B 0%, #059669 100%);
       color: #FFFFFF; font-size: 10.5px; font-weight: 800;
       text-align: center; text-decoration: none; display: block;
@@ -435,24 +443,24 @@
       </div>
     </header>
 
-    <!-- ================= 1. SERVICES FIRST (14 Items: 1-7 Left, 8-14 Right) ================= -->
+    <!-- ================= 1. SERVICES FIRST (16 Items: 1-8 Left, 9-16 Right) ================= -->
     <section id="view-services" class="tab-view active-view">
       <div class="rate-poster-shell">
         <div class="rate-poster-banner">
           <div class="rate-poster-top-tags">
             <span class="csc-badge-left">ONLINE HUB</span>
-            <span style="font-size:9px;font-weight:800;color:#0B1B59;">NO MEESEVA NEEDED • FAST PDF</span>
+            <span class="csc-badge-center">NO MEESEVA DIGITAL SERVICE</span>
             <span class="csc-badge-right">🌐 Digital Seva</span>
           </div>
-          <h2 class="rate-poster-main-title">MANA SEVA</h2>
-          <div class="rate-poster-pill">DIGITAL SERVICE CENTER</div>
+          <div class="rate-brand-inline">
+            <h2 class="rate-poster-main-title">MANA SEVA</h2>
+            <span class="rate-poster-pill">DIGITAL SERVICE CENTER</span>
+          </div>
         </div>
 
         <div class="rate-search-bar-wrap">
-          <input id="service-search-input" type="search" placeholder="🔍 సర్వీస్ పేరు వెతకండి (ఉదా: School, PDF, Bill, Resume)...">
+          <input id="service-search-input" type="search" placeholder="🔍 సర్వీస్ వెతకండి / ఏ రో నొక్కినా WhatsApp Booking...">
         </div>
-
-        <div class="rate-poster-subbar">★ ALL SERVICES RATE LIST (TAP ANY ROW FOR WHATSAPP BOOKING) ★</div>
 
         <div class="rate-tables-split">
           <table class="rate-col-table">
@@ -759,27 +767,27 @@
         <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
           <div>
             <h2 style="color:#F59E0B;">🛡️ Admin Control Center</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Rate List (14) + Down Section + Jobs &amp; OLX Approvals</p>
+            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Rate List (16 Max: 1–8 Left, 9–16 Right) + Down Section + Approvals</p>
           </div>
           <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe Chats</button>
         </div>
 
         <!-- 1. Rate List Rows Live Add / Edit -->
         <div class="item-tile" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.4);margin-bottom:8px;">
-          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Rate List Row (Live - 14 Max)</h3>
+          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Rate List Row (Live - 16 Max)</h3>
           <form id="admin-service-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
             <input id="srv-edit-id" type="hidden">
             <div class="two-col-grid">
-              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: RRB RAILWAY)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹150)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
+              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: PAN CARD)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹50)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
             </div>
-            <input id="srv-desc-input" type="text" required placeholder="నోట్ / Last date (ఉదా: Last date 23.04.2026)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
+            <input id="srv-desc-input" type="text" required placeholder="నోట్ / Last date (ఉదా: Adhar, photo attached)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
             <div style="display:flex;gap:6px;">
               <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Row Live</button>
               <button type="button" id="srv-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
             </div>
           </form>
-          <div id="admin-services-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;max-height:170px;overflow-y:auto;"></div>
+          <div id="admin-services-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;max-height:175px;overflow-y:auto;"></div>
         </div>
 
         <!-- 2. Down Section Live Add / Edit -->
@@ -882,7 +890,7 @@
     const OWNER_PHONE = "918985240287";
     const ADMIN_PIN = "1430";
     const SESSION_BOOT_TS = Date.now();
-    const MAX_RATE_ITEMS = 14;
+    const MAX_RATE_ITEMS = 16;
 
     const THIRTY_SEC_MS = 30 * 1000;
     const IDLE_ROOM_MS = 15 * 60 * 1000;
@@ -1073,22 +1081,24 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
-    // ================= 1. SERVICES RATE LIST (14 ITEMS: 1-7 LEFT, 8-14 RIGHT) =================
-    const DEFAULT_SERVICES_14 = [
+    // ================= 1. SERVICES RATE LIST (16 ITEMS: 1-8 LEFT, 9-16 RIGHT) =================
+    const DEFAULT_SERVICES_16 = [
       { id: "r01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", desc: "Last date 23.04.2026" },
       { id: "r02", order: 2, title: "SSGD Constable", price: "₹150", desc: "Last date 20.20.27" },
       { id: "r03", order: 3, title: "Sachi Akayam", price: "₹40", desc: "Last date 23.20.27" },
-      { id: "r04", order: 4, title: "Sand / ఇసుక Supply", price: "₹67,00", desc: "Tractor / Tipper Delivery • Local Rate Live" },
-      { id: "r05", order: 5, title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
-      { id: "r06", order: 6, title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
-      { id: "r07", order: 7, title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" },
-      { id: "r08", order: 8, title: "🎓 School Admission", price: "₹50", desc: "Student Photo + Aadhaar + Details" },
-      { id: "r09", order: 9, title: "📚 Wiki / Study PDF", price: "₹40", desc: "Topic Name or Page Photos PDF" },
-      { id: "r10", order: 10, title: "⚡ Electricity Bill Pay", price: "₹20", desc: "Service Number • Instant Receipt" },
-      { id: "r11", order: 11, title: "💧 Water / Gas Booking", price: "₹20", desc: "Consumer ID / Registered Mobile" },
-      { id: "r12", order: 12, title: "📱 Mobile / DTH Recharge", price: "₹10", desc: "Number & Plan Details" },
-      { id: "r13", order: 13, title: "🚌 Bus / Train Ticket", price: "₹40", desc: "Journey Date, From-To & Names" },
-      { id: "r14", order: 14, title: "💳 PAN / Online Status", price: "₹50", desc: "Acknowledgement / Application No." }
+      { id: "r04", order: 4, title: "PAN CARD", price: "₹50", desc: "Adhar, photo attached" },
+      { id: "r05", order: 5, title: "Sand / ఇసుక Supply", price: "₹67,00", desc: "Tractor / Tipper Delivery • Local Rate Live" },
+      { id: "r06", order: 6, title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
+      { id: "r07", order: 7, title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
+      { id: "r08", order: 8, title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" },
+      { id: "r09", order: 9, title: "🎓 School Admission", price: "₹50", desc: "Student Photo + Aadhaar + Details" },
+      { id: "r10", order: 10, title: "📚 Wiki / Study PDF", price: "₹40", desc: "Topic Name or Page Photos PDF" },
+      { id: "r11", order: 11, title: "⚡ Electricity Bill Pay", price: "₹20", desc: "Service Number • Instant Receipt" },
+      { id: "r12", order: 12, title: "💧 Water / Gas Booking", price: "₹20", desc: "Consumer ID / Registered Mobile" },
+      { id: "r13", order: 13, title: "📱 Mobile / DTH Recharge", price: "₹10", desc: "Number & Plan Details" },
+      { id: "r14", order: 14, title: "🚌 Bus / Train Ticket", price: "₹40", desc: "Journey Date, From-To & Names" },
+      { id: "r15", order: 15, title: "📄 Caste / Income Status", price: "₹40", desc: "Application No. & Details" },
+      { id: "r16", order: 16, title: "🖨️ Color Print & Scan PDF", price: "₹20", desc: "WhatsApp Document to Clean PDF" }
     ];
 
     const DEFAULT_DOWN_IDEAS = [
@@ -1096,7 +1106,7 @@
       { id: "d2", title: "Supply Link", tag: "Direct Rate", desc: "ఇసుక / ఇటుక / లోకల్ సప్లైస్ మీడియేటర్ — ఆ టైమ్‌కి తగ్గ రేట్ అప్‌డేట్స్" }
     ];
 
-    let liveServicesList = getStore("msh_services_14_v1", DEFAULT_SERVICES_14).slice(0, MAX_RATE_ITEMS);
+    let liveServicesList = getStore("msh_services_16_v1", DEFAULT_SERVICES_16).slice(0, MAX_RATE_ITEMS);
     let liveDownList = getStore("msh_down_ideas_v1", DEFAULT_DOWN_IDEAS);
 
     onValue(ref(db, "services"), (snap) => {
@@ -1106,12 +1116,12 @@
         if (arr.length > 0) {
           arr.sort((a, b) => (a.order || 999) - (b.order || 999) || (b.updatedAt || 0) - (a.updatedAt || 0));
           liveServicesList = arr.slice(0, MAX_RATE_ITEMS);
-          setStore("msh_services_14_v1", liveServicesList);
+          setStore("msh_services_16_v1", liveServicesList);
           renderServices();
           renderCctvAdmin();
         }
       } else {
-        DEFAULT_SERVICES_14.forEach((item) => {
+        DEFAULT_SERVICES_16.forEach((item) => {
           set(ref(db, `services/${item.id}`), { ...item, updatedAt: Date.now() }).catch(() => {});
         });
       }
@@ -1170,12 +1180,12 @@
       const rightBody = document.getElementById("rate-table-right-body");
       if (!leftBody || !rightBody) return;
 
-      // 1-7 ఎడమవైపు, 8-14 కుడివైపు వచ్చేలా డిస్ట్రిబ్యూషన్
-      const leftItems = filtered.slice(0, 7);
-      const rightItems = filtered.slice(7, 14);
+      // 1-8 ఎడమవైపు, 9-16 కుడివైపు వచ్చేలా డిస్ట్రిబ్యూషన్
+      const leftItems = filtered.slice(0, 8);
+      const rightItems = filtered.slice(8, 16);
 
       leftBody.innerHTML = buildTableRowsHtml(leftItems, 1);
-      rightBody.innerHTML = buildTableRowsHtml(rightItems, 8);
+      rightBody.innerHTML = buildTableRowsHtml(rightItems, 9);
     }
 
     document.getElementById("service-search-input").addEventListener("input", renderServices);
@@ -2072,7 +2082,7 @@
       const editId = document.getElementById("srv-edit-id").value;
 
       if (!editId && liveServicesList.length >= MAX_RATE_ITEMS) {
-        return showToast("⚠️ గరిష్టంగా 14 ఐటమ్స్ మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
+        return showToast("⚠️ గరిష్టంగా 16 ఐటమ్స్ మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
       }
 
       const itemId = editId || ("r_" + Date.now());
