@@ -1,878 +1,1071 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
   <title>Mana Seva Hub — Digital Services & Local Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spline+Sans+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ================= బేసిక్ స్టైల్స్ & స్క్రీన్ సెటప్ ================= */
+    /* =====================================================================
+       1. BASE & THEME STYLES (CLEAN, MODERN, MOBILE-FIRST)
+       ===================================================================== */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html, body {
-      margin: 0; padding: 0;
-      width: 100%; height: 100%;
-      overflow: hidden;
-      background: #0F172A;
-      color: #0F172A;
-      font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
-      -webkit-text-size-adjust: 100%;
-      touch-action: manipulation;
+
+    :root {
+      --bg-dark: #0F172A;
+      --bg-app: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --primary: #065F46;
+      --primary-dark: #064E3B;
+      --accent: #F59E0B;
+      --danger: #DC2626;
+      --secret-bg: #140810;
+      --secret-card: #24101A;
+      --secret-rose: #E11D48;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
-    input, textarea, select { font-size: 13px; font-family: inherit; outline: none; }
-    button, a { cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
-    button:active { transform: scale(0.97); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    button, a {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     #app-root {
-      position: fixed; inset: 0;
-      width: 100%; height: 100dvh;
-      display: flex; flex-direction: column;
-      overflow: hidden; background: #F1F5F9;
-    }
-
-    /* ================= క్లీన్ బిజినెస్ హెడర్ & ట్యాబ్స్ ================= */
-    #main-app-header {
-      flex-shrink: 0; z-index: 30; width: 100%;
-      background: linear-gradient(180deg, #064E3B 0%, #04392B 100%);
-      color: #FFFFFF;
-      padding: 6px 10px 5px;
-      display: flex; flex-direction: column; gap: 5px;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 4px 14px rgba(2,44,34,0.24);
-    }
-    .header-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .brand-group { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-    .brand-logo-badge {
-      width: 25px; height: 25px; border-radius: 7px;
-      background: linear-gradient(135deg, #FBBF24, #F59E0B);
-      color: #064E3B; font-weight: 900; font-size: 12.5px;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    #main-app-header h1 {
-      margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px;
-      color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    #db-live-pill {
-      padding: 1.5px 6px; border-radius: 999px;
-      background: rgba(16,185,129,0.22); border: 1px solid rgba(110,231,183,0.45);
-      color: #A7F3D0; font-size: 9px; font-weight: 700;
-      font-family: "Spline Sans Mono", monospace; white-space: nowrap; flex-shrink: 0;
-    }
-    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .hdr-icon-btn {
-      height: 24px; padding: 0 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16);
-      color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 10.5px; font-weight: 700; text-decoration: none; gap: 3px;
-    }
-    #admin-toggle-btn {
-      padding: 3px 8px; border-radius: 999px;
-      background: rgba(0,0,0,0.24); border: 1px solid rgba(251,191,36,0.55);
-      color: #FDE68A; font-size: 10px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 3px; line-height: 1.2;
-    }
-
-    #main-tabs-bar { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
-    .main-tab {
-      flex-shrink: 0; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.92);
-      font-size: 11px; font-weight: 700; transition: all 0.15s ease;
-    }
-    .main-tab.tab-active-gold { background: linear-gradient(135deg, #FBBF24, #F59E0B); border-color: transparent; color: #18120B; font-weight: 800; }
-    .main-tab.tab-active-live { background: linear-gradient(135deg, #059669, #008069); border-color: rgba(110,231,183,0.5); color: #FFF; font-weight: 800; }
-    .main-tab.tab-active-secret { background: linear-gradient(135deg, #E11D48, #BE185D); border-color: rgba(253,164,175,0.5); color: #FFF; font-weight: 800; }
-
-    /* ================= ట్యాబ్ వ్యూలు ================= */
-    .tab-view { display: none; width: 100%; flex: 1; min-height: 0; }
-    .tab-view.active-view { display: flex; flex-direction: column; overflow: hidden; }
-    #view-services.active-view,
-    #view-jobs.active-view,
-    #view-olx.active-view,
-    #view-games.active-view,
-    #view-cctv.active-view {
-      overflow-y: auto; padding: 7px 8px; gap: 8px; display: block;
-    }
-
-    /* ================= 1. COMPACT DIGITAL SERVICE RATE LIST (NO EXTRA GAP, 16 ROWS) ================= */
-    .rate-poster-shell {
-      background: #FFFFFF;
-      border: 2px solid #0B1B59;
-      border-radius: 13px;
-      overflow: hidden;
-      box-shadow: 0 5px 16px rgba(11, 27, 89, 0.14);
-      margin-bottom: 9px;
-    }
-    .rate-poster-banner {
-      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
-      padding: 6px 8px 6px;
-      border-bottom: 1.5px solid #0B1B59;
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-app);
+    }
+
+    /* =====================================================================
+       2. HEADER & NAVIGATION TABS
+       ===================================================================== */
+    #main-header {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #FFFFFF;
+      padding: 8px 12px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+      z-index: 20;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #FBBF24, var(--accent));
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #A7F3D0;
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: "Spline Sans Mono", monospace;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
       gap: 4px;
     }
-    .rate-poster-top-tags {
-      display: flex; align-items: center; justify-content: space-between;
+
+    .hdr-btn.share-btn {
+      background: #16A34A;
+      border-color: transparent;
+    }
+
+    .hdr-btn.admin-btn {
+      background: rgba(0, 0, 0, 0.25);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #FDE68A;
+    }
+
+    #tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #FBBF24, var(--accent));
+      color: #1E1B18;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .tab-btn.active-live {
+      background: #10B981;
+      color: #022C22;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .tab-btn.active-secret {
+      background: var(--secret-rose);
+      color: #FFFFFF;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       3. VIEWS & SHARED CARDS
+       ===================================================================== */
+    .view-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scroll-view.active {
+      display: block;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .card-sub {
+      margin: 2px 0 0;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 4px;
     }
-    .csc-badge-left {
-      background: #0B1B59; color: #FFFFFF;
-      font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+
+    .btn-amber {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #1E1B18;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
-    .csc-badge-center {
-      font-size: 9px; font-weight: 900; color: #0B1B59;
-      letter-spacing: 0.2px; text-align: center; white-space: nowrap;
+
+    .btn-danger {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
     }
-    .csc-badge-right {
-      background: #15803D; color: #FFFFFF;
-      font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: var(--surface-soft);
+      color: var(--text-main);
+      margin-bottom: 10px;
     }
-    /* MANA SEVA + DIGITAL SERVICE CENTER ఒకే లైన్‌లో, గ్యాప్ లేకుండా */
-    .rate-brand-inline {
+
+    /* =====================================================================
+       4. SERVICES RATE CARD (16 ITEMS: 1-8 LEFT, 9-16 RIGHT)
+       ===================================================================== */
+    .rate-box {
+      background: var(--surface);
+      border: 2px solid #1E3A8A;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 10px;
+    }
+
+    .rate-banner {
+      background: linear-gradient(180deg, #FFFFFF, #EFF6FF);
+      padding: 8px 10px;
+      border-bottom: 1.5px solid #1E3A8A;
+      text-align: center;
+    }
+
+    .rate-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .pill-navy {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pill-green {
+      background: #15803D;
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .rate-brand-line {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-    .rate-poster-main-title {
-      margin: 0; font-size: 17px; font-weight: 900; color: #DC2626;
-      letter-spacing: -0.3px; line-height: 1; white-space: nowrap;
-    }
-    .rate-poster-pill {
-      margin: 0; background: #0B1B59; color: #FFFFFF;
-      font-size: 9.5px; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; letter-spacing: 0.3px; white-space: nowrap;
-    }
-    .rate-search-bar-wrap {
-      background: #EFF6FF;
-      padding: 4px 7px;
-      border-bottom: 1.5px solid #0B1B59;
-      display: flex; align-items: center; gap: 5px;
-    }
-    #service-search-input {
-      flex: 1; background: #FFFFFF; border: 1px solid #93C5FD;
-      border-radius: 999px; padding: 3.5px 10px; font-size: 11px; color: #0F172A;
+      gap: 7px;
     }
 
-    /* 2-కాలమ్ టేబుల్ గ్రిడ్ (16 రోస్: 1-8 Left, 9-16 Right) */
-    .rate-tables-split {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 3px; background: #0B1B59; padding: 3px;
+    .rate-brand-line h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--danger);
+    }
+
+    .rate-brand-line span {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rate-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: #1E3A8A;
       align-items: start;
     }
-    .rate-col-table {
-      width: 100%; border-collapse: collapse; background: #FFFFFF; table-layout: fixed;
-    }
-    .rate-col-table th {
-      font-size: 8.5px; font-weight: 900; padding: 4px 2px;
-      text-align: center; border: 1px solid #0B1B59; text-transform: uppercase;
-    }
-    .th-sr { background: #1D4ED8; color: #FFFFFF; width: 22px; }
-    .th-srv { background: #0B1B59; color: #FFFFFF; }
-    .th-chg { background: #DC2626; color: #FFFFFF; width: 46px; }
 
-    .rate-row { cursor: pointer; transition: background 0.12s ease; }
-    .rate-row:nth-child(even) { background: #F8FAFC; }
-    .rate-row:nth-child(odd) { background: #FFFFFF; }
-    .rate-row:active { background: #DBEAFE !important; }
-
-    .rate-col-table td {
-      border: 1px solid #CBD5E1; padding: 3.5px 3px;
-      vertical-align: middle; line-height: 1.15;
-    }
-    .td-sr {
-      background: #EFF6FF; color: #0B1B59; font-weight: 900;
-      font-size: 8.5px; text-align: center; font-family: "Spline Sans Mono", monospace;
-    }
-    .td-srv {
-      color: #0F172A; font-size: 8.7px; font-weight: 800; word-break: break-word;
-    }
-    .td-srv-sub {
-      display: block; font-size: 7.3px; font-weight: 600; color: #475569; margin-top: 1px;
-    }
-    .td-chg {
-      color: #DC2626; font-weight: 900; font-size: 8.8px; text-align: right;
-      font-family: "Spline Sans Mono", monospace; white-space: nowrap; padding-right: 4px !important;
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      table-layout: fixed;
     }
 
-    /* బ్లూ బాటమ్ స్ట్రిప్ */
-    .rate-bottom-strip {
-      background: #0B1B59; color: #FFFFFF; text-align: center;
-      font-size: 9px; font-weight: 800; padding: 4.5px 6px; letter-spacing: 0.3px;
+    .rate-table th {
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 5px 3px;
+      border: 1px solid #CBD5E1;
+      color: #FFFFFF;
+      background: #1E3A8A;
     }
 
-    /* ================= DOWN SECTION: OWN IDEAS / NETWORK MARKETING / MEDIATOR ================= */
-    .down-ideas-card {
-      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
-      border: 2px solid #064E3B;
-      border-radius: 13px;
+    .rate-table th.chg-th {
+      background: var(--danger);
+      width: 52px;
+    }
+
+    .rate-table th.sr-th {
+      width: 24px;
+    }
+
+    .rate-row {
+      cursor: pointer;
+    }
+
+    .rate-row:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    .rate-row:active {
+      background: #DBEAFE;
+    }
+
+    .rate-table td {
+      border: 1px solid #E2E8F0;
+      padding: 4px;
+      vertical-align: middle;
+      line-height: 1.2;
+    }
+
+    .sr-cell {
+      text-align: center;
+      font-weight: 800;
+      font-size: 8.5px;
+      color: #1E3A8A;
+      font-family: "Spline Sans Mono", monospace;
+      background: #EFF6FF;
+    }
+
+    .srv-cell {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .srv-sub {
+      display: block;
+      font-size: 7.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .chg-cell {
+      text-align: right;
+      font-weight: 900;
+      font-size: 8.8px;
+      color: var(--danger);
+      font-family: "Spline Sans Mono", monospace;
+      white-space: nowrap;
+    }
+
+    .rate-footer {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 6px;
+    }
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .idea-card {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: var(--radius-md);
       padding: 9px;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.1);
-    }
-    .services-two-col-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-    }
-    .down-idea-item {
-      background: #FFFFFF; border: 1.5px solid #A7F3D0; border-radius: 11px;
-      padding: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-    }
-    .down-tag {
-      align-self: flex-start; padding: 2px 8px; border-radius: 999px;
-      background: #FEF3C7; color: #92400E; font-size: 9.5px; font-weight: 800;
-    }
-    .service-book-btn {
-      width: 100%; padding: 5.5px 8px; border-radius: 8px; border: none;
-      background: linear-gradient(90deg, #064E3B 0%, #059669 100%);
-      color: #FFFFFF; font-size: 10.5px; font-weight: 800;
-      text-align: center; text-decoration: none; display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
     }
 
-    /* ================= సాధారణ కార్డ్స్, జాబ్స్, OLX, గేమ్స్ ================= */
-    .section-card {
-      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 16px;
-      padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-    .section-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .section-hdr h2 { margin: 0; font-size: 14px; font-weight: 800; color: #064E3B; }
-    .btn-emerald {
-      padding: 5px 11px; border-radius: 999px; border: none; background: #064E3B;
-      color: #FFFFFF; font-size: 11px; font-weight: 700; text-decoration: none; display: inline-block;
-    }
-    .btn-rose {
-      padding: 5px 11px; border-radius: 999px; border: none; background: #BE185D;
-      color: #FFFFFF; font-size: 11px; font-weight: 700; text-decoration: none; display: inline-block;
-    }
-    .btn-gold {
-      padding: 5px 11px; border-radius: 999px; border: none; background: #F59E0B;
-      color: #1C1917; font-size: 11px; font-weight: 800; text-decoration: none; display: inline-block;
-    }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
-    .item-tile {
-      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
-      padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px;
-    }
-    .olx-thumb-img {
-      width: 100%; height: 96px; object-fit: cover;
-      border-radius: 8px; background: #E2E8F0; border: 1px solid #CBD5E1;
-    }
-    .olx-thumb-placeholder {
-      width: 100%; height: 96px; border-radius: 8px;
-      background: #ECFDF5; border: 1px dashed #6EE7B7;
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    .idea-tag {
+      align-self: flex-start;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
-    /* ================= లైవ్ చాట్ ================= */
+    /* =====================================================================
+       5. JOBS, OLX & GAMES
+       ===================================================================== */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .item-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+    }
+
+    .item-img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #E2E8F0;
+    }
+
+    .item-img-placeholder {
+      width: 100%;
+      height: 92px;
+      border-radius: 8px;
+      background: #ECFDF5;
+      border: 1px dashed #6EE7B7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .game-panel {
+      margin-top: 8px;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #1E1B4B;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #box-lock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 144px;
+      height: 144px;
+    }
+
+    #keypad-slide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      width: 138px;
+      height: 138px;
+      background: #0F172A;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    /* =====================================================================
+       6. LIVE CHAT & SECRET ROOM
+       ===================================================================== */
     #view-live {
-      background-color: #EFEAE2;
-      background-image: radial-gradient(#cfc7bc 0.7px, transparent 0.7px);
-      background-size: 15px 15px;
+      background: #EFEAE2;
     }
-    .live-subbar {
-      flex-shrink: 0; background: #D1FAE5; border-bottom: 1px solid rgba(6,78,59,0.22);
-      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-    #chat-active-wrapper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    #flash-chat-feed { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
-    .live-input-wrap { flex-shrink: 0; background: #EFEAE2; border-top: 1px solid #D1D7DB; padding: 6px 8px; }
-    #flash-chat-form {
-      background: #FFFFFF; border: 1px solid #D1D7DB; border-radius: 999px;
-      padding: 3px 6px; display: flex; align-items: center; gap: 5px;
-    }
-    #flash-chat-input { flex: 1; min-width: 0; border: none; background: transparent; color: #111C18; padding: 4px 6px; }
-    .emoji-strip {
-      flex-shrink: 0; background: #1C0A13; border-top: 1px solid rgba(244,63,94,0.2);
-      padding: 5px 8px; display: flex; align-items: center; gap: 5px; overflow-x: auto;
-    }
-    .quick-emoji-btn, .pub-emoji-btn {
-      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 12.5px; flex-shrink: 0;
-    }
-    .pub-emoji-btn { background: #FFFFFF; color: #111C18; border-color: #D1D7DB; }
 
-    /* ================= సీక్రెట్ రూమ్ ================= */
+    .subbar {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .live-subbar {
+      background: #D1FAE5;
+    }
+
+    .chat-feed {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chat-input-bar {
+      flex-shrink: 0;
+      padding: 6px 8px;
+      background: #E2E8F0;
+      border-top: 1px solid #CBD5E1;
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid #CBD5E1;
+    }
+
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
     #view-secret {
-      background:
-        radial-gradient(circle at 85% 10%, rgba(225,29,72,0.16), transparent 42%),
-        radial-gradient(circle at 15% 90%, rgba(16,185,129,0.09), transparent 45%),
-        #12080E;
+      background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.18), transparent 45%), var(--secret-bg);
       color: #FFFFFF;
     }
-    #secret-lobby-screen, #secret-room-screen { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; }
-    .secret-topbar {
-      flex-shrink: 0; background: rgba(26,11,19,0.92);
-      border-bottom: 1px solid rgba(244,63,94,0.2);
-      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+
+    .secret-subbar {
+      background: #1E0B15;
+      border-bottom-color: rgba(244, 63, 94, 0.25);
     }
-    #new-room-alert-banner {
-      flex-shrink: 0; background: linear-gradient(90deg, #10B981, #34D399); color: #022C22;
-      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 11px; font-weight: 800;
+
+    .secret-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    #secret-lobby-scroll {
-      flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px;
-      display: flex; flex-direction: column; gap: 8px;
+
+    .secret-box {
+      background: var(--secret-card);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
-    .radar-box, .gate-card {
-      background: rgba(34,15,25,0.88);
-      border: 1px solid rgba(251,113,133,0.24);
-      border-radius: 14px; padding: 8px 9px;
-      display: flex; flex-direction: column; gap: 6px;
+
+    .secret-input {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      background: #12060C;
+      color: #FFFFFF;
+      padding: 7px 9px;
     }
-    .radar-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    #radar-search-input {
-      flex: 1; min-width: 0; border-radius: 999px;
-      background: rgba(12,5,9,0.85); border: 1px solid rgba(251,113,133,0.28);
-      color: #FFFFFF; padding: 4px 10px; font-size: 11.5px;
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
     }
-    #radar-search-input::placeholder, .dark-input::placeholder { color: rgba(253,230,240,0.42); }
-    #live-rooms-list { min-height: 52px; max-height: 115px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-    .room-row-card {
-      padding: 6px 9px; border-radius: 10px;
-      background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+
+    .cap-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
     }
-    .room-row-card.selected-room {
-      background: linear-gradient(90deg, rgba(225,29,72,0.24), rgba(190,24,93,0.14));
-      border-color: rgba(52,211,153,0.75);
-    }
-    .nick-box {
-      background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(225,29,72,0.08));
-      border: 1px solid rgba(251,191,36,0.42);
-      border-radius: 10px; padding: 5px 8px; display: flex; flex-direction: column; gap: 3px;
-    }
-    .dark-input {
-      width: 100%; border-radius: 9px;
-      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.28);
-      color: #FFFFFF; padding: 5.5px 8.5px; font-size: 12px;
-    }
-    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .cap-wrap {
-      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.24);
-      border-radius: 9px; padding: 4px 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    }
-    .cap-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: 1; }
+
     .cap-btn {
-      padding: 2.5px 0; border-radius: 6px; border: none;
-      background: rgba(255,255,255,0.1); color: #FBCFE8; font-size: 10.5px; font-weight: 800;
+      padding: 4px 0;
+      border-radius: 7px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FBCFE8;
+      font-size: 11px;
+      font-weight: 800;
     }
-    .cap-btn.cap-active { background: #E11D48; color: #FFFFFF; }
-    #lock-expiry-select {
-      width: 100%; border-radius: 9px;
-      background: rgba(12,5,9,0.88); border: 1px solid rgba(251,113,133,0.24);
-      color: #FDE68A; padding: 5px 7px; font-size: 11px; font-weight: 700;
-    }
-    .side-by-side-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
-    #create-submit-btn {
-      width: 100%; padding: 8px 8px; border-radius: 10px; border: none;
-      background: linear-gradient(90deg, #E11D48 0%, #DB2777 100%);
-      color: #FFFFFF; font-size: 11.5px; font-weight: 800;
-    }
-    #side-login-pin-btn {
-      width: 100%; padding: 8px 8px; border-radius: 10px; border: none;
-      background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
-      color: #022C22; font-size: 11.5px; font-weight: 800;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .secret-room-hdr {
-      flex-shrink: 0; background: #240B17; border-bottom: 1px solid rgba(244,63,94,0.3);
-      padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-    #whisper-feed { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
-    .secret-bottom-bar {
-      flex-shrink: 0; background: #170810; border-top: 1px solid rgba(244,63,94,0.22);
-      padding: 6px 8px; display: flex; align-items: center; gap: 6px;
-    }
-    #whisper-form {
-      flex: 1; min-width: 0; background: #260E1A; border: 1px solid rgba(251,113,133,0.38);
-      border-radius: 999px; padding: 3px 5px; display: flex; align-items: center; gap: 4px;
-    }
-    #whisper-text { flex: 1; min-width: 0; border: none; background: transparent; color: #FFFFFF; padding: 4px 6px; }
 
-    /* ================= గేమ్స్ ================= */
-    .game-box {
-      background: #1F1124; border-radius: 14px; padding: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 8px;
+    .cap-btn.active {
+      background: var(--secret-rose);
+      color: #FFFFFF;
     }
-    #hard-box-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 144px; height: 144px; }
-    #hard-keypad-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 138px; height: 138px; background: #091E18; padding: 5px; border-radius: 10px; }
 
-    dialog { border: none; padding: 14px; margin: auto; }
-    dialog::backdrop { background: rgba(0,0,0,0.68); backdrop-filter: blur(2px); }
+    .room-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-    @keyframes pulseBurn { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.75; transform: scale(1.06); } }
-    .burn-badge { animation: pulseBurn 1s infinite; }
-    @keyframes recDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    .rec-dot { animation: recDot 0.9s infinite; }
+    .room-item.selected {
+      border-color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    dialog {
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin: auto;
+      max-width: 360px;
+      width: calc(100% - 24px);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    #toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #022C22;
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
   <div id="app-root">
-
-    <!-- ================= క్లీన్ హెడర్ & ట్యాబ్స్ (Services First) ================= -->
-    <header id="main-app-header">
-      <div class="header-top-row">
-        <div class="brand-group">
-          <span class="brand-logo-badge">MS</span>
-          <h1>Mana Seva Hub</h1>
-          <span id="db-live-pill">● LIVE</span>
+    <!-- HEADER -->
+    <header id="main-header">
+      <div class="header-row">
+        <div class="brand-wrap">
+          <span class="brand-badge">MS</span>
+          <h1 class="brand-title">Mana Seva Hub</h1>
+          <span class="live-pill">● LIVE</span>
         </div>
 
         <div class="header-actions">
-          <button id="share-site-btn" type="button" class="hdr-icon-btn" style="background:rgba(21,128,61,0.85);">➤ Share</button>
-          <a href="tel:+918985240287" class="hdr-icon-btn">📞 Call</a>
-          <button id="admin-toggle-btn" type="button">
-            <span id="admin-lock-icon">🔒</span>
-            <span id="admin-status-text">Admin</span>
-            <span id="admin-pending-dot" hidden style="width:6px;height:6px;border-radius:999px;background:#EF4444;display:inline-block;"></span>
+          <button id="share-btn" type="button" class="hdr-btn share-btn">➤ Share</button>
+          <a href="tel:+918985240287" class="hdr-btn">📞 Call</a>
+          <button id="admin-btn" type="button" class="hdr-btn admin-btn">
+            <span id="admin-icon">🔒</span>
+            <span id="admin-label">Admin</span>
           </button>
         </div>
       </div>
 
-      <div id="main-tabs-bar" class="no-scrollbar">
-        <button data-tab="view-services" type="button" class="main-tab tab-active-gold">💻 1. Services</button>
-        <button data-tab="view-jobs" type="button" class="main-tab">💼 2. Jobs</button>
-        <button data-tab="view-olx" type="button" class="main-tab">🛒 3. OLX</button>
-        <button data-tab="view-games" type="button" class="main-tab">🎮 4. Games</button>
-        <button data-tab="view-live" type="button" class="main-tab">⏱️ 5. Live Chat</button>
-        <button data-tab="view-secret" type="button" class="main-tab">🔐 6. Secret Room</button>
-        <button id="admin-cctv-tab-btn" data-tab="view-cctv" type="button" hidden class="main-tab" style="background:#DC2626;color:#FFF;">🛡️ Admin</button>
-      </div>
+      <nav id="tabs-bar" class="no-scrollbar" aria-label="Main Sections">
+        <button type="button" class="tab-btn active" data-view="view-services">💻 1. Services</button>
+        <button type="button" class="tab-btn" data-view="view-jobs">💼 2. Jobs</button>
+        <button type="button" class="tab-btn" data-view="view-olx">🛒 3. OLX</button>
+        <button type="button" class="tab-btn" data-view="view-games">🎮 4. Games</button>
+        <button type="button" class="tab-btn" data-view="view-live">⏱️ 5. Live Chat</button>
+        <button type="button" class="tab-btn" data-view="view-secret">🔐 6. Secret Room</button>
+        <button type="button" id="admin-tab-btn" class="tab-btn" data-view="view-admin" hidden style="background:#DC2626;color:#FFF;">🛡️ Admin</button>
+      </nav>
     </header>
 
-    <!-- ================= 1. SERVICES FIRST (16 Items: 1-8 Left, 9-16 Right) ================= -->
-    <section id="view-services" class="tab-view active-view">
-      <div class="rate-poster-shell">
-        <div class="rate-poster-banner">
-          <div class="rate-poster-top-tags">
-            <span class="csc-badge-left">ONLINE HUB</span>
-            <span class="csc-badge-center">NO MEESEVA DIGITAL SERVICE</span>
-            <span class="csc-badge-right">🌐 Digital Seva</span>
+    <!-- 1. SERVICES -->
+    <section id="view-services" class="view-panel scroll-view active">
+      <div class="rate-box">
+        <div class="rate-banner">
+          <div class="rate-top-meta">
+            <span class="pill-navy">DIGITAL HUB</span>
+            <span>ONLINE SERVICES &amp; LOCAL HELP</span>
+            <span class="pill-green">Fast Support</span>
           </div>
-          <div class="rate-brand-inline">
-            <h2 class="rate-poster-main-title">MANA SEVA</h2>
-            <span class="rate-poster-pill">DIGITAL SERVICE CENTER</span>
+          <div class="rate-brand-line">
+            <h2>MANA SEVA</h2>
+            <span>DIGITAL SERVICE CENTER</span>
           </div>
         </div>
 
-        <div class="rate-search-bar-wrap">
-          <input id="service-search-input" type="search" placeholder="🔍 సర్వీస్ వెతకండి / ఏ రో నొక్కినా WhatsApp Booking...">
+        <div style="padding:6px;background:#EFF6FF;border-bottom:1.5px solid #1E3A8A;">
+          <input id="service-search" type="search" placeholder="🔍 సర్వీస్ వెతకండి — ఏ రో నొక్కినా WhatsApp Booking..." style="width:100%;padding:5px 10px;border-radius:999px;border:1px solid #93C5FD;background:#FFF;font-size:11px;" />
         </div>
 
-        <div class="rate-tables-split">
-          <table class="rate-col-table">
+        <div class="rate-grid-2col">
+          <table class="rate-table">
             <thead>
               <tr>
-                <th class="th-sr">SR.</th>
-                <th class="th-srv">SERVICES</th>
-                <th class="th-chg">CHARGES</th>
+                <th class="sr-th">SR</th>
+                <th>SERVICE</th>
+                <th class="chg-th">RATE</th>
               </tr>
             </thead>
-            <tbody id="rate-table-left-body"></tbody>
+            <tbody id="rate-left-body"></tbody>
           </table>
 
-          <table class="rate-col-table">
+          <table class="rate-table">
             <thead>
               <tr>
-                <th class="th-sr">SR.</th>
-                <th class="th-srv">SERVICES</th>
-                <th class="th-chg">CHARGES</th>
+                <th class="sr-th">SR</th>
+                <th>SERVICE</th>
+                <th class="chg-th">RATE</th>
               </tr>
             </thead>
-            <tbody id="rate-table-right-body"></tbody>
+            <tbody id="rate-right-body"></tbody>
           </table>
         </div>
 
-        <div class="rate-bottom-strip">🤝 WE ARE HERE TO SERVE YOU BETTER • DIRECT WHATSAPP SUPPORT 🤝</div>
+        <div class="rate-footer">🤝 Direct WhatsApp Assistance • Clear &amp; Honest Pricing</div>
       </div>
 
-      <!-- Down Section: Own Ideas / Network Marketing / Sand & Brick Mediator -->
-      <div class="down-ideas-card">
-        <div class="section-hdr" style="margin-bottom:8px;">
+      <div class="card">
+        <div class="card-header">
           <div>
-            <h2 style="color:#064E3B;">🚀 Network Marketing &amp; Own Ideas (Live)</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#334155;">మీ టైమ్‌కి తగ్గట్టు ఇసుక / ఇటుక / మీడియేటర్ / నెట్‌వర్క్ మార్కెటింగ్ వివరాలు — Admin నుండి Live మారతాయి</p>
+            <h2 class="card-title">🚀 Network &amp; Local Supply Ideas</h2>
+            <p class="card-sub">మీ టైమ్‌కి తగ్గట్టు ప్లాన్స్ లేదా సప్లై మీడియేటర్ వివరాలు</p>
           </div>
         </div>
-        <div id="down-ideas-grid" class="services-two-col-grid"></div>
+        <div id="down-ideas-list" class="ideas-grid"></div>
       </div>
     </section>
 
-    <!-- ================= 2. JOBS (Firebase Live Sync • 7 Days Fresh) ================= -->
-    <section id="view-jobs" class="tab-view">
-      <div class="section-card">
-        <div class="section-hdr">
+    <!-- 2. JOBS -->
+    <section id="view-jobs" class="view-panel scroll-view">
+      <div class="card">
+        <div class="card-header">
           <div>
-            <h2>💼 Local Jobs (7 Days Live)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">అన్ని ఫోన్లలో లైవ్‌లో కనిపిస్తాయి • Admin అప్రూవల్ తర్వాత 7 రోజులు ఉంటాయి</p>
+            <h2 class="card-title">💼 Local Jobs (7 Days Live)</h2>
+            <p class="card-sub">అప్రూవల్ తర్వాత 7 రోజులు కనిపిస్తాయి</p>
           </div>
-          <button id="open-job-post-btn" type="button" class="btn-emerald">+ Post Job</button>
+          <button type="button" id="open-job-modal-btn" class="btn-primary">+ Post Job</button>
         </div>
-        <input id="job-search-input" type="search" placeholder="ఉద్యోగం లేదా ఏరియా వెతకండి..." style="width:100%;padding:6px 12px;border-radius:999px;background:#F8FAFC;border:1px solid #CBD5E1;margin-bottom:8px;font-size:12px;">
-        <div id="jobs-list-grid" class="cards-grid"></div>
+        <input id="job-search" type="search" class="search-input" placeholder="ఉద్యోగం లేదా ఏరియా వెతకండి..." />
+        <div id="jobs-grid" class="items-grid"></div>
       </div>
     </section>
 
-    <!-- ================= 3. OLX BUY & SELL (Direct Auto-Compress Photo • 7 Days Live) ================= -->
-    <section id="view-olx" class="tab-view">
-      <div class="section-card">
-        <div class="section-hdr">
+    <!-- 3. OLX -->
+    <section id="view-olx" class="view-panel scroll-view">
+      <div class="card">
+        <div class="card-header">
           <div>
-            <h2>🛒 Local OLX Buy &amp; Sell (7 Days Live)</h2>
-            <p style="margin:2px 0 0;font-size:10.5px;color:#475550;">డైరెక్ట్ ఫోటో (ఆటో-కంప్రెస్) తో పోస్ట్ చేయండి • Verify in person before payment</p>
+            <h2 class="card-title">🛒 Local OLX Buy &amp; Sell (7 Days)</h2>
+            <p class="card-sub">పేమెంట్ చేసే ముందు వస్తువు నేరుగా చెక్ చేయండి</p>
           </div>
-          <button id="open-public-olx-btn" type="button" class="btn-emerald">+ Post Item</button>
+          <button type="button" id="open-olx-modal-btn" class="btn-primary">+ Post Item</button>
         </div>
-        <div id="olx-grid" class="cards-grid"></div>
+        <div id="olx-grid" class="items-grid"></div>
       </div>
     </section>
 
-    <!-- ================= 4. GAMES (Hard Logic Games with Best Score) ================= -->
-    <section id="view-games" class="tab-view">
-      <div class="section-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h2 style="margin:0;font-size:14px;color:#064E3B;">🎮 Hard Logic Games</h2>
-          <span id="total-best-score-badge" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🏅 Total Score: 0</span>
+    <!-- 4. GAMES -->
+    <section id="view-games" class="view-panel scroll-view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎮 Logic Games</h2>
+          <span id="total-game-score" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🏅 Score: 0</span>
         </div>
 
-        <div class="no-scrollbar" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;">
-          <button type="button" class="study-tab btn-emerald" data-stab="hard1">🔥 1. Box Lock</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#E2E8F0;font-size:11px;font-weight:700;" data-stab="hard2">💎 2. Keypad Slide</button>
-          <button type="button" class="study-tab" style="padding:5px 10px;border-radius:999px;border:none;background:#E2E8F0;font-size:11px;font-weight:700;" data-stab="hard3">🔐 3. Code Breaker</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary game-tab" data-game="g1">💎 Box Lock</button>
+          <button type="button" class="btn-amber game-tab" data-game="g2">🔢 Keypad Slide</button>
+          <button type="button" class="btn-primary game-tab" data-game="g3">🔐 Code Breaker</button>
         </div>
 
-        <div id="stab-panel-hard1" class="game-box" style="background:#1F1124;color:#FFF;">
+        <div id="game-panel-g1" class="game-panel">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span id="hard1-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
-            <button id="reset-hard1-btn" type="button" class="btn-gold">New Board</button>
+            <span id="g1-score" style="font-size:11px;font-weight:800;color:#6EE7B7;">Score: 0</span>
+            <button type="button" id="g1-reset" class="btn-amber">New Board</button>
           </div>
-          <div style="font-size:10.5px;color:#FDE68A;text-align:center;">నియమం: 💎 నొక్కితే పక్కవి మారుతాయి. అన్నింటినీ "·" (OFF) చేస్తే +100 Score!</div>
-          <div id="hard-box-board"></div>
-          <p id="hard1-status" style="margin:0;font-size:11px;font-weight:700;color:#FBCFE8;">OFF: 0/9 • Moves: 0</p>
+          <div style="font-size:10.5px;color:#FDE68A;text-align:center;">అన్ని 💎 లను "·" చేస్తే +100 Score!</div>
+          <div id="box-lock-grid"></div>
+          <div id="g1-status" style="font-size:11px;font-weight:700;">OFF: 0/9 • Moves: 0</div>
         </div>
 
-        <div id="stab-panel-hard2" style="display:none;background:#091E18;color:#FFF;" class="game-box">
+        <div id="game-panel-g2" class="game-panel" style="display:none;background:#064E3B;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span id="hard2-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
-            <button id="shuffle-hard2-btn" type="button" class="btn-emerald">Shuffle</button>
+            <span id="g2-score" style="font-size:11px;font-weight:800;color:#FDE68A;">Score: 0</span>
+            <button type="button" id="g2-reset" class="btn-amber">Shuffle</button>
           </div>
-          <div style="font-size:10.5px;color:#FDE68A;text-align:center;">నియమం: ఖాళీ జాగా పక్కనున్న నంబర్‌ను నొక్కి 1 నుండి 8 వరకు వరుసగా పేర్చండి (+150 Score).</div>
-          <div id="hard-keypad-board"></div>
-          <p id="hard2-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">1–8 Order • Moves: 0</p>
+          <div style="font-size:10.5px;color:#A7F3D0;text-align:center;">1 నుండి 8 వరకు వరుసగా పేర్చండి (+150 Score).</div>
+          <div id="keypad-slide-grid"></div>
+          <div id="g2-status" style="font-size:11px;font-weight:700;">1–8 Order • Moves: 0</div>
         </div>
 
-        <div id="stab-panel-hard3" style="display:none;background:#111827;color:#FFF;" class="game-box">
+        <div id="game-panel-g3" class="game-panel" style="display:none;background:#111827;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span id="hard3-score-badge" style="font-size:11px;font-weight:800;color:#6EE7B7;">🏆 Score: 0</span>
-            <button id="reset-hard3-btn" type="button" class="btn-gold">New Code</button>
+            <span id="g3-score" style="font-size:11px;font-weight:800;color:#6EE7B7;">Score: 0</span>
+            <button type="button" id="g3-reset" class="btn-amber">New Code</button>
           </div>
-          <div style="font-size:10.5px;color:#93C5FD;text-align:center;">నియమం: 4 వేర్వేరు అంకెలు ఊహించండి. 🎯 = కరెక్ట్ ప్లేస్, 🔄 = వేరే ప్లేస్.</div>
-          <form id="codebreaker-form" style="display:flex;gap:6px;width:100%;max-width:240px;">
-            <input id="codebreaker-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits (e.g. 1234)" style="flex:1;min-width:0;border-radius:8px;border:1px solid #4B5563;background:#1F2937;color:#FFF;padding:6px 8px;font-family:monospace;font-weight:800;letter-spacing:2px;text-align:center;">
-            <button type="submit" class="btn-emerald">Check</button>
+          <div style="font-size:10.5px;color:#93C5FD;text-align:center;">4 వేర్వేరు అంకెలు ఊహించండి. 🎯 = Exact, 🔄 = Misplaced</div>
+          <form id="code-form" style="display:flex;gap:6px;max-width:220px;width:100%;">
+            <input id="code-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits" style="flex:1;min-width:0;border-radius:8px;border:1px solid #4B5563;background:#1F2937;color:#FFF;padding:6px;text-align:center;font-family:monospace;font-weight:800;" />
+            <button type="submit" class="btn-primary">Check</button>
           </form>
-          <p id="hard3-status" style="margin:0;font-size:11px;font-weight:700;color:#FDE68A;">Tries: 0 • Max Win: +200 Score</p>
-          <div id="hard3-history" style="width:100%;max-width:260px;max-height:110px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:11px;font-family:monospace;"></div>
+          <div id="g3-status" style="font-size:11px;font-weight:700;color:#FDE68A;">Tries: 0</div>
+          <div id="g3-history" style="width:100%;max-width:240px;max-height:100px;overflow-y:auto;font-size:11px;font-family:monospace;"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. LIVE CHAT (30s Auto-Delete) ================= -->
-    <section id="view-live" class="tab-view">
-      <div class="live-subbar">
-        <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-          <span style="font-size:11.5px;font-weight:800;color:#064E3B;">⏱️ Live Chat (30s)</span>
-          <span id="my-live-badge" style="padding:2px 7px;border-radius:999px;background:#064E3B;color:#FFF;font-size:10px;font-weight:700;font-family:monospace;">🐶 #ID</span>
+    <!-- 5. LIVE CHAT (30s Auto-Delete) -->
+    <section id="view-live" class="view-panel">
+      <div class="subbar live-subbar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:12px;color:#064E3B;">⏱️ Live Chat (30s)</strong>
+          <span id="live-user-badge" style="padding:2px 7px;border-radius:999px;background:#064E3B;color:#FFF;font-size:10px;font-family:monospace;">🐾 #ID</span>
         </div>
-        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-          <button id="change-live-avatar-btn" type="button" style="padding:3px 8px;border-radius:999px;border:1px solid rgba(6,78,59,0.28);background:#FFF;font-size:10.5px;font-weight:700;">🐾 Avatar</button>
-          <button id="chat-power-toggle" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:#064E3B;color:#FFF;font-size:10.5px;font-weight:800;">● ON</button>
-          <button id="chat-bell-toggle" type="button" style="width:26px;height:26px;border-radius:999px;border:1px solid rgba(6,78,59,0.28);background:#FFF;color:#064E3B;font-size:12px;">🔔</button>
-        </div>
-      </div>
-
-      <div id="chat-active-wrapper">
-        <div id="flash-chat-feed"></div>
-        <div class="emoji-strip no-scrollbar" style="background:#E5DFD5;border-top:1px solid #D1D7DB;">
-          <button type="button" data-pub-emoji="❤️" class="pub-emoji-btn">❤️</button>
-          <button type="button" data-pub-emoji="😂" class="pub-emoji-btn">😂</button>
-          <button type="button" data-pub-emoji="👍" class="pub-emoji-btn">👍</button>
-          <button type="button" data-pub-emoji="🔥" class="pub-emoji-btn">🔥</button>
-          <button type="button" data-pub-emoji="🙏" class="pub-emoji-btn">🙏</button>
-          <button type="button" data-pub-emoji="😍" class="pub-emoji-btn">😍</button>
-          <button type="button" data-pub-emoji="✨" class="pub-emoji-btn">✨</button>
-          <button type="button" data-pub-emoji="💯" class="pub-emoji-btn">💯</button>
-          <button type="button" data-pub-emoji="👏" class="pub-emoji-btn">👏</button>
-          <button type="button" data-pub-emoji="😎" class="pub-emoji-btn">😎</button>
-        </div>
-        <div class="live-input-wrap">
-          <form id="flash-chat-form">
-            <button id="public-voice-btn" type="button" title="Record Voice" style="width:30px;height:30px;border-radius:999px;border:none;background:#D1FAE5;color:#064E3B;font-size:13px;">🎙️</button>
-            <input id="flash-chat-input" type="text" enterkeyhint="send" autocomplete="off" placeholder="లైవ్ మెసేజ్ పంపండి (30s auto-delete)...">
-            <button type="submit" aria-label="Send" style="width:32px;height:32px;border-radius:999px;border:none;background:#008069;color:#FFF;font-size:14px;font-weight:800;">➤</button>
-          </form>
-          <div id="public-voice-freeze-bar" hidden style="background:#DC2626;border-radius:999px;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;color:#FFF;">
-            <button id="public-voice-cancel-btn" type="button" style="padding:3px 9px;border-radius:999px;border:none;background:rgba(0,0,0,0.25);color:#FFF;font-size:10.5px;font-weight:800;">✖ Cancel</button>
-            <span id="public-voice-timer" class="rec-dot" style="font-family:monospace;font-size:11.5px;font-weight:800;">00:00</span>
-            <button id="public-voice-send-btn" type="button" style="padding:4px 12px;border-radius:999px;border:none;background:#FFF;color:#064E3B;font-size:10.5px;font-weight:800;">✅ Send Voice</button>
-          </div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" id="avatar-btn" class="hdr-btn" style="color:#064E3B;background:#FFF;">🐾 Avatar</button>
+          <button type="button" id="live-power-btn" class="btn-primary" style="padding:3px 9px;font-size:10.5px;">● ON</button>
         </div>
       </div>
 
-      <div id="chat-off-placeholder" hidden style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:8px;">
-        <p style="margin:0;font-size:13px;font-weight:700;">Live Chat ప్రస్తుతం OFF లో ఉంది</p>
-        <button type="button" onclick="document.getElementById('chat-power-toggle').click()" class="btn-emerald">Turn ON Chat</button>
+      <div id="live-feed" class="chat-feed"></div>
+
+      <div class="chat-input-bar">
+        <form id="live-chat-form" class="chat-form">
+          <input id="live-chat-input" type="text" autocomplete="off" placeholder="లైవ్ మెసేజ్ రాయండి (30s లో డిలీట్ అవుతుంది)..." />
+          <button type="submit" class="btn-primary" style="padding:5px 11px;">➤</button>
+        </form>
       </div>
     </section>
 
-    <!-- ================= 6. SECRET ROOM (Max 50 Members • Unlimited Msg • 30s Wipe) ================= -->
-    <section id="view-secret" class="tab-view">
-      <div id="secret-lobby-screen">
-        <div class="secret-topbar">
-          <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-            <span style="font-size:11.5px;font-weight:800;color:#FDA4AF;">🔐 Secret Room</span>
-            <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;white-space:nowrap;">• Max 50 • Unlimited Msg • 30s Wipe</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-            <button id="manual-sync-radar-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">↻ Sync</button>
-            <button id="user-secret-power-btn" type="button" style="padding:2.5px 8px;border-radius:999px;border:none;background:#059669;color:#FFF;font-size:9.5px;font-weight:800;">● ON</button>
-          </div>
+    <!-- 6. SECRET ROOM -->
+    <section id="view-secret" class="view-panel">
+      <!-- Lobby -->
+      <div id="secret-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="subbar secret-subbar">
+          <strong style="font-size:12px;color:#FDA4AF;">🔐 Secret Room</strong>
+          <span style="font-size:10px;color:#6EE7B7;font-weight:700;">Max 50 • 30s Auto-Wipe</span>
         </div>
 
-        <div id="new-room-alert-banner" hidden>
-          <span id="new-room-alert-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔔 కొత్త Secret Room ఆన్ అయింది!</span>
-          <button id="new-room-alert-join-btn" type="button" style="padding:2.5px 9px;border-radius:999px;border:none;background:#022C22;color:#6EE7B7;font-size:10.5px;font-weight:800;flex-shrink:0;">Join</button>
-        </div>
-
-        <div id="secret-global-off-box" hidden style="padding:20px;text-align:center;margin:auto;">
-          <div style="font-size:30px;">🛑</div>
-          <h2 style="margin:6px 0;font-size:15px;color:#FCA5A5;">Secret Room Paused</h2>
-          <p style="font-size:11.5px;color:#FECDD3;">ప్రస్తుతం Secret Room OFF లో ఉంది.</p>
-        </div>
-
-        <div id="user-secret-off-box" hidden style="padding:20px;text-align:center;margin:auto;">
-          <div style="font-size:28px;">🔕</div>
-          <h2 style="margin:6px 0;font-size:14px;color:#FBCFE8;">Secret Room OFF</h2>
-          <button type="button" onclick="document.getElementById('user-secret-power-btn').click()" class="btn-rose">Turn ON</button>
-        </div>
-
-        <div id="secret-lobby-scroll" class="no-scrollbar">
-          <div id="live-rooms-radar-wrapper" class="radar-box">
-            <div class="radar-header">
-              <span style="font-size:11px;font-weight:800;color:#FDA4AF;white-space:nowrap;">● Active Rooms</span>
-              <input id="radar-search-input" type="search" placeholder="🔍 పేరు వెతకండి...">
-              <span id="radar-total-count" style="padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.35);color:#6EE7B7;font-size:9.5px;font-weight:800;white-space:nowrap;">0 Active</span>
+        <div class="secret-scroll no-scrollbar">
+          <div class="secret-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:11.5px;color:#FDA4AF;">● Active Rooms</strong>
+              <span id="rooms-count-badge" style="padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6EE7B7;font-size:10px;font-weight:800;">0 Active</span>
             </div>
-            <div id="live-rooms-list" class="no-scrollbar"></div>
+            <input id="room-search" type="search" class="secret-input" placeholder="🔍 పేరుతో రూమ్ వెతకండి..." />
+            <div id="rooms-list" style="display:flex;flex-direction:column;gap:6px;max-height:120px;overflow-y:auto;"></div>
           </div>
 
-          <div id="secret-gate-card" class="gate-card">
-            <form id="create-room-form" style="display:flex;flex-direction:column;gap:6px;">
-              <div class="nick-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <label style="font-size:10.5px;font-weight:800;color:#FCD34D;">✨ మీ పేరు</label>
-                  <span style="font-size:9px;color:rgba(251,207,232,0.75);">Up to 50 Members • 30s Msg Wipe</span>
-                </div>
-                <input id="room-nickname-input" type="text" required maxlength="18" placeholder="మీ పేరు రాయండి" class="dark-input" style="font-weight:700;">
+          <div class="secret-box">
+            <form id="create-room-form" style="display:flex;flex-direction:column;gap:7px;">
+              <input id="room-name-input" type="text" required maxlength="18" placeholder="✨ మీ పేరు (Room Name)" class="secret-input" />
+              <input id="room-note-input" type="text" maxlength="40" placeholder="💬 చిన్న నోట్ (Join అవ్వగానే క్లియర్ అవుతుంది)" class="secret-input" />
+              <div class="two-col">
+                <input id="room-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (Optional)" class="secret-input" />
+                <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="secret-input" />
               </div>
 
-              <input id="room-teaser-input" type="text" maxlength="40" placeholder="💬 చిన్న నోట్ (Join అవ్వగానే క్లియర్ అవుతుంది)" class="dark-input" style="color:#A7F3D0;font-size:11.5px;">
-
-              <div class="two-col-grid">
-                <input id="room-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (Opt)" class="dark-input" style="color:#FDE68A;font-size:11.5px;">
-                <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="dark-input" style="color:#FDA4AF;font-weight:800;letter-spacing:1.5px;font-size:11.5px;">
-              </div>
-
-              <div class="two-col-grid">
-                <div class="cap-wrap">
-                  <span style="font-size:10px;font-weight:700;color:#FBCFE8;">👥 Cap:</span>
-                  <div class="cap-btns">
-                    <button type="button" data-cap="10" class="cap-btn">10</button>
-                    <button type="button" data-cap="25" class="cap-btn">25</button>
-                    <button type="button" data-cap="50" class="cap-btn cap-active">50</button>
-                  </div>
+              <div class="two-col" style="align-items:center;">
+                <div class="cap-group">
+                  <button type="button" class="cap-btn" data-cap="10">10</button>
+                  <button type="button" class="cap-btn" data-cap="25">25</button>
+                  <button type="button" class="cap-btn active" data-cap="50">50</button>
                 </div>
-                <select id="lock-expiry-select">
-                  <option value="mutual">⏳ Active Room (15m)</option>
-                  <option value="1time">🔥 1-Time Auto-Clear</option>
+                <select id="room-mode-select" class="secret-input" style="padding:5px 8px;font-size:11px;">
+                  <option value="mutual">⏳ Active (15m)</option>
+                  <option value="1time">🔥 1-Time Clear</option>
                 </select>
               </div>
 
-              <div class="side-by-side-actions">
-                <button id="create-submit-btn" type="submit">➕ Create Room</button>
-                <button id="side-login-pin-btn" type="button">🔓 Login PIN</button>
+              <div class="two-col">
+                <button type="submit" style="padding:8px;border-radius:9px;border:none;background:var(--secret-rose);color:#FFF;font-size:11.5px;font-weight:800;">➕ Create Room</button>
+                <button type="button" id="login-selected-room-btn" style="padding:8px;border-radius:9px;border:none;background:#10B981;color:#022C22;font-size:11.5px;font-weight:800;">🔓 Login PIN</button>
               </div>
             </form>
           </div>
         </div>
       </div>
 
-      <div id="secret-room-screen" hidden>
-        <div class="secret-room-hdr">
-          <div style="display:flex;align-items:center;gap:7px;min-width:0;">
-            <button id="exit-room-btn" type="button" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">🔒 Exit</button>
-            <div style="min-width:0;">
-              <p id="active-room-title" style="margin:0;font-size:12px;font-weight:800;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔓 Secret Room</p>
-              <p id="partner-presence-label" style="margin:0;font-size:9.5px;font-weight:700;color:#34D399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟢 1/50 Members • Unlimited 30s Msg</p>
-            </div>
+      <!-- Active Secret Room -->
+      <div id="secret-chat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="subbar secret-subbar">
+          <div style="min-width:0;">
+            <div id="active-room-title" style="font-size:12px;font-weight:800;color:#FBCFE8;">🔓 Room</div>
+            <div id="active-room-meta" style="font-size:10px;color:#34D399;">🟢 1/50 • 30s Auto-Wipe</div>
           </div>
-
-          <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-            <button id="secret-msg-alert-btn" type="button" style="padding:3.5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#FBCFE8;font-size:9.5px;font-weight:800;">
-              <span id="secret-msg-alert-icon">🔕</span>
-              <span id="secret-msg-alert-label">Alert OFF</span>
-            </button>
-            <button id="burn-room-now-btn" type="button" title="Clear Room Now" style="padding:3.5px 7px;border-radius:999px;border:1px solid rgba(251,191,36,0.45);background:rgba(245,158,11,0.18);color:#FCD34D;font-size:10.5px;font-weight:800;">💥</button>
+          <div style="display:flex;gap:5px;">
+            <button type="button" id="burn-room-btn" class="btn-amber" style="padding:4px 8px;font-size:10.5px;">💥 Clear</button>
+            <button type="button" id="exit-room-btn" class="btn-danger" style="padding:4px 9px;font-size:10.5px;">🔒 Exit</button>
           </div>
         </div>
 
-        <div id="secret-msg-notif-bar" hidden style="flex-shrink:0;background:#FBBF24;color:#1C1917;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;">
-          <span id="secret-msg-notif-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔔 కొత్త Secret Msg వచ్చింది!</span>
-          <button id="secret-msg-notif-dismiss" type="button" style="padding:2px 9px;border-radius:999px;border:none;background:#1C1917;color:#FDE68A;font-size:9.5px;font-weight:800;">OK</button>
-        </div>
+        <div id="secret-feed" class="chat-feed"></div>
 
-        <div id="whisper-feed"></div>
-
-        <div class="emoji-strip no-scrollbar">
-          <button type="button" data-emoji="❤️" class="quick-emoji-btn">❤️</button>
-          <button type="button" data-emoji="😂" class="quick-emoji-btn">😂</button>
-          <button type="button" data-emoji="👍" class="quick-emoji-btn">👍</button>
-          <button type="button" data-emoji="🔥" class="quick-emoji-btn">🔥</button>
-          <button type="button" data-emoji="🙏" class="quick-emoji-btn">🙏</button>
-          <button type="button" data-emoji="😍" class="quick-emoji-btn">😍</button>
-          <button type="button" data-emoji="✨" class="quick-emoji-btn">✨</button>
-          <button type="button" data-emoji="📞 Call me" class="quick-emoji-btn" style="color:#A7F3D0;font-size:10.5px;font-weight:700;">📞 Call</button>
-          <button id="share-live-loc-btn" type="button" class="quick-emoji-btn" style="color:#BAE6FD;font-size:10.5px;font-weight:800;">📍 Location</button>
-        </div>
-
-        <div class="secret-bottom-bar">
-          <form id="whisper-form">
-            <input id="secret-photo-input" type="file" accept="image/*" hidden>
-            <button id="secret-photo-btn" type="button" title="Send Photo" style="width:28px;height:28px;border-radius:999px;border:none;background:rgba(244,63,94,0.22);color:#FBCFE8;font-size:12px;">📷</button>
-            <input id="whisper-text" type="text" enterkeyhint="send" autocomplete="off" placeholder="Unlimited msg • 30s auto-delete...">
-            <button type="submit" aria-label="Send" style="width:30px;height:30px;border-radius:999px;border:none;background:#E11D48;color:#FFF;font-size:13px;font-weight:800;">➤</button>
+        <div class="chat-input-bar" style="background:#190911;border-top-color:rgba(244,63,94,0.25);">
+          <form id="secret-msg-form" class="chat-form" style="background:#2A101D;border-color:rgba(251,113,133,0.35);color:#FFF;">
+            <input id="secret-msg-input" type="text" autocomplete="off" placeholder="Secret message (30s auto-delete)..." />
+            <button type="submit" style="padding:5px 11px;border-radius:999px;border:none;background:var(--secret-rose);color:#FFF;font-weight:800;">➤</button>
           </form>
-
-          <button id="bottom-back-room-btn" type="button" style="padding:6.5px 10px;border-radius:999px;border:1px solid rgba(251,113,133,0.4);background:rgba(255,255,255,0.12);color:#FFF;font-size:10.5px;font-weight:800;flex-shrink:0;">← Back</button>
         </div>
       </div>
     </section>
 
-    <!-- ================= ADMIN CONTROL CENTER ================= -->
-    <section id="view-cctv" class="tab-view">
-      <div class="section-card" style="background:#091E18;color:#FFFFFF;border:1.5px solid #F59E0B;">
-        <div class="section-hdr" style="border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:8px;">
-          <div>
-            <h2 style="color:#F59E0B;">🛡️ Admin Control Center</h2>
-            <p style="margin:2px 0 0;font-size:10px;color:#A7F3D0;">Live Rate List (16 Max: 1–8 Left, 9–16 Right) + Down Section + Approvals</p>
+    <!-- 7. ADMIN PANEL -->
+    <section id="view-admin" class="view-panel scroll-view">
+      <div class="card" style="background:#0F172A;color:#FFFFFF;border-color:#F59E0B;">
+        <div class="card-header">
+          <h2 class="card-title" style="color:#FBBF24;">🛡️ Admin Control</h2>
+          <button type="button" id="wipe-all-chats-btn" class="btn-danger">🧹 Wipe Chats</button>
+        </div>
+
+        <form id="admin-srv-form" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+          <input id="adm-srv-id" type="hidden" />
+          <div class="two-col">
+            <input id="adm-srv-title" type="text" required placeholder="Service Name" class="secret-input" />
+            <input id="adm-srv-price" type="text" required placeholder="Rate (e.g. ₹50)" class="secret-input" />
           </div>
-          <button type="button" onclick="clearAllChatsAdmin()" style="padding:5px 10px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;">🧹 Wipe Chats</button>
-        </div>
+          <input id="adm-srv-desc" type="text" required placeholder="Short note / details" class="secret-input" />
+          <button type="submit" class="btn-amber">💾 Save Service Row (Max 16)</button>
+        </form>
 
-        <!-- 1. Rate List Rows Live Add / Edit -->
-        <div class="item-tile" style="background:rgba(16,185,129,0.12);border-color:rgba(110,231,183,0.4);margin-bottom:8px;">
-          <h3 id="admin-srv-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#6EE7B7;">💰 Add / Edit Rate List Row (Live - 16 Max)</h3>
-          <form id="admin-service-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
-            <input id="srv-edit-id" type="hidden">
-            <div class="two-col-grid">
-              <input id="srv-title-input" type="text" required placeholder="సర్వీస్ పేరు (ఉదా: PAN CARD)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="srv-price-input" type="text" required placeholder="ధర (ఉదా: ₹50)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
-            </div>
-            <input id="srv-desc-input" type="text" required placeholder="నోట్ / Last date (ఉదా: Adhar, photo attached)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-            <div style="display:flex;gap:6px;">
-              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Row Live</button>
-              <button type="button" id="srv-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
-            </div>
-          </form>
-          <div id="admin-services-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;max-height:175px;overflow-y:auto;"></div>
-        </div>
-
-        <!-- 2. Down Section Live Add / Edit -->
-        <div class="item-tile" style="background:rgba(245,158,11,0.12);border-color:rgba(251,191,36,0.45);margin-bottom:8px;">
-          <h3 id="admin-down-form-title" style="margin:0;font-size:11.5px;font-weight:800;color:#FDE68A;">🚀 Down Section: Network Marketing / Mediator / Sand / Brick (Live)</h3>
-          <form id="admin-down-form" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
-            <input id="down-edit-id" type="hidden">
-            <div class="two-col-grid">
-              <input id="down-title-input" type="text" required placeholder="పేరు (ఉదా: Sand / Brick / Network Plan)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-              <input id="down-tag-input" type="text" required placeholder="ట్యాగ్ / రేట్ (ఉదా: Mediator / ₹4,500)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FDE68A;font-weight:800;padding:5px 8px;font-size:11px;">
-            </div>
-            <input id="down-desc-input" type="text" required placeholder="వివరాలు (ఆ టైమ్‌కి మీకు కావాల్సిన ప్లాన్ లేదా సప్లై వివరాలు)" style="border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#FFF;padding:5px 8px;font-size:11px;">
-            <div style="display:flex;gap:6px;">
-              <button type="submit" class="btn-gold" style="flex:1;padding:6px;">💾 Save Down Card Live</button>
-              <button type="button" id="down-cancel-edit-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#4B5563;color:#FFF;font-size:10.5px;font-weight:700;">Cancel</button>
-            </div>
-          </form>
-          <div id="admin-down-manage-list" style="display:flex;flex-direction:column;gap:5px;margin-top:6px;"></div>
-        </div>
-
-        <div class="item-tile" style="background:rgba(245,158,11,0.1);border-color:rgba(251,191,36,0.38);margin-bottom:8px;">
-          <h3 style="margin:0;font-size:11px;font-weight:800;color:#FCD34D;">✅ Pending Approvals (Jobs &amp; OLX - Live)</h3>
-          <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:5px;"></div>
-        </div>
-
-        <div class="item-tile" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);">
-          <p style="margin:0;font-size:11px;font-weight:800;color:#FCD34D;">⚡ Feature Switches</p>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
-            <button id="admin-secret-power-btn" type="button" class="btn-emerald">🔐 Secret Room: ON</button>
-            <button type="button" onclick="document.getElementById('chat-power-toggle').click(); renderCctvAdmin();" class="btn-emerald" style="background:#008069;">⏱️ Toggle Live Chat</button>
-          </div>
-        </div>
+        <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:6px;"></div>
       </div>
     </section>
 
-    <!-- ================= పాప్-అప్ డైలాగులు ================= -->
-    <dialog id="join-pin-modal" style="width:calc(100% - 24px);max-width:330px;border-radius:16px;background:#241019;border:1.5px solid rgba(52,211,153,0.6);color:#FFF;">
-      <form id="join-pin-form" style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3 id="join-modal-title" style="margin:0;font-size:13.5px;font-weight:800;color:#6EE7B7;">🔓 Login to Secret Room</h3>
-          <button type="button" onclick="document.getElementById('join-pin-modal').close()" style="width:24px;height:24px;border-radius:999px;border:none;background:rgba(255,255,255,0.12);color:#FFF;font-size:11px;">✕</button>
+    <!-- POST MODAL (JOBS / OLX) -->
+    <dialog id="post-modal">
+      <form id="post-form" style="display:flex;flex-direction:column;gap:8px;">
+        <h3 id="post-modal-title" style="margin:0;font-size:14px;color:var(--primary-dark);">Post</h3>
+        <input id="post-title" type="text" required placeholder="Title (ఉదా: Study Books / Helper)" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <input id="post-price" type="text" required placeholder="Price / Pay (ఉదా: ₹300 లేదా ₹450/day)" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <input id="post-area" type="text" required placeholder="Area & Contact" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <div id="post-photo-box" hidden>
+          <input id="post-photo-input" type="file" accept="image/*" style="font-size:11px;" />
         </div>
-        <div id="join-word-box" hidden>
-          <input id="join-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (ఉంటే)" class="dark-input" style="color:#FDE68A;">
-        </div>
-        <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 సరైన Secret PIN కొట్టండి" class="dark-input" style="color:#6EE7B7;font-family:monospace;font-size:15px;font-weight:800;letter-spacing:2px;">
-        <button type="submit" style="width:100%;padding:8px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-size:12px;font-weight:800;">🔓 Verify PIN &amp; Enter</button>
-      </form>
-    </dialog>
-
-    <dialog id="photo-zoom-modal" style="width:calc(100% - 24px);max-width:380px;border-radius:16px;background:#1A0B12;border:1px solid rgba(244,63,94,0.4);color:#FFF;">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-        <img id="zoomed-secret-img" src="" alt="Preview" style="max-height:65dvh;width:auto;border-radius:12px;">
-        <button type="button" onclick="document.getElementById('photo-zoom-modal').close()" class="btn-rose" style="width:100%;">Close Preview</button>
-      </div>
-    </dialog>
-
-    <dialog id="universal-post-modal" style="width:calc(100% - 24px);max-width:380px;border-radius:16px;background:#FFF;">
-      <form id="universal-post-form" style="display:flex;flex-direction:column;gap:7px;">
-        <h3 id="up-modal-title" style="margin:0;font-size:14px;font-weight:800;color:#064E3B;">Post</h3>
-        <p id="up-expiry-hint" style="margin:0;font-size:10.5px;color:#059669;font-weight:700;"></p>
-        <input id="up-f1" type="text" required placeholder="Title (ఉదా: Study Books / Delivery Helper)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
-        <input id="up-f2" type="text" required placeholder="Price / Pay (ఉదా: ₹300 లేదా ₹450/day)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
-        <input id="up-f3" type="text" required placeholder="Area & Phone (ఉదా: S Kota • 98xxxxxx)" style="border-radius:9px;border:1px solid #CBD5E1;padding:7px 9px;">
-
-        <div id="up-photo-wrap" hidden style="background:#F8FAFC;border:1px dashed #94A3B8;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px;">
-          <label style="font-size:11px;font-weight:700;color:#0F172A;">📷 Direct Photo (Auto-Compress అవుతుంది - Optional)</label>
-          <input id="up-photo-file" type="file" accept="image/*" style="font-size:11px;">
-          <img id="up-photo-preview" src="" alt="Preview" hidden style="width:100%;height:86px;object-fit:cover;border-radius:8px;border:1px solid #CBD5E1;">
-        </div>
-
-        <div style="display:flex;gap:6px;margin-top:2px;">
-          <button type="submit" class="btn-emerald" style="flex:1;padding:8px;">Send for Approval</button>
-          <button type="button" onclick="document.getElementById('universal-post-modal').close()" style="padding:8px 12px;border-radius:999px;border:none;background:#E5E7EB;font-size:11px;font-weight:700;">Close</button>
+        <div style="display:flex;gap:6px;">
+          <button type="submit" class="btn-primary" style="flex:1;">Submit</button>
+          <button type="button" id="close-post-modal-btn" style="padding:6px 10px;border-radius:999px;border:none;background:#E2E8F0;font-size:11px;font-weight:700;">Close</button>
         </div>
       </form>
     </dialog>
 
-    <div id="app-toast" hidden style="position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:60;padding:5px 12px;border-radius:999px;background:#022C22;color:#FFF;border:1px solid #F59E0B;font-size:11px;font-weight:700;white-space:nowrap;"></div>
+    <!-- JOIN ROOM MODAL -->
+    <dialog id="join-modal" style="background:#24101A;color:#FFF;border:1px solid rgba(52,211,153,0.5);">
+      <form id="join-form" style="display:flex;flex-direction:column;gap:8px;">
+        <h3 id="join-modal-title" style="margin:0;font-size:13.5px;color:#6EE7B7;">🔓 Join Secret Room</h3>
+        <input id="join-word-input" type="text" placeholder="🔑 Secret Word (ఉంటే)" class="secret-input" hidden />
+        <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN" class="secret-input" />
+        <div style="display:flex;gap:6px;">
+          <button type="submit" style="flex:1;padding:7px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-weight:800;">Enter</button>
+          <button type="button" id="close-join-modal-btn" style="padding:7px 10px;border-radius:999px;border:none;background:#374151;color:#FFF;font-weight:700;">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" hidden></div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
+    // =====================================================================
+    // 1. CONFIG & SAFE HELPERS
+    // =====================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBBgwO5HURPYF493xYTHmNDo4iGfQZ5FNs",
       authDomain: "manasevahub.firebaseapp.com",
@@ -884,1380 +1077,900 @@
       measurementId: "G-K4L11YTYFC"
     };
 
-    const fbApp = initializeApp(FIREBASE_CONFIG);
-    const db = getDatabase(fbApp);
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(app);
 
     const OWNER_PHONE = "918985240287";
     const ADMIN_PIN = "1430";
-    const SESSION_BOOT_TS = Date.now();
-    const MAX_RATE_ITEMS = 16;
+    const MAX_SERVICES = 16;
+    const MSG_TTL_MS = 30 * 1000;
+    const ROOM_TTL_MS = 15 * 60 * 1000;
+    const POST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-    const THIRTY_SEC_MS = 30 * 1000;
-    const IDLE_ROOM_MS = 15 * 60 * 1000;
-    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+    let adminUnlocked = false;
+    let postCategory = "olx";
+    let compressedPhoto = "";
 
-    let isAdminUnlocked = false;
-    const seenEventIds = new Set();
-    const announcedRoomIds = new Set();
-    let latestAlertRoomId = "";
-
-    const memStore = {};
-    function getStore(key, fallback) {
-      if (memStore[key] !== undefined) return memStore[key];
-      try {
-        const v = localStorage.getItem(key);
-        const p = v ? JSON.parse(v) : fallback;
-        memStore[key] = p;
-        return p;
-      } catch (e) { return fallback; }
-    }
-    function setStore(key, val) {
-      memStore[key] = val;
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    const toastEl = document.getElementById("app-toast");
-    let toastTimer;
     function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.hidden = true; }, 2200);
     }
 
-    function compressImageDataUrl(rawDataUrl, maxWidth = 320, quality = 0.52) {
+    function compressPhoto(dataUrl, maxW = 320, quality = 0.55) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+          const scale = Math.min(1, maxW / (img.width || maxW));
           const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round((img.width || maxWidth) * scale));
-          canvas.height = Math.max(1, Math.round((img.height || maxWidth) * scale));
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
+          canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           resolve(canvas.toDataURL("image/jpeg", quality));
         };
         img.onerror = () => resolve("");
-        img.src = rawDataUrl;
+        img.src = dataUrl;
       });
     }
 
-    let isSecretMsgAlertOn = false;
-    let secretContinuousBeepTimer = null;
-    let pendingSecretAlertCount = 0;
-
-    const secretMsgAlertBtn = document.getElementById("secret-msg-alert-btn");
-    const secretMsgAlertIcon = document.getElementById("secret-msg-alert-icon");
-    const secretMsgAlertLabel = document.getElementById("secret-msg-alert-label");
-    const secretMsgNotifBar = document.getElementById("secret-msg-notif-bar");
-    const secretMsgNotifText = document.getElementById("secret-msg-notif-text");
-
-    function requestMobileNotificationPermission() {
-      try {
-        if ("Notification" in window && Notification.permission === "default") {
-          Notification.requestPermission().catch(() => {});
-        }
-      } catch (e) {}
-    }
-
-    function fireMobileNotification(title, body, tagKey) {
-      try {
-        if ("Notification" in window && Notification.permission === "granted") {
-          const n = new Notification(title, { body: body || "New update", tag: tagKey || undefined });
-          setTimeout(() => n.close(), 4000);
-        }
-        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-      } catch (e) {}
-    }
-
-    function stopContinuousSecretBeep() {
-      clearInterval(secretContinuousBeepTimer);
-      secretContinuousBeepTimer = null;
-    }
-
-    function triggerSecretAlertBeepOnce() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!window.__mshAudioCtx) window.__mshAudioCtx = new AudioCtx();
-        const ctx = window.__mshAudioCtx;
-        if (ctx.state === "suspended") ctx.resume().catch(() => {});
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.22, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.28);
-      } catch (e) {}
-    }
-
-    function startContinuousSecretAlert(senderName, previewText) {
-      fireMobileNotification(`🔐 ${senderName}`, previewText || "కొత్త Secret Msg!", "msh_secret_msg");
-      if (!isSecretMsgAlertOn) return;
-      pendingSecretAlertCount++;
-      secretMsgNotifBar.hidden = false;
-      secretMsgNotifText.textContent = `🔔 ${senderName}: ${previewText || "కొత్త Secret Msg!"}`;
-      triggerSecretAlertBeepOnce();
-
-      stopContinuousSecretBeep();
-      secretContinuousBeepTimer = setInterval(() => {
-        if (!isSecretMsgAlertOn || pendingSecretAlertCount <= 0) {
-          stopContinuousSecretBeep();
-          return;
-        }
-        triggerSecretAlertBeepOnce();
-      }, 2000);
-    }
-
-    function updateSecretMsgAlertButtonUI() {
-      if (isSecretMsgAlertOn) {
-        secretMsgAlertIcon.textContent = "🔔";
-        secretMsgAlertLabel.textContent = "Alert ON";
-        secretMsgAlertBtn.style.background = "#FBBF24";
-        secretMsgAlertBtn.style.color = "#1C1917";
-      } else {
-        secretMsgAlertIcon.textContent = "🔕";
-        secretMsgAlertLabel.textContent = "Alert OFF";
-        secretMsgAlertBtn.style.background = "rgba(255,255,255,0.1)";
-        secretMsgAlertBtn.style.color = "#FBCFE8";
-        pendingSecretAlertCount = 0;
-        secretMsgNotifBar.hidden = true;
-        stopContinuousSecretBeep();
-      }
-    }
-
-    secretMsgAlertBtn.addEventListener("click", () => {
-      requestMobileNotificationPermission();
-      isSecretMsgAlertOn = !isSecretMsgAlertOn;
-      updateSecretMsgAlertButtonUI();
-      if (isSecretMsgAlertOn) { triggerSecretAlertBeepOnce(); showToast("🔔 Secret Msg Alert ON"); }
-      else showToast("🔕 Secret Msg Alert OFF");
-    });
-
-    document.getElementById("secret-msg-notif-dismiss").addEventListener("click", () => {
-      pendingSecretAlertCount = 0;
-      secretMsgNotifBar.hidden = true;
-      stopContinuousSecretBeep();
-    });
-
-    const appRoot = document.getElementById("app-root");
-    function syncViewportHeight() {
-      if (window.visualViewport) {
-        appRoot.style.height = window.visualViewport.height + "px";
-        appRoot.style.top = window.visualViewport.offsetTop + "px";
-      } else {
-        appRoot.style.height = window.innerHeight + "px";
-      }
-    }
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", syncViewportHeight);
-      window.visualViewport.addEventListener("scroll", syncViewportHeight);
-    }
-    window.addEventListener("resize", syncViewportHeight);
-    syncViewportHeight();
-
-    window.openView = function (viewId) {
-      requestMobileNotificationPermission();
-      document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active-view", v.id === viewId));
-      document.querySelectorAll(".main-tab").forEach(btn => {
-        btn.classList.remove("tab-active-secret", "tab-active-live", "tab-active-gold");
-        if (btn.dataset.tab === viewId) {
-          if (viewId === "view-secret") btn.classList.add("tab-active-secret");
-          else if (viewId === "view-live") btn.classList.add("tab-active-live");
-          else btn.classList.add("tab-active-gold");
+    // =====================================================================
+    // 2. NAVIGATION & SHARE
+    // =====================================================================
+    function switchView(viewId) {
+      document.querySelectorAll(".view-panel").forEach((v) => {
+        v.classList.toggle("active", v.id === viewId);
+      });
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.remove("active", "active-live", "active-secret");
+        if (b.dataset.view === viewId) {
+          if (viewId === "view-live") b.classList.add("active-live");
+          else if (viewId === "view-secret") b.classList.add("active-secret");
+          else b.classList.add("active");
         }
       });
-      syncViewportHeight();
-    };
-    document.querySelectorAll(".main-tab").forEach(btn => btn.addEventListener("click", () => openView(btn.dataset.tab)));
+    }
 
-    document.getElementById("share-site-btn").addEventListener("click", () => {
-      const msg = `Mana Seva Hub — Online Digital Services & Local Hub:\n${window.location.origin}${window.location.pathname}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // ================= 1. SERVICES RATE LIST (16 ITEMS: 1-8 LEFT, 9-16 RIGHT) =================
-    const DEFAULT_SERVICES_16 = [
-      { id: "r01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", desc: "Last date 23.04.2026" },
-      { id: "r02", order: 2, title: "SSGD Constable", price: "₹150", desc: "Last date 20.20.27" },
-      { id: "r03", order: 3, title: "Sachi Akayam", price: "₹40", desc: "Last date 23.20.27" },
-      { id: "r04", order: 4, title: "PAN CARD", price: "₹50", desc: "Adhar, photo attached" },
-      { id: "r05", order: 5, title: "Sand / ఇసుక Supply", price: "₹67,00", desc: "Tractor / Tipper Delivery • Local Rate Live" },
-      { id: "r06", order: 6, title: "Exam & Job Application", price: "₹50", desc: "Form Fill + Photo/Sign Resize + Confirmation Copy" },
-      { id: "r07", order: 7, title: "Resume PDF & Doc Edit", price: "₹40", desc: "Clean PDF Format + Fast WhatsApp Delivery" },
-      { id: "r08", order: 8, title: "Brick / ఇటుక Supply", price: "₹7 / piece", desc: "Strong Kiln Bricks • Bulk & Local Order" },
-      { id: "r09", order: 9, title: "🎓 School Admission", price: "₹50", desc: "Student Photo + Aadhaar + Details" },
-      { id: "r10", order: 10, title: "📚 Wiki / Study PDF", price: "₹40", desc: "Topic Name or Page Photos PDF" },
-      { id: "r11", order: 11, title: "⚡ Electricity Bill Pay", price: "₹20", desc: "Service Number • Instant Receipt" },
-      { id: "r12", order: 12, title: "💧 Water / Gas Booking", price: "₹20", desc: "Consumer ID / Registered Mobile" },
-      { id: "r13", order: 13, title: "📱 Mobile / DTH Recharge", price: "₹10", desc: "Number & Plan Details" },
-      { id: "r14", order: 14, title: "🚌 Bus / Train Ticket", price: "₹40", desc: "Journey Date, From-To & Names" },
-      { id: "r15", order: 15, title: "📄 Caste / Income Status", price: "₹40", desc: "Application No. & Details" },
-      { id: "r16", order: 16, title: "🖨️ Color Print & Scan PDF", price: "₹20", desc: "WhatsApp Document to Clean PDF" }
+    document.getElementById("share-btn").addEventListener("click", () => {
+      const text = `Mana Seva Hub — Digital Services & Local Hub:\n${window.location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    // =====================================================================
+    // 3. SERVICES RATE LIST (16 ITEMS: 1-8 LEFT, 9-16 RIGHT)
+    // =====================================================================
+    const DEFAULT_SERVICES = [
+      { id: "s01", order: 1, title: "RRB Railway Form", price: "₹150", desc: "Photo, Sign & Details" },
+      { id: "s02", order: 2, title: "SSC GD Form", price: "₹150", desc: "Online Application" },
+      { id: "s03", order: 3, title: "Sachivalayam Form", price: "₹40", desc: "Fast Submission" },
+      { id: "s04", order: 4, title: "PAN Card Help", price: "₹50", desc: "ID & Photo Copy" },
+      { id: "s05", order: 5, title: "Sand / ఇసుక Supply", price: "Live Rate", desc: "Tractor / Tipper" },
+      { id: "s06", order: 6, title: "Job & Exam Apply", price: "₹50", desc: "PDF & Print Ready" },
+      { id: "s07", order: 7, title: "Resume PDF Edit", price: "₹40", desc: "Clean Resume Format" },
+      { id: "s08", order: 8, title: "Brick / ఇటుక Supply", price: "₹7/pc", desc: "Local Delivery" },
+      { id: "s09", order: 9, title: "School Admission", price: "₹50", desc: "Student Details" },
+      { id: "s10", order: 10, title: "Study Notes PDF", price: "₹40", desc: "Photos to Clean PDF" },
+      { id: "s11", order: 11, title: "Electricity Bill", price: "₹20", desc: "Service No. Required" },
+      { id: "s12", order: 12, title: "Gas / Water Booking", price: "₹20", desc: "Consumer Details" },
+      { id: "s13", order: 13, title: "Mobile / DTH", price: "₹10", desc: "Quick Recharge" },
+      { id: "s14", order: 14, title: "Bus / Train Ticket", price: "₹40", desc: "Date & Route Info" },
+      { id: "s15", order: 15, title: "Status Check", price: "₹40", desc: "Application No." },
+      { id: "s16", order: 16, title: "Print & Scan PDF", price: "₹20", desc: "WhatsApp Document" }
     ];
 
-    const DEFAULT_DOWN_IDEAS = [
-      { id: "d1", title: "Own Plan", tag: "Partner Info", desc: "మీ టైమ్‌కి తగ్గట్టు నెట్‌వర్క్ మార్కెటింగ్ & టీమ్ బిల్డింగ్ వివరాలు" },
-      { id: "d2", title: "Supply Link", tag: "Direct Rate", desc: "ఇసుక / ఇటుక / లోకల్ సప్లైస్ మీడియేటర్ — ఆ టైమ్‌కి తగ్గ రేట్ అప్‌డేట్స్" }
+    const DEFAULT_IDEAS = [
+      { id: "i1", tag: "Partner Plan", title: "Network & Team Guide", desc: "మీ టైమ్‌కి తగ్గట్టు ఫ్లెక్సిబుల్ వర్క్ & టీమ్ వివరాలు" },
+      { id: "i2", tag: "Direct Supply", title: "Sand / Brick Mediator", desc: "ఆ రోజు రేట్ ప్రకారం ఇసుక & ఇటుక సప్లై సపోర్ట్" }
     ];
 
-    let liveServicesList = getStore("msh_services_16_v1", DEFAULT_SERVICES_16).slice(0, MAX_RATE_ITEMS);
-    let liveDownList = getStore("msh_down_ideas_v1", DEFAULT_DOWN_IDEAS);
+    let servicesData = [...DEFAULT_SERVICES];
+    let ideasData = [...DEFAULT_IDEAS];
 
     onValue(ref(db, "services"), (snap) => {
       const val = snap.val();
       if (val && typeof val === "object") {
-        const arr = Object.values(val).filter(x => x && x.title && x.price);
-        if (arr.length > 0) {
-          arr.sort((a, b) => (a.order || 999) - (b.order || 999) || (b.updatedAt || 0) - (a.updatedAt || 0));
-          liveServicesList = arr.slice(0, MAX_RATE_ITEMS);
-          setStore("msh_services_16_v1", liveServicesList);
-          renderServices();
-          renderCctvAdmin();
+        const list = Object.values(val).filter((x) => x && x.title && x.price);
+        if (list.length) {
+          list.sort((a, b) => (a.order || 99) - (b.order || 99));
+          servicesData = list.slice(0, MAX_SERVICES);
         }
-      } else {
-        DEFAULT_SERVICES_16.forEach((item) => {
-          set(ref(db, `services/${item.id}`), { ...item, updatedAt: Date.now() }).catch(() => {});
-        });
       }
+      renderServices();
     });
 
     onValue(ref(db, "downIdeas"), (snap) => {
       const val = snap.val();
       if (val && typeof val === "object") {
-        const arr = Object.values(val).filter(x => x && x.title && x.tag);
-        if (arr.length > 0) {
-          arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-          liveDownList = arr;
-          setStore("msh_down_ideas_v1", liveDownList);
-          renderDownIdeas();
-          renderCctvAdmin();
-        }
-      } else {
-        DEFAULT_DOWN_IDEAS.forEach((item, idx) => {
-          set(ref(db, `downIdeas/${item.id}`), { ...item, updatedAt: Date.now() - idx * 1000 }).catch(() => {});
-        });
+        const list = Object.values(val).filter((x) => x && x.title);
+        if (list.length) ideasData = list;
       }
+      renderIdeas();
     });
 
-    window.bookServiceRow = function (title, price, desc) {
-      const msg = `Hi Mana Seva Hub,\nService: ${title}\nCharges: ${price}\nDetails: ${desc}\nనాకు ఇది కావాలి.`;
-      window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-    };
+    function bookService(title, price, desc) {
+      const text = `Hi Mana Seva Hub,\nService: ${title}\nRate: ${price}\nNote: ${desc}\nనాకు ఈ సర్వీస్ కావాలి.`;
+      window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(text)}`, "_blank");
+    }
 
-    function buildTableRowsHtml(items, startNum) {
+    function rowsHtml(items, startNum) {
       return items.map((s, idx) => {
-        const srNo = startNum + idx;
-        const safeTitle = (s.title || "").replace(/'/g, "\\'");
-        const safePrice = (s.price || "").replace(/'/g, "\\'");
-        const safeDesc = (s.desc || "").replace(/'/g, "\\'");
+        const sr = startNum + idx;
         return `
-          <tr class="rate-row" onclick="bookServiceRow('${safeTitle}', '${safePrice}', '${safeDesc}')">
-            <td class="td-sr">${srNo}.</td>
-            <td class="td-srv">
-              ${s.title}
-              ${s.desc ? `<span class="td-srv-sub">${s.desc}</span>` : ""}
+          <tr class="rate-row" data-title="${escapeHtml(s.title)}" data-price="${escapeHtml(s.price)}" data-desc="${escapeHtml(s.desc || "")}">
+            <td class="sr-cell">${sr}</td>
+            <td class="srv-cell">
+              ${escapeHtml(s.title)}
+              ${s.desc ? `<span class="srv-sub">${escapeHtml(s.desc)}</span>` : ""}
             </td>
-            <td class="td-chg">${s.price}</td>
+            <td class="chg-cell">${escapeHtml(s.price)}</td>
           </tr>
         `;
       }).join("");
     }
 
     function renderServices() {
-      const q = (document.getElementById("service-search-input")?.value || "").trim().toLowerCase();
-      const baseList = liveServicesList.slice(0, MAX_RATE_ITEMS);
+      const q = document.getElementById("service-search").value.trim().toLowerCase();
       const filtered = q
-        ? baseList.filter(s => `${s.title} ${s.desc} ${s.price}`.toLowerCase().includes(q))
-        : baseList;
+        ? servicesData.filter((s) => `${s.title} ${s.desc || ""} ${s.price}`.toLowerCase().includes(q))
+        : servicesData;
 
-      const leftBody = document.getElementById("rate-table-left-body");
-      const rightBody = document.getElementById("rate-table-right-body");
-      if (!leftBody || !rightBody) return;
+      document.getElementById("rate-left-body").innerHTML = rowsHtml(filtered.slice(0, 8), 1);
+      document.getElementById("rate-right-body").innerHTML = rowsHtml(filtered.slice(8, 16), 9);
 
-      // 1-8 ఎడమవైపు, 9-16 కుడివైపు వచ్చేలా డిస్ట్రిబ్యూషన్
-      const leftItems = filtered.slice(0, 8);
-      const rightItems = filtered.slice(8, 16);
-
-      leftBody.innerHTML = buildTableRowsHtml(leftItems, 1);
-      rightBody.innerHTML = buildTableRowsHtml(rightItems, 9);
+      document.querySelectorAll(".rate-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          bookService(row.dataset.title, row.dataset.price, row.dataset.desc);
+        });
+      });
     }
 
-    document.getElementById("service-search-input").addEventListener("input", renderServices);
-
-    function renderDownIdeas() {
-      const grid = document.getElementById("down-ideas-grid");
-      if (!grid) return;
-      grid.innerHTML = liveDownList.map(d => `
-        <div class="down-idea-item">
+    function renderIdeas() {
+      document.getElementById("down-ideas-list").innerHTML = ideasData.map((d) => `
+        <div class="idea-card">
           <div>
-            <span class="down-tag">${d.tag}</span>
-            <div style="font-size:12.5px;font-weight:800;color:#0F172A;margin-top:5px;">${d.title}</div>
-            <div style="font-size:10.5px;color:#334155;margin-top:3px;line-height:1.35;">${d.desc}</div>
+            <span class="idea-tag">${escapeHtml(d.tag || "Info")}</span>
+            <div style="font-size:12.5px;font-weight:800;margin-top:5px;">${escapeHtml(d.title)}</div>
+            <div style="font-size:10.5px;color:#334155;margin-top:3px;">${escapeHtml(d.desc || "")}</div>
           </div>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(`Info: ${d.title} [${d.tag}] - వివరాలు చెప్పండి`)}" target="_blank" class="service-book-btn">💬 Ask Details</a>
+          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Details: " + d.title)}" target="_blank" class="btn-primary">💬 Ask Details</a>
         </div>
       `).join("");
     }
 
-    // ================= 2 & 3. JOBS & OLX =================
-    const DEFAULT_JOBS = [{ id: "j1", title: "Local Delivery / Helper", pay: "₹450/day • Local", area: "Town", expiresAt: Date.now() + SEVEN_DAYS_MS }];
-    const DEFAULT_OLX = [{ id: "o1", title: "Study Books & Guide Set", price: "₹300", area: "Local", photo: "", expiresAt: Date.now() + SEVEN_DAYS_MS }];
+    document.getElementById("service-search").addEventListener("input", renderServices);
 
-    let liveJobsList = getStore("msh_jobs_v12", DEFAULT_JOBS);
-    let liveOlxList = getStore("msh_olx_v12", DEFAULT_OLX);
-    let livePendingList = getStore("msh_pending_approvals_v12", []);
-    let compressedOlxPhotoData = "";
+    // =====================================================================
+    // 4. JOBS & OLX (7 DAYS AUTO-EXPIRE + ADMIN APPROVAL)
+    // =====================================================================
+    let jobsData = [];
+    let olxData = [];
+    let pendingData = [];
 
     onValue(ref(db, "publicJobs"), (snap) => {
-      const val = snap.val();
       const now = Date.now();
-      if (val && typeof val === "object") {
-        const arr = Object.values(val).filter(x => x && x.title && (!x.expiresAt || x.expiresAt > now));
-        liveJobsList = arr.length ? arr : DEFAULT_JOBS;
-      } else {
-        liveJobsList = DEFAULT_JOBS;
-      }
-      setStore("msh_jobs_v12", liveJobsList);
+      const val = snap.val() || {};
+      jobsData = Object.values(val).filter((j) => j && j.title && (!j.expiresAt || j.expiresAt > now));
       renderJobs();
     });
 
     onValue(ref(db, "publicOlx"), (snap) => {
-      const val = snap.val();
       const now = Date.now();
-      if (val && typeof val === "object") {
-        const arr = Object.values(val).filter(x => x && x.title && (!x.expiresAt || x.expiresAt > now));
-        liveOlxList = arr.length ? arr : DEFAULT_OLX;
-      } else {
-        liveOlxList = DEFAULT_OLX;
-      }
-      setStore("msh_olx_v12", liveOlxList);
+      const val = snap.val() || {};
+      olxData = Object.values(val).filter((o) => o && o.title && (!o.expiresAt || o.expiresAt > now));
       renderOlx();
     });
 
     onValue(ref(db, "pendingApprovals"), (snap) => {
-      const val = snap.val();
-      livePendingList = (val && typeof val === "object") ? Object.values(val).filter(Boolean) : [];
-      setStore("msh_pending_approvals_v12", livePendingList);
-      const dot = document.getElementById("admin-pending-dot");
-      if (dot) dot.hidden = livePendingList.length === 0;
-      renderCctvAdmin();
+      const val = snap.val() || {};
+      pendingData = Object.values(val).filter(Boolean);
+      renderAdminPending();
     });
 
-    function formatRemainingTime(expiresAt) {
-      const diff = (expiresAt || (Date.now() + IDLE_ROOM_MS)) - Date.now();
-      if (diff <= 0) return "Expired";
-      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
-      const hrs = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-      const mins = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
-      if (days > 0) return `${days}d ${hrs}h`;
-      if (hrs > 0) return `${hrs}h ${mins}m`;
-      return `${mins}m`;
-    }
-
     function renderJobs() {
-      const q = (document.getElementById("job-search-input")?.value || "").toLowerCase();
-      const jobs = liveJobsList.filter(j => !q || `${j.title} ${j.pay} ${j.area || ""}`.toLowerCase().includes(q));
-      document.getElementById("jobs-list-grid").innerHTML = jobs.map(j => `
-        <div class="item-tile">
-          <span style="font-size:9.5px;font-family:monospace;color:#059669;font-weight:700;">⏳ ${formatRemainingTime(j.expiresAt)}</span>
-          <strong style="font-size:12px;">${j.title}</strong>
-          <span style="font-size:11px;color:#064E3B;font-weight:700;">${j.pay}</span>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-emerald" style="text-align:center;">Apply</a>
-        </div>
-      `).join("");
+      const q = document.getElementById("job-search").value.trim().toLowerCase();
+      const list = jobsData.filter((j) => !q || `${j.title} ${j.pay} ${j.area || ""}`.toLowerCase().includes(q));
+      document.getElementById("jobs-grid").innerHTML = list.length
+        ? list.map((j) => `
+            <div class="item-card">
+              <strong>${escapeHtml(j.title)}</strong>
+              <span style="color:#065F46;font-weight:700;">${escapeHtml(j.pay)}</span>
+              <span style="color:#475569;font-size:10.5px;">${escapeHtml(j.area || "")}</span>
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-primary">Apply</a>
+            </div>
+          `).join("")
+        : `<p style="font-size:12px;color:#64748B;">ఇప్పుడే జాబ్స్ లేవు. "+ Post Job" నొక్కి పోస్ట్ చేయండి.</p>`;
     }
-    document.getElementById("job-search-input").addEventListener("input", renderJobs);
 
     function renderOlx() {
-      document.getElementById("olx-grid").innerHTML = liveOlxList.map(it => {
-        const imgBlock = (it.photo && it.photo.startsWith("data:image"))
-          ? `<img onclick="openPhotoZoom(event, '${it.photo}')" src="${it.photo}" alt="${it.title}" class="olx-thumb-img">`
-          : `<div class="olx-thumb-placeholder">🛒</div>`;
-        return `
-          <div class="item-tile">
-            ${imgBlock}
-            <span style="font-size:9.5px;font-family:monospace;color:#059669;font-weight:700;">⏳ ${formatRemainingTime(it.expiresAt)}</span>
-            <strong style="font-size:12px;">${it.title}</strong>
-            <span style="font-size:11px;color:#064E3B;font-weight:700;">${it.price} • ${it.area}</span>
-            <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX Item: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-emerald" style="text-align:center;">Contact</a>
-          </div>
-        `;
-      }).join("");
+      document.getElementById("olx-grid").innerHTML = olxData.length
+        ? olxData.map((it) => {
+            const img = it.photo
+              ? `<img src="${it.photo}" alt="${escapeHtml(it.title)}" class="item-img" />`
+              : `<div class="item-img-placeholder">🛒</div>`;
+            return `
+              <div class="item-card">
+                ${img}
+                <strong>${escapeHtml(it.title)}</strong>
+                <span style="color:#065F46;font-weight:800;">${escapeHtml(it.price)}</span>
+                <span style="color:#475569;font-size:10.5px;">${escapeHtml(it.area || "")}</span>
+                <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-primary">Contact</a>
+              </div>
+            `;
+          }).join("")
+        : `<p style="font-size:12px;color:#64748B;">ఇప్పుడే ఐటమ్స్ లేవు. "+ Post Item" నొక్కి పోస్ట్ చేయండి.</p>`;
     }
 
-    let postCat = "olx";
-    const upModal = document.getElementById("universal-post-modal");
-    const upPhotoWrap = document.getElementById("up-photo-wrap");
-    const upPhotoFile = document.getElementById("up-photo-file");
-    const upPhotoPreview = document.getElementById("up-photo-preview");
+    document.getElementById("job-search").addEventListener("input", renderJobs);
 
-    upPhotoFile.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) { compressedOlxPhotoData = ""; upPhotoPreview.hidden = true; return; }
+    const postModal = document.getElementById("post-modal");
+    document.getElementById("open-job-modal-btn").addEventListener("click", () => {
+      postCategory = "job";
+      compressedPhoto = "";
+      document.getElementById("post-modal-title").textContent = "Post Local Job";
+      document.getElementById("post-photo-box").hidden = true;
+      postModal.showModal();
+    });
+
+    document.getElementById("open-olx-modal-btn").addEventListener("click", () => {
+      postCategory = "olx";
+      compressedPhoto = "";
+      document.getElementById("post-photo-box").hidden = false;
+      document.getElementById("post-modal-title").textContent = "Post OLX Item";
+      postModal.showModal();
+    });
+
+    document.getElementById("close-post-modal-btn").addEventListener("click", () => postModal.close());
+
+    document.getElementById("post-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
-        const comp = await compressImageDataUrl(ev.target.result, 320, 0.52);
-        compressedOlxPhotoData = comp;
-        if (comp) {
-          upPhotoPreview.src = comp;
-          upPhotoPreview.hidden = false;
-          showToast("📷 Photo Auto-Compressed!");
-        }
+        compressedPhoto = await compressPhoto(ev.target.result);
+        showToast("📷 Photo Ready");
       };
       reader.readAsDataURL(file);
     });
 
-    function openPost(cat, title, expiryText) {
-      postCat = cat;
-      compressedOlxPhotoData = "";
-      upPhotoFile.value = "";
-      upPhotoPreview.hidden = true;
-      upPhotoWrap.hidden = (cat !== "olx");
-      document.getElementById("up-modal-title").textContent = title;
-      document.getElementById("up-expiry-hint").textContent = expiryText;
-      upModal.showModal();
-    }
-
-    document.getElementById("open-job-post-btn").onclick = () => openPost("job", "Post Local Job", "✅ Admin అప్రూవల్ తర్వాత 7 రోజులు లైవ్‌లో ఉంటుంది");
-    document.getElementById("open-public-olx-btn").onclick = () => openPost("olx", "Post OLX Item", "✅ ఫోటో ఆటో-కంప్రెస్ అయ్యి 7 రోజులు లైవ్‌లో ఉంటుంది");
-
-    document.getElementById("universal-post-form").onsubmit = e => {
+    document.getElementById("post-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const f1 = document.getElementById("up-f1").value.trim();
-      const f2 = document.getElementById("up-f2").value.trim();
-      const f3 = document.getElementById("up-f3").value.trim();
-      const pid = "p_" + Date.now();
+      const id = "p_" + Date.now();
       const payload = {
-        id: pid, cat: postCat, f1, f2, f3,
-        photo: postCat === "olx" ? compressedOlxPhotoData : "",
-        expiresAt: Date.now() + SEVEN_DAYS_MS
+        id,
+        cat: postCategory,
+        f1: document.getElementById("post-title").value.trim(),
+        f2: document.getElementById("post-price").value.trim(),
+        f3: document.getElementById("post-area").value.trim(),
+        photo: postCategory === "olx" ? compressedPhoto : "",
+        expiresAt: Date.now() + POST_TTL_MS
       };
-      set(ref(db, `pendingApprovals/${pid}`), payload).catch(() => {});
-      upModal.close();
+      set(ref(db, `pendingApprovals/${id}`), payload);
       e.target.reset();
-      compressedOlxPhotoData = "";
-      upPhotoPreview.hidden = true;
-      showToast("✅ Sent for Admin Approval!");
-    };
+      compressedPhoto = "";
+      postModal.close();
+      showToast("✅ Approval కోసం పంపబడింది!");
+    });
 
-    // ================= 4. HARD LOGIC GAMES WITH BEST SCORE =================
-    let hard1Score = getStore("msh_g1_score", 0);
-    let hard2Score = getStore("msh_g2_score", 0);
-    let hard3Score = getStore("msh_g3_score", 0);
+    // =====================================================================
+    // 5. GAMES (3 SIMPLE LOGIC GAMES + SCORE)
+    // =====================================================================
+    let scores = { g1: 0, g2: 0, g3: 0 };
 
-    function updateTotalBestScoreBadge() {
-      const total = hard1Score + hard2Score + hard3Score;
-      const el = document.getElementById("total-best-score-badge");
-      if (el) el.textContent = `🏅 Total Score: ${total}`;
+    function updateScoresUI() {
+      document.getElementById("g1-score").textContent = `Score: ${scores.g1}`;
+      document.getElementById("g2-score").textContent = `Score: ${scores.g2}`;
+      document.getElementById("g3-score").textContent = `Score: ${scores.g3}`;
+      document.getElementById("total-game-score").textContent = `🏅 Score: ${scores.g1 + scores.g2 + scores.g3}`;
     }
-    updateTotalBestScoreBadge();
 
-    let boxState = [], boxMoves = 0, boxSolved = false;
-    function initHard1() {
-      boxState = Array.from({ length: 9 }, () => Math.random() > 0.35);
-      boxMoves = 0; boxSolved = false;
-      renderHard1();
+    document.querySelectorAll(".game-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ["g1", "g2", "g3"].forEach((k) => {
+          document.getElementById("game-panel-" + k).style.display = (k === btn.dataset.game) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Game 1: Box Lock
+    let boxBoard = [], boxMoves = 0, boxWon = false;
+    function initBoxGame() {
+      boxBoard = Array.from({ length: 9 }, () => Math.random() > 0.4);
+      boxMoves = 0;
+      boxWon = false;
+      renderBoxGame();
     }
-    function renderHard1() {
-      document.getElementById("hard1-score-badge").textContent = `🏆 Score: ${hard1Score}`;
-      document.getElementById("hard-box-board").innerHTML = boxState.map((on, i) => `
-        <button type="button" onclick="toggleHard1(${i})" style="border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:${on ? "#E11D48" : "#182923"};color:${on ? "#FFF" : "#6EE7B7"};font-size:15px;font-weight:800;">
+    function renderBoxGame() {
+      const grid = document.getElementById("box-lock-grid");
+      grid.innerHTML = boxBoard.map((on, i) => `
+        <button type="button" data-idx="${i}" style="border-radius:8px;border:none;background:${on ? "#E11D48" : "#10B981"};color:#FFF;font-weight:800;font-size:14px;">
           ${on ? "💎" : "·"}
         </button>
       `).join("");
-      const closedCount = boxState.filter(x => !x).length;
-      if (closedCount === 9 && !boxSolved) {
-        boxSolved = true;
-        hard1Score += 100;
-        setStore("msh_g1_score", hard1Score);
-        updateTotalBestScoreBadge();
-        document.getElementById("hard1-score-badge").textContent = `🏆 Score: ${hard1Score}`;
-        document.getElementById("hard1-status").textContent = `🏆 +100 Score! Solved in ${boxMoves} moves`;
+      grid.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          const idx = Number(b.dataset.idx);
+          const r = Math.floor(idx / 3), c = idx % 3;
+          [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
+            if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
+              const p = nr * 3 + nc;
+              boxBoard[p] = !boxBoard[p];
+            }
+          });
+          boxMoves++;
+          renderBoxGame();
+        });
+      });
+      const offCount = boxBoard.filter((x) => !x).length;
+      if (offCount === 9 && !boxWon) {
+        boxWon = true;
+        scores.g1 += 100;
+        updateScoresUI();
         showToast("🏆 +100 Score!");
-      } else {
-        document.getElementById("hard1-status").textContent = `OFF: ${closedCount}/9 • Moves: ${boxMoves}`;
       }
+      document.getElementById("g1-status").textContent = `OFF: ${offCount}/9 • Moves: ${boxMoves}`;
     }
-    window.toggleHard1 = function (idx) {
-      const r = Math.floor(idx / 3), c = idx % 3;
-      [[r, c], [r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([nr, nc]) => {
-        if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
-          const pos = nr * 3 + nc;
-          boxState[pos] = !boxState[pos];
-        }
-      });
-      boxMoves++;
-      renderHard1();
-    };
-    initHard1();
-    document.getElementById("reset-hard1-btn").onclick = initHard1;
+    document.getElementById("g1-reset").addEventListener("click", initBoxGame);
+    initBoxGame();
 
-    let keyTiles = [1, 2, 3, 4, 5, 6, 7, 0, 8], keyMoves = 0, keySolved = false;
-    function renderHard2() {
-      document.getElementById("hard2-score-badge").textContent = `🏆 Score: ${hard2Score}`;
-      document.getElementById("hard-keypad-board").innerHTML = keyTiles.map((v, i) =>
-        v === 0
-          ? `<div style="background:#022C22;border-radius:6px;"></div>`
-          : `<button type="button" onclick="moveKeyTile(${i})" style="background:#F59E0B;color:#18120B;border:none;border-radius:6px;font-weight:800;font-size:13px;">${v}</button>`
+    // Game 2: Keypad Slide
+    let slideBoard = [1, 2, 3, 4, 5, 6, 7, 0, 8], slideMoves = 0, slideWon = false;
+    function renderSlideGame() {
+      const grid = document.getElementById("keypad-slide-grid");
+      grid.innerHTML = slideBoard.map((val, i) => val === 0
+        ? `<div style="background:#022C22;border-radius:6px;"></div>`
+        : `<button type="button" data-idx="${i}" style="border:none;border-radius:6px;background:#F59E0B;color:#1E1B18;font-weight:800;font-size:13px;">${val}</button>`
       ).join("");
-      const solved = keyTiles.slice(0, 8).every((val, idx) => val === idx + 1);
-      if (solved && !keySolved) {
-        keySolved = true;
-        hard2Score += 150;
-        setStore("msh_g2_score", hard2Score);
-        updateTotalBestScoreBadge();
-        document.getElementById("hard2-score-badge").textContent = `🏆 Score: ${hard2Score}`;
-        document.getElementById("hard2-status").textContent = `🏆 +150 Score! Solved in ${keyMoves} moves`;
-        showToast("🏆 +150 Score!");
-      } else {
-        document.getElementById("hard2-status").textContent = `1–8 Order • Moves: ${keyMoves}`;
-      }
-    }
-    window.moveKeyTile = function (i) {
-      const z = keyTiles.indexOf(0);
-      const zr = Math.floor(z / 3), zc = z % 3, ir = Math.floor(i / 3), ic = i % 3;
-      if (Math.abs(zr - ir) + Math.abs(zc - ic) === 1) {
-        [keyTiles[z], keyTiles[i]] = [keyTiles[i], keyTiles[z]];
-        keyMoves++;
-        renderHard2();
-      }
-    };
-    document.getElementById("shuffle-hard2-btn").onclick = () => {
-      keyTiles = [1, 2, 3, 4, 5, 6, 7, 8, 0].sort(() => Math.random() - 0.5);
-      keyMoves = 0; keySolved = false;
-      renderHard2();
-    };
-    renderHard2();
-
-    let secretCodeDigits = [], codeAttempts = 0, codeCracked = false;
-    function initHard3() {
-      const pool = ["0","1","2","3","4","5","6","7","8","9"].sort(() => Math.random() - 0.5);
-      secretCodeDigits = pool.slice(0, 4);
-      codeAttempts = 0; codeCracked = false;
-      document.getElementById("hard3-score-badge").textContent = `🏆 Score: ${hard3Score}`;
-      document.getElementById("hard3-history").innerHTML = "";
-      document.getElementById("hard3-status").textContent = "Tries: 0 • Max Win: +200 Score";
-    }
-    document.getElementById("codebreaker-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (codeCracked) return showToast("New Code నొక్కి మళ్ళీ ఆడండి!");
-      const inp = document.getElementById("codebreaker-input");
-      const val = inp.value.trim();
-      if (!/^\d{4}$/.test(val)) return showToast("4 అంకెలు ఎంటర్ చేయండి!");
-      const guessArr = val.split("");
-      if (new Set(guessArr).size !== 4) return showToast("4 వేర్వేరు అంకెలు వాడండి!");
-
-      codeAttempts++;
-      let exact = 0, misplaced = 0;
-      for (let i = 0; i < 4; i++) {
-        if (guessArr[i] === secretCodeDigits[i]) exact++;
-        else if (secretCodeDigits.includes(guessArr[i])) misplaced++;
-      }
-
-      const hist = document.getElementById("hard3-history");
-      const row = document.createElement("div");
-      row.style.cssText = "padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;";
-      row.innerHTML = `<span>#${codeAttempts}: <strong>${val}</strong></span><span>🎯${exact} 🔄${misplaced}</span>`;
-      hist.prepend(row);
-      inp.value = "";
-
-      if (exact === 4) {
-        codeCracked = true;
-        const pts = Math.max(50, 220 - codeAttempts * 20);
-        hard3Score += pts;
-        setStore("msh_g3_score", hard3Score);
-        updateTotalBestScoreBadge();
-        document.getElementById("hard3-score-badge").textContent = `🏆 Score: ${hard3Score}`;
-        document.getElementById("hard3-status").textContent = `🏆 +${pts} Score! Code (${val}) cracked in ${codeAttempts} tries`;
-        showToast(`🏆 +${pts} Score!`);
-      } else {
-        document.getElementById("hard3-status").textContent = `🎯 Exact: ${exact} • 🔄 Misplaced: ${misplaced} • Tries: ${codeAttempts}`;
-      }
-    });
-    initHard3();
-    document.getElementById("reset-hard3-btn").onclick = initHard3;
-
-    document.querySelectorAll(".study-tab").forEach(tab => tab.onclick = () => {
-      document.querySelectorAll(".study-tab").forEach(t => { t.className = "study-tab"; t.style.cssText = "padding:5px 10px;border-radius:999px;border:none;background:#E2E8F0;font-size:11px;font-weight:700;"; });
-      tab.className = "study-tab btn-emerald"; tab.style.cssText = "";
-      document.querySelectorAll(".game-box").forEach(b => b.style.display = "none");
-      document.getElementById("stab-panel-" + tab.dataset.stab).style.display = "flex";
-    });
-
-    // ================= 5. LIVE CHAT (30s Auto-Delete) =================
-    const myDeviceId = getStore("msh_device_id", "dev_" + Math.random().toString(36).slice(2, 9));
-    setStore("msh_device_id", myDeviceId);
-    const shortUserCode = myDeviceId.replace("dev_", "").slice(0, 4).toUpperCase();
-
-    const AVATAR_EMOJIS = ["🐶", "🐱", "🌸", "🌻", "🐰", "🦋", "🦊", "🐼", "🐨", "🐸", "🦄", "🐝"];
-    let myLiveEmoji = getStore("msh_live_emoji", AVATAR_EMOJIS[0]);
-    function getMyLiveBadge() { return `${myLiveEmoji} #${shortUserCode}`; }
-    document.getElementById("my-live-badge").textContent = getMyLiveBadge();
-
-    document.getElementById("change-live-avatar-btn").addEventListener("click", () => {
-      const idx = AVATAR_EMOJIS.indexOf(myLiveEmoji);
-      myLiveEmoji = AVATAR_EMOJIS[(idx + 1) % AVATAR_EMOJIS.length];
-      setStore("msh_live_emoji", myLiveEmoji);
-      document.getElementById("my-live-badge").textContent = getMyLiveBadge();
-    });
-
-    let isChatPowerOn = getStore("msh_chat_power", true), isBellSoundOn = getStore("msh_chat_bell", true);
-    const chatPowerBtn = document.getElementById("chat-power-toggle"), chatBellBtn = document.getElementById("chat-bell-toggle");
-    function updateChatUI() {
-      chatPowerBtn.textContent = isChatPowerOn ? "● ON" : "○ OFF";
-      chatPowerBtn.style.background = isChatPowerOn ? "#064E3B" : "#6B7280";
-      document.getElementById("chat-active-wrapper").hidden = !isChatPowerOn;
-      document.getElementById("chat-off-placeholder").hidden = isChatPowerOn;
-      chatBellBtn.textContent = isBellSoundOn ? "🔔" : "🔕";
-    }
-    updateChatUI();
-    chatPowerBtn.addEventListener("click", () => { isChatPowerOn = !isChatPowerOn; setStore("msh_chat_power", isChatPowerOn); updateChatUI(); });
-    chatBellBtn.addEventListener("click", () => { isBellSoundOn = !isBellSoundOn; setStore("msh_chat_bell", isBellSoundOn); updateChatUI(); });
-
-    let flashMessages = [];
-    onValue(ref(db, "liveChat"), (snap) => {
-      const val = snap.val() || {}, now = Date.now(), nextList = [];
-      Object.entries(val).forEach(([id, m]) => {
-        if (!m || (!m.text && !m.audio)) return;
-        if (m.expiresAt && now >= m.expiresAt) { remove(ref(db, `liveChat/${id}`)).catch(() => {}); return; }
-        const isNewFromOther = !seenEventIds.has(m.id) && m.deviceId !== myDeviceId && (m.ts || now) > (SESSION_BOOT_TS - 120000);
-        seenEventIds.add(m.id);
-        if (isNewFromOther && isChatPowerOn && isBellSoundOn) triggerSecretAlertBeepOnce();
-        nextList.push(m);
+      grid.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          const i = Number(b.dataset.idx);
+          const z = slideBoard.indexOf(0);
+          const dist = Math.abs(Math.floor(i / 3) - Math.floor(z / 3)) + Math.abs((i % 3) - (z % 3));
+          if (dist === 1) {
+            [slideBoard[z], slideBoard[i]] = [slideBoard[i], slideBoard[z]];
+            slideMoves++;
+            renderSlideGame();
+          }
+        });
       });
-      nextList.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      flashMessages = nextList;
-      renderFlashChat();
+      if (slideBoard.slice(0, 8).every((v, i) => v === i + 1) && !slideWon) {
+        slideWon = true;
+        scores.g2 += 150;
+        updateScoresUI();
+        showToast("🏆 +150 Score!");
+      }
+      document.getElementById("g2-status").textContent = `1–8 Order • Moves: ${slideMoves}`;
+    }
+    document.getElementById("g2-reset").addEventListener("click", () => {
+      slideBoard = [1, 2, 3, 4, 5, 6, 7, 8, 0].sort(() => Math.random() - 0.5);
+      slideMoves = 0;
+      slideWon = false;
+      renderSlideGame();
+    });
+    renderSlideGame();
+
+    // Game 3: Code Breaker
+    let secretCode = [], tries = 0, cracked = false;
+    function initCodeGame() {
+      secretCode = ["0","1","2","3","4","5","6","7","8","9"].sort(() => Math.random() - 0.5).slice(0, 4);
+      tries = 0;
+      cracked = false;
+      document.getElementById("g3-history").innerHTML = "";
+      document.getElementById("g3-status").textContent = "Tries: 0";
+    }
+    document.getElementById("g3-reset").addEventListener("click", initCodeGame);
+    document.getElementById("code-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (cracked) return showToast("New Code నొక్కి మళ్ళీ ఆడండి!");
+      const inp = document.getElementById("code-input");
+      const val = inp.value.trim();
+      if (!/^\d{4}$/.test(val) || new Set(val.split("")).size !== 4) {
+        return showToast("4 వేర్వేరు అంకెలు ఇవ్వండి!");
+      }
+      tries++;
+      let exact = 0, misplaced = 0;
+      val.split("").forEach((ch, idx) => {
+        if (ch === secretCode[idx]) exact++;
+        else if (secretCode.includes(ch)) misplaced++;
+      });
+      const row = document.createElement("div");
+      row.style.cssText = "padding:3px 6px;margin-bottom:3px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;";
+      row.innerHTML = `<span>#${tries}: <strong>${escapeHtml(val)}</strong></span><span>🎯${exact} 🔄${misplaced}</span>`;
+      document.getElementById("g3-history").prepend(row);
+      inp.value = "";
+      if (exact === 4) {
+        cracked = true;
+        scores.g3 += 200;
+        updateScoresUI();
+        document.getElementById("g3-status").textContent = `🏆 Cracked in ${tries} tries! +200 Score`;
+        showToast("🏆 +200 Score!");
+      } else {
+        document.getElementById("g3-status").textContent = `🎯 ${exact} • 🔄 ${misplaced} • Tries: ${tries}`;
+      }
+    });
+    initCodeGame();
+
+    // =====================================================================
+    // 6. LIVE CHAT (30s AUTO-DELETE)
+    // =====================================================================
+    const myId = "u_" + Math.random().toString(36).slice(2, 7);
+    const avatars = ["🐶", "🐱", "🦊", "🐼", "🌸", "✨"];
+    let avatarIdx = 0;
+    let liveOn = true;
+    let liveMsgs = [];
+
+    function updateBadge() {
+      document.getElementById("live-user-badge").textContent = `${avatars[avatarIdx]} #${myId.slice(2).toUpperCase()}`;
+    }
+    updateBadge();
+
+    document.getElementById("avatar-btn").addEventListener("click", () => {
+      avatarIdx = (avatarIdx + 1) % avatars.length;
+      updateBadge();
     });
 
-    function renderFlashChat() {
+    document.getElementById("live-power-btn").addEventListener("click", (e) => {
+      liveOn = !liveOn;
+      e.target.textContent = liveOn ? "● ON" : "○ OFF";
+      renderLiveFeed();
+    });
+
+    onValue(ref(db, "liveChat"), (snap) => {
       const now = Date.now();
-      flashMessages = flashMessages.filter(m => !m.expiresAt || now < m.expiresAt);
-      const feed = document.getElementById("flash-chat-feed");
-      if (!feed) return;
-      if (!flashMessages.length) {
-        feed.innerHTML = `<div style="margin:auto;background:rgba(255,255,255,0.92);color:#475550;font-size:11px;padding:6px 12px;border-radius:999px;text-align:center;">⏱️ ${getMyLiveBadge()} తో మెసేజ్ పంపండి (30s auto-delete)</div>`;
+      const val = snap.val() || {};
+      liveMsgs = [];
+      Object.entries(val).forEach(([id, m]) => {
+        if (!m || !m.text) return;
+        if (m.expiresAt && now >= m.expiresAt) {
+          remove(ref(db, `liveChat/${id}`));
+          return;
+        }
+        liveMsgs.push(m);
+      });
+      liveMsgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      renderLiveFeed();
+    });
+
+    function renderLiveFeed() {
+      const feed = document.getElementById("live-feed");
+      if (!liveOn) {
+        feed.innerHTML = `<div style="margin:auto;font-size:12px;color:#475569;">Live Chat OFF లో ఉంది</div>`;
         return;
       }
-      feed.innerHTML = flashMessages.map(m => {
-        const isMine = (m.deviceId === myDeviceId);
-        const secs = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
-        const badge = m.senderBadge || "🐶 #USER";
-        const bodyContent = m.audio
-          ? `<audio controls preload="metadata" src="${m.audio}" style="height:30px;max-width:200px;margin-top:4px;"></audio>`
-          : `<span style="font-size:13px;line-height:1.35;word-break:break-word;white-space:pre-wrap;color:#111C18;">${m.text}</span>`;
-        return `<div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:82%;border-radius:14px;padding:6px 10px;background:${isMine ? "#D9FDD3" : "#FFFFFF"};box-shadow:0 1px 2px rgba(0,0,0,0.08);"><div style="display:flex;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;color:${isMine ? "#064E3B" : "#BE185D"};"><span>${isMine ? `${badge} (You)` : badge}</span><span style="font-family:monospace;color:#008069;">${secs}s ✓✓</span></div>${bodyContent}</div>`;
-      }).join("");
+      const now = Date.now();
+      const active = liveMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
+      feed.innerHTML = active.length
+        ? active.map((m) => {
+            const mine = m.senderId === myId;
+            const sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+            return `
+              <div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:82%;padding:6px 10px;border-radius:12px;background:${mine ? "#D9FDD3" : "#FFFFFF"};box-shadow:0 1px 2px rgba(0,0,0,0.08);">
+                <div style="font-size:9.5px;font-weight:800;color:#065F46;display:flex;justify-content:space-between;gap:10px;">
+                  <span>${escapeHtml(m.badge || "User")}</span>
+                  <span>${sec}s</span>
+                </div>
+                <div style="font-size:13px;margin-top:2px;word-break:break-word;">${escapeHtml(m.text)}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div style="margin:auto;font-size:11.5px;color:#475569;background:#FFF;padding:6px 12px;border-radius:999px;">30s auto-delete లైవ్ చాట్ ప్రారంభించండి</div>`;
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function sendPublicLiveMessage(txt, audioData) {
-      const now = Date.now();
-      const msgObj = {
-        id: "pub_" + now + "_" + Math.random().toString(36).slice(2, 5),
-        deviceId: myDeviceId, senderBadge: getMyLiveBadge(), text: txt || "", audio: audioData || "",
-        ts: now, expiresAt: now + THIRTY_SEC_MS
-      };
-      seenEventIds.add(msgObj.id);
-      flashMessages.push(msgObj);
-      renderFlashChat();
-      set(ref(db, `liveChat/${msgObj.id}`), msgObj).catch(() => {});
-    }
-
-    document.querySelectorAll(".pub-emoji-btn").forEach(btn => btn.addEventListener("click", () => sendPublicLiveMessage(btn.dataset.pubEmoji, "")));
-    document.getElementById("flash-chat-form").addEventListener("submit", e => {
+    document.getElementById("live-chat-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const inp = document.getElementById("flash-chat-input");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      sendPublicLiveMessage(txt, "");
+      if (!liveOn) return;
+      const inp = document.getElementById("live-chat-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      const now = Date.now();
+      const id = "lm_" + now + "_" + Math.random().toString(36).slice(2, 5);
+      set(ref(db, `liveChat/${id}`), {
+        id,
+        senderId: myId,
+        badge: `${avatars[avatarIdx]} #${myId.slice(2).toUpperCase()}`,
+        text,
+        ts: now,
+        expiresAt: now + MSG_TTL_MS
+      });
       inp.value = "";
     });
 
-    let pubRecorder = null, pubStream = null, pubChunks = [], pubTimer = null, pubSecs = 0, pubSendFlag = false;
-    function resetPubVoiceUI() {
-      clearInterval(pubTimer); pubSecs = 0;
-      document.getElementById("flash-chat-form").hidden = false;
-      document.getElementById("public-voice-freeze-bar").hidden = true;
+    // =====================================================================
+    // 7. SECRET ROOM (AES-GCM WHEN AVAILABLE + 30s MESSAGE WIPE)
+    // =====================================================================
+    let roomsMap = {};
+    let selectedRoomId = "";
+    let joinTargetRoom = null;
+    let activeRoom = null;
+    let activeCryptoKey = null;
+    let unsubRoomMsgs = null;
+    let roomMsgs = [];
+
+    async function deriveAesKey(secret) {
+      if (!window.crypto?.subtle) return null;
+      const enc = new TextEncoder();
+      const rawKey = await crypto.subtle.importKey("raw", enc.encode(secret.padEnd(32, "*").slice(0, 32)), "AES-GCM", false, ["encrypt", "decrypt"]);
+      return rawKey;
     }
-    document.getElementById("public-voice-btn").addEventListener("click", async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showToast("⚠️ Mic సపోర్ట్ లేదు");
+
+    async function encryptSecret(plainText, keyObj) {
+      if (!keyObj) return btoa(unescape(encodeURIComponent(plainText)));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, keyObj, new TextEncoder().encode(plainText));
+      const combined = new Uint8Array(iv.length + cipherBuf.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(cipherBuf), iv.length);
+      return btoa(String.fromCharCode(...combined));
+    }
+
+    async function decryptSecret(b64, keyObj) {
       try {
-        pubStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        pubChunks = []; pubSendFlag = false; pubSecs = 0;
-        pubRecorder = new MediaRecorder(pubStream);
-        pubRecorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) pubChunks.push(ev.data); };
-        pubRecorder.onstop = () => {
-          if (pubStream) { pubStream.getTracks().forEach(t => t.stop()); pubStream = null; }
-          const shouldSend = pubSendFlag;
-          resetPubVoiceUI();
-          if (!shouldSend || !pubChunks.length) return;
-          const blob = new Blob(pubChunks, { type: pubRecorder.mimeType || "audio/webm" });
-          const reader = new FileReader();
-          reader.onloadend = () => sendPublicLiveMessage("🎙️ Voice Note", reader.result);
-          reader.readAsDataURL(blob);
-        };
-        pubRecorder.start(250);
-        document.getElementById("flash-chat-form").hidden = true;
-        document.getElementById("public-voice-freeze-bar").hidden = false;
-        document.getElementById("public-voice-timer").textContent = "00:00";
-        pubTimer = setInterval(() => {
-          pubSecs++;
-          document.getElementById("public-voice-timer").textContent = `00:${String(pubSecs).padStart(2, "0")}`;
-          if (pubSecs >= 25) { pubSendFlag = true; if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop(); }
-        }, 1000);
-      } catch (e) { showToast("🎤 Mic Permission ఇవ్వండి!"); }
-    });
-    document.getElementById("public-voice-send-btn").addEventListener("click", () => {
-      pubSendFlag = true;
-      if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop();
-      else resetPubVoiceUI();
-    });
-    document.getElementById("public-voice-cancel-btn").addEventListener("click", () => {
-      pubSendFlag = false;
-      if (pubRecorder && pubRecorder.state !== "inactive") pubRecorder.stop();
-      else resetPubVoiceUI();
-    });
-
-    // ================= 6. SECRET ROOM =================
-    function normalizeWord(word) { return (word || "").trim().toLowerCase().replace(/\s+/g, "_"); }
-    function normalizePin(pin) { return (pin || "").trim().replace(/\s+/g, ""); }
-    function buildRoomCompositeKey(word, pin) {
-      const cw = normalizeWord(word), cp = normalizePin(pin);
-      return cw ? `${cw}::${cp}` : cp;
-    }
-    function computeStrictAuthHash(roomId, word, pin) {
-      const raw = `${String(roomId || "")}|${normalizeWord(word)}|${normalizePin(pin)}`;
-      let h1 = 0x811c9dc5, h2 = 0x01000193;
-      for (let i = 0; i < raw.length; i++) {
-        const c = raw.charCodeAt(i);
-        h1 ^= c; h1 = Math.imul(h1, 0x01000193);
-        h2 ^= (c * 131 + i); h2 = Math.imul(h2, 0x85ebca6b);
+        if (!keyObj) return decodeURIComponent(escape(atob(b64)));
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const iv = bytes.slice(0, 12);
+        const data = bytes.slice(12);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, keyObj, data);
+        return new TextDecoder().decode(plainBuf);
+      } catch {
+        return "[Encrypted]";
       }
-      return "auth_" + (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16);
-    }
-    function cipherWithKey(str, key) {
-      const bytes = new TextEncoder().encode(str), kb = new TextEncoder().encode(key);
-      const out = new Uint8Array(bytes.length);
-      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ kb[i % kb.length];
-      let bin = "";
-      for (let i = 0; i < out.length; i++) bin += String.fromCharCode(out[i]);
-      return btoa(bin);
-    }
-    function decipherWithKey(b64, key) {
-      try {
-        const bin = atob(b64), bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const kb = new TextEncoder().encode(key), out = new Uint8Array(bytes.length);
-        for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ kb[i % kb.length];
-        return new TextDecoder().decode(out);
-      } catch (e) { return null; }
     }
 
-    let isSecretRoomGlobalOn = getStore("msh_secret_global_on", true);
-    let isUserSecretPowerOn = getStore("msh_user_secret_power", true);
-    let selectedCapacity = 50, selectedRadarRoomId = "", activeRoomId = "", activeRoomKey = "", activeRoomDisplayLabel = "", activeRoomLockType = "mutual";
-    let isCreatorOfActiveRoom = false;
-    let activeMembersMap = {}, liveRadarRooms = {}, roomMessagesCache = [], pendingJoinTargetRoom = null;
-    let myNickname = getStore("msh_my_nickname", ""), unsubscribeRoomMsgs = null;
-
-    document.getElementById("room-nickname-input").value = myNickname;
-
-    function writeRoomToDb(roomId, radarObj) {
-      if (!roomId) return;
-      if (!radarObj || radarObj.expired || radarObj.burned) {
-        delete liveRadarRooms[roomId];
-        remove(ref(db, `rooms/${roomId}`)).catch(() => {});
-        return;
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-      liveRadarRooms[roomId] = radarObj;
-      set(ref(db, `rooms/${roomId}`), radarObj).catch(() => {});
-    }
-
-    function getRoomActiveMemberCount(roomId, fallbackRoomObj) {
-      const now = Date.now();
-      const ids = new Set();
-      if (fallbackRoomObj && fallbackRoomObj.creatorDevice) ids.add(fallbackRoomObj.creatorDevice);
-      if (roomId === activeRoomId) ids.add(myDeviceId);
-      Object.entries(activeMembersMap).forEach(([devId, info]) => {
-        if (!info.left && (now - info.ts) < 25000) ids.add(devId);
-      });
-      return Math.max(1, ids.size);
+      return String(h >>> 0);
     }
 
     onValue(ref(db, "rooms"), (snap) => {
-      const val = snap.val() || {}, now = Date.now(), nextMap = {};
+      const now = Date.now();
+      const val = snap.val() || {};
+      roomsMap = {};
       Object.entries(val).forEach(([id, r]) => {
-        if (!r || r.expired || r.burned) { remove(ref(db, `rooms/${id}`)).catch(() => {}); return; }
-        const exp = r.expiresAt || ((r.updatedAt || now) + IDLE_ROOM_MS);
-        if (now >= exp) {
-          remove(ref(db, `rooms/${id}`)).catch(() => {});
-          remove(ref(db, `roomMessages/${id}`)).catch(() => {});
+        if (!r || r.burned || (r.expiresAt && now >= r.expiresAt)) {
+          remove(ref(db, `rooms/${id}`));
           return;
         }
-        r.expiresAt = exp;
-        r.capacity = Math.min(50, Number(r.capacity) || 50);
-        nextMap[id] = r;
-        if (r.creatorDevice && r.creatorDevice !== myDeviceId && !announcedRoomIds.has(id)) {
-          announcedRoomIds.add(id); latestAlertRoomId = id;
-          document.getElementById("new-room-alert-text").textContent = `🔔 ${r.creatorName} Room Online (Max ${r.capacity})`;
-          document.getElementById("new-room-alert-banner").hidden = false;
-          triggerSecretAlertBeepOnce();
-        }
+        roomsMap[id] = r;
       });
-      liveRadarRooms = nextMap;
-      renderLiveRoomsRadar();
+      renderRoomsList();
     });
 
-    document.getElementById("new-room-alert-join-btn").addEventListener("click", () => {
-      if (latestAlertRoomId && liveRadarRooms[latestAlertRoomId]) openJoinModalForRoom(latestAlertRoomId);
-    });
+    document.getElementById("room-search").addEventListener("input", renderRoomsList);
 
-    document.querySelectorAll(".cap-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectedCapacity = Math.min(50, Number(btn.dataset.cap));
-        document.querySelectorAll(".cap-btn").forEach(b => b.classList.toggle("cap-active", b === btn));
-      });
-    });
-
-    document.getElementById("radar-search-input").addEventListener("input", renderLiveRoomsRadar);
-    window.selectRadarRoomRow = function (roomId) { selectedRadarRoomId = roomId; renderLiveRoomsRadar(); };
-
-    function renderLiveRoomsRadar() {
-      const now = Date.now(), container = document.getElementById("live-rooms-list"), countBadge = document.getElementById("radar-total-count");
-      if (!container) return;
-      const q = (document.getElementById("radar-search-input").value || "").trim().toLowerCase();
-      const allActive = Object.values(liveRadarRooms).filter(r => r && !r.expired && !r.burned && (!r.expiresAt || now < r.expiresAt));
-      const filteredList = q ? allActive.filter(r => (r.creatorName || "").toLowerCase().includes(q)) : allActive;
-      if (countBadge) countBadge.textContent = `${filteredList.length} Active`;
-
-      if (filteredList.length > 0 && (!selectedRadarRoomId || !filteredList.some(x => x.roomId === selectedRadarRoomId))) {
-        selectedRadarRoomId = filteredList[0].roomId;
-      } else if (!filteredList.length) selectedRadarRoomId = "";
-
-      const sideBtn = document.getElementById("side-login-pin-btn");
-      sideBtn.textContent = (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId])
-        ? `🔓 Login (${liveRadarRooms[selectedRadarRoomId].creatorName})`
-        : "🔓 Login PIN";
-
-      if (!filteredList.length) {
-        container.innerHTML = `<div style="margin:auto;padding:8px;text-align:center;font-size:11px;color:rgba(251,207,232,0.72);">యాక్టివ్ రూమ్స్ లేవు • పేరు & PIN కొట్టి Create Room నొక్కండి (Max 50)</div>`;
-        return;
+    function renderRoomsList() {
+      const q = document.getElementById("room-search").value.trim().toLowerCase();
+      const list = Object.values(roomsMap).filter((r) => !q || (r.name || "").toLowerCase().includes(q));
+      document.getElementById("rooms-count-badge").textContent = `${list.length} Active`;
+      if (list.length && !list.some((r) => r.roomId === selectedRoomId)) {
+        selectedRoomId = list[0].roomId;
+      } else if (!list.length) {
+        selectedRoomId = "";
       }
 
-      container.innerHTML = filteredList.map(r => {
-        const isSelected = (r.roomId === selectedRadarRoomId);
-        const cap = Math.min(50, Number(r.capacity) || 50);
-        const curCount = Number(r.onlineCount) || 1;
-        const isFull = curCount >= cap && r.creatorDevice !== myDeviceId;
-        const showTeaser = r.teaser && !r.teaserBurned && curCount <= 1;
-        return `
-          <div onclick="selectRadarRoomRow('${r.roomId}')" class="room-row-card ${isSelected ? "selected-room" : ""}">
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span style="font-size:12px;font-weight:800;color:#FFF;">🔹 ${r.creatorName}</span>
-                <span style="color:#34D399;font-family:monospace;font-size:9.5px;font-weight:800;">🟢 ${curCount}/${cap}</span>
+      document.getElementById("rooms-list").innerHTML = list.length
+        ? list.map((r) => {
+            const cap = Number(r.capacity) || 50;
+            const count = Number(r.onlineCount) || 1;
+            const full = count >= cap && r.creatorId !== myId;
+            return `
+              <div class="room-item ${r.roomId === selectedRoomId ? "selected" : ""}" data-id="${escapeHtml(r.roomId)}">
+                <div>
+                  <strong style="font-size:12px;">🔹 ${escapeHtml(r.name)}</strong>
+                  <span style="font-size:10px;color:#34D399;margin-left:6px;">${count}/${cap}</span>
+                  ${r.note && !r.noteBurned ? `<div style="font-size:10.5px;color:#FDE68A;">💬 ${escapeHtml(r.note)}</div>` : ""}
+                </div>
+                <button type="button" class="join-room-trigger" data-id="${escapeHtml(r.roomId)}" ${full ? "disabled" : ""} style="padding:4px 9px;border-radius:999px;border:none;background:${full ? "#4B5563" : "#10B981"};color:#022C22;font-size:10.5px;font-weight:800;">
+                  ${full ? "Full" : "Join"}
+                </button>
               </div>
-              ${showTeaser ? `<p style="margin:2px 0 0;font-size:10.5px;color:#FDE68A;">💬 "${r.teaser}"</p>` : ""}
-            </div>
-            <button type="button" onclick="event.stopPropagation(); openJoinModalForRoom('${r.roomId}')" ${isFull ? "disabled" : ""} style="padding:4px 9px;border-radius:999px;border:none;background:${isFull ? "#4B5563" : "#10B981"};color:${isFull ? "#E5E7EB" : "#022C22"};font-size:10.5px;font-weight:800;">
-              ${isFull ? "🚫 Full (50)" : "🔓 Join"}
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
+            `;
+          }).join("")
+        : `<div style="font-size:11px;color:#FBCFE8;text-align:center;padding:8px;">యాక్టివ్ రూమ్స్ లేవు. క్రింద Create Room నొక్కండి.</div>`;
 
-    document.getElementById("side-login-pin-btn").addEventListener("click", () => {
-      if (selectedRadarRoomId && liveRadarRooms[selectedRadarRoomId]) openJoinModalForRoom(selectedRadarRoomId);
-      else {
-        pendingJoinTargetRoom = null;
-        document.getElementById("join-modal-title").textContent = "🔓 Login with Secret PIN";
-        document.getElementById("join-word-box").hidden = false;
-        document.getElementById("join-pin-modal").showModal();
-      }
-    });
-
-    window.openJoinModalForRoom = function (roomId) {
-      const r = liveRadarRooms[roomId];
-      if (!r) return showToast("⚠️ రూమ్ అందుబాటులో లేదు!");
-      const cap = Math.min(50, Number(r.capacity) || 50);
-      const curCount = Number(r.onlineCount) || 1;
-      if (curCount >= cap && r.creatorDevice !== myDeviceId) {
-        return showToast(`🚫 Room Full (${cap}/${cap})! కొత్త వాళ్ళకి ఎంట్రీ లేదు.`);
-      }
-      pendingJoinTargetRoom = r;
-      document.getElementById("join-modal-title").textContent = `🔓 Join • ${r.creatorName} (${curCount}/${cap})`;
-      document.getElementById("join-word-box").hidden = !r.hasWord;
-      document.getElementById("join-word-input").value = "";
-      document.getElementById("join-pin-input").value = "";
-      document.getElementById("join-pin-modal").showModal();
-    };
-
-    document.getElementById("join-pin-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const pin = normalizePin(document.getElementById("join-pin-input").value);
-      const word = normalizeWord(document.getElementById("join-word-input").value);
-      const r = pendingJoinTargetRoom || Object.values(liveRadarRooms).find(x => x.authHash === computeStrictAuthHash(x.roomId, word, pin));
-      if (!r || (r.authHash && computeStrictAuthHash(r.roomId, word, pin) !== r.authHash)) return showToast("❌ తప్పు PIN లేదా Secret Word!");
-
-      const cap = Math.min(50, Number(r.capacity) || 50);
-      const isCreatorReentering = (r.creatorDevice === myDeviceId);
-      const curCount = Number(r.onlineCount) || 1;
-      if (!isCreatorReentering && curCount >= cap) {
-        return showToast(`🚫 Room Full (${cap}/${cap})!`);
-      }
-
-      const savedNick = document.getElementById("room-nickname-input").value.trim();
-      myNickname = isCreatorReentering ? r.creatorName : (savedNick || `Member-${shortUserCode}`);
-      isCreatorOfActiveRoom = isCreatorReentering;
-      activeRoomId = r.roomId;
-      activeRoomKey = buildRoomCompositeKey(word, pin);
-      activeRoomDisplayLabel = r.hasWord ? `${r.creatorName} (${word})` : `${r.creatorName}'s Room`;
-      selectedCapacity = cap;
-      activeRoomLockType = r.lockType || "mutual";
-      document.getElementById("new-room-alert-banner").hidden = true;
-
-      r.teaserBurned = true; r.teaser = "";
-      r.onlineCount = Math.min(cap, isCreatorReentering ? Math.max(1, curCount) : curCount + 1);
-      r.updatedAt = Date.now(); r.expiresAt = Date.now() + IDLE_ROOM_MS;
-      writeRoomToDb(r.roomId, r);
-
-      document.getElementById("join-pin-modal").close();
-      updateRoomScreenState();
-      attachRoomMessageListener(activeRoomId);
-      sendHeartbeatPing(false);
-    });
-
-    document.getElementById("create-room-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const creatorName = document.getElementById("room-nickname-input").value.trim();
-      const pin = normalizePin(document.getElementById("room-pin-input").value);
-      const word = normalizeWord(document.getElementById("room-word-input").value);
-      const teaser = document.getElementById("room-teaser-input").value.trim();
-
-      if (!creatorName || pin.length < 4) return showToast("❌ పేరు & కనీసం 4 అంకెల PIN ఇవ్వండి!");
-      setStore("msh_my_nickname", creatorName);
-
-      const roomId = "rm_" + myDeviceId + "_" + Date.now().toString(36);
-      const lockType = document.getElementById("lock-expiry-select").value;
-      const cap = Math.min(50, selectedCapacity || 50);
-      const now = Date.now();
-      const radarObj = {
-        roomId, authHash: computeStrictAuthHash(roomId, word, pin),
-        creatorName, creatorDevice: myDeviceId, hasWord: Boolean(word),
-        teaser, teaserBurned: false, capacity: cap,
-        onlineCount: 1, lockType, expired: false, burned: false, updatedAt: now, expiresAt: now + IDLE_ROOM_MS
-      };
-      announcedRoomIds.add(roomId);
-      writeRoomToDb(roomId, radarObj);
-
-      myNickname = creatorName; isCreatorOfActiveRoom = true; activeRoomId = roomId;
-      activeRoomKey = buildRoomCompositeKey(word, pin);
-      activeRoomDisplayLabel = word ? `${creatorName} (${word})` : `${creatorName}'s Room`;
-      activeRoomLockType = lockType; selectedCapacity = cap;
-
-      document.getElementById("room-pin-input").value = "";
-      document.getElementById("room-teaser-input").value = "";
-      updateRoomScreenState();
-      attachRoomMessageListener(activeRoomId);
-      sendHeartbeatPing(false);
-    });
-
-    function sendHeartbeatPing(isLeaving = false) {
-      if (!activeRoomId || !activeRoomKey) return;
-      const now = Date.now();
-      const hb = {
-        id: "hb_" + myDeviceId + "_" + (isLeaving ? "exit_" + now : Math.floor(now / 3000)),
-        roomId: activeRoomId, sender: myNickname || "Member", deviceId: myDeviceId,
-        kind: "heartbeat", left: Boolean(isLeaving), ts: now, expiresAt: now + 30000
-      };
-      set(ref(db, `roomMessages/${activeRoomId}/${hb.id}`), hb).catch(() => {});
-    }
-
-    function updateRoomMemberCounterLabel() {
-      const labelEl = document.getElementById("partner-presence-label");
-      if (!labelEl || !activeRoomId) return;
-      const r = liveRadarRooms[activeRoomId];
-      const cap = Math.min(50, Number(r?.capacity) || selectedCapacity || 50);
-      const count = Math.min(cap, getRoomActiveMemberCount(activeRoomId, r));
-      labelEl.textContent = `🟢 ${count}/${cap} Members • Unlimited 30s Msg`;
-    }
-
-    function attachRoomMessageListener(roomId) {
-      if (typeof unsubscribeRoomMsgs === "function") { unsubscribeRoomMsgs(); unsubscribeRoomMsgs = null; }
-      roomMessagesCache = [];
-      if (!roomId) return;
-      unsubscribeRoomMsgs = onValue(ref(db, `roomMessages/${roomId}`), (snap) => {
-        const val = snap.val() || {}, now = Date.now(), list = [];
-        Object.entries(val).forEach(([msgId, m]) => {
-          if (!m) return;
-          if (m.burned || (m.expiresAt && now >= m.expiresAt)) {
-            remove(ref(db, `roomMessages/${roomId}/${msgId}`)).catch(() => {});
-            return;
-          }
-          if (m.deviceId && m.deviceId !== myDeviceId) {
-            activeMembersMap[m.deviceId] = { name: m.sender || "Member", ts: now, left: Boolean(m.left) };
-          }
-          if (m.kind === "heartbeat" || !m.cipher) return;
-          const isBrandNew = !seenEventIds.has(m.id) && (m.ts || now) > (SESSION_BOOT_TS - 120000);
-          seenEventIds.add(m.id);
-          if (isBrandNew && m.deviceId !== myDeviceId) {
-            const plainPreview = decipherWithKey(m.cipher, activeRoomKey) || "";
-            startContinuousSecretAlert(m.sender || "Member", m.kind === "text" ? plainPreview : `New ${m.kind}`);
-          }
-          list.push(m);
+      document.querySelectorAll(".room-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedRoomId = el.dataset.id;
+          renderRoomsList();
         });
-        list.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        roomMessagesCache = list;
-        updateRoomMemberCounterLabel();
-        renderRoomMessages();
+      });
+
+      document.querySelectorAll(".join-room-trigger").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openJoinDialog(btn.dataset.id);
+        });
       });
     }
 
-    function lockAndExitRoom(toastMsg, forceBurnRoom) {
-      const closingRoomId = activeRoomId;
-      sendHeartbeatPing(true);
-      const r = closingRoomId ? liveRadarRooms[closingRoomId] : null;
-      if (forceBurnRoom) {
-        if (closingRoomId) {
-          writeRoomToDb(closingRoomId, { expired: true, burned: true });
-          remove(ref(db, `roomMessages/${closingRoomId}`)).catch(() => {});
-        }
-      } else if (closingRoomId && r) {
-        const nextCount = Math.max(1, (Number(r.onlineCount) || 1) - (isCreatorOfActiveRoom ? 0 : 1));
-        if (isCreatorOfActiveRoom && nextCount <= 1 && activeRoomLockType === "1time") {
-          writeRoomToDb(closingRoomId, { expired: true, burned: true });
-          remove(ref(db, `roomMessages/${closingRoomId}`)).catch(() => {});
-        } else {
-          r.onlineCount = nextCount;
-          r.updatedAt = Date.now();
-          writeRoomToDb(closingRoomId, r);
-        }
-      }
-      if (typeof unsubscribeRoomMsgs === "function") { unsubscribeRoomMsgs(); unsubscribeRoomMsgs = null; }
-      activeRoomId = ""; activeRoomKey = ""; activeMembersMap = {}; roomMessagesCache = [];
-      updateRoomScreenState();
-      if (toastMsg) showToast(toastMsg);
-    }
-
-    function updateRoomScreenState() {
-      document.getElementById("secret-global-off-box").hidden = isSecretRoomGlobalOn;
-      document.getElementById("user-secret-off-box").hidden = !(isSecretRoomGlobalOn && !isUserSecretPowerOn && !activeRoomKey);
-      document.getElementById("secret-lobby-scroll").hidden = !(isSecretRoomGlobalOn && isUserSecretPowerOn);
-
-      if (activeRoomId && activeRoomKey && isSecretRoomGlobalOn) {
-        document.getElementById("main-app-header").hidden = true;
-        document.getElementById("secret-lobby-screen").hidden = true;
-        document.getElementById("secret-room-screen").hidden = false;
-        document.getElementById("active-room-title").textContent = `🔓 ${activeRoomDisplayLabel}`;
-        updateSecretMsgAlertButtonUI();
-        updateRoomMemberCounterLabel();
-        renderRoomMessages();
-      } else {
-        stopContinuousSecretBeep();
-        document.getElementById("main-app-header").hidden = false;
-        document.getElementById("secret-lobby-screen").hidden = false;
-        document.getElementById("secret-room-screen").hidden = true;
-        renderLiveRoomsRadar();
-      }
-    }
-
-    document.getElementById("exit-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Exited", false));
-    document.getElementById("bottom-back-room-btn").addEventListener("click", () => lockAndExitRoom("🔒 Room Exited", false));
-    document.getElementById("burn-room-now-btn").addEventListener("click", () => lockAndExitRoom("💥 Room Cleared", true));
-
-    document.getElementById("user-secret-power-btn").addEventListener("click", () => {
-      isUserSecretPowerOn = !isUserSecretPowerOn;
-      setStore("msh_user_secret_power", isUserSecretPowerOn);
-      document.getElementById("user-secret-power-btn").textContent = isUserSecretPowerOn ? "● ON" : "○ OFF";
-      updateRoomScreenState();
+    let chosenCap = 50;
+    document.querySelectorAll(".cap-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        chosenCap = Number(b.dataset.cap);
+        document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("active", x === b));
+      });
     });
 
-    document.querySelectorAll(".quick-emoji-btn").forEach(btn =>
-      btn.addEventListener("click", () => sendSecretPayload("text", btn.dataset.emoji))
-    );
+    document.getElementById("create-room-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("room-name-input").value.trim();
+      const note = document.getElementById("room-note-input").value.trim();
+      const word = document.getElementById("room-word-input").value.trim().toLowerCase();
+      const pin = document.getElementById("room-pin-input").value.trim();
+      const mode = document.getElementById("room-mode-select").value;
 
-    document.getElementById("share-live-loc-btn").addEventListener("click", () => {
-      if (!navigator.geolocation) return showToast("📍 GPS సపోర్ట్ లేదు");
-      navigator.geolocation.getCurrentPosition(pos => {
-        sendSecretPayload("location", `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`);
-        showToast("📍 Location Sent (30s)");
-      }, () => showToast("📍 Location Permission ఇవ్వండి!"));
-    });
+      if (!name || pin.length < 4) return showToast("పేరు & 4+ అంకెల PIN ఇవ్వండి!");
 
-    const secretPhotoInput = document.getElementById("secret-photo-input");
-    document.getElementById("secret-photo-btn").addEventListener("click", () => secretPhotoInput.click());
-    secretPhotoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !activeRoomKey) return;
-      const reader = new FileReader();
-      reader.onload = async ev => {
-        const comp = await compressImageDataUrl(ev.target.result, 260, 0.52);
-        if (comp) {
-          sendSecretPayload("photo", comp);
-          showToast("📷 Photo Sent (30s wipe)");
-        }
-      };
-      reader.readAsDataURL(file);
-      secretPhotoInput.value = "";
-    });
-
-    window.openPhotoZoom = function (ev, imgSrc) {
-      ev.stopPropagation();
-      document.getElementById("zoomed-secret-img").src = imgSrc;
-      document.getElementById("photo-zoom-modal").showModal();
-    };
-
-    function renderRoomMessages() {
-      const feed = document.getElementById("whisper-feed");
-      if (!activeRoomKey || !feed) return;
+      const roomId = "rm_" + Date.now();
       const now = Date.now();
-      const visibleMsgs = roomMessagesCache.filter(m => !m.burned && (!m.expiresAt || now < m.expiresAt));
-      if (!visibleMsgs.length) {
-        feed.innerHTML = `<div style="margin:auto;max-width:260px;background:#260D19;border:1px solid rgba(244,63,94,0.3);color:#FCE7F3;font-size:11.5px;padding:10px 14px;border-radius:14px;text-align:center;">🔓 <strong>${activeRoomDisplayLabel}</strong><br>Unlimited messages • ప్రతి మెసేజ్ 30s లో డిలీట్ అవుతుంది</div>`;
-        return;
+      const roomObj = {
+        roomId,
+        name,
+        note,
+        noteBurned: false,
+        hasWord: Boolean(word),
+        pinHash: simpleHash(`${roomId}:${word}:${pin}`),
+        creatorId: myId,
+        capacity: chosenCap,
+        onlineCount: 1,
+        mode,
+        burned: false,
+        expiresAt: now + ROOM_TTL_MS
+      };
+
+      await set(ref(db, `rooms/${roomId}`), roomObj);
+      activeRoom = roomObj;
+      activeCryptoKey = await deriveAesKey(`${word}:${pin}`);
+      document.getElementById("room-pin-input").value = "";
+      document.getElementById("room-note-input").value = "";
+      enterSecretRoomUI();
+    });
+
+    const joinModal = document.getElementById("join-modal");
+    document.getElementById("login-selected-room-btn").addEventListener("click", () => {
+      if (!selectedRoomId || !roomsMap[selectedRoomId]) return showToast("ముందు రూమ్ ఎంచుకోండి!");
+      openJoinDialog(selectedRoomId);
+    });
+
+    function openJoinDialog(roomId) {
+      const r = roomsMap[roomId];
+      if (!r) return;
+      joinTargetRoom = r;
+      document.getElementById("join-modal-title").textContent = `🔓 Join ${r.name}`;
+      const wInp = document.getElementById("join-word-input");
+      wInp.hidden = !r.hasWord;
+      wInp.value = "";
+      document.getElementById("join-pin-input").value = "";
+      joinModal.showModal();
+    }
+
+    document.getElementById("close-join-modal-btn").addEventListener("click", () => joinModal.close());
+
+    document.getElementById("join-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!joinTargetRoom) return;
+      const word = document.getElementById("join-word-input").value.trim().toLowerCase();
+      const pin = document.getElementById("join-pin-input").value.trim();
+
+      if (simpleHash(`${joinTargetRoom.roomId}:${word}:${pin}`) !== joinTargetRoom.pinHash) {
+        return showToast("❌ తప్పు PIN లేదా Secret Word!");
       }
-      feed.innerHTML = visibleMsgs.map(m => {
-        const isMine = (m.deviceId === myDeviceId);
-        const decoded = decipherWithKey(m.cipher, activeRoomKey) || "";
-        const secsLeft = m.expiresAt ? Math.max(1, Math.ceil((m.expiresAt - now) / 1000)) : 30;
-        let bodyHtml = "";
-        if (m.kind === "photo" && decoded.startsWith("data:image")) {
-          bodyHtml = `<img onclick="openPhotoZoom(event, '${decoded}')" src="${decoded}" alt="Photo" style="margin-top:4px;max-width:150px;max-height:120px;border-radius:10px;">`;
-        } else if (m.kind === "location" && decoded.startsWith("https://maps.google.com")) {
-          bodyHtml = `<a href="${decoded}" target="_blank" style="margin-top:4px;padding:5px 9px;border-radius:9px;background:#0284C7;color:#FFF;font-size:11px;font-weight:800;text-decoration:none;display:inline-block;">📍 Open Location</a>`;
-        } else {
-          bodyHtml = `<p style="margin:2px 0 0;font-size:13px;line-height:1.35;word-break:break-word;white-space:pre-wrap;">${decoded}</p>`;
+
+      const updated = {
+        ...joinTargetRoom,
+        note: "",
+        noteBurned: true,
+        onlineCount: Math.min(Number(joinTargetRoom.capacity) || 50, (Number(joinTargetRoom.onlineCount) || 1) + 1),
+        expiresAt: Date.now() + ROOM_TTL_MS
+      };
+      await set(ref(db, `rooms/${joinTargetRoom.roomId}`), updated);
+      activeRoom = updated;
+      activeCryptoKey = await deriveAesKey(`${word}:${pin}`);
+      joinModal.close();
+      enterSecretRoomUI();
+    });
+
+    function enterSecretRoomUI() {
+      document.getElementById("main-header").hidden = true;
+      document.getElementById("secret-lobby").hidden = true;
+      document.getElementById("secret-chat").hidden = false;
+      document.getElementById("active-room-title").textContent = `🔓 ${activeRoom.name}`;
+      document.getElementById("active-room-meta").textContent = `🟢 ${activeRoom.onlineCount}/${activeRoom.capacity} • 30s Auto-Wipe`;
+
+      if (unsubRoomMsgs) unsubRoomMsgs();
+      unsubRoomMsgs = onValue(ref(db, `roomMessages/${activeRoom.roomId}`), async (snap) => {
+        const now = Date.now();
+        const val = snap.val() || {};
+        const parsed = [];
+        for (const [id, m] of Object.entries(val)) {
+          if (!m || !m.cipher) continue;
+          if (m.expiresAt && now >= m.expiresAt) {
+            remove(ref(db, `roomMessages/${activeRoom.roomId}/${id}`));
+            continue;
+          }
+          const plain = await decryptSecret(m.cipher, activeCryptoKey);
+          parsed.push({ ...m, plain });
         }
-        return `
-          <div style="align-self:${isMine ? "flex-end" : "flex-start"};max-width:85%;border-radius:14px;padding:6px 10px;background:${isMine ? "#BE185D" : "#28101B"};border:${isMine ? "none" : "1px solid rgba(244,63,94,0.28)"};color:#FFF;">
-            <div style="display:flex;justify-content:space-between;gap:10px;font-size:9.5px;font-weight:800;color:#FBCFE8;">
-              <span>${isMine ? `${m.sender} (You)` : m.sender}</span>
-              <span class="burn-badge" style="padding:1px 6px;border-radius:999px;background:#E11D48;color:#FFF;font-family:monospace;font-size:9.5px;">🔥 ${secsLeft}s</span>
-            </div>
-            ${bodyHtml}
-          </div>
-        `;
-      }).join("");
+        parsed.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        roomMsgs = parsed;
+        renderSecretFeed();
+      });
+    }
+
+    function renderSecretFeed() {
+      const feed = document.getElementById("secret-feed");
+      const now = Date.now();
+      const visible = roomMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
+      feed.innerHTML = visible.length
+        ? visible.map((m) => {
+            const mine = m.senderId === myId;
+            const sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+            return `
+              <div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:84%;padding:7px 10px;border-radius:12px;background:${mine ? "#BE185D" : "#2A101D"};color:#FFF;">
+                <div style="font-size:9.5px;font-weight:800;color:#FBCFE8;display:flex;justify-content:space-between;gap:10px;">
+                  <span>${mine ? "You" : escapeHtml(m.sender || "Member")}</span>
+                  <span>🔥 ${sec}s</span>
+                </div>
+                <div style="font-size:13px;margin-top:2px;word-break:break-word;">${escapeHtml(m.plain)}</div>
+              </div>
+            `;
+          }).join("")
+        : `<div style="margin:auto;font-size:11.5px;color:#FBCFE8;text-align:center;">ప్రతి మెసేజ్ 30 సెకన్లలో ఆటోమేటిక్‌గా డిలీట్ అవుతుంది</div>`;
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function sendSecretPayload(kind, plainContent) {
-      if (!plainContent || !activeRoomId || !activeRoomKey) return;
-      const now = Date.now();
-      const msgObj = {
-        id: "rm_" + now + "_" + Math.random().toString(36).slice(2, 6),
-        roomId: String(activeRoomId), sender: myNickname || "Member", deviceId: myDeviceId,
-        kind, cipher: cipherWithKey(plainContent, activeRoomKey), ts: now, expiresAt: now + THIRTY_SEC_MS
-      };
-      seenEventIds.add(msgObj.id);
-      roomMessagesCache.push(msgObj);
-      renderRoomMessages();
-      set(ref(db, `roomMessages/${activeRoomId}/${msgObj.id}`), msgObj).catch(() => {});
-    }
-
-    document.getElementById("whisper-form").addEventListener("submit", e => {
+    document.getElementById("secret-msg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const inp = document.getElementById("whisper-text");
-      const txt = inp.value.trim();
-      if (!txt || !activeRoomKey) return;
-      sendSecretPayload("text", txt);
+      if (!activeRoom) return;
+      const inp = document.getElementById("secret-msg-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      const now = Date.now();
+      const id = "sm_" + now + "_" + Math.random().toString(36).slice(2, 5);
+      const cipher = await encryptSecret(text, activeCryptoKey);
+      await set(ref(db, `roomMessages/${activeRoom.roomId}/${id}`), {
+        id,
+        senderId: myId,
+        sender: myId.slice(2).toUpperCase(),
+        cipher,
+        ts: now,
+        expiresAt: now + MSG_TTL_MS
+      });
       inp.value = "";
     });
 
-    // ================= ADMIN CONTROLS =================
-    const adminServiceForm = document.getElementById("admin-service-form");
-    adminServiceForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("srv-title-input").value.trim();
-      const price = document.getElementById("srv-price-input").value.trim();
-      const desc = document.getElementById("srv-desc-input").value.trim();
-      const editId = document.getElementById("srv-edit-id").value;
-
-      if (!editId && liveServicesList.length >= MAX_RATE_ITEMS) {
-        return showToast("⚠️ గరిష్టంగా 16 ఐటమ్స్ మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
+    function exitSecretRoom(burn = false) {
+      if (unsubRoomMsgs) { unsubRoomMsgs(); unsubRoomMsgs = null; }
+      if (activeRoom && burn) {
+        remove(ref(db, `rooms/${activeRoom.roomId}`));
+        remove(ref(db, `roomMessages/${activeRoom.roomId}`));
+        showToast("💥 Room Cleared");
       }
-
-      const itemId = editId || ("r_" + Date.now());
-      const existing = liveServicesList.find(x => x.id === editId);
-      const payload = { id: itemId, order: existing ? (existing.order || 50) : (liveServicesList.length + 1), title, price, desc, updatedAt: Date.now() };
-      set(ref(db, `services/${itemId}`), payload).catch(() => {});
-      document.getElementById("srv-edit-id").value = "";
-      document.getElementById("srv-cancel-edit-btn").hidden = true;
-      adminServiceForm.reset();
-      showToast("💾 Rate Row Saved Live!");
-    });
-
-    document.getElementById("srv-cancel-edit-btn").addEventListener("click", () => {
-      document.getElementById("srv-edit-id").value = "";
-      document.getElementById("srv-cancel-edit-btn").hidden = true;
-      adminServiceForm.reset();
-    });
-
-    window.editServiceItem = function (id) {
-      const s = liveServicesList.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("srv-edit-id").value = s.id;
-      document.getElementById("srv-title-input").value = s.title;
-      document.getElementById("srv-price-input").value = s.price;
-      document.getElementById("srv-desc-input").value = s.desc;
-      document.getElementById("srv-cancel-edit-btn").hidden = false;
-    };
-
-    window.deleteServiceItem = function (id) {
-      remove(ref(db, `services/${id}`)).catch(() => {});
-      showToast("🗑️ Row Deleted");
-    };
-
-    const adminDownForm = document.getElementById("admin-down-form");
-    adminDownForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("down-title-input").value.trim();
-      const tag = document.getElementById("down-tag-input").value.trim();
-      const desc = document.getElementById("down-desc-input").value.trim();
-      const editId = document.getElementById("down-edit-id").value;
-      const itemId = editId || ("down_" + Date.now());
-      const payload = { id: itemId, title, tag, desc, updatedAt: Date.now() };
-      set(ref(db, `downIdeas/${itemId}`), payload).catch(() => {});
-      document.getElementById("down-edit-id").value = "";
-      document.getElementById("down-cancel-edit-btn").hidden = true;
-      adminDownForm.reset();
-      showToast("💾 Down Card Saved Live!");
-    });
-
-    document.getElementById("down-cancel-edit-btn").addEventListener("click", () => {
-      document.getElementById("down-edit-id").value = "";
-      document.getElementById("down-cancel-edit-btn").hidden = true;
-      adminDownForm.reset();
-    });
-
-    window.editDownItem = function (id) {
-      const d = liveDownList.find(x => x.id === id);
-      if (!d) return;
-      document.getElementById("down-edit-id").value = d.id;
-      document.getElementById("down-title-input").value = d.title;
-      document.getElementById("down-tag-input").value = d.tag;
-      document.getElementById("down-desc-input").value = d.desc;
-      document.getElementById("down-cancel-edit-btn").hidden = false;
-    };
-
-    window.deleteDownItem = function (id) {
-      remove(ref(db, `downIdeas/${id}`)).catch(() => {});
-      showToast("🗑️ Down Card Deleted");
-    };
-
-    window.approvePendingItem = function (id) {
-      const item = livePendingList.find(x => x.id === id);
-      if (!item) return;
-      remove(ref(db, `pendingApprovals/${id}`)).catch(() => {});
-      if (item.cat === "job") {
-        set(ref(db, `publicJobs/${id}`), { id, title: item.f1, pay: `${item.f2} • ${item.f3}`, area: item.f3, expiresAt: Date.now() + SEVEN_DAYS_MS }).catch(() => {});
-      } else {
-        set(ref(db, `publicOlx/${id}`), { id, title: item.f1, price: item.f2, area: item.f3, photo: item.photo || "", expiresAt: Date.now() + SEVEN_DAYS_MS }).catch(() => {});
-      }
-      showToast("✅ Approved & Live (7 Days)");
-    };
-
-    window.rejectPendingItem = function (id) {
-      remove(ref(db, `pendingApprovals/${id}`)).catch(() => {});
-      showToast("🗑️ Rejected");
-    };
-
-    window.clearAllChatsAdmin = function () {
-      remove(ref(db, "rooms")).catch(() => {});
-      remove(ref(db, "roomMessages")).catch(() => {});
-      remove(ref(db, "liveChat")).catch(() => {});
-      showToast("🧹 All Chats Cleared");
-    };
-
-    const cctvTabBtn = document.getElementById("admin-cctv-tab-btn");
-    document.getElementById("admin-toggle-btn").addEventListener("click", () => {
-      if (isAdminUnlocked) {
-        isAdminUnlocked = false;
-        document.getElementById("admin-lock-icon").textContent = "🔒";
-        document.getElementById("admin-status-text").textContent = "Admin";
-        cctvTabBtn.hidden = true;
-        openView("view-services");
-      } else if (prompt("Admin PIN:") === ADMIN_PIN) {
-        isAdminUnlocked = true;
-        document.getElementById("admin-lock-icon").textContent = "🔓";
-        document.getElementById("admin-status-text").textContent = "ON";
-        cctvTabBtn.hidden = false;
-        openView("view-cctv");
-        renderCctvAdmin();
-      } else {
-        showToast("❌ తప్పు PIN!");
-      }
-    });
-
-    document.getElementById("admin-secret-power-btn").addEventListener("click", () => {
-      isSecretRoomGlobalOn = !isSecretRoomGlobalOn;
-      setStore("msh_secret_global_on", isSecretRoomGlobalOn);
-      updateRoomScreenState();
-      renderCctvAdmin();
-    });
-
-    function renderCctvAdmin() {
-      if (!isAdminUnlocked) return;
-      document.getElementById("admin-services-manage-list").innerHTML = liveServicesList.slice(0, MAX_RATE_ITEMS).map((s, idx) => `
-        <div style="padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.38);display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <div style="min-width:0;">
-            <strong style="color:#FDE68A;">${idx + 1}. ${s.title}</strong> — <span style="color:#6EE7B7;font-weight:800;">${s.price}</span>
-            <div style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.desc}</div>
-          </div>
-          <div style="display:flex;gap:4px;flex-shrink:0;">
-            <button onclick="editServiceItem('${s.id}')" class="btn-gold" style="padding:3px 8px;font-size:10px;">Edit</button>
-            <button onclick="deleteServiceItem('${s.id}')" style="padding:3px 7px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10px;font-weight:700;">Del</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("admin-down-manage-list").innerHTML = liveDownList.map(d => `
-        <div style="padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.38);display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <div style="min-width:0;">
-            <strong style="color:#FDE68A;">${d.title}</strong> — <span style="color:#FBBF24;font-weight:800;">[${d.tag}]</span>
-            <div style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.desc}</div>
-          </div>
-          <div style="display:flex;gap:4px;flex-shrink:0;">
-            <button onclick="editDownItem('${d.id}')" class="btn-gold" style="padding:3px 8px;font-size:10px;">Edit</button>
-            <button onclick="deleteDownItem('${d.id}')" style="padding:3px 7px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10px;font-weight:700;">Del</button>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("admin-pending-list").innerHTML = livePendingList.length
-        ? livePendingList.map(p => `<div style="padding:7px;border-radius:9px;background:rgba(0,0,0,0.4);display:flex;justify-content:space-between;align-items:center;gap:6px;"><div><strong style="color:#FCD34D;">[${p.cat}]</strong> ${p.f1} (${p.f2}) ${p.photo ? "📷" : ""}</div><div style="display:flex;gap:4px;"><button onclick="approvePendingItem('${p.id}')" class="btn-emerald">✅</button><button onclick="rejectPendingItem('${p.id}')" style="padding:4px 9px;border-radius:999px;border:none;background:#DC2626;color:#FFF;font-size:10.5px;font-weight:700;">✖</button></div></div>`).join("")
-        : `<span style="opacity:0.65;">No pending approvals</span>`;
-
-      const secBtn = document.getElementById("admin-secret-power-btn");
-      secBtn.textContent = isSecretRoomGlobalOn ? "🔐 Secret Room: ON" : "🛑 Secret Room: OFF";
-      secBtn.style.background = isSecretRoomGlobalOn ? "#059669" : "#DC2626";
+      activeRoom = null;
+      activeCryptoKey = null;
+      roomMsgs = [];
+      document.getElementById("main-header").hidden = false;
+      document.getElementById("secret-chat").hidden = true;
+      document.getElementById("secret-lobby").hidden = false;
     }
 
-    setInterval(() => {
-      renderRoomMessages();
-      renderLiveRoomsRadar();
-      renderFlashChat();
-      renderJobs();
-      renderOlx();
-      if (activeRoomId) {
-        updateRoomMemberCounterLabel();
-        sendHeartbeatPing(false);
+    document.getElementById("exit-room-btn").addEventListener("click", () => exitSecretRoom(false));
+    document.getElementById("burn-room-btn").addEventListener("click", () => exitSecretRoom(true));
+
+    // =====================================================================
+    // 8. ADMIN PANEL
+    // =====================================================================
+    document.getElementById("admin-btn").addEventListener("click", () => {
+      if (adminUnlocked) {
+        adminUnlocked = false;
+        document.getElementById("admin-icon").textContent = "🔒";
+        document.getElementById("admin-label").textContent = "Admin";
+        document.getElementById("admin-tab-btn").hidden = true;
+        switchView("view-services");
+      } else if (prompt("Admin PIN:") === ADMIN_PIN) {
+        adminUnlocked = true;
+        document.getElementById("admin-icon").textContent = "🔓";
+        document.getElementById("admin-label").textContent = "ON";
+        document.getElementById("admin-tab-btn").hidden = false;
+        switchView("view-admin");
+        renderAdminPending();
+      } else {
+        showToast("❌ తప్పు PIN");
       }
-    }, 3000);
+    });
+
+    document.getElementById("admin-srv-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (servicesData.length >= MAX_SERVICES) {
+        return showToast("గరిష్టంగా 16 సర్వీసులు మాత్రమే!");
+      }
+      const id = "s_" + Date.now();
+      set(ref(db, `services/${id}`), {
+        id,
+        order: servicesData.length + 1,
+        title: document.getElementById("adm-srv-title").value.trim(),
+        price: document.getElementById("adm-srv-price").value.trim(),
+        desc: document.getElementById("adm-srv-desc").value.trim()
+      });
+      e.target.reset();
+      showToast("✅ Service Added");
+    });
+
+    function renderAdminPending() {
+      const box = document.getElementById("admin-pending-list");
+      if (!box) return;
+      box.innerHTML = pendingData.length
+        ? pendingData.map((p) => `
+            <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;">
+              <div><strong>[${escapeHtml(p.cat)}]</strong> ${escapeHtml(p.f1)} (${escapeHtml(p.f2)})</div>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="btn-primary app-ok" data-id="${escapeHtml(p.id)}">✅</button>
+                <button type="button" class="btn-danger app-no" data-id="${escapeHtml(p.id)}">✖</button>
+              </div>
+            </div>
+          `).join("")
+        : `<span style="font-size:11px;opacity:0.7;">Pending items లేవు</span>`;
+
+      box.querySelectorAll(".app-ok").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = pendingData.find((x) => x.id === b.dataset.id);
+          if (!item) return;
+          remove(ref(db, `pendingApprovals/${item.id}`));
+          if (item.cat === "job") {
+            set(ref(db, `publicJobs/${item.id}`), {
+              id: item.id, title: item.f1, pay: item.f2, area: item.f3, expiresAt: Date.now() + POST_TTL_MS
+            });
+          } else {
+            set(ref(db, `publicOlx/${item.id}`), {
+              id: item.id, title: item.f1, price: item.f2, area: item.f3, photo: item.photo || "", expiresAt: Date.now() + POST_TTL_MS
+            });
+          }
+          showToast("✅ Approved");
+        });
+      });
+
+      box.querySelectorAll(".app-no").forEach((b) => {
+        b.addEventListener("click", () => {
+          remove(ref(db, `pendingApprovals/${b.dataset.id}`));
+          showToast("🗑️ Rejected");
+        });
+      });
+    }
+
+    document.getElementById("wipe-all-chats-btn").addEventListener("click", () => {
+      remove(ref(db, "liveChat"));
+      remove(ref(db, "rooms"));
+      remove(ref(db, "roomMessages"));
+      showToast("🧹 Chats Wiped");
+    });
+
+    // Live countdown refresh every 1s for 30s messages
+    setInterval(() => {
+      renderLiveFeed();
+      if (activeRoom) renderSecretFeed();
+    }, 1000);
 
     renderServices();
-    renderDownIdeas();
+    renderIdeas();
     renderJobs();
     renderOlx();
-    updateRoomScreenState();
   </script>
 </body>
 </html>
