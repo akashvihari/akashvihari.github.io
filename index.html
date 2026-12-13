@@ -257,61 +257,58 @@
     }
 
     /* =====================================================================
-       4. SERVICES RATE CARD (16 ITEMS: 1-8 LEFT, 9-16 RIGHT)
+       4. ALL-IN-ONE LIGHT SERVICES RATE CARD (1-8 LEFT, 9-16 RIGHT)
        ===================================================================== */
-    .rate-box {
+    .srv-all-in-one {
       background: var(--surface);
-      border: 2px solid #1E3A8A;
+      border: 1.5px solid #1E3A8A;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .top-trust-strip {
-      background: #FEF3C7;
-      color: #92400E;
-      border-bottom: 1px solid #FDE68A;
-      font-size: 9.5px;
-      font-weight: 800;
-      text-align: center;
-      padding: 4px 8px;
-    }
-
-    .rate-banner {
-      background: #EFF6FF;
-      padding: 8px 10px;
-      border-bottom: 1.5px solid #1E3A8A;
-      text-align: center;
-    }
-
-    .rate-top-meta {
+    .srv-top-bar {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      padding: 7px 10px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 9.5px;
+      gap: 8px;
+    }
+
+    .srv-top-title {
+      margin: 0;
+      font-size: 13px;
       font-weight: 800;
-      margin-bottom: 5px;
     }
 
-    .pill-navy { background: #1E3A8A; color: #FFFFFF; padding: 2px 7px; border-radius: 999px; }
-    .pill-green { background: #15803D; color: #FFFFFF; padding: 2px 7px; border-radius: 999px; }
-
-    .rate-brand-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+    .srv-top-sub {
+      font-size: 9.5px;
+      color: #DBEAFE;
+      font-weight: 700;
     }
 
-    .rate-brand-line h2 { margin: 0; font-size: 17px; font-weight: 800; color: var(--danger); }
-    .rate-brand-line span { background: #1E3A8A; color: #FFFFFF; font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .srv-search-wrap {
+      padding: 6px;
+      background: #EFF6FF;
+      border-bottom: 1px solid #BFDBFE;
+    }
+
+    .srv-search-input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #93C5FD;
+      background: #FFFFFF;
+      font-size: 11px;
+    }
 
     .rate-grid-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
+      gap: 3px;
+      padding: 3px;
       background: #1E3A8A;
       align-items: start;
     }
@@ -332,8 +329,8 @@
       background: #1E3A8A;
     }
 
-    .rate-table th.chg-th { background: var(--danger); width: 54px; }
     .rate-table th.sr-th { width: 24px; }
+    .rate-table th.chg-th { background: var(--danger); width: 62px; }
 
     .rate-row { cursor: pointer; }
     .rate-row:nth-child(even) { background: #F8FAFC; }
@@ -341,7 +338,7 @@
 
     .rate-table td {
       border: 1px solid #E2E8F0;
-      padding: 6px 5px;
+      padding: 6px 4px;
       vertical-align: middle;
       line-height: 1.25;
     }
@@ -355,63 +352,27 @@
       background: #EFF6FF;
     }
 
-    .srv-cell { font-size: 9px; font-weight: 800; color: var(--text-main); word-break: break-word; }
-
-    .hot-badge {
-      display: inline-block;
-      margin-left: 3px;
-      padding: 1px 5px;
-      border-radius: 999px;
-      background: #FEE2E2;
-      color: #B91C1C;
-      font-size: 7px;
+    .srv-cell {
+      font-size: 9px;
       font-weight: 800;
-      vertical-align: middle;
+      color: var(--text-main);
+      word-break: break-word;
     }
-
-    .srv-sub { display: block; font-size: 7.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
 
     .chg-cell {
       text-align: right;
       font-weight: 800;
-      font-size: 9px;
+      font-size: 8.5px;
       color: #B91C1C;
       font-family: "Spline Sans Mono", monospace;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
     }
 
-    .chg-cell::after { content: " ›"; color: #64748B; font-weight: 800; }
-
-    .rate-footer {
-      background: #1E3A8A;
-      color: #FFFFFF;
-      text-align: center;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 6px;
-    }
-
-    .ideas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
-    .idea-card {
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      border-radius: var(--radius-md);
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
-    }
-
-    .idea-tag {
-      align-self: flex-start;
-      background: #FEF3C7;
-      color: #92400E;
-      font-size: 9.5px;
+    .chg-cell::after {
+      content: " ›";
+      color: #64748B;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
     }
 
     /* =====================================================================
@@ -566,7 +527,6 @@
     }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-
     .cap-group-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .cap-btn {
@@ -654,25 +614,16 @@
       </nav>
     </header>
 
-    <!-- 1. SERVICES -->
+    <!-- 1. SERVICES (ALL-IN-ONE LIGHT) -->
     <section id="view-services" class="view-panel scroll-view active">
-      <div class="rate-box">
-        <div class="top-trust-strip">⚡ Fast WhatsApp Service • Clear Rates • Local Support</div>
-
-        <div class="rate-banner">
-          <div class="rate-top-meta">
-            <span class="pill-navy">DIGITAL HUB</span>
-            <span>ONLINE SERVICES &amp; LOCAL HELP</span>
-            <span class="pill-green">Fast Support</span>
-          </div>
-          <div class="rate-brand-line">
-            <h2>MANA SEVA</h2>
-            <span>DIGITAL SERVICE CENTER</span>
-          </div>
+      <div class="srv-all-in-one">
+        <div class="srv-top-bar">
+          <h2 class="srv-top-title">💻 Mana Seva — Services</h2>
+          <span class="srv-top-sub">Tap Row → WhatsApp</span>
         </div>
 
-        <div style="padding:6px;background:#EFF6FF;border-bottom:1.5px solid #1E3A8A;">
-          <input id="service-search" type="search" placeholder="🔍 సర్వీస్ వెతకండి — ఏ రో నొక్కినా WhatsApp Booking..." style="width:100%;padding:5px 10px;border-radius:999px;border:1px solid #93C5FD;background:#FFF;font-size:11px;" />
+        <div class="srv-search-wrap">
+          <input id="service-search" type="search" class="srv-search-input" placeholder="🔍 సర్వీస్ వెతకండి..." />
         </div>
 
         <div class="rate-grid-2col">
@@ -698,18 +649,6 @@
             <tbody id="rate-right-body"></tbody>
           </table>
         </div>
-
-        <div class="rate-footer">🤝 Direct WhatsApp Assistance • Clear &amp; Honest Pricing</div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">🚀 Network &amp; Local Supply Ideas</h2>
-            <p class="card-sub">మీ టైమ్‌కి తగ్గట్టు ప్లాన్స్ లేదా సప్లై మీడియేటర్ వివరాలు</p>
-          </div>
-        </div>
-        <div id="down-ideas-list" class="ideas-grid"></div>
       </div>
     </section>
 
@@ -869,7 +808,7 @@
             <input id="adm-srv-title" type="text" required placeholder="Service Name" class="secret-input" />
             <input id="adm-srv-price" type="text" required placeholder="Rate (e.g. ₹50)" class="secret-input" />
           </div>
-          <input id="adm-srv-desc" type="text" required placeholder="Short note / details" class="secret-input" />
+          <input id="adm-srv-desc" type="text" placeholder="Short note / details (Optional)" class="secret-input" />
           <div style="display:flex;gap:6px;">
             <button type="submit" id="adm-srv-submit-btn" class="btn-amber" style="flex:1;">💾 Save Service Row</button>
             <button type="button" id="adm-srv-cancel-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#475569;color:#FFF;font-size:11px;font-weight:700;">Cancel</button>
@@ -1009,34 +948,28 @@
     });
 
     // =====================================================================
-    // 3. SERVICES RATE LIST (16 ITEMS: 1-8 LEFT, 9-16 RIGHT)
+    // 3. ALL-IN-ONE LIGHT SERVICES RATE LIST (1-8 LEFT, 9-16 RIGHT)
     // =====================================================================
     const DEFAULT_SERVICES = [
-      { id: "s01", order: 1, title: "RRB Railway Form", price: "₹150", desc: "Photo, Sign & Details" },
-      { id: "s02", order: 2, title: "SSC GD Form", price: "₹150", desc: "Online Application" },
-      { id: "s03", order: 3, title: "Sachivalayam Form", price: "₹40", desc: "Fast Submission" },
-      { id: "s04", order: 4, title: "PAN Card Help", price: "₹50", desc: "ID & Photo Copy" },
-      { id: "s05", order: 5, title: "Sand / ఇసుక Supply", price: "Live Rate", desc: "Tractor / Tipper" },
-      { id: "s06", order: 6, title: "Job & Exam Apply", price: "₹50", desc: "PDF & Print Ready" },
-      { id: "s07", order: 7, title: "Resume PDF Edit", price: "₹40", desc: "Clean Resume Format" },
-      { id: "s08", order: 8, title: "Brick / ఇటుక Supply", price: "₹7/pc", desc: "Local Delivery" },
-      { id: "s09", order: 9, title: "School Admission", price: "₹50", desc: "Student Details" },
-      { id: "s10", order: 10, title: "Study Notes PDF", price: "₹40", desc: "Photos to Clean PDF" },
-      { id: "s11", order: 11, title: "Electricity Bill", price: "₹20", desc: "Service No. Required" },
-      { id: "s12", order: 12, title: "Gas / Water Booking", price: "₹20", desc: "Consumer Details" },
-      { id: "s13", order: 13, title: "Mobile / DTH", price: "₹10", desc: "Quick Recharge" },
-      { id: "s14", order: 14, title: "Bus / Train Ticket", price: "₹40", desc: "Date & Route Info" },
-      { id: "s15", order: 15, title: "Status Check", price: "₹40", desc: "Application No." },
-      { id: "s16", order: 16, title: "Print & Scan PDF", price: "₹20", desc: "WhatsApp Document" }
-    ];
-
-    const DEFAULT_IDEAS = [
-      { id: "i1", tag: "Partner Plan", title: "Network & Team Guide", desc: "మీ టైమ్‌కి తగ్గట్టు ఫ్లెక్సిబుల్ వర్క్ & టీమ్ వివరాలు" },
-      { id: "i2", tag: "Direct Supply", title: "Sand / Brick Mediator", desc: "ఆ రోజు రేట్ ప్రకారం ఇసుక & ఇటుక సప్లై సపోర్ట్" }
+      { id: "s01", order: 1, title: "RRB Railway Form", price: "₹150" },
+      { id: "s02", order: 2, title: "SSC GD Constable", price: "₹150" },
+      { id: "s03", order: 3, title: "Sachivalayam Form", price: "₹40" },
+      { id: "s04", order: 4, title: "PAN Card Help", price: "₹50" },
+      { id: "s05", order: 5, title: "Aadhaar PDF", price: "₹50" },
+      { id: "s06", order: 6, title: "Sand / ఇసుక Supply", price: "Live Rate" },
+      { id: "s07", order: 7, title: "Job & Exam Apply", price: "₹50" },
+      { id: "s08", order: 8, title: "Resume PDF Edit", price: "₹40" },
+      { id: "s09", order: 9, title: "Brick / ఇటుక Supply", price: "₹7 / piece" },
+      { id: "s10", order: 10, title: "School Admission", price: "₹50" },
+      { id: "s11", order: 11, title: "Study Notes PDF", price: "₹40" },
+      { id: "s12", order: 12, title: "Electricity Bill", price: "₹20" },
+      { id: "s13", order: 13, title: "Gas / Water Booking", price: "₹20" },
+      { id: "s14", order: 14, title: "Mobile / DTH", price: "₹10" },
+      { id: "s15", order: 15, title: "Bus / Train Ticket", price: "₹40" },
+      { id: "s16", order: 16, title: "Print & Scan PDF", price: "₹20" }
     ];
 
     let servicesData = [...DEFAULT_SERVICES];
-    let ideasData = [...DEFAULT_IDEAS];
 
     onValue(ref(db, "services"), (snap) => {
       const val = snap.val();
@@ -1051,42 +984,25 @@
       if (adminUnlocked) renderAdminServices();
     });
 
-    onValue(ref(db, "downIdeas"), (snap) => {
-      const val = snap.val();
-      if (val && typeof val === "object") {
-        const list = Object.values(val).filter((x) => x && x.title);
-        if (list.length) ideasData = list;
-      }
-      renderIdeas();
-    });
-
-    function bookService(title, price, desc) {
-      const text = `Hi Mana Seva Hub,\nService: ${title}\nRate: ${price}\nNote: ${desc}\nనాకు ఈ సర్వీస్ కావాలి.`;
+    function bookService(title, price) {
+      const text = `Hi Mana Seva Hub, Service: ${title} (${price}) — నాకు కావాలి.`;
       window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(text)}`, "_blank");
     }
 
     function rowsHtml(items, startNum) {
-      return items.map((s, idx) => {
-        const sr = startNum + idx;
-        const isPop = s.order === 1 || s.order === 4 || s.order === 6;
-        return `
-          <tr class="rate-row" data-title="${escapeHtml(s.title)}" data-price="${escapeHtml(s.price)}" data-desc="${escapeHtml(s.desc || "")}">
-            <td class="sr-cell">${sr}</td>
-            <td class="srv-cell">
-              ${escapeHtml(s.title)}
-              ${isPop ? `<span class="hot-badge">POPULAR</span>` : ""}
-              ${s.desc ? `<span class="srv-sub">${escapeHtml(s.desc)}</span>` : ""}
-            </td>
-            <td class="chg-cell">${escapeHtml(s.price)}</td>
-          </tr>
-        `;
-      }).join("");
+      return items.map((s, idx) => `
+        <tr class="rate-row" data-title="${escapeHtml(s.title)}" data-price="${escapeHtml(s.price)}">
+          <td class="sr-cell">${startNum + idx}</td>
+          <td class="srv-cell">${escapeHtml(s.title)}</td>
+          <td class="chg-cell">${escapeHtml(s.price)}</td>
+        </tr>
+      `).join("");
     }
 
     function renderServices() {
       const q = document.getElementById("service-search").value.trim().toLowerCase();
       const filtered = q
-        ? servicesData.filter((s) => `${s.title} ${s.desc || ""} ${s.price}`.toLowerCase().includes(q))
+        ? servicesData.filter((s) => `${s.title} ${s.price}`.toLowerCase().includes(q))
         : servicesData;
 
       document.getElementById("rate-left-body").innerHTML = rowsHtml(filtered.slice(0, 8), 1);
@@ -1094,22 +1010,9 @@
 
       document.querySelectorAll(".rate-row").forEach((row) => {
         row.addEventListener("click", () => {
-          bookService(row.dataset.title, row.dataset.price, row.dataset.desc);
+          bookService(row.dataset.title, row.dataset.price);
         });
       });
-    }
-
-    function renderIdeas() {
-      document.getElementById("down-ideas-list").innerHTML = ideasData.map((d) => `
-        <div class="idea-card">
-          <div>
-            <span class="idea-tag">${escapeHtml(d.tag || "Info")}</span>
-            <div style="font-size:12.5px;font-weight:800;margin-top:5px;">${escapeHtml(d.title)}</div>
-            <div style="font-size:10.5px;color:#334155;margin-top:3px;">${escapeHtml(d.desc || "")}</div>
-          </div>
-          <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Details: " + d.title)}" target="_blank" class="btn-primary">💬 Ask Details</a>
-        </div>
-      `).join("");
     }
 
     document.getElementById("service-search").addEventListener("input", renderServices);
@@ -1658,7 +1561,7 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
-    document.getElementById("secret-msg-form").addEventListener("submit", (e) => {
+    document.getElementById("secret-msg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeRoom) return;
       const inp = document.getElementById("secret-msg-input");
@@ -1763,7 +1666,6 @@
           <div style="min-width:0;">
             <strong style="color:#FDE68A;">${idx + 1}. ${escapeHtml(s.title)}</strong>
             <span style="color:#6EE7B7;font-weight:800;margin-left:4px;">${escapeHtml(s.price)}</span>
-            ${s.desc ? `<div style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.desc)}</div>` : ""}
           </div>
           <div style="display:flex;gap:5px;flex-shrink:0;">
             <button type="button" class="btn-amber srv-edit-btn" data-id="${escapeHtml(s.id)}" style="padding:4px 9px;font-size:10.5px;">Edit</button>
@@ -1843,14 +1745,12 @@
       showToast("🧹 Chats Wiped");
     });
 
-    // Smooth 3s refresh for 30s countdown timers
     setInterval(() => {
       renderLiveFeed();
       if (activeRoom) renderSecretFeed();
     }, 3000);
 
     renderServices();
-    renderIdeas();
     renderJobs();
     renderOlx();
   </script>
