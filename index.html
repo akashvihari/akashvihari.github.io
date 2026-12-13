@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       1. BASE & THEME STYLES (CLEAN, MODERN, MOBILE-FIRST)
+       1. BASE & THEME STYLES
        ===================================================================== */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -29,7 +29,6 @@
       --secret-rose: #E11D48;
       --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
@@ -325,6 +324,16 @@
       margin-bottom: 10px;
     }
 
+    .top-trust-strip {
+      background: #FEF3C7;
+      color: #92400E;
+      border-bottom: 1px solid #FDE68A;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 8px;
+    }
+
     .rate-banner {
       background: linear-gradient(180deg, #FFFFFF, #EFF6FF);
       padding: 8px 10px;
@@ -406,7 +415,7 @@
 
     .rate-table th.chg-th {
       background: var(--danger);
-      width: 52px;
+      width: 54px;
     }
 
     .rate-table th.sr-th {
@@ -427,9 +436,9 @@
 
     .rate-table td {
       border: 1px solid #E2E8F0;
-      padding: 4px;
+      padding: 6px 5px;
       vertical-align: middle;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .sr-cell {
@@ -448,6 +457,18 @@
       word-break: break-word;
     }
 
+    .hot-badge {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-size: 7px;
+      font-weight: 900;
+      vertical-align: middle;
+    }
+
     .srv-sub {
       display: block;
       font-size: 7.5px;
@@ -458,11 +479,17 @@
 
     .chg-cell {
       text-align: right;
-      font-weight: 900;
-      font-size: 8.8px;
-      color: var(--danger);
+      font-weight: 800;
+      font-size: 9px;
+      color: #B91C1C;
       font-family: "Spline Sans Mono", monospace;
       white-space: nowrap;
+    }
+
+    .chg-cell::after {
+      content: " ›";
+      color: #64748B;
+      font-weight: 900;
     }
 
     .rate-footer {
@@ -502,7 +529,7 @@
     }
 
     /* =====================================================================
-       5. JOBS, OLX & GAMES
+       5. JOBS, OLX & ALL-TIME HIT GAMES
        ===================================================================== */
     .items-grid {
       display: grid;
@@ -570,6 +597,26 @@
       background: #0F172A;
       padding: 5px;
       border-radius: 10px;
+    }
+
+    #ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 156px;
+      height: 156px;
+    }
+
+    .ttt-cell {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* =====================================================================
@@ -775,6 +822,10 @@
     <!-- 1. SERVICES -->
     <section id="view-services" class="view-panel scroll-view active">
       <div class="rate-box">
+        <div class="top-trust-strip">
+          ⚡ Fast WhatsApp Service • Clear Rates • Local Support
+        </div>
+
         <div class="rate-banner">
           <div class="rate-top-meta">
             <span class="pill-navy">DIGITAL HUB</span>
@@ -858,21 +909,36 @@
       </div>
     </section>
 
-    <!-- 4. GAMES -->
+    <!-- 4. ALL-TIME HIT GAMES (TIC-TAC-TOE + BOX LOCK + KEYPAD SLIDE) -->
     <section id="view-games" class="view-panel scroll-view">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🎮 Logic Games</h2>
+          <h2 class="card-title">🎮 All-Time Hit Games</h2>
           <span id="total-game-score" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🏅 Score: 0</span>
         </div>
 
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-amber game-tab" data-game="g3">❌ Tic-Tac-Toe</button>
           <button type="button" class="btn-primary game-tab" data-game="g1">💎 Box Lock</button>
-          <button type="button" class="btn-amber game-tab" data-game="g2">🔢 Keypad Slide</button>
-          <button type="button" class="btn-primary game-tab" data-game="g3">🔐 Code Breaker</button>
+          <button type="button" class="btn-primary game-tab" data-game="g2">🔢 Keypad Slide</button>
         </div>
 
-        <div id="game-panel-g1" class="game-panel">
+        <!-- Game 1 (Default Active): Tic-Tac-Toe -->
+        <div id="game-panel-g3" class="game-panel" style="background:#111827;">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span id="g3-score" style="font-size:11px;font-weight:800;color:#6EE7B7;">Score: 0</span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" id="ttt-mode-btn" class="btn-primary" style="padding:4px 9px;font-size:10.5px;">🤖 vs Bot</button>
+              <button type="button" id="g3-reset" class="btn-amber" style="padding:4px 9px;font-size:10.5px;">Restart</button>
+            </div>
+          </div>
+          <div style="font-size:10.5px;color:#93C5FD;text-align:center;">వరుసగా 3 X లేదా O కలిపితే విన్ (+100 Score)!</div>
+          <div id="ttt-grid"></div>
+          <div id="g3-status" style="font-size:11.5px;font-weight:800;color:#FDE68A;">Your Turn (X)</div>
+        </div>
+
+        <!-- Game 2: Box Lock -->
+        <div id="game-panel-g1" class="game-panel" style="display:none;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
             <span id="g1-score" style="font-size:11px;font-weight:800;color:#6EE7B7;">Score: 0</span>
             <button type="button" id="g1-reset" class="btn-amber">New Board</button>
@@ -882,6 +948,7 @@
           <div id="g1-status" style="font-size:11px;font-weight:700;">OFF: 0/9 • Moves: 0</div>
         </div>
 
+        <!-- Game 3: Keypad Slide -->
         <div id="game-panel-g2" class="game-panel" style="display:none;background:#064E3B;">
           <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
             <span id="g2-score" style="font-size:11px;font-weight:800;color:#FDE68A;">Score: 0</span>
@@ -890,20 +957,6 @@
           <div style="font-size:10.5px;color:#A7F3D0;text-align:center;">1 నుండి 8 వరకు వరుసగా పేర్చండి (+150 Score).</div>
           <div id="keypad-slide-grid"></div>
           <div id="g2-status" style="font-size:11px;font-weight:700;">1–8 Order • Moves: 0</div>
-        </div>
-
-        <div id="game-panel-g3" class="game-panel" style="display:none;background:#111827;">
-          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-            <span id="g3-score" style="font-size:11px;font-weight:800;color:#6EE7B7;">Score: 0</span>
-            <button type="button" id="g3-reset" class="btn-amber">New Code</button>
-          </div>
-          <div style="font-size:10.5px;color:#93C5FD;text-align:center;">4 వేర్వేరు అంకెలు ఊహించండి. 🎯 = Exact, 🔄 = Misplaced</div>
-          <form id="code-form" style="display:flex;gap:6px;max-width:220px;width:100%;">
-            <input id="code-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="4 digits" style="flex:1;min-width:0;border-radius:8px;border:1px solid #4B5563;background:#1F2937;color:#FFF;padding:6px;text-align:center;font-family:monospace;font-weight:800;" />
-            <button type="submit" class="btn-primary">Check</button>
-          </form>
-          <div id="g3-status" style="font-size:11px;font-weight:700;color:#FDE68A;">Tries: 0</div>
-          <div id="g3-history" style="width:100%;max-width:240px;max-height:100px;overflow-y:auto;font-size:11px;font-family:monospace;"></div>
         </div>
       </div>
     </section>
@@ -933,7 +986,6 @@
 
     <!-- 6. SECRET ROOM -->
     <section id="view-secret" class="view-panel">
-      <!-- Lobby -->
       <div id="secret-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="subbar secret-subbar">
           <strong style="font-size:12px;color:#FDA4AF;">🔐 Secret Room</strong>
@@ -980,7 +1032,6 @@
         </div>
       </div>
 
-      <!-- Active Secret Room -->
       <div id="secret-chat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="subbar secret-subbar">
           <div style="min-width:0;">
@@ -1004,7 +1055,7 @@
       </div>
     </section>
 
-    <!-- 7. ADMIN PANEL -->
+    <!-- 7. ADMIN PANEL (ADD, EDIT, DELETE + APPROVALS) -->
     <section id="view-admin" class="view-panel scroll-view">
       <div class="card" style="background:#0F172A;color:#FFFFFF;border-color:#F59E0B;">
         <div class="card-header">
@@ -1019,9 +1070,18 @@
             <input id="adm-srv-price" type="text" required placeholder="Rate (e.g. ₹50)" class="secret-input" />
           </div>
           <input id="adm-srv-desc" type="text" required placeholder="Short note / details" class="secret-input" />
-          <button type="submit" class="btn-amber">💾 Save Service Row (Max 16)</button>
+          <div style="display:flex;gap:6px;">
+            <button type="submit" id="adm-srv-submit-btn" class="btn-amber" style="flex:1;">💾 Save Service Row</button>
+            <button type="button" id="adm-srv-cancel-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#475569;color:#FFF;font-size:11px;font-weight:700;">Cancel</button>
+          </div>
         </form>
 
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11.5px;font-weight:800;color:#6EE7B7;margin-bottom:6px;">📋 Services List (Edit / Delete)</div>
+          <div id="admin-services-list" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;margin-bottom:6px;">✅ Pending Approvals</div>
         <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:6px;"></div>
       </div>
     </section>
@@ -1190,6 +1250,7 @@
         }
       }
       renderServices();
+      if (adminUnlocked) renderAdminServices();
     });
 
     onValue(ref(db, "downIdeas"), (snap) => {
@@ -1209,11 +1270,13 @@
     function rowsHtml(items, startNum) {
       return items.map((s, idx) => {
         const sr = startNum + idx;
+        const isPop = s.order === 1 || s.order === 4 || s.order === 6;
         return `
           <tr class="rate-row" data-title="${escapeHtml(s.title)}" data-price="${escapeHtml(s.price)}" data-desc="${escapeHtml(s.desc || "")}">
             <td class="sr-cell">${sr}</td>
             <td class="srv-cell">
               ${escapeHtml(s.title)}
+              ${isPop ? `<span class="hot-badge">POPULAR</span>` : ""}
               ${s.desc ? `<span class="srv-sub">${escapeHtml(s.desc)}</span>` : ""}
             </td>
             <td class="chg-cell">${escapeHtml(s.price)}</td>
@@ -1254,7 +1317,7 @@
     document.getElementById("service-search").addEventListener("input", renderServices);
 
     // =====================================================================
-    // 4. JOBS & OLX (7 DAYS AUTO-EXPIRE + ADMIN APPROVAL)
+    // 4. JOBS & OLX (CARD BOXES + 7 DAYS AUTO-EXPIRE + ADMIN APPROVAL)
     // =====================================================================
     let jobsData = [];
     let olxData = [];
@@ -1280,38 +1343,56 @@
       renderAdminPending();
     });
 
+    function formatRemaining(expiresAt) {
+      const diff = (expiresAt || Date.now()) - Date.now();
+      if (diff <= 0) return "Expired";
+      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+      const hrs = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+      if (days > 0) return `${days}d ${hrs}h`;
+      const mins = Math.max(1, Math.floor(diff / (60 * 1000)));
+      return `${mins}m`;
+    }
+
     function renderJobs() {
       const q = document.getElementById("job-search").value.trim().toLowerCase();
       const list = jobsData.filter((j) => !q || `${j.title} ${j.pay} ${j.area || ""}`.toLowerCase().includes(q));
       document.getElementById("jobs-grid").innerHTML = list.length
         ? list.map((j) => `
             <div class="item-card">
-              <strong>${escapeHtml(j.title)}</strong>
-              <span style="color:#065F46;font-weight:700;">${escapeHtml(j.pay)}</span>
-              <span style="color:#475569;font-size:10.5px;">${escapeHtml(j.area || "")}</span>
-              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-primary">Apply</a>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:800;color:#065F46;">
+                <span>💼 JOB</span>
+                <span>⏳ ${escapeHtml(formatRemaining(j.expiresAt))}</span>
+              </div>
+              <strong style="font-size:12.5px;">${escapeHtml(j.title)}</strong>
+              <span style="color:#065F46;font-weight:800;">${escapeHtml(j.pay)}</span>
+              <span style="color:#475569;font-size:10.5px;">📍 ${escapeHtml(j.area || "Local")}</span>
+              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-primary" style="margin-top:auto;">💬 Apply</a>
             </div>
           `).join("")
-        : `<p style="font-size:12px;color:#64748B;">ఇప్పుడే జాబ్స్ లేవు. "+ Post Job" నొక్కి పోస్ట్ చేయండి.</p>`;
+        : `<div class="item-card" style="grid-column:1/-1;text-align:center;color:#64748B;">ఇప్పుడే జాబ్స్ లేవు. "+ Post Job" నొక్కి పోస్ట్ చేయండి.</div>`;
     }
 
     function renderOlx() {
       document.getElementById("olx-grid").innerHTML = olxData.length
         ? olxData.map((it) => {
-            const img = it.photo
+            const mediaBox = it.photo
               ? `<img src="${it.photo}" alt="${escapeHtml(it.title)}" class="item-img" />`
               : `<div class="item-img-placeholder">🛒</div>`;
             return `
               <div class="item-card">
-                ${img}
-                <strong>${escapeHtml(it.title)}</strong>
-                <span style="color:#065F46;font-weight:800;">${escapeHtml(it.price)}</span>
-                <span style="color:#475569;font-size:10.5px;">${escapeHtml(it.area || "")}</span>
-                <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-primary">Contact</a>
+                ${mediaBox}
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:800;color:#065F46;">
+                  <span>🛒 SALE</span>
+                  <span>⏳ ${escapeHtml(formatRemaining(it.expiresAt))}</span>
+                </div>
+                <strong style="font-size:12.5px;">${escapeHtml(it.title)}</strong>
+                <span style="color:#DC2626;font-weight:900;">${escapeHtml(it.price)}</span>
+                <span style="color:#475569;font-size:10.5px;">📍 ${escapeHtml(it.area || "Local")}</span>
+                <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX Item: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-primary" style="margin-top:auto;">💬 Contact</a>
               </div>
             `;
           }).join("")
-        : `<p style="font-size:12px;color:#64748B;">ఇప్పుడే ఐటమ్స్ లేవు. "+ Post Item" నొక్కి పోస్ట్ చేయండి.</p>`;
+        : `<div class="item-card" style="grid-column:1/-1;text-align:center;color:#64748B;">ఇప్పుడే ఐటమ్స్ లేవు. "+ Post Item" నొక్కి పోస్ట్ చేయండి.</div>`;
     }
 
     document.getElementById("job-search").addEventListener("input", renderJobs);
@@ -1366,7 +1447,7 @@
     });
 
     // =====================================================================
-    // 5. GAMES (3 SIMPLE LOGIC GAMES + SCORE)
+    // 5. ALL-TIME HIT GAMES (TIC-TAC-TOE + BOX LOCK + KEYPAD SLIDE)
     // =====================================================================
     let scores = { g1: 0, g2: 0, g3: 0 };
 
@@ -1379,13 +1460,130 @@
 
     document.querySelectorAll(".game-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        ["g1", "g2", "g3"].forEach((k) => {
+        ["g3", "g1", "g2"].forEach((k) => {
           document.getElementById("game-panel-" + k).style.display = (k === btn.dataset.game) ? "flex" : "none";
         });
       });
     });
 
-    // Game 1: Box Lock
+    // Hit Game: Tic-Tac-Toe (vs Bot or 2P)
+    let tttBoard = Array(9).fill("");
+    let tttTurn = "X";
+    let tttVsBot = true;
+    let tttOver = false;
+
+    const TTT_WINS = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    function checkTttWinner(board) {
+      for (const [a, b, c] of TTT_WINS) {
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+          return board[a];
+        }
+      }
+      if (board.every((cell) => cell !== "")) return "DRAW";
+      return null;
+    }
+
+    function botPickMove(board) {
+      // 1. Bot win chance
+      for (let i = 0; i < 9; i++) {
+        if (!board[i]) {
+          const copy = [...board];
+          copy[i] = "O";
+          if (checkTttWinner(copy) === "O") return i;
+        }
+      }
+      // 2. Block X win
+      for (let i = 0; i < 9; i++) {
+        if (!board[i]) {
+          const copy = [...board];
+          copy[i] = "X";
+          if (checkTttWinner(copy) === "X") return i;
+        }
+      }
+      // 3. Center or random empty
+      if (!board[4]) return 4;
+      const empty = board.map((v, i) => v ? -1 : i).filter((i) => i >= 0);
+      return empty[Math.floor(Math.random() * empty.length)];
+    }
+
+    function initTttGame() {
+      tttBoard = Array(9).fill("");
+      tttTurn = "X";
+      tttOver = false;
+      document.getElementById("g3-status").textContent = tttVsBot ? "Your Turn (X)" : "Player X Turn";
+      renderTttGame();
+    }
+
+    function handleTttResult(res) {
+      if (!res) return false;
+      tttOver = true;
+      const statusEl = document.getElementById("g3-status");
+      if (res === "DRAW") {
+        statusEl.textContent = "🤝 Match Draw! Restart నొక్కండి";
+      } else if (res === "X") {
+        scores.g3 += 100;
+        updateScoresUI();
+        statusEl.textContent = "🏆 X Wins! +100 Score";
+        showToast("🏆 +100 Score!");
+      } else {
+        statusEl.textContent = tttVsBot ? "🤖 Bot (O) Wins! Try Again" : "🏆 O Wins! +100 Score";
+        if (!tttVsBot) {
+          scores.g3 += 100;
+          updateScoresUI();
+        }
+      }
+      return true;
+    }
+
+    function renderTttGame() {
+      const grid = document.getElementById("ttt-grid");
+      grid.innerHTML = tttBoard.map((mark, idx) => {
+        const color = mark === "X" ? "#38BDF8" : mark === "O" ? "#F472B6" : "#FFFFFF";
+        return `<button type="button" class="ttt-cell" data-idx="${idx}" style="color:${color};">${mark}</button>`;
+      }).join("");
+
+      grid.querySelectorAll(".ttt-cell").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          if (tttOver || tttBoard[idx]) return;
+
+          tttBoard[idx] = tttTurn;
+          renderTttGame();
+          const res1 = checkTttWinner(tttBoard);
+          if (handleTttResult(res1)) return;
+
+          if (tttVsBot) {
+            const botIdx = botPickMove(tttBoard);
+            if (botIdx >= 0) {
+              tttBoard[botIdx] = "O";
+              renderTttGame();
+              const res2 = checkTttWinner(tttBoard);
+              if (handleTttResult(res2)) return;
+            }
+            document.getElementById("g3-status").textContent = "Your Turn (X)";
+          } else {
+            tttTurn = tttTurn === "X" ? "O" : "X";
+            document.getElementById("g3-status").textContent = `Player ${tttTurn} Turn`;
+          }
+        });
+      });
+    }
+
+    document.getElementById("ttt-mode-btn").addEventListener("click", (e) => {
+      tttVsBot = !tttVsBot;
+      e.target.textContent = tttVsBot ? "🤖 vs Bot" : "👥 2 Players";
+      initTttGame();
+    });
+
+    document.getElementById("g3-reset").addEventListener("click", initTttGame);
+    initTttGame();
+
+    // Game 2: Box Lock
     let boxBoard = [], boxMoves = 0, boxWon = false;
     function initBoxGame() {
       boxBoard = Array.from({ length: 9 }, () => Math.random() > 0.4);
@@ -1426,7 +1624,7 @@
     document.getElementById("g1-reset").addEventListener("click", initBoxGame);
     initBoxGame();
 
-    // Game 2: Keypad Slide
+    // Game 3: Keypad Slide
     let slideBoard = [1, 2, 3, 4, 5, 6, 7, 0, 8], slideMoves = 0, slideWon = false;
     function renderSlideGame() {
       const grid = document.getElementById("keypad-slide-grid");
@@ -1461,47 +1659,6 @@
       renderSlideGame();
     });
     renderSlideGame();
-
-    // Game 3: Code Breaker
-    let secretCode = [], tries = 0, cracked = false;
-    function initCodeGame() {
-      secretCode = ["0","1","2","3","4","5","6","7","8","9"].sort(() => Math.random() - 0.5).slice(0, 4);
-      tries = 0;
-      cracked = false;
-      document.getElementById("g3-history").innerHTML = "";
-      document.getElementById("g3-status").textContent = "Tries: 0";
-    }
-    document.getElementById("g3-reset").addEventListener("click", initCodeGame);
-    document.getElementById("code-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (cracked) return showToast("New Code నొక్కి మళ్ళీ ఆడండి!");
-      const inp = document.getElementById("code-input");
-      const val = inp.value.trim();
-      if (!/^\d{4}$/.test(val) || new Set(val.split("")).size !== 4) {
-        return showToast("4 వేర్వేరు అంకెలు ఇవ్వండి!");
-      }
-      tries++;
-      let exact = 0, misplaced = 0;
-      val.split("").forEach((ch, idx) => {
-        if (ch === secretCode[idx]) exact++;
-        else if (secretCode.includes(ch)) misplaced++;
-      });
-      const row = document.createElement("div");
-      row.style.cssText = "padding:3px 6px;margin-bottom:3px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;";
-      row.innerHTML = `<span>#${tries}: <strong>${escapeHtml(val)}</strong></span><span>🎯${exact} 🔄${misplaced}</span>`;
-      document.getElementById("g3-history").prepend(row);
-      inp.value = "";
-      if (exact === 4) {
-        cracked = true;
-        scores.g3 += 200;
-        updateScoresUI();
-        document.getElementById("g3-status").textContent = `🏆 Cracked in ${tries} tries! +200 Score`;
-        showToast("🏆 +200 Score!");
-      } else {
-        document.getElementById("g3-status").textContent = `🎯 ${exact} • 🔄 ${misplaced} • Tries: ${tries}`;
-      }
-    });
-    initCodeGame();
 
     // =====================================================================
     // 6. LIVE CHAT (30s AUTO-DELETE)
@@ -1603,8 +1760,7 @@
     async function deriveAesKey(secret) {
       if (!window.crypto?.subtle) return null;
       const enc = new TextEncoder();
-      const rawKey = await crypto.subtle.importKey("raw", enc.encode(secret.padEnd(32, "*").slice(0, 32)), "AES-GCM", false, ["encrypt", "decrypt"]);
-      return rawKey;
+      return crypto.subtle.importKey("raw", enc.encode(secret.padEnd(32, "*").slice(0, 32)), "AES-GCM", false, ["encrypt", "decrypt"]);
     }
 
     async function encryptSecret(plainText, keyObj) {
@@ -1875,11 +2031,29 @@
     document.getElementById("burn-room-btn").addEventListener("click", () => exitSecretRoom(true));
 
     // =====================================================================
-    // 8. ADMIN PANEL
+    // 8. ADMIN PANEL (ADD, EDIT, DELETE SERVICES + APPROVALS)
     // =====================================================================
+    const admSrvForm = document.getElementById("admin-srv-form");
+    const admSrvIdInput = document.getElementById("adm-srv-id");
+    const admSrvTitleInput = document.getElementById("adm-srv-title");
+    const admSrvPriceInput = document.getElementById("adm-srv-price");
+    const admSrvDescInput = document.getElementById("adm-srv-desc");
+    const admSrvSubmitBtn = document.getElementById("adm-srv-submit-btn");
+    const admSrvCancelBtn = document.getElementById("adm-srv-cancel-btn");
+
+    function resetAdminServiceForm() {
+      admSrvIdInput.value = "";
+      admSrvForm.reset();
+      admSrvSubmitBtn.textContent = "💾 Save Service Row";
+      admSrvCancelBtn.hidden = true;
+    }
+
+    admSrvCancelBtn.addEventListener("click", resetAdminServiceForm);
+
     document.getElementById("admin-btn").addEventListener("click", () => {
       if (adminUnlocked) {
         adminUnlocked = false;
+        resetAdminServiceForm();
         document.getElementById("admin-icon").textContent = "🔒";
         document.getElementById("admin-label").textContent = "Admin";
         document.getElementById("admin-tab-btn").hidden = true;
@@ -1890,28 +2064,76 @@
         document.getElementById("admin-label").textContent = "ON";
         document.getElementById("admin-tab-btn").hidden = false;
         switchView("view-admin");
+        renderAdminServices();
         renderAdminPending();
       } else {
         showToast("❌ తప్పు PIN");
       }
     });
 
-    document.getElementById("admin-srv-form").addEventListener("submit", (e) => {
+    admSrvForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (servicesData.length >= MAX_SERVICES) {
-        return showToast("గరిష్టంగా 16 సర్వీసులు మాత్రమే!");
+      const editId = admSrvIdInput.value.trim();
+      const existing = editId ? servicesData.find((x) => x.id === editId) : null;
+
+      if (!existing && servicesData.length >= MAX_SERVICES) {
+        return showToast("గరిష్టంగా 16 సర్వీసులు మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
       }
-      const id = "s_" + Date.now();
+
+      const id = existing ? existing.id : ("s_" + Date.now());
+      const order = existing ? (existing.order || 1) : (servicesData.length + 1);
+
       set(ref(db, `services/${id}`), {
         id,
-        order: servicesData.length + 1,
-        title: document.getElementById("adm-srv-title").value.trim(),
-        price: document.getElementById("adm-srv-price").value.trim(),
-        desc: document.getElementById("adm-srv-desc").value.trim()
+        order,
+        title: admSrvTitleInput.value.trim(),
+        price: admSrvPriceInput.value.trim(),
+        desc: admSrvDescInput.value.trim()
       });
-      e.target.reset();
-      showToast("✅ Service Added");
+
+      resetAdminServiceForm();
+      showToast(existing ? "✅ Service Updated" : "✅ Service Added");
     });
+
+    function renderAdminServices() {
+      const box = document.getElementById("admin-services-list");
+      if (!box) return;
+      box.innerHTML = servicesData.map((s, idx) => `
+        <div style="padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;">
+          <div style="min-width:0;">
+            <strong style="color:#FDE68A;">${idx + 1}. ${escapeHtml(s.title)}</strong>
+            <span style="color:#6EE7B7;font-weight:800;margin-left:4px;">${escapeHtml(s.price)}</span>
+            ${s.desc ? `<div style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(s.desc)}</div>` : ""}
+          </div>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <button type="button" class="btn-amber srv-edit-btn" data-id="${escapeHtml(s.id)}" style="padding:4px 9px;font-size:10.5px;">Edit</button>
+            <button type="button" class="btn-danger srv-del-btn" data-id="${escapeHtml(s.id)}" style="padding:4px 8px;font-size:10.5px;">Del</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".srv-edit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = servicesData.find((x) => x.id === btn.dataset.id);
+          if (!item) return;
+          admSrvIdInput.value = item.id;
+          admSrvTitleInput.value = item.title;
+          admSrvPriceInput.value = item.price;
+          admSrvDescInput.value = item.desc || "";
+          admSrvSubmitBtn.textContent = "💾 Update Service";
+          admSrvCancelBtn.hidden = false;
+          admSrvTitleInput.focus();
+        });
+      });
+
+      box.querySelectorAll(".srv-del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          remove(ref(db, `services/${btn.dataset.id}`));
+          if (admSrvIdInput.value === btn.dataset.id) resetAdminServiceForm();
+          showToast("🗑️ Service Deleted");
+        });
+      });
+    }
 
     function renderAdminPending() {
       const box = document.getElementById("admin-pending-list");
@@ -1961,7 +2183,6 @@
       showToast("🧹 Chats Wiped");
     });
 
-    // Live countdown refresh every 1s for 30s messages
     setInterval(() => {
       renderLiveFeed();
       if (activeRoom) renderSecretFeed();
