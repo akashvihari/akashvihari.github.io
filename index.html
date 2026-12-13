@@ -3,854 +3,489 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
-  <title>Mana Seva Hub — Digital Services & Local Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Mana Seva Hub</title>
   <style>
-    /* =====================================================================
-       1. LIGHTWEIGHT BASE & THEME STYLES
-       ===================================================================== */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
     :root {
-      --bg-dark: #0F172A;
-      --bg-app: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --border: #E2E8F0;
-      --primary: #065F46;
-      --primary-dark: #064E3B;
-      --accent: #F59E0B;
-      --danger: #DC2626;
-      --secret-bg: #140810;
-      --secret-card: #24101A;
-      --secret-rose: #E11D48;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --soft: #F1F5F9;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --green: #065F46;
+      --green-d: #064E3B;
+      --blue: #1E3A8A;
+      --gold: #F59E0B;
+      --red: #DC2626;
+      --rose: #E11D48;
+      --sec-bg: #140810;
+      --sec-card: #24101A;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg-dark);
-      color: var(--text-main);
-      font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #0F172A; color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    input, select {
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
+    input, select { font: inherit; font-size: 13px; outline: none; }
+    button { font: inherit; cursor: pointer; border: none; }
+    button:active { transform: scale(0.97); }
+    .no-sb::-webkit-scrollbar { display: none; }
+    .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #app {
+      position: fixed; inset: 0; height: 100dvh;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--bg);
     }
 
-    button, a {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    button:active { transform: scale(0.98); }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    #app-root {
-      position: fixed;
-      inset: 0;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: var(--bg-app);
-    }
-
-    /* =====================================================================
-       2. HEADER & TABS
-       ===================================================================== */
-    #main-header {
+    /* HEADER */
+    #hdr {
       flex-shrink: 0;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #FFFFFF;
-      padding: 8px 12px 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      z-index: 20;
+      background: linear-gradient(135deg, var(--green-d), var(--green));
+      color: #FFF; padding: 7px 10px 6px;
+      display: flex; flex-direction: column; gap: 6px; z-index: 20;
     }
-
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .logo {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--gold); color: var(--green-d);
+      font-weight: 800; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
+    .title { margin: 0; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .live-dot {
+      padding: 2px 6px; border-radius: 99px;
+      background: rgba(16,185,129,0.22); border: 1px solid rgba(110,231,183,0.45);
+      color: #A7F3D0; font-size: 9px; font-weight: 700; flex-shrink: 0;
     }
-
-    .brand-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #FBBF24, var(--accent));
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .hdr-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .hbtn {
+      height: 25px; padding: 0 8px; border-radius: 99px;
+      background: rgba(255,255,255,0.16); color: #FFF;
+      font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;
     }
+    .hbtn.share { background: #16A34A; }
+    .hbtn.adm { background: rgba(0,0,0,0.28); border: 1px solid rgba(251,191,36,0.6); color: #FDE68A; }
 
-    .brand-title {
-      margin: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    #tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
+    .tab {
+      flex-shrink: 0; padding: 4px 10px; border-radius: 99px;
+      background: rgba(255,255,255,0.14); color: #FFF;
+      font-size: 11px; font-weight: 700;
     }
+    .tab.on { background: var(--gold); color: #1E1B18; font-weight: 800; }
+    .tab.on-live { background: #10B981; color: #022C22; font-weight: 800; }
+    .tab.on-sec { background: var(--rose); color: #FFF; font-weight: 800; }
 
-    .live-pill {
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.22);
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      color: #A7F3D0;
-      font-size: 9.5px;
-      font-weight: 700;
-      font-family: "Spline Sans Mono", monospace;
-      flex-shrink: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .hdr-btn {
-      height: 26px;
-      padding: 0 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .hdr-btn.share-btn { background: #16A34A; border-color: transparent; }
-    .hdr-btn.admin-btn { background: rgba(0, 0, 0, 0.25); border-color: rgba(251, 191, 36, 0.6); color: #FDE68A; }
-
-    #tabs-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .tab-btn {
-      flex-shrink: 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .tab-btn.active { background: var(--accent); color: #1E1B18; border-color: transparent; font-weight: 800; }
-    .tab-btn.active-live { background: #10B981; color: #022C22; border-color: transparent; font-weight: 800; }
-    .tab-btn.active-secret { background: var(--secret-rose); color: #FFFFFF; border-color: transparent; font-weight: 800; }
-
-    /* =====================================================================
-       3. VIEWS & CARDS
-       ===================================================================== */
-    .view-panel { display: none; flex: 1; min-height: 0; width: 100%; }
-    .view-panel.active { display: flex; flex-direction: column; }
-    .scroll-view.active { display: block; overflow-y: auto; padding: 10px; }
+    /* VIEWS */
+    .view { display: none; flex: 1; min-height: 0; width: 100%; }
+    .view.on { display: flex; flex-direction: column; }
+    .scroll.on { display: block; overflow-y: auto; padding: 8px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px; margin-bottom: 9px;
+    }
+    .chdr { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .ctitle { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--green-d); }
+    .csub { margin: 2px 0 0; font-size: 10px; color: var(--muted); }
+
+    .btn-g { padding: 5px 11px; border-radius: 99px; background: var(--green); color: #FFF; font-size: 11px; font-weight: 700; }
+    .btn-y { padding: 5px 11px; border-radius: 99px; background: var(--gold); color: #1E1B18; font-size: 11px; font-weight: 800; }
+    .btn-r { padding: 5px 11px; border-radius: 99px; background: var(--red); color: #FFF; font-size: 11px; font-weight: 700; }
+    .sinput { width: 100%; padding: 6px 11px; border-radius: 99px; border: 1px solid #CBD5E1; background: var(--soft); margin-bottom: 8px; }
+
+    /* SERVICES RATE BOARD (1-8 LEFT, 9-16 RIGHT + LAST DATE + PDF) */
+    .srv-box {
+      background: #FFF; border: 1.5px solid var(--blue);
+      border-radius: 14px; overflow: hidden; margin-bottom: 9px;
+    }
+    .srv-bar {
+      background: var(--blue); color: #FFF; padding: 6px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .srv-bar h2 { margin: 0; font-size: 12.5px; font-weight: 800; }
+    .srv-bar span { font-size: 9.5px; color: #DBEAFE; font-weight: 700; }
+    .srv-swrap { padding: 5px; background: #EFF6FF; border-bottom: 1px solid #BFDBFE; }
+    .srv-sinput { width: 100%; padding: 5px 10px; border-radius: 99px; border: 1px solid #93C5FD; background: #FFF; font-size: 11px; }
+
+    .rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; background: var(--blue); align-items: start; }
+    .rtbl { width: 100%; border-collapse: collapse; background: #FFF; table-layout: fixed; }
+    .rtbl th { font-size: 8.5px; font-weight: 800; padding: 4px 2px; border: 1px solid #CBD5E1; color: #FFF; background: var(--blue); }
+    .rtbl th.sr { width: 22px; }
+    .rtbl th.rt { background: var(--red); width: 54px; }
+    .rrow { cursor: pointer; }
+    .rrow:nth-child(even) { background: #F8FAFC; }
+    .rrow:active { background: #DBEAFE; }
+    .rtbl td { border: 1px solid #E2E8F0; padding: 5px 3px; vertical-align: middle; line-height: 1.2; }
+    .csr { text-align: center; font-weight: 800; font-size: 8.5px; color: var(--blue); background: #EFF6FF; }
+    .csrv { font-size: 8.8px; font-weight: 800; color: var(--ink); word-break: break-word; }
+    .cmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 2px; }
+    .cdate { font-size: 7.5px; font-weight: 700; color: #B45309; background: #FEF3C7; padding: 1px 4px; border-radius: 4px; }
+    .cpdf {
+      font-size: 7.5px; font-weight: 800; color: #FFF; background: #0284C7;
+      padding: 1px 5px; border-radius: 4px; display: inline-block;
+    }
+    .crt { text-align: right; font-weight: 800; font-size: 8.5px; color: #B91C1C; word-break: break-word; }
+    .crt::after { content: " ›"; color: #64748B; }
+
+    /* DOWN SECTION: PROJECT HEAD / OWN SUPPLIES & DIGITAL MARKETING (2 CARDS) */
+    .proj-wrap {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFF 100%);
+      border: 1.5px solid var(--green); border-radius: 14px; padding: 9px; margin-bottom: 8px;
+    }
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .proj-card {
+      background: #FFF; border: 1px solid #A7F3D0; border-radius: 11px;
+      padding: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .proj-tag {
+      align-self: flex-start; padding: 2px 7px; border-radius: 99px;
+      background: #FEF3C7; color: #92400E; font-size: 9px; font-weight: 800;
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    /* JOBS, OLX, GAME */
+    .igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+    .icard { background: var(--soft); border: 1px solid var(--line); border-radius: 11px; padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+    .iimg { width: 100%; height: 80px; object-fit: cover; border-radius: 7px; background: #E2E8F0; }
+    .iph { width: 100%; height: 80px; border-radius: 7px; background: #ECFDF5; border: 1px dashed #6EE7B7; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
-    .card-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--primary-dark); }
-    .card-sub { margin: 2px 0 0; font-size: 10.5px; color: var(--text-muted); }
+    .gbox { margin-top: 6px; border-radius: 12px; padding: 12px; background: #111827; color: #FFF; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    #ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 168px; height: 168px; }
+    .tcell { border-radius: 10px; background: #1F2937; border: 1px solid rgba(255,255,255,0.2); font-size: 22px; font-weight: 800; color: #FFF; }
+    .tcell.win { background: var(--green); border-color: #34D399; }
 
-    .btn-primary {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-amber {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent);
-      color: #1E1B18;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-danger {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--danger);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid #CBD5E1;
-      background: var(--surface-soft);
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
-    /* =====================================================================
-       4. ALL-IN-ONE LIGHT SERVICES RATE CARD (1-8 LEFT, 9-16 RIGHT)
-       ===================================================================== */
-    .srv-all-in-one {
-      background: var(--surface);
-      border: 1.5px solid #1E3A8A;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .srv-top-bar {
-      background: #1E3A8A;
-      color: #FFFFFF;
-      padding: 7px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .srv-top-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .srv-top-sub {
-      font-size: 9.5px;
-      color: #DBEAFE;
-      font-weight: 700;
-    }
-
-    .srv-search-wrap {
-      padding: 6px;
-      background: #EFF6FF;
-      border-bottom: 1px solid #BFDBFE;
-    }
-
-    .srv-search-input {
-      width: 100%;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid #93C5FD;
-      background: #FFFFFF;
-      font-size: 11px;
-    }
-
-    .rate-grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      padding: 3px;
-      background: #1E3A8A;
-      align-items: start;
-    }
-
-    .rate-table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #FFFFFF;
-      table-layout: fixed;
-    }
-
-    .rate-table th {
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 5px 3px;
-      border: 1px solid #CBD5E1;
-      color: #FFFFFF;
-      background: #1E3A8A;
-    }
-
-    .rate-table th.sr-th { width: 24px; }
-    .rate-table th.chg-th { background: var(--danger); width: 62px; }
-
-    .rate-row { cursor: pointer; }
-    .rate-row:nth-child(even) { background: #F8FAFC; }
-    .rate-row:active { background: #DBEAFE; }
-
-    .rate-table td {
-      border: 1px solid #E2E8F0;
-      padding: 6px 4px;
-      vertical-align: middle;
-      line-height: 1.25;
-    }
-
-    .sr-cell {
-      text-align: center;
-      font-weight: 700;
-      font-size: 8.5px;
-      color: #1E3A8A;
-      font-family: "Spline Sans Mono", monospace;
-      background: #EFF6FF;
-    }
-
-    .srv-cell {
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .chg-cell {
-      text-align: right;
-      font-weight: 800;
-      font-size: 8.5px;
-      color: #B91C1C;
-      font-family: "Spline Sans Mono", monospace;
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .chg-cell::after {
-      content: " ›";
-      color: #64748B;
-      font-weight: 800;
-    }
-
-    /* =====================================================================
-       5. JOBS, OLX (DATA SAVER) & BEST GAME (TIC-TAC-TOE)
-       ===================================================================== */
-    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-
-    .item-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 11.5px;
-    }
-
-    .item-img {
-      width: 100%;
-      height: 86px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #E2E8F0;
-    }
-
-    .item-img-placeholder {
-      width: 100%;
-      height: 86px;
-      border-radius: 8px;
-      background: #ECFDF5;
-      border: 1px dashed #6EE7B7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-    }
-
-    .game-panel {
-      margin-top: 8px;
-      border-radius: var(--radius-md);
-      padding: 14px 12px;
-      background: #111827;
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #ttt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      width: 174px;
-      height: 174px;
-    }
-
-    .ttt-cell {
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #1F2937;
-      color: #FFFFFF;
-      font-size: 24px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ttt-cell.win-cell {
-      background: #065F46;
-      border-color: #34D399;
-    }
-
-    /* =====================================================================
-       6. LIVE CHAT & SECRET ROOM (2 & 4 CHOICES ONLY)
-       ===================================================================== */
+    /* LIVE CHAT & SECRET ROOM */
     #view-live { background: #EFEAE2; }
+    .sbar { flex-shrink: 0; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .feed { flex: 1; min-height: 0; overflow-y: auto; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
+    .ibar { flex-shrink: 0; padding: 6px 8px; background: #E2E8F0; border-top: 1px solid #CBD5E1; }
+    .cform { display: flex; align-items: center; gap: 5px; background: #FFF; border-radius: 99px; padding: 3px 7px; border: 1px solid #CBD5E1; }
+    .cform input { flex: 1; min-width: 0; border: none; background: transparent; color: inherit; }
 
-    .subbar {
-      flex-shrink: 0;
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    #view-secret { background: var(--sec-bg); color: #FFF; }
+    .sec-bar { background: #1E0B15; border-bottom-color: rgba(244,63,94,0.25); }
+    .sec-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 9px; display: flex; flex-direction: column; gap: 8px; }
+    .sec-box { background: var(--sec-card); border: 1px solid rgba(251,113,133,0.25); border-radius: 12px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
+    .s-inp { width: 100%; border-radius: 8px; border: 1px solid rgba(251,113,133,0.3); background: #12060C; color: #FFF; padding: 6px 8px; }
+    .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cap-btn { padding: 5px 0; border-radius: 7px; background: rgba(255,255,255,0.12); color: #FBCFE8; font-size: 11px; font-weight: 800; }
+    .cap-btn.on { background: var(--rose); color: #FFF; }
+    .ritem { padding: 7px 9px; border-radius: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ritem.sel { border-color: #34D399; background: rgba(16,185,129,0.12); }
+
+    /* LOVE SYMBOLS BAR IN SECRET ROOM */
+    .love-strip {
+      flex-shrink: 0; background: #1B0912; border-top: 1px solid rgba(244,63,94,0.22);
+      padding: 5px 8px; display: flex; align-items: center; gap: 5px; overflow-x: auto;
+    }
+    .love-btn {
+      flex-shrink: 0; padding: 3px 8px; border-radius: 99px;
+      background: rgba(225,29,72,0.2); border: 1px solid rgba(251,113,133,0.35);
+      color: #FFF; font-size: 13px;
     }
 
-    .live-subbar { background: #D1FAE5; }
-
-    .chat-feed {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .chat-input-bar {
-      flex-shrink: 0;
-      padding: 6px 8px;
-      background: #E2E8F0;
-      border-top: 1px solid #CBD5E1;
-    }
-
-    .chat-form {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #FFFFFF;
-      border-radius: 999px;
-      padding: 4px 8px;
-      border: 1px solid #CBD5E1;
-    }
-
-    .chat-form input { flex: 1; min-width: 0; border: none; background: transparent; color: inherit; }
-
-    #view-secret { background: var(--secret-bg); color: #FFFFFF; }
-    .secret-subbar { background: #1E0B15; border-bottom-color: rgba(244, 63, 94, 0.25); }
-
-    .secret-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .secret-box {
-      background: var(--secret-card);
-      border: 1px solid rgba(251, 113, 133, 0.25);
-      border-radius: var(--radius-md);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .secret-input {
-      width: 100%;
-      border-radius: 9px;
-      border: 1px solid rgba(251, 113, 133, 0.3);
-      background: #12060C;
-      color: #FFFFFF;
-      padding: 7px 9px;
-    }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .cap-group-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-
-    .cap-btn {
-      padding: 5px 0;
-      border-radius: 8px;
-      border: none;
-      background: rgba(255, 255, 255, 0.12);
-      color: #FBCFE8;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-
-    .cap-btn.active { background: var(--secret-rose); color: #FFFFFF; }
-
-    .room-item {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .room-item.selected { border-color: #34D399; background: rgba(16, 185, 129, 0.12); }
-
-    dialog {
-      border: none;
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin: auto;
-      max-width: 360px;
-      width: calc(100% - 24px);
-    }
-
-    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    dialog { border: none; border-radius: 14px; padding: 12px; margin: auto; max-width: 350px; width: calc(100% - 24px); }
+    dialog::backdrop { background: rgba(0,0,0,0.65); }
 
     #toast {
-      position: fixed;
-      top: 56px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      background: #022C22;
-      color: #FFFFFF;
-      border: 1px solid var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
+      position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 90;
+      background: #022C22; color: #FFF; border: 1px solid var(--gold);
+      padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap;
     }
   </style>
 </head>
 <body>
-  <div id="app-root">
+  <div id="app">
     <!-- HEADER -->
-    <header id="main-header">
-      <div class="header-row">
-        <div class="brand-wrap">
-          <span class="brand-badge">MS</span>
-          <h1 class="brand-title">Mana Seva Hub</h1>
-          <span class="live-pill">● LIVE</span>
+    <header id="hdr">
+      <div class="hdr-top">
+        <div class="brand">
+          <span class="logo">MS</span>
+          <h1 class="title">Mana Seva Hub</h1>
+          <span class="live-dot">● LIVE</span>
         </div>
-
-        <div class="header-actions">
-          <button id="share-btn" type="button" class="hdr-btn share-btn">➤ Share</button>
-          <a href="tel:+918985240287" class="hdr-btn">📞 Call</a>
-          <button id="admin-btn" type="button" class="hdr-btn admin-btn">
-            <span id="admin-icon">🔒</span>
-            <span id="admin-label">Admin</span>
-          </button>
+        <div class="hdr-acts">
+          <button id="share-btn" type="button" class="hbtn share">➤ Share</button>
+          <button id="call-btn" type="button" class="hbtn">📞 Call</button>
+          <button id="admin-btn" type="button" class="hbtn adm"><span id="adm-ico">🔒</span><span id="adm-lbl">Admin</span></button>
         </div>
       </div>
 
-      <nav id="tabs-bar" class="no-scrollbar" aria-label="Main Sections">
-        <button type="button" class="tab-btn active" data-view="view-services">💻 1. Services</button>
-        <button type="button" class="tab-btn" data-view="view-jobs">💼 2. Jobs</button>
-        <button type="button" class="tab-btn" data-view="view-olx">🛒 3. OLX</button>
-        <button type="button" class="tab-btn" data-view="view-games">🎮 4. Game</button>
-        <button type="button" class="tab-btn" data-view="view-live">⏱️ 5. Live Chat</button>
-        <button type="button" class="tab-btn" data-view="view-secret">🔐 6. Secret Room</button>
-        <button type="button" id="admin-tab-btn" class="tab-btn" data-view="view-admin" hidden style="background:#DC2626;color:#FFF;">🛡️ Admin</button>
+      <nav id="tabs" class="no-sb">
+        <button type="button" class="tab on" data-v="v-srv">💻 1. Services</button>
+        <button type="button" class="tab" data-v="v-job">💼 2. Jobs</button>
+        <button type="button" class="tab" data-v="v-olx">🛒 3. OLX</button>
+        <button type="button" class="tab" data-v="v-gam">🎮 4. Game</button>
+        <button type="button" class="tab" data-v="v-liv">⏱️ 5. Live Chat</button>
+        <button type="button" class="tab" data-v="v-sec">🔐 6. Secret Room</button>
+        <button type="button" id="adm-tab" class="tab" data-v="v-adm" hidden style="background:#DC2626;color:#FFF;">🛡️ Admin</button>
       </nav>
     </header>
 
-    <!-- 1. SERVICES (ALL-IN-ONE LIGHT) -->
-    <section id="view-services" class="view-panel scroll-view active">
-      <div class="srv-all-in-one">
-        <div class="srv-top-bar">
-          <h2 class="srv-top-title">💻 Mana Seva — Services</h2>
-          <span class="srv-top-sub">Tap Row → WhatsApp</span>
+    <!-- 1. SERVICES + DOWN PROJECT HEAD 2 CARDS -->
+    <section id="v-srv" class="view scroll on">
+      <div class="srv-box">
+        <div class="srv-bar">
+          <h2>💻 Mana Seva — Services</h2>
+          <span>Tap Row → WhatsApp</span>
         </div>
-
-        <div class="srv-search-wrap">
-          <input id="service-search" type="search" class="srv-search-input" placeholder="🔍 సర్వీస్ వెతకండి..." />
+        <div class="srv-swrap">
+          <input id="srv-search" type="search" class="srv-sinput" placeholder="🔍 సర్వీస్ పేరు లేదా Last Date వెతకండి..." />
         </div>
-
-        <div class="rate-grid-2col">
-          <table class="rate-table">
-            <thead>
-              <tr>
-                <th class="sr-th">SR</th>
-                <th>SERVICE</th>
-                <th class="chg-th">RATE</th>
-              </tr>
-            </thead>
-            <tbody id="rate-left-body"></tbody>
+        <div class="rgrid">
+          <table class="rtbl">
+            <thead><tr><th class="sr">SR</th><th>SERVICE &amp; LAST DATE</th><th class="rt">RATE</th></tr></thead>
+            <tbody id="r-left"></tbody>
           </table>
-
-          <table class="rate-table">
-            <thead>
-              <tr>
-                <th class="sr-th">SR</th>
-                <th>SERVICE</th>
-                <th class="chg-th">RATE</th>
-              </tr>
-            </thead>
-            <tbody id="rate-right-body"></tbody>
+          <table class="rtbl">
+            <thead><tr><th class="sr">SR</th><th>SERVICE &amp; LAST DATE</th><th class="rt">RATE</th></tr></thead>
+            <tbody id="r-right"></tbody>
           </table>
         </div>
+      </div>
+
+      <!-- DOWN: PROJECT HEAD / OWN SUPPLIES & DIGITAL MARKETING (2 CARDS) -->
+      <div class="proj-wrap">
+        <div class="chdr" style="margin-bottom:6px;">
+          <div>
+            <h3 class="ctitle" style="font-size:12.5px;">🏗️ Project Supply &amp; Own Digital Marketing</h3>
+            <p class="csub">Sand, Bricks &amp; నా సొంత ప్రాజెక్ట్ మెటీరియల్స్ — కస్టమర్లకు డైరెక్ట్ సప్లై</p>
+          </div>
+        </div>
+        <div id="proj-cards-grid" class="proj-grid"></div>
       </div>
     </section>
 
     <!-- 2. JOBS -->
-    <section id="view-jobs" class="view-panel scroll-view">
+    <section id="v-job" class="view scroll">
       <div class="card">
-        <div class="card-header">
+        <div class="chdr">
           <div>
-            <h2 class="card-title">💼 Local Jobs (7 Days Live)</h2>
-            <p class="card-sub">అప్రూవల్ తర్వాత 7 రోజులు కనిపిస్తాయి</p>
+            <h2 class="ctitle">💼 Local Jobs (7 Days Live)</h2>
+            <p class="csub">అప్రూవల్ తర్వాత 7 రోజులు కనిపిస్తాయి</p>
           </div>
-          <button type="button" id="open-job-modal-btn" class="btn-primary">+ Post Job</button>
+          <button type="button" id="open-job-btn" class="btn-g">+ Post Job</button>
         </div>
-        <input id="job-search" type="search" class="search-input" placeholder="ఉద్యోగం లేదా ఏరియా వెతకండి..." />
-        <div id="jobs-grid" class="items-grid"></div>
+        <input id="job-search" type="search" class="sinput" placeholder="ఉద్యోగం లేదా ఏరియా వెతకండి..." />
+        <div id="jobs-grid" class="igrid"></div>
       </div>
     </section>
 
-    <!-- 3. OLX (DATA SAVER IDEA) -->
-    <section id="view-olx" class="view-panel scroll-view">
+    <!-- 3. OLX -->
+    <section id="v-olx" class="view scroll">
       <div class="card">
-        <div class="card-header">
+        <div class="chdr">
           <div>
-            <h2 class="card-title">🛒 Local OLX Buy &amp; Sell</h2>
-            <p class="card-sub">⚡ Data Saver Mode • Photo Optional &amp; Auto-Compressed</p>
+            <h2 class="ctitle">🛒 Local OLX Buy &amp; Sell</h2>
+            <p class="csub">⚡ Data Saver • Photo Optional &amp; Auto-Compressed</p>
           </div>
-          <button type="button" id="open-olx-modal-btn" class="btn-primary">+ Post Item</button>
+          <button type="button" id="open-olx-btn" class="btn-g">+ Post Item</button>
         </div>
-        <div id="olx-grid" class="items-grid"></div>
+        <div id="olx-grid" class="igrid"></div>
       </div>
     </section>
 
-    <!-- 4. ALL-TIME HIT GAME (TIC-TAC-TOE PRO) -->
-    <section id="view-games" class="view-panel scroll-view">
+    <!-- 4. TIC-TAC-TOE PRO -->
+    <section id="v-gam" class="view scroll">
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🎮 Tic-Tac-Toe Pro</h2>
-          <span id="ttt-streak-badge" style="padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;">🔥 Streak: 0 • Score: 0</span>
+        <div class="chdr">
+          <h2 class="ctitle">🎮 Tic-Tac-Toe Pro</h2>
+          <span id="ttt-badge" style="padding:3px 8px;border-radius:99px;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:800;">🔥 Streak: 0 • Score: 0</span>
         </div>
-
-        <div class="game-panel">
-          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <button type="button" id="ttt-mode-btn" class="btn-primary" style="padding:4px 10px;font-size:11px;">🤖 vs Smart Bot</button>
-            <button type="button" id="ttt-reset-btn" class="btn-amber" style="padding:4px 10px;font-size:11px;">🔄 Play Again</button>
+        <div class="gbox">
+          <div style="width:100%;display:flex;justify-content:space-between;gap:6px;">
+            <button type="button" id="ttt-mode" class="btn-g" style="padding:4px 9px;font-size:10.5px;">🤖 vs Smart Bot</button>
+            <button type="button" id="ttt-reset" class="btn-y" style="padding:4px 9px;font-size:10.5px;">🔄 Play Again</button>
           </div>
-
           <div id="ttt-grid"></div>
-          <div id="ttt-status" style="font-size:12px;font-weight:800;color:#FDE68A;">Your Turn (X)</div>
+          <div id="ttt-status" style="font-size:11.5px;font-weight:800;color:#FDE68A;">Your Turn (X)</div>
         </div>
       </div>
     </section>
 
-    <!-- 5. LIVE CHAT (30s AUTO-DELETE) -->
-    <section id="view-live" class="view-panel">
-      <div class="subbar live-subbar">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <strong style="font-size:12px;color:#064E3B;">⏱️ Live Chat (30s)</strong>
-          <span id="live-user-badge" style="padding:2px 7px;border-radius:999px;background:#064E3B;color:#FFF;font-size:10px;font-family:monospace;">🐾 #ID</span>
+    <!-- 5. LIVE CHAT -->
+    <section id="v-liv" class="view">
+      <div class="sbar" style="background:#D1FAE5;">
+        <div style="display:flex;align-items:center;gap:5px;">
+          <strong style="font-size:11.5px;color:#064E3B;">⏱️ Live Chat (30s)</strong>
+          <span id="live-badge" style="padding:2px 6px;border-radius:99px;background:#064E3B;color:#FFF;font-size:9.5px;">🐾 #ID</span>
         </div>
-        <div style="display:flex;gap:5px;">
-          <button type="button" id="avatar-btn" class="hdr-btn" style="color:#064E3B;background:#FFF;">🐾 Avatar</button>
-          <button type="button" id="live-power-btn" class="btn-primary" style="padding:3px 9px;font-size:10.5px;">● ON</button>
+        <div style="display:flex;gap:4px;">
+          <button type="button" id="ava-btn" class="hbtn" style="color:#064E3B;background:#FFF;">🐾 Avatar</button>
+          <button type="button" id="live-pwr" class="btn-g" style="padding:3px 8px;font-size:10px;">● ON</button>
         </div>
       </div>
-
-      <div id="live-feed" class="chat-feed"></div>
-
-      <div class="chat-input-bar">
-        <form id="live-chat-form" class="chat-form">
-          <input id="live-chat-input" type="text" autocomplete="off" placeholder="లైవ్ మెసేజ్ రాయండి (30s లో డిలీట్ అవుతుంది)..." />
-          <button type="submit" class="btn-primary" style="padding:5px 11px;">➤</button>
+      <div id="live-feed" class="feed"></div>
+      <div class="ibar">
+        <form id="live-form" class="cform">
+          <input id="live-inp" type="text" autocomplete="off" placeholder="లైవ్ మెసేజ్ రాయండి (30s auto-delete)..." />
+          <button type="submit" class="btn-g" style="padding:4px 10px;">➤</button>
         </form>
       </div>
     </section>
 
-    <!-- 6. SECRET ROOM (2 & 4 CHOICES ONLY) -->
-    <section id="view-secret" class="view-panel">
-      <div id="secret-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
-        <div class="subbar secret-subbar">
-          <strong style="font-size:12px;color:#FDA4AF;">🔐 Secret Room</strong>
-          <span style="font-size:10px;color:#6EE7B7;font-weight:700;">2 or 4 Members • 30s Wipe</span>
+    <!-- 6. SECRET ROOM (LOVE SYMBOLS + BACK NEXT TO EXIT) -->
+    <section id="v-sec" class="view">
+      <div id="sec-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="sbar sec-bar">
+          <strong style="font-size:11.5px;color:#FDA4AF;">🔐 Secret Room</strong>
+          <span style="font-size:9.5px;color:#6EE7B7;font-weight:700;">2 or 4 Members • 30s Wipe</span>
         </div>
-
-        <div class="secret-scroll no-scrollbar">
-          <div class="secret-box">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-              <strong style="font-size:11.5px;color:#FDA4AF;">● Active Rooms</strong>
-              <span id="rooms-count-badge" style="padding:2px 8px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6EE7B7;font-size:10px;font-weight:800;">0 Active</span>
+        <div class="sec-scroll no-sb">
+          <div class="sec-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:11px;color:#FDA4AF;">● Active Rooms</strong>
+              <span id="rm-cnt" style="padding:2px 7px;border-radius:99px;background:rgba(16,185,129,0.2);color:#6EE7B7;font-size:9.5px;font-weight:800;">0 Active</span>
             </div>
-            <input id="room-search" type="search" class="secret-input" placeholder="🔍 పేరుతో రూమ్ వెతకండి..." />
-            <div id="rooms-list" style="display:flex;flex-direction:column;gap:6px;max-height:120px;overflow-y:auto;"></div>
+            <input id="rm-search" type="search" class="s-inp" placeholder="🔍 పేరుతో రూమ్ వెతకండి..." />
+            <div id="rm-list" style="display:flex;flex-direction:column;gap:5px;max-height:115px;overflow-y:auto;"></div>
           </div>
 
-          <div class="secret-box">
-            <form id="create-room-form" style="display:flex;flex-direction:column;gap:7px;">
-              <input id="room-name-input" type="text" required maxlength="18" placeholder="✨ మీ పేరు (Room Name)" class="secret-input" />
-              <input id="room-note-input" type="text" maxlength="40" placeholder="💬 చిన్న నోట్ (Join అవ్వగానే క్లియర్ అవుతుంది)" class="secret-input" />
-              <div class="two-col">
-                <input id="room-word-input" type="text" maxlength="16" placeholder="🔑 Secret Word (Optional)" class="secret-input" />
-                <input id="room-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="secret-input" />
+          <div class="sec-box">
+            <form id="rm-create-form" style="display:flex;flex-direction:column;gap:6px;">
+              <input id="rm-name" type="text" required maxlength="18" placeholder="✨ మీ పేరు (Room Name)" class="s-inp" />
+              <input id="rm-note" type="text" maxlength="40" placeholder="💬 చిన్న నోట్ (Join అవ్వగానే క్లియర్ అవుతుంది)" class="s-inp" />
+              <div class="col2">
+                <input id="rm-word" type="text" maxlength="16" placeholder="🔑 Secret Word (Opt)" class="s-inp" />
+                <input id="rm-pin" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN (4+)" class="s-inp" />
               </div>
-
-              <div class="two-col" style="align-items:center;">
-                <div class="cap-group-2">
-                  <button type="button" class="cap-btn active" data-cap="2">2</button>
+              <div class="col2" style="align-items:center;">
+                <div class="col2">
+                  <button type="button" class="cap-btn on" data-cap="2">2</button>
                   <button type="button" class="cap-btn" data-cap="4">4</button>
                 </div>
-                <select id="room-mode-select" class="secret-input" style="padding:5px 8px;font-size:11px;">
+                <select id="rm-mode" class="s-inp" style="padding:5px 7px;font-size:11px;">
                   <option value="mutual">⏳ Active (15m)</option>
                   <option value="1time">🔥 1-Time Clear</option>
                 </select>
               </div>
-
-              <div class="two-col">
-                <button type="submit" style="padding:8px;border-radius:9px;border:none;background:var(--secret-rose);color:#FFF;font-size:11.5px;font-weight:800;">➕ Create Room</button>
-                <button type="button" id="login-selected-room-btn" style="padding:8px;border-radius:9px;border:none;background:#10B981;color:#022C22;font-size:11.5px;font-weight:800;">🔓 Login PIN</button>
+              <div class="col2">
+                <button type="submit" style="padding:7px;border-radius:8px;background:var(--rose);color:#FFF;font-size:11px;font-weight:800;">➕ Create Room</button>
+                <button type="button" id="rm-login-sel" style="padding:7px;border-radius:8px;background:#10B981;color:#022C22;font-size:11px;font-weight:800;">🔓 Login PIN</button>
               </div>
             </form>
           </div>
         </div>
       </div>
 
-      <div id="secret-chat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0;">
-        <div class="subbar secret-subbar">
-          <div style="min-width:0;">
-            <div id="active-room-title" style="font-size:12px;font-weight:800;color:#FBCFE8;">🔓 Room</div>
-            <div id="active-room-meta" style="font-size:10px;color:#34D399;">🟢 1/2 • 30s Auto-Wipe</div>
+      <div id="sec-chat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0;">
+        <div class="sbar sec-bar">
+          <div style="min-width:0;flex:1;">
+            <div id="act-rm-title" style="font-size:11.5px;font-weight:800;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔓 Room</div>
+            <div id="act-rm-meta" style="font-size:9.5px;color:#34D399;">🟢 1/2 • 30s Auto-Wipe</div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button type="button" id="burn-room-btn" class="btn-amber" style="padding:4px 8px;font-size:10.5px;">💥 Clear</button>
-            <button type="button" id="exit-room-btn" class="btn-danger" style="padding:4px 9px;font-size:10.5px;">🔒 Exit</button>
+          <!-- EXIT పక్కనే BACK బటన్ -->
+          <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+            <button type="button" id="rm-back-btn" style="padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.16);color:#FFF;font-size:10px;font-weight:800;">← Back</button>
+            <button type="button" id="rm-exit-btn" class="btn-r" style="padding:4px 8px;font-size:10px;">🔒 Exit</button>
+            <button type="button" id="rm-burn-btn" class="btn-y" style="padding:4px 7px;font-size:10px;" title="Clear Room">💥</button>
           </div>
         </div>
 
-        <div id="secret-feed" class="chat-feed"></div>
+        <div id="sec-feed" class="feed"></div>
 
-        <div class="chat-input-bar" style="background:#190911;border-top-color:rgba(244,63,94,0.25);">
-          <form id="secret-msg-form" class="chat-form" style="background:#2A101D;border-color:rgba(251,113,133,0.35);color:#FFF;">
-            <input id="secret-msg-input" type="text" autocomplete="off" placeholder="Secret message (30s auto-delete)..." />
-            <button type="submit" style="padding:5px 11px;border-radius:999px;border:none;background:var(--secret-rose);color:#FFF;font-weight:800;">➤</button>
+        <!-- LOVE SYMBOLS STRIP -->
+        <div class="love-strip no-sb">
+          <button type="button" class="love-btn" data-sym="❤️">❤️</button>
+          <button type="button" class="love-btn" data-sym="😘">😘</button>
+          <button type="button" class="love-btn" data-sym="🥰">🥰</button>
+          <button type="button" class="love-btn" data-sym="😍">😍</button>
+          <button type="button" class="love-btn" data-sym="💕">💕</button>
+          <button type="button" class="love-btn" data-sym="💖">💖</button>
+          <button type="button" class="love-btn" data-sym="🌹">🌹</button>
+          <button type="button" class="love-btn" data-sym="🤗">🤗</button>
+          <button type="button" class="love-btn" data-sym="💋">💋</button>
+          <button type="button" class="love-btn" data-sym="✨">✨</button>
+        </div>
+
+        <div class="ibar" style="background:#190911;border-top-color:rgba(244,63,94,0.25);">
+          <form id="sec-msg-form" class="cform" style="background:#2A101D;border-color:rgba(251,113,133,0.35);color:#FFF;">
+            <input id="sec-msg-inp" type="text" autocomplete="off" placeholder="Secret message (30s auto-delete)..." />
+            <button type="submit" style="padding:4px 10px;border-radius:99px;background:var(--rose);color:#FFF;font-weight:800;">➤</button>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- 7. ADMIN PANEL (ADD, EDIT, DELETE + APPROVALS) -->
-    <section id="view-admin" class="view-panel scroll-view">
-      <div class="card" style="background:#0F172A;color:#FFFFFF;border-color:#F59E0B;">
-        <div class="card-header">
-          <h2 class="card-title" style="color:#FBBF24;">🛡️ Admin Control</h2>
-          <button type="button" id="wipe-all-chats-btn" class="btn-danger">🧹 Wipe Chats</button>
+    <!-- 7. ADMIN PANEL (SERVICES + LAST DATE + PDF + PROJECT CARDS + APPROVALS) -->
+    <section id="v-adm" class="view scroll">
+      <div class="card" style="background:#0F172A;color:#FFF;border-color:var(--gold);">
+        <div class="chdr">
+          <h2 class="ctitle" style="color:#FBBF24;">🛡️ Admin Control</h2>
+          <button type="button" id="wipe-chats-btn" class="btn-r">🧹 Wipe Chats</button>
         </div>
 
-        <form id="admin-srv-form" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+        <!-- 1. Service Row + Last Date + PDF Link -->
+        <form id="adm-srv-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.14);">
+          <div style="font-size:11px;font-weight:800;color:#6EE7B7;">📋 Service Row (Last Date + PDF Link)</div>
           <input id="adm-srv-id" type="hidden" />
-          <div class="two-col">
-            <input id="adm-srv-title" type="text" required placeholder="Service Name" class="secret-input" />
-            <input id="adm-srv-price" type="text" required placeholder="Rate (e.g. ₹50)" class="secret-input" />
+          <div class="col2">
+            <input id="adm-srv-title" type="text" required placeholder="Service Name" class="s-inp" />
+            <input id="adm-srv-price" type="text" required placeholder="Rate (e.g. ₹150)" class="s-inp" />
           </div>
-          <input id="adm-srv-desc" type="text" placeholder="Short note / details (Optional)" class="secret-input" />
-          <div style="display:flex;gap:6px;">
-            <button type="submit" id="adm-srv-submit-btn" class="btn-amber" style="flex:1;">💾 Save Service Row</button>
-            <button type="button" id="adm-srv-cancel-btn" hidden style="padding:6px 10px;border-radius:999px;border:none;background:#475569;color:#FFF;font-size:11px;font-weight:700;">Cancel</button>
+          <div class="col2">
+            <input id="adm-srv-date" type="text" placeholder="Last Date (e.g. 25.05.2026)" class="s-inp" />
+            <input id="adm-srv-pdf" type="url" placeholder="PDF Link (https://...pdf)" class="s-inp" />
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button type="submit" id="adm-srv-sub" class="btn-y" style="flex:1;">💾 Save Service</button>
+            <button type="button" id="adm-srv-can" hidden style="padding:5px 9px;border-radius:99px;background:#475569;color:#FFF;font-size:10.5px;">Cancel</button>
           </div>
         </form>
 
-        <div style="margin-bottom:12px;">
-          <div style="font-size:11.5px;font-weight:800;color:#6EE7B7;margin-bottom:6px;">📋 Services List (Edit / Delete)</div>
-          <div id="admin-services-list" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;"></div>
-        </div>
+        <div id="adm-srv-list" style="display:flex;flex-direction:column;gap:5px;max-height:165px;overflow-y:auto;margin-bottom:12px;"></div>
 
-        <div style="font-size:11.5px;font-weight:800;color:#FDE68A;margin-bottom:6px;">✅ Pending Approvals</div>
-        <div id="admin-pending-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <!-- 2. Down Section: Project Head / Own Digital Marketing Cards (2 Cards) -->
+        <form id="adm-proj-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
+          <div style="font-size:11px;font-weight:800;color:#FDE68A;">🏗️ Project Supply / Own Marketing Card</div>
+          <input id="adm-proj-id" type="hidden" />
+          <div class="col2">
+            <input id="adm-proj-title" type="text" required placeholder="Title (e.g. Sand Supply)" class="s-inp" />
+            <input id="adm-proj-tag" type="text" required placeholder="Tag/Rate (e.g. Direct Project)" class="s-inp" />
+          </div>
+          <input id="adm-proj-desc" type="text" required placeholder="Details (e.g. ప్రాజెక్ట్ సైట్ నుండి డైరెక్ట్ ఇసుక/ఇటుక సప్లై)" class="s-inp" />
+          <button type="submit" class="btn-y">💾 Save Project Card</button>
+        </form>
+
+        <div id="adm-proj-list" style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;"></div>
+
+        <div style="font-size:11px;font-weight:800;color:#FDE68A;margin-bottom:5px;">✅ Pending Approvals</div>
+        <div id="adm-pend-list" style="display:flex;flex-direction:column;gap:5px;"></div>
       </div>
     </section>
 
-    <!-- POST MODAL (JOBS / OLX) -->
-    <dialog id="post-modal">
-      <form id="post-form" style="display:flex;flex-direction:column;gap:8px;">
-        <h3 id="post-modal-title" style="margin:0;font-size:14px;color:var(--primary-dark);">Post</h3>
-        <input id="post-title" type="text" required placeholder="Title (ఉదా: Study Books / Helper)" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
-        <input id="post-price" type="text" required placeholder="Price / Pay (ఉదా: ₹300 లేదా ₹450/day)" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
-        <input id="post-area" type="text" required placeholder="Area & Condition (ఉదా: Local • Like New)" style="padding:7px 9px;border-radius:8px;border:1px solid #CBD5E1;" />
-        <div id="post-photo-box" hidden>
-          <input id="post-photo-input" type="file" accept="image/*" style="font-size:11px;" />
-        </div>
+    <!-- POST MODAL -->
+    <dialog id="post-dlg">
+      <form id="post-form" style="display:flex;flex-direction:column;gap:7px;">
+        <h3 id="post-dlg-title" style="margin:0;font-size:13.5px;color:var(--green-d);">Post</h3>
+        <input id="p-title" type="text" required placeholder="Title" style="padding:6px 8px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <input id="p-price" type="text" required placeholder="Price / Pay" style="padding:6px 8px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <input id="p-area" type="text" required placeholder="Area & Details" style="padding:6px 8px;border-radius:8px;border:1px solid #CBD5E1;" />
+        <div id="p-photo-box" hidden><input id="p-photo" type="file" accept="image/*" style="font-size:11px;" /></div>
         <div style="display:flex;gap:6px;">
-          <button type="submit" class="btn-primary" style="flex:1;">Submit</button>
-          <button type="button" id="close-post-modal-btn" style="padding:6px 10px;border-radius:999px;border:none;background:#E2E8F0;font-size:11px;font-weight:700;">Close</button>
+          <button type="submit" class="btn-g" style="flex:1;">Submit</button>
+          <button type="button" id="close-post-dlg" style="padding:5px 10px;border-radius:99px;background:#E2E8F0;font-size:11px;font-weight:700;">Close</button>
         </div>
       </form>
     </dialog>
 
     <!-- JOIN ROOM MODAL -->
-    <dialog id="join-modal" style="background:#24101A;color:#FFF;border:1px solid rgba(52,211,153,0.5);">
-      <form id="join-form" style="display:flex;flex-direction:column;gap:8px;">
-        <h3 id="join-modal-title" style="margin:0;font-size:13.5px;color:#6EE7B7;">🔓 Join Secret Room</h3>
-        <input id="join-word-input" type="text" placeholder="🔑 Secret Word (ఉంటే)" class="secret-input" hidden />
-        <input id="join-pin-input" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN" class="secret-input" />
+    <dialog id="join-dlg" style="background:#24101A;color:#FFF;border:1px solid rgba(52,211,153,0.5);">
+      <form id="join-form" style="display:flex;flex-direction:column;gap:7px;">
+        <h3 id="join-dlg-title" style="margin:0;font-size:13px;color:#6EE7B7;">🔓 Join Secret Room</h3>
+        <input id="j-word" type="text" placeholder="🔑 Secret Word (ఉంటే)" class="s-inp" hidden />
+        <input id="j-pin" type="password" inputmode="numeric" required maxlength="8" placeholder="🔢 Secret PIN" class="s-inp" />
         <div style="display:flex;gap:6px;">
-          <button type="submit" style="flex:1;padding:7px;border-radius:999px;border:none;background:#10B981;color:#022C22;font-weight:800;">Enter</button>
-          <button type="button" id="close-join-modal-btn" style="padding:7px 10px;border-radius:999px;border:none;background:#374151;color:#FFF;font-weight:700;">Cancel</button>
+          <button type="submit" style="flex:1;padding:6px;border-radius:99px;background:#10B981;color:#022C22;font-weight:800;">Enter</button>
+          <button type="button" id="close-join-dlg" style="padding:6px 10px;border-radius:99px;background:#374151;color:#FFF;font-weight:700;">Cancel</button>
         </div>
       </form>
     </dialog>
@@ -862,897 +497,602 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    // =====================================================================
-    // 1. CONFIG & FAST HELPERS
-    // =====================================================================
-    const FIREBASE_CONFIG = {
+    const db = getDatabase(initializeApp({
       apiKey: "AIzaSyBBgwO5HURPYF493xYTHmNDo4iGfQZ5FNs",
       authDomain: "manasevahub.firebaseapp.com",
       databaseURL: "https://manasevahub-default-rtdb.firebaseio.com",
       projectId: "manasevahub",
       storageBucket: "manasevahub.firebasestorage.app",
       messagingSenderId: "16750159733",
-      appId: "1:16750159733:web:0104d06bc5faab72e1d53c",
-      measurementId: "G-K4L11YTYFC"
-    };
+      appId: "1:16750159733:web:0104d06bc5faab72e1d53c"
+    }));
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getDatabase(app);
+    const OWNER = "918985240287";
+    const PIN = "1430";
+    const MAX_SRV = 16;
+    const MSG_TTL = 30000;
+    const ROOM_TTL = 900000;
+    const POST_TTL = 604800000;
 
-    const OWNER_PHONE = "918985240287";
-    const ADMIN_PIN = "1430";
-    const MAX_SERVICES = 16;
-    const MSG_TTL_MS = 30 * 1000;
-    const ROOM_TTL_MS = 15 * 60 * 1000;
-    const POST_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    let isAdmin = false, postCat = "olx", compPhoto = "";
+    const $ = (id) => document.getElementById(id);
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    let adminUnlocked = false;
-    let postCategory = "olx";
-    let compressedPhoto = "";
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function toast(m) {
+      const t = $("toast"); t.textContent = m; t.hidden = false;
+      clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 1900);
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.hidden = false;
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.hidden = true; }, 2000);
+    // In-App Navigation (Chrome కొత్త ట్యాబ్ ఓపెన్ అవ్వకుండా)
+    function goUrl(url) {
+      if (!url) return;
+      window.location.href = url;
     }
 
-    function compressPhotoLite(dataUrl, maxW = 260, quality = 0.45) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          const scale = Math.min(1, maxW / (img.width || maxW));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
-          canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", quality));
-        };
-        img.onerror = () => resolve("");
-        img.src = dataUrl;
+    function goWa(text) {
+      goUrl(`https://wa.me/${OWNER}?text=${encodeURIComponent(text)}`);
+    }
+
+    function switchView(id) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === id));
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.classList.remove("on", "on-live", "on-sec");
+        if (b.dataset.v === id) b.classList.add(id === "v-liv" ? "on-live" : id === "v-sec" ? "on-sec" : "on");
       });
     }
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.v)));
 
-    // =====================================================================
-    // 2. NAVIGATION & SHARE
-    // =====================================================================
-    function switchView(viewId) {
-      document.querySelectorAll(".view-panel").forEach((v) => v.classList.toggle("active", v.id === viewId));
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.remove("active", "active-live", "active-secret");
-        if (b.dataset.view === viewId) {
-          if (viewId === "view-live") b.classList.add("active-live");
-          else if (viewId === "view-secret") b.classList.add("active-secret");
-          else b.classList.add("active");
-        }
-      });
-    }
+    $("share-btn").addEventListener("click", () => goUrl(`https://wa.me/?text=${encodeURIComponent("Mana Seva Hub:\n" + location.href)}`));
+    $("call-btn").addEventListener("click", () => goUrl(`tel:+${OWNER}`));
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
-    document.getElementById("share-btn").addEventListener("click", () => {
-      const text = `Mana Seva Hub — Digital Services & Local Hub:\n${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-    });
-
-    // =====================================================================
-    // 3. ALL-IN-ONE LIGHT SERVICES RATE LIST (1-8 LEFT, 9-16 RIGHT)
-    // =====================================================================
-    const DEFAULT_SERVICES = [
-      { id: "s01", order: 1, title: "RRB Railway Form", price: "₹150" },
-      { id: "s02", order: 2, title: "SSC GD Constable", price: "₹150" },
-      { id: "s03", order: 3, title: "Sachivalayam Form", price: "₹40" },
-      { id: "s04", order: 4, title: "PAN Card Help", price: "₹50" },
-      { id: "s05", order: 5, title: "Aadhaar PDF", price: "₹50" },
-      { id: "s06", order: 6, title: "Sand / ఇసుక Supply", price: "Live Rate" },
-      { id: "s07", order: 7, title: "Job & Exam Apply", price: "₹50" },
-      { id: "s08", order: 8, title: "Resume PDF Edit", price: "₹40" },
-      { id: "s09", order: 9, title: "Brick / ఇటుక Supply", price: "₹7 / piece" },
-      { id: "s10", order: 10, title: "School Admission", price: "₹50" },
-      { id: "s11", order: 11, title: "Study Notes PDF", price: "₹40" },
-      { id: "s12", order: 12, title: "Electricity Bill", price: "₹20" },
-      { id: "s13", order: 13, title: "Gas / Water Booking", price: "₹20" },
-      { id: "s14", order: 14, title: "Mobile / DTH", price: "₹10" },
-      { id: "s15", order: 15, title: "Bus / Train Ticket", price: "₹40" },
-      { id: "s16", order: 16, title: "Print & Scan PDF", price: "₹20" }
+    // ================= 1. SERVICES (LAST DATE + PDF + 1-8 / 9-16) =================
+    const DEF_SRV = [
+      { id: "s01", order: 1, title: "RRB Railway Applications", price: "₹150", lastDate: "23.04.2026", pdfUrl: "" },
+      { id: "s02", order: 2, title: "SSGD Constable", price: "₹150", lastDate: "20.05.2026", pdfUrl: "" },
+      { id: "s03", order: 3, title: "Sachivalayam", price: "₹40", lastDate: "23.06.2026", pdfUrl: "" },
+      { id: "s04", order: 4, title: "PAN CARD", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s05", order: 5, title: "ADHAAR PDF", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s06", order: 6, title: "DSC", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s07", order: 7, title: "Voter", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s08", order: 8, title: "Sand / ఇసుక Supply", price: "₹6,700", lastDate: "", pdfUrl: "" },
+      { id: "s09", order: 9, title: "Exam & Job Application", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s10", order: 10, title: "Resume PDF & Doc Edit", price: "₹40", lastDate: "", pdfUrl: "" },
+      { id: "s11", order: 11, title: "Brick / ఇటుక Supply", price: "₹7 / piece", lastDate: "", pdfUrl: "" },
+      { id: "s12", order: 12, title: "School Admission", price: "₹50", lastDate: "", pdfUrl: "" },
+      { id: "s13", order: 13, title: "Study Notes PDF", price: "₹40", lastDate: "", pdfUrl: "" },
+      { id: "s14", order: 14, title: "Electricity Bill", price: "₹20", lastDate: "", pdfUrl: "" },
+      { id: "s15", order: 15, title: "Mobile / DTH", price: "₹10", lastDate: "", pdfUrl: "" },
+      { id: "s16", order: 16, title: "Bus / Train Ticket", price: "₹40", lastDate: "", pdfUrl: "" }
     ];
 
-    let servicesData = [...DEFAULT_SERVICES];
+    const DEF_PROJ = [
+      { id: "pr1", title: "🏗️ Sand & Brick Project Supply", tag: "Project Head Direct", desc: "నా ప్రాజెక్ట్ సైట్ నుండి కస్టమర్లకు డైరెక్ట్ ఇసుక (Sand) & ఇటుకలు (Bricks) బెస్ట్ రేట్‌కి సప్లై" },
+      { id: "pr2", title: "📢 Own Materials & Digital Deals", tag: "Direct Marketing", desc: "నా సొంత బిల్డింగ్ మెటీరియల్స్ & లోకల్ ఆఫర్స్ — నేరుగా ఆర్డర్ & సప్లై" }
+    ];
+
+    let srvList = [...DEF_SRV];
+    let projList = [...DEF_PROJ];
 
     onValue(ref(db, "services"), (snap) => {
       const val = snap.val();
       if (val && typeof val === "object") {
-        const list = Object.values(val).filter((x) => x && x.title && x.price);
-        if (list.length) {
-          list.sort((a, b) => (a.order || 99) - (b.order || 99));
-          servicesData = list.slice(0, MAX_SERVICES);
+        const arr = Object.values(val).filter((x) => x && x.title && x.price);
+        if (arr.length) {
+          arr.sort((a, b) => (a.order || 99) - (b.order || 99));
+          srvList = arr.slice(0, MAX_SRV);
         }
       }
       renderServices();
-      if (adminUnlocked) renderAdminServices();
+      if (isAdmin) renderAdmSrv();
     });
 
-    function bookService(title, price) {
-      const text = `Hi Mana Seva Hub, Service: ${title} (${price}) — నాకు కావాలి.`;
-      window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(text)}`, "_blank");
-    }
+    onValue(ref(db, "projectCards"), (snap) => {
+      const val = snap.val();
+      if (val && typeof val === "object") {
+        const arr = Object.values(val).filter((x) => x && x.title);
+        if (arr.length) projList = arr.slice(0, 4);
+      }
+      renderProjCards();
+      if (isAdmin) renderAdmProj();
+    });
 
-    function rowsHtml(items, startNum) {
-      return items.map((s, idx) => `
-        <tr class="rate-row" data-title="${escapeHtml(s.title)}" data-price="${escapeHtml(s.price)}">
-          <td class="sr-cell">${startNum + idx}</td>
-          <td class="srv-cell">${escapeHtml(s.title)}</td>
-          <td class="chg-cell">${escapeHtml(s.price)}</td>
+    function buildRows(items, start) {
+      return items.map((s, i) => `
+        <tr class="rrow" data-t="${esc(s.title)}" data-p="${esc(s.price)}" data-d="${esc(s.lastDate || "")}">
+          <td class="csr">${start + i}</td>
+          <td class="csrv">
+            ${esc(s.title)}
+            ${(s.lastDate || s.pdfUrl) ? `
+              <div class="cmeta">
+                ${s.lastDate ? `<span class="cdate">📅 ${esc(s.lastDate)}</span>` : ""}
+                ${s.pdfUrl ? `<button type="button" class="cpdf" data-pdf="${esc(s.pdfUrl)}">📄 PDF</button>` : ""}
+              </div>` : ""}
+          </td>
+          <td class="crt">${esc(s.price)}</td>
         </tr>
       `).join("");
     }
 
     function renderServices() {
-      const q = document.getElementById("service-search").value.trim().toLowerCase();
-      const filtered = q
-        ? servicesData.filter((s) => `${s.title} ${s.price}`.toLowerCase().includes(q))
-        : servicesData;
+      const q = $("srv-search").value.trim().toLowerCase();
+      const list = q ? srvList.filter((s) => `${s.title} ${s.price} ${s.lastDate || ""}`.toLowerCase().includes(q)) : srvList;
+      $("r-left").innerHTML = buildRows(list.slice(0, 8), 1);
+      $("r-right").innerHTML = buildRows(list.slice(8, 16), 9);
 
-      document.getElementById("rate-left-body").innerHTML = rowsHtml(filtered.slice(0, 8), 1);
-      document.getElementById("rate-right-body").innerHTML = rowsHtml(filtered.slice(8, 16), 9);
+      document.querySelectorAll(".cpdf").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goUrl(btn.dataset.pdf);
+        });
+      });
 
-      document.querySelectorAll(".rate-row").forEach((row) => {
-        row.addEventListener("click", () => {
-          bookService(row.dataset.title, row.dataset.price);
+      document.querySelectorAll(".rrow").forEach((r) => {
+        r.addEventListener("click", () => {
+          const dt = r.dataset.d ? ` (Last Date: ${r.dataset.d})` : "";
+          goWa(`Hi Mana Seva Hub, Service: ${r.dataset.t}${dt} — Rate: ${r.dataset.p} నాకు కావాలి.`);
         });
       });
     }
+    $("srv-search").addEventListener("input", renderServices);
 
-    document.getElementById("service-search").addEventListener("input", renderServices);
+    function renderProjCards() {
+      $("proj-cards-grid").innerHTML = projList.map((p) => `
+        <div class="proj-card">
+          <div>
+            <span class="proj-tag">${esc(p.tag)}</span>
+            <div style="font-size:12px;font-weight:800;color:var(--ink);margin-top:4px;">${esc(p.title)}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;">${esc(p.desc)}</div>
+          </div>
+          <button type="button" class="btn-g proj-ask" data-t="${esc(p.title)}" style="width:100%;padding:5px;">💬 Order / Details</button>
+        </div>
+      `).join("");
+      document.querySelectorAll(".proj-ask").forEach((b) => {
+        b.addEventListener("click", () => goWa(`Hi Project Head, ${b.dataset.t} వివరాలు & రేట్ చెప్పండి.`));
+      });
+    }
 
-    // =====================================================================
-    // 4. JOBS & OLX (DATA SAVER MODE)
-    // =====================================================================
-    let jobsData = [];
-    let olxData = [];
-    let pendingData = [];
-
-    onValue(ref(db, "publicJobs"), (snap) => {
+    // ================= 2 & 3. JOBS & OLX =================
+    let jobs = [], olx = [], pend = [];
+    onValue(ref(db, "publicJobs"), (s) => {
       const now = Date.now();
-      jobsData = Object.values(snap.val() || {}).filter((j) => j && j.title && (!j.expiresAt || j.expiresAt > now));
+      jobs = Object.values(s.val() || {}).filter((j) => j && j.title && (!j.expiresAt || j.expiresAt > now));
       renderJobs();
     });
-
-    onValue(ref(db, "publicOlx"), (snap) => {
+    onValue(ref(db, "publicOlx"), (s) => {
       const now = Date.now();
-      olxData = Object.values(snap.val() || {}).filter((o) => o && o.title && (!o.expiresAt || o.expiresAt > now));
+      olx = Object.values(s.val() || {}).filter((o) => o && o.title && (!o.expiresAt || o.expiresAt > now));
       renderOlx();
     });
-
-    onValue(ref(db, "pendingApprovals"), (snap) => {
-      pendingData = Object.values(snap.val() || {}).filter(Boolean);
-      renderAdminPending();
+    onValue(ref(db, "pendingApprovals"), (s) => {
+      pend = Object.values(s.val() || {}).filter(Boolean);
+      if (isAdmin) renderAdmPend();
     });
 
-    function formatRemaining(expiresAt) {
-      const diff = (expiresAt || Date.now()) - Date.now();
-      if (diff <= 0) return "Expired";
-      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
-      const hrs = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-      if (days > 0) return `${days}d ${hrs}h`;
-      return `${Math.max(1, Math.floor(diff / (60 * 1000)))}m`;
+    function remTime(exp) {
+      const d = (exp || Date.now()) - Date.now();
+      if (d <= 0) return "Expired";
+      const days = Math.floor(d / 86400000);
+      return days > 0 ? `${days}d` : `${Math.max(1, Math.floor(d / 60000))}m`;
     }
 
     function renderJobs() {
-      const q = document.getElementById("job-search").value.trim().toLowerCase();
-      const list = jobsData.filter((j) => !q || `${j.title} ${j.pay} ${j.area || ""}`.toLowerCase().includes(q));
-      document.getElementById("jobs-grid").innerHTML = list.length
-        ? list.map((j) => `
-            <div class="item-card">
-              <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#065F46;">
-                <span>💼 JOB</span>
-                <span>⏳ ${escapeHtml(formatRemaining(j.expiresAt))}</span>
-              </div>
-              <strong style="font-size:12.5px;">${escapeHtml(j.title)}</strong>
-              <span style="color:#065F46;font-weight:800;">${escapeHtml(j.pay)}</span>
-              <span style="color:#475569;font-size:10.5px;">📍 ${escapeHtml(j.area || "Local")}</span>
-              <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("Job Apply: " + j.title)}" target="_blank" class="btn-primary" style="margin-top:auto;">💬 Apply</a>
-            </div>
-          `).join("")
-        : `<div class="item-card" style="grid-column:1/-1;text-align:center;color:#64748B;">ఇప్పుడే జాబ్స్ లేవు. "+ Post Job" నొక్కండి.</div>`;
+      const q = $("job-search").value.trim().toLowerCase();
+      const l = jobs.filter((j) => !q || `${j.title} ${j.pay} ${j.area || ""}`.toLowerCase().includes(q));
+      $("jobs-grid").innerHTML = l.length ? l.map((j) => `
+        <div class="icard">
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--green);"><span>💼 JOB</span><span>⏳ ${remTime(j.expiresAt)}</span></div>
+          <strong>${esc(j.title)}</strong>
+          <span style="color:var(--green);font-weight:800;">${esc(j.pay)}</span>
+          <span style="color:var(--muted);font-size:10px;">📍 ${esc(j.area || "Local")}</span>
+          <button type="button" class="btn-g j-app" data-t="${esc(j.title)}" style="margin-top:auto;">💬 Apply</button>
+        </div>
+      `).join("") : `<div class="icard" style="grid-column:1/-1;text-align:center;color:var(--muted);">ఇప్పుడే జాబ్స్ లేవు</div>`;
+      document.querySelectorAll(".j-app").forEach((b) => b.addEventListener("click", () => goWa("Job Apply: " + b.dataset.t)));
     }
+    $("job-search").addEventListener("input", renderJobs);
 
     function renderOlx() {
-      document.getElementById("olx-grid").innerHTML = olxData.length
-        ? olxData.map((it) => {
-            const box = it.photo
-              ? `<img src="${it.photo}" alt="${escapeHtml(it.title)}" class="item-img" />`
-              : `<div class="item-img-placeholder">⚡🛒</div>`;
-            return `
-              <div class="item-card">
-                ${box}
-                <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#065F46;">
-                  <span>⚡ SALE</span>
-                  <span>⏳ ${escapeHtml(formatRemaining(it.expiresAt))}</span>
-                </div>
-                <strong style="font-size:12.5px;">${escapeHtml(it.title)}</strong>
-                <span style="color:#DC2626;font-weight:800;">${escapeHtml(it.price)}</span>
-                <span style="color:#475569;font-size:10.5px;">📍 ${escapeHtml(it.area || "Local")}</span>
-                <a href="https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent("OLX: " + it.title + " (" + it.price + ")")}" target="_blank" class="btn-primary" style="margin-top:auto;">💬 Contact</a>
-              </div>
-            `;
-          }).join("")
-        : `<div class="item-card" style="grid-column:1/-1;text-align:center;color:#64748B;">ఇప్పుడే ఐటమ్స్ లేవు. "+ Post Item" నొక్కండి.</div>`;
+      $("olx-grid").innerHTML = olx.length ? olx.map((it) => `
+        <div class="icard">
+          ${it.photo ? `<img src="${it.photo}" alt="" class="iimg" />` : `<div class="iph">⚡🛒</div>`}
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:var(--green);"><span>⚡ SALE</span><span>⏳ ${remTime(it.expiresAt)}</span></div>
+          <strong>${esc(it.title)}</strong>
+          <span style="color:var(--red);font-weight:800;">${esc(it.price)}</span>
+          <span style="color:var(--muted);font-size:10px;">📍 ${esc(it.area || "Local")}</span>
+          <button type="button" class="btn-g o-cnt" data-t="${esc(it.title)} (${esc(it.price)})" style="margin-top:auto;">💬 Contact</button>
+        </div>
+      `).join("") : `<div class="icard" style="grid-column:1/-1;text-align:center;color:var(--muted);">ఇప్పుడే ఐటమ్స్ లేవు</div>`;
+      document.querySelectorAll(".o-cnt").forEach((b) => b.addEventListener("click", () => goWa("OLX Item: " + b.dataset.t)));
     }
 
-    document.getElementById("job-search").addEventListener("input", renderJobs);
+    const postDlg = $("post-dlg");
+    $("open-job-btn").addEventListener("click", () => { postCat = "job"; compPhoto = ""; $("p-photo-box").hidden = true; $("post-dlg-title").textContent = "Post Local Job"; postDlg.showModal(); });
+    $("open-olx-btn").addEventListener("click", () => { postCat = "olx"; compPhoto = ""; $("p-photo-box").hidden = false; $("post-dlg-title").textContent = "Post OLX Item"; postDlg.showModal(); });
+    $("close-post-dlg").addEventListener("click", () => postDlg.close());
 
-    const postModal = document.getElementById("post-modal");
-    document.getElementById("open-job-modal-btn").addEventListener("click", () => {
-      postCategory = "job";
-      compressedPhoto = "";
-      document.getElementById("post-modal-title").textContent = "Post Local Job";
-      document.getElementById("post-photo-box").hidden = true;
-      postModal.showModal();
-    });
-
-    document.getElementById("open-olx-modal-btn").addEventListener("click", () => {
-      postCategory = "olx";
-      compressedPhoto = "";
-      document.getElementById("post-photo-box").hidden = false;
-      document.getElementById("post-modal-title").textContent = "Post OLX Item (Data Saver)";
-      postModal.showModal();
-    });
-
-    document.getElementById("close-post-modal-btn").addEventListener("click", () => postModal.close());
-
-    document.getElementById("post-photo-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        compressedPhoto = await compressPhotoLite(ev.target.result);
-        showToast("⚡ Photo Compressed");
+    $("p-photo").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const sc = Math.min(1, 240 / (img.width || 240));
+          const c = document.createElement("canvas");
+          c.width = Math.round((img.width || 240) * sc); c.height = Math.round((img.height || 240) * sc);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          compPhoto = c.toDataURL("image/jpeg", 0.42);
+          toast("⚡ Photo Ready");
+        };
+        img.src = ev.target.result;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     });
 
-    document.getElementById("post-form").addEventListener("submit", (e) => {
+    $("post-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const id = "p_" + Date.now();
       set(ref(db, `pendingApprovals/${id}`), {
-        id,
-        cat: postCategory,
-        f1: document.getElementById("post-title").value.trim(),
-        f2: document.getElementById("post-price").value.trim(),
-        f3: document.getElementById("post-area").value.trim(),
-        photo: postCategory === "olx" ? compressedPhoto : "",
-        expiresAt: Date.now() + POST_TTL_MS
+        id, cat: postCat, f1: $("p-title").value.trim(), f2: $("p-price").value.trim(), f3: $("p-area").value.trim(),
+        photo: postCat === "olx" ? compPhoto : "", expiresAt: Date.now() + POST_TTL
       });
-      e.target.reset();
-      compressedPhoto = "";
-      postModal.close();
-      showToast("✅ Sent for Approval");
+      e.target.reset(); compPhoto = ""; postDlg.close(); toast("✅ Sent for Approval");
     });
 
-    // =====================================================================
-    // 5. ALL-TIME HIT GAME: TIC-TAC-TOE PRO (BOT + 2P + STREAK + SCORE)
-    // =====================================================================
-    let tttBoard = Array(9).fill("");
-    let tttTurn = "X";
-    let tttVsBot = true;
-    let tttOver = false;
-    let tttWinCells = [];
-    let tttStreak = 0;
-    let tttScore = 0;
+    // ================= 4. TIC-TAC-TOE PRO =================
+    let board = Array(9).fill(""), turn = "X", vsBot = true, over = false, winLine = [], streak = 0, score = 0;
+    const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 
-    const TTT_LINES = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6]
-    ];
-
-    function updateTttBadge() {
-      document.getElementById("ttt-streak-badge").textContent = `🔥 Streak: ${tttStreak} • Score: ${tttScore}`;
+    function checkWin(b) {
+      for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { w: b[l[0]], l };
+      return b.every((x) => x) ? { w: "D", l: [] } : null;
     }
 
-    function evalTtt(board) {
-      for (const line of TTT_LINES) {
-        const [a, b, c] = line;
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-          return { winner: board[a], line };
-        }
+    function botPick(b) {
+      for (const m of ["O", "X"]) {
+        for (let i = 0; i < 9; i++) if (!b[i]) { const c = [...b]; c[i] = m; if (checkWin(c)?.w === m) return i; }
       }
-      if (board.every((cell) => cell !== "")) return { winner: "DRAW", line: [] };
-      return null;
-    }
-
-    function smartBotMove(board) {
-      for (let i = 0; i < 9; i++) {
-        if (!board[i]) {
-          const copy = [...board];
-          copy[i] = "O";
-          if (evalTtt(copy)?.winner === "O") return i;
-        }
-      }
-      for (let i = 0; i < 9; i++) {
-        if (!board[i]) {
-          const copy = [...board];
-          copy[i] = "X";
-          if (evalTtt(copy)?.winner === "X") return i;
-        }
-      }
-      if (!board[4]) return 4;
-      const open = board.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+      if (!b[4]) return 4;
+      const open = b.map((v, i) => v ? -1 : i).filter((i) => i >= 0);
       return open[Math.floor(Math.random() * open.length)];
     }
 
     function initTtt() {
-      tttBoard = Array(9).fill("");
-      tttTurn = "X";
-      tttOver = false;
-      tttWinCells = [];
-      document.getElementById("ttt-status").textContent = tttVsBot ? "Your Turn (X)" : "Player X Turn";
+      board = Array(9).fill(""); turn = "X"; over = false; winLine = [];
+      $("ttt-status").textContent = vsBot ? "Your Turn (X)" : "Player X Turn";
       renderTtt();
     }
 
-    function finishTtt(result) {
-      if (!result) return false;
-      tttOver = true;
-      tttWinCells = result.line || [];
-      renderTtt();
-      const st = document.getElementById("ttt-status");
-      if (result.winner === "DRAW") {
-        st.textContent = "🤝 Draw! Play Again నొక్కండి";
-      } else if (result.winner === "X") {
-        tttStreak += 1;
-        tttScore += 100;
-        updateTttBadge();
-        st.textContent = "🏆 X Wins! +100 Score";
-        showToast("🏆 +100 Score!");
+    function endTtt(res) {
+      if (!res) return false;
+      over = true; winLine = res.l; renderTtt();
+      if (res.w === "D") $("ttt-status").textContent = "🤝 Draw!";
+      else if (res.w === "X" || !vsBot) {
+        streak++; score += 100;
+        $("ttt-badge").textContent = `🔥 Streak: ${streak} • Score: ${score}`;
+        $("ttt-status").textContent = `🏆 ${res.w} Wins! +100`;
       } else {
-        if (tttVsBot) {
-          tttStreak = 0;
-          updateTttBadge();
-          st.textContent = "🤖 Bot (O) Wins! Try Again";
-        } else {
-          tttStreak += 1;
-          tttScore += 100;
-          updateTttBadge();
-          st.textContent = "🏆 O Wins! +100 Score";
-        }
+        streak = 0;
+        $("ttt-badge").textContent = `🔥 Streak: 0 • Score: ${score}`;
+        $("ttt-status").textContent = "🤖 Bot Wins!";
       }
       return true;
     }
 
     function renderTtt() {
-      const grid = document.getElementById("ttt-grid");
-      grid.innerHTML = tttBoard.map((mark, idx) => {
-        const isWin = tttWinCells.includes(idx);
-        const col = mark === "X" ? "#38BDF8" : mark === "O" ? "#F472B6" : "#FFFFFF";
-        return `<button type="button" class="ttt-cell ${isWin ? "win-cell" : ""}" data-idx="${idx}" style="color:${col};">${mark}</button>`;
-      }).join("");
-
-      grid.querySelectorAll(".ttt-cell").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.idx);
-          if (tttOver || tttBoard[idx]) return;
-          tttBoard[idx] = tttTurn;
-          renderTtt();
-          if (finishTtt(evalTtt(tttBoard))) return;
-
-          if (tttVsBot) {
-            const bIdx = smartBotMove(tttBoard);
-            if (bIdx >= 0) {
-              tttBoard[bIdx] = "O";
-              renderTtt();
-              if (finishTtt(evalTtt(tttBoard))) return;
-            }
-            document.getElementById("ttt-status").textContent = "Your Turn (X)";
-          } else {
-            tttTurn = tttTurn === "X" ? "O" : "X";
-            document.getElementById("ttt-status").textContent = `Player ${tttTurn} Turn`;
-          }
-        });
-      });
+      $("ttt-grid").innerHTML = board.map((v, i) =>
+        `<button type="button" class="tcell ${winLine.includes(i) ? "win" : ""}" data-i="${i}" style="color:${v === "X" ? "#38BDF8" : "#F472B6"};">${v}</button>`
+      ).join("");
+      document.querySelectorAll(".tcell").forEach((b) => b.addEventListener("click", () => {
+        const i = +b.dataset.i; if (over || board[i]) return;
+        board[i] = turn; renderTtt(); if (endTtt(checkWin(board))) return;
+        if (vsBot) {
+          const bi = botPick(board); if (bi >= 0) { board[bi] = "O"; renderTtt(); if (endTtt(checkWin(board))) return; }
+          $("ttt-status").textContent = "Your Turn (X)";
+        } else {
+          turn = turn === "X" ? "O" : "X"; $("ttt-status").textContent = `Player ${turn} Turn`;
+        }
+      }));
     }
-
-    document.getElementById("ttt-mode-btn").addEventListener("click", (e) => {
-      tttVsBot = !tttVsBot;
-      e.target.textContent = tttVsBot ? "🤖 vs Smart Bot" : "👥 2 Players";
-      initTtt();
-    });
-
-    document.getElementById("ttt-reset-btn").addEventListener("click", initTtt);
+    $("ttt-mode").addEventListener("click", (e) => { vsBot = !vsBot; e.target.textContent = vsBot ? "🤖 vs Smart Bot" : "👥 2 Players"; initTtt(); });
+    $("ttt-reset").addEventListener("click", initTtt);
     initTtt();
 
-    // =====================================================================
-    // 6. LIVE CHAT (30s AUTO-DELETE)
-    // =====================================================================
+    // ================= 5. LIVE CHAT =================
     const myId = "u_" + Math.random().toString(36).slice(2, 7);
-    const avatars = ["🐶", "🐱", "🦊", "🐼", "🌸", "✨"];
-    let avatarIdx = 0;
-    let liveOn = true;
-    let liveMsgs = [];
+    const avas = ["🐶", "🐱", "🦊", "🐼", "🌸", "✨"];
+    let avaI = 0, liveOn = true, liveMsgs = [];
+    const updBadge = () => { $("live-badge").textContent = `${avas[avaI]} #${myId.slice(2).toUpperCase()}`; };
+    updBadge();
+    $("ava-btn").addEventListener("click", () => { avaI = (avaI + 1) % avas.length; updBadge(); });
+    $("live-pwr").addEventListener("click", (e) => { liveOn = !liveOn; e.target.textContent = liveOn ? "● ON" : "○ OFF"; renderLive(); });
 
-    function updateBadge() {
-      document.getElementById("live-user-badge").textContent = `${avatars[avatarIdx]} #${myId.slice(2).toUpperCase()}`;
-    }
-    updateBadge();
-
-    document.getElementById("avatar-btn").addEventListener("click", () => {
-      avatarIdx = (avatarIdx + 1) % avatars.length;
-      updateBadge();
-    });
-
-    document.getElementById("live-power-btn").addEventListener("click", (e) => {
-      liveOn = !liveOn;
-      e.target.textContent = liveOn ? "● ON" : "○ OFF";
-      renderLiveFeed();
-    });
-
-    onValue(ref(db, "liveChat"), (snap) => {
-      const now = Date.now();
-      liveMsgs = [];
-      Object.entries(snap.val() || {}).forEach(([id, m]) => {
-        if (!m || !m.text) return;
-        if (m.expiresAt && now >= m.expiresAt) {
-          remove(ref(db, `liveChat/${id}`));
-          return;
-        }
+    onValue(ref(db, "liveChat"), (s) => {
+      const now = Date.now(); liveMsgs = [];
+      Object.entries(s.val() || {}).forEach(([id, m]) => {
+        if (!m?.text) return;
+        if (m.expiresAt && now >= m.expiresAt) { remove(ref(db, `liveChat/${id}`)); return; }
         liveMsgs.push(m);
       });
       liveMsgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      renderLiveFeed();
+      renderLive();
     });
 
-    function renderLiveFeed() {
-      const feed = document.getElementById("live-feed");
-      if (!liveOn) {
-        feed.innerHTML = `<div style="margin:auto;font-size:12px;color:#475569;">Live Chat OFF లో ఉంది</div>`;
-        return;
-      }
-      const now = Date.now();
-      const active = liveMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
-      feed.innerHTML = active.length
-        ? active.map((m) => {
-            const mine = m.senderId === myId;
-            const sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
-            return `
-              <div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:82%;padding:6px 10px;border-radius:12px;background:${mine ? "#D9FDD3" : "#FFFFFF"};">
-                <div style="font-size:9.5px;font-weight:800;color:#065F46;display:flex;justify-content:space-between;gap:10px;">
-                  <span>${escapeHtml(m.badge || "User")}</span>
-                  <span>${sec}s</span>
-                </div>
-                <div style="font-size:13px;margin-top:2px;word-break:break-word;">${escapeHtml(m.text)}</div>
-              </div>
-            `;
-          }).join("")
-        : `<div style="margin:auto;font-size:11.5px;color:#475569;background:#FFF;padding:6px 12px;border-radius:999px;">30s auto-delete లైవ్ చాట్ ప్రారంభించండి</div>`;
-      feed.scrollTop = feed.scrollHeight;
+    function renderLive() {
+      const f = $("live-feed");
+      if (!liveOn) { f.innerHTML = `<div style="margin:auto;font-size:12px;color:var(--muted);">Live Chat OFF</div>`; return; }
+      const now = Date.now(), act = liveMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
+      f.innerHTML = act.length ? act.map((m) => {
+        const mine = m.senderId === myId, sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+        return `<div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:82%;padding:6px 9px;border-radius:11px;background:${mine ? "#D9FDD3" : "#FFF"};">
+          <div style="font-size:9px;font-weight:800;color:var(--green);display:flex;justify-content:space-between;gap:8px;"><span>${esc(m.badge)}</span><span>${sec}s</span></div>
+          <div style="font-size:12.5px;margin-top:2px;word-break:break-word;">${esc(m.text)}</div>
+        </div>`;
+      }).join("") : `<div style="margin:auto;font-size:11px;color:var(--muted);background:#FFF;padding:5px 11px;border-radius:99px;">30s auto-delete లైవ్ చాట్</div>`;
+      f.scrollTop = f.scrollHeight;
     }
 
-    document.getElementById("live-chat-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!liveOn) return;
-      const inp = document.getElementById("live-chat-input");
-      const text = inp.value.trim();
-      if (!text) return;
-      const now = Date.now();
-      const id = "lm_" + now + "_" + Math.random().toString(36).slice(2, 5);
-      set(ref(db, `liveChat/${id}`), {
-        id,
-        senderId: myId,
-        badge: `${avatars[avatarIdx]} #${myId.slice(2).toUpperCase()}`,
-        text,
-        ts: now,
-        expiresAt: now + MSG_TTL_MS
+    $("live-form").addEventListener("submit", (e) => {
+      e.preventDefault(); if (!liveOn) return;
+      const text = $("live-inp").value.trim(); if (!text) return;
+      const now = Date.now(), id = "lm_" + now + "_" + Math.random().toString(36).slice(2, 5);
+      set(ref(db, `liveChat/${id}`), { id, senderId: myId, badge: `${avas[avaI]} #${myId.slice(2).toUpperCase()}`, text, ts: now, expiresAt: now + MSG_TTL });
+      $("live-inp").value = "";
+    });
+
+    // ================= 6. SECRET ROOM (LOVE SYMBOLS + BACK NEXT TO EXIT) =================
+    let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, rmMsgs = [], capChoice = 2;
+    const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0); };
+
+    onValue(ref(db, "rooms"), (s) => {
+      const now = Date.now(); rooms = {};
+      Object.entries(s.val() || {}).forEach(([id, r]) => {
+        if (!r || r.burned || (r.expiresAt && now >= r.expiresAt)) { remove(ref(db, `rooms/${id}`)); return; }
+        rooms[id] = r;
       });
-      inp.value = "";
+      renderRooms();
     });
 
-    // =====================================================================
-    // 7. SECRET ROOM (2 OR 4 MEMBERS ONLY + 30s WIPE)
-    // =====================================================================
-    let roomsMap = {};
-    let selectedRoomId = "";
-    let joinTargetRoom = null;
-    let activeRoom = null;
-    let unsubRoomMsgs = null;
-    let roomMsgs = [];
-    let chosenCap = 2;
+    $("rm-search").addEventListener("input", renderRooms);
+    function renderRooms() {
+      const q = $("rm-search").value.trim().toLowerCase();
+      const l = Object.values(rooms).filter((r) => !q || (r.name || "").toLowerCase().includes(q));
+      $("rm-cnt").textContent = `${l.length} Active`;
+      if (l.length && !l.some((r) => r.roomId === selRm)) selRm = l[0].roomId;
+      else if (!l.length) selRm = "";
 
-    function simpleHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return String(h >>> 0);
-    }
-
-    onValue(ref(db, "rooms"), (snap) => {
-      const now = Date.now();
-      roomsMap = {};
-      Object.entries(snap.val() || {}).forEach(([id, r]) => {
-        if (!r || r.burned || (r.expiresAt && now >= r.expiresAt)) {
-          remove(ref(db, `rooms/${id}`));
-          return;
-        }
-        roomsMap[id] = r;
-      });
-      renderRoomsList();
-    });
-
-    document.getElementById("room-search").addEventListener("input", renderRoomsList);
-
-    function renderRoomsList() {
-      const q = document.getElementById("room-search").value.trim().toLowerCase();
-      const list = Object.values(roomsMap).filter((r) => !q || (r.name || "").toLowerCase().includes(q));
-      document.getElementById("rooms-count-badge").textContent = `${list.length} Active`;
-      if (list.length && !list.some((r) => r.roomId === selectedRoomId)) selectedRoomId = list[0].roomId;
-      else if (!list.length) selectedRoomId = "";
-
-      document.getElementById("rooms-list").innerHTML = list.length
-        ? list.map((r) => {
-            const cap = Number(r.capacity) === 4 ? 4 : 2;
-            const count = Number(r.onlineCount) || 1;
-            const full = count >= cap && r.creatorId !== myId;
-            return `
-              <div class="room-item ${r.roomId === selectedRoomId ? "selected" : ""}" data-id="${escapeHtml(r.roomId)}">
-                <div>
-                  <strong style="font-size:12px;">🔹 ${escapeHtml(r.name)}</strong>
-                  <span style="font-size:10px;color:#34D399;margin-left:6px;">${count}/${cap}</span>
-                  ${r.note && !r.noteBurned ? `<div style="font-size:10.5px;color:#FDE68A;">💬 ${escapeHtml(r.note)}</div>` : ""}
-                </div>
-                <button type="button" class="join-room-trigger" data-id="${escapeHtml(r.roomId)}" ${full ? "disabled" : ""} style="padding:4px 9px;border-radius:999px;border:none;background:${full ? "#4B5563" : "#10B981"};color:#022C22;font-size:10.5px;font-weight:800;">
-                  ${full ? "Full" : "Join"}
-                </button>
-              </div>
-            `;
-          }).join("")
-        : `<div style="font-size:11px;color:#FBCFE8;text-align:center;padding:8px;">యాక్టివ్ రూమ్స్ లేవు. 2 లేదా 4 తో Create Room నొక్కండి.</div>`;
-
-      document.querySelectorAll(".room-item").forEach((el) => {
-        el.addEventListener("click", () => { selectedRoomId = el.dataset.id; renderRoomsList(); });
-      });
-
-      document.querySelectorAll(".join-room-trigger").forEach((btn) => {
-        btn.addEventListener("click", (ev) => { ev.stopPropagation(); openJoinDialog(btn.dataset.id); });
-      });
-    }
-
-    document.querySelectorAll(".cap-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        chosenCap = Number(b.dataset.cap) === 4 ? 4 : 2;
-        document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("active", x === b));
-      });
-    });
-
-    document.getElementById("create-room-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("room-name-input").value.trim();
-      const note = document.getElementById("room-note-input").value.trim();
-      const word = document.getElementById("room-word-input").value.trim().toLowerCase();
-      const pin = document.getElementById("room-pin-input").value.trim();
-      const mode = document.getElementById("room-mode-select").value;
-
-      if (!name || pin.length < 4) return showToast("పేరు & 4+ అంకెల PIN ఇవ్వండి!");
-
-      const roomId = "rm_" + Date.now();
-      const now = Date.now();
-      const roomObj = {
-        roomId,
-        name,
-        note,
-        noteBurned: false,
-        hasWord: Boolean(word),
-        pinHash: simpleHash(`${roomId}:${word}:${pin}`),
-        creatorId: myId,
-        capacity: chosenCap,
-        onlineCount: 1,
-        mode,
-        burned: false,
-        expiresAt: now + ROOM_TTL_MS
-      };
-
-      await set(ref(db, `rooms/${roomId}`), roomObj);
-      activeRoom = roomObj;
-      document.getElementById("room-pin-input").value = "";
-      document.getElementById("room-note-input").value = "";
-      enterSecretRoomUI();
-    });
-
-    const joinModal = document.getElementById("join-modal");
-    document.getElementById("login-selected-room-btn").addEventListener("click", () => {
-      if (!selectedRoomId || !roomsMap[selectedRoomId]) return showToast("ముందు రూమ్ ఎంచుకోండి!");
-      openJoinDialog(selectedRoomId);
-    });
-
-    function openJoinDialog(roomId) {
-      const r = roomsMap[roomId];
-      if (!r) return;
-      joinTargetRoom = r;
-      document.getElementById("join-modal-title").textContent = `🔓 Join ${r.name}`;
-      const wInp = document.getElementById("join-word-input");
-      wInp.hidden = !r.hasWord;
-      wInp.value = "";
-      document.getElementById("join-pin-input").value = "";
-      joinModal.showModal();
-    }
-
-    document.getElementById("close-join-modal-btn").addEventListener("click", () => joinModal.close());
-
-    document.getElementById("join-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!joinTargetRoom) return;
-      const word = document.getElementById("join-word-input").value.trim().toLowerCase();
-      const pin = document.getElementById("join-pin-input").value.trim();
-
-      if (simpleHash(`${joinTargetRoom.roomId}:${word}:${pin}`) !== joinTargetRoom.pinHash) {
-        return showToast("❌ తప్పు PIN లేదా Secret Word!");
-      }
-
-      const cap = Number(joinTargetRoom.capacity) === 4 ? 4 : 2;
-      const updated = {
-        ...joinTargetRoom,
-        note: "",
-        noteBurned: true,
-        onlineCount: Math.min(cap, (Number(joinTargetRoom.onlineCount) || 1) + 1),
-        expiresAt: Date.now() + ROOM_TTL_MS
-      };
-      await set(ref(db, `rooms/${joinTargetRoom.roomId}`), updated);
-      activeRoom = updated;
-      joinModal.close();
-      enterSecretRoomUI();
-    });
-
-    function enterSecretRoomUI() {
-      const cap = Number(activeRoom.capacity) === 4 ? 4 : 2;
-      document.getElementById("main-header").hidden = true;
-      document.getElementById("secret-lobby").hidden = true;
-      document.getElementById("secret-chat").hidden = false;
-      document.getElementById("active-room-title").textContent = `🔓 ${activeRoom.name}`;
-      document.getElementById("active-room-meta").textContent = `🟢 ${activeRoom.onlineCount}/${cap} • 30s Auto-Wipe`;
-
-      if (unsubRoomMsgs) unsubRoomMsgs();
-      unsubRoomMsgs = onValue(ref(db, `roomMessages/${activeRoom.roomId}`), (snap) => {
-        const now = Date.now();
-        roomMsgs = [];
-        Object.entries(snap.val() || {}).forEach(([id, m]) => {
-          if (!m || !m.text) return;
-          if (m.expiresAt && now >= m.expiresAt) {
-            remove(ref(db, `roomMessages/${activeRoom.roomId}/${id}`));
-            return;
-          }
-          roomMsgs.push(m);
-        });
-        roomMsgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        renderSecretFeed();
-      });
-    }
-
-    function renderSecretFeed() {
-      const feed = document.getElementById("secret-feed");
-      const now = Date.now();
-      const visible = roomMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
-      feed.innerHTML = visible.length
-        ? visible.map((m) => {
-            const mine = m.senderId === myId;
-            const sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
-            return `
-              <div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:84%;padding:7px 10px;border-radius:12px;background:${mine ? "#BE185D" : "#2A101D"};color:#FFF;">
-                <div style="font-size:9.5px;font-weight:800;color:#FBCFE8;display:flex;justify-content:space-between;gap:10px;">
-                  <span>${mine ? "You" : escapeHtml(m.sender || "Member")}</span>
-                  <span>🔥 ${sec}s</span>
-                </div>
-                <div style="font-size:13px;margin-top:2px;word-break:break-word;">${escapeHtml(m.text)}</div>
-              </div>
-            `;
-          }).join("")
-        : `<div style="margin:auto;font-size:11.5px;color:#FBCFE8;text-align:center;">ప్రతి మెసేజ్ 30 సెకన్లలో ఆటోమేటిక్‌గా డిలీట్ అవుతుంది</div>`;
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    document.getElementById("secret-msg-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!activeRoom) return;
-      const inp = document.getElementById("secret-msg-input");
-      const text = inp.value.trim();
-      if (!text) return;
-      const now = Date.now();
-      const id = "sm_" + now + "_" + Math.random().toString(36).slice(2, 5);
-      set(ref(db, `roomMessages/${activeRoom.roomId}/${id}`), {
-        id,
-        senderId: myId,
-        sender: myId.slice(2).toUpperCase(),
-        text,
-        ts: now,
-        expiresAt: now + MSG_TTL_MS
-      });
-      inp.value = "";
-    });
-
-    function exitSecretRoom(burn = false) {
-      if (unsubRoomMsgs) { unsubRoomMsgs(); unsubRoomMsgs = null; }
-      if (activeRoom && burn) {
-        remove(ref(db, `rooms/${activeRoom.roomId}`));
-        remove(ref(db, `roomMessages/${activeRoom.roomId}`));
-        showToast("💥 Room Cleared");
-      }
-      activeRoom = null;
-      roomMsgs = [];
-      document.getElementById("main-header").hidden = false;
-      document.getElementById("secret-chat").hidden = true;
-      document.getElementById("secret-lobby").hidden = false;
-    }
-
-    document.getElementById("exit-room-btn").addEventListener("click", () => exitSecretRoom(false));
-    document.getElementById("burn-room-btn").addEventListener("click", () => exitSecretRoom(true));
-
-    // =====================================================================
-    // 8. ADMIN PANEL (ADD, EDIT, DELETE SERVICES + APPROVALS)
-    // =====================================================================
-    const admSrvForm = document.getElementById("admin-srv-form");
-    const admSrvIdInput = document.getElementById("adm-srv-id");
-    const admSrvTitleInput = document.getElementById("adm-srv-title");
-    const admSrvPriceInput = document.getElementById("adm-srv-price");
-    const admSrvDescInput = document.getElementById("adm-srv-desc");
-    const admSrvSubmitBtn = document.getElementById("adm-srv-submit-btn");
-    const admSrvCancelBtn = document.getElementById("adm-srv-cancel-btn");
-
-    function resetAdminServiceForm() {
-      admSrvIdInput.value = "";
-      admSrvForm.reset();
-      admSrvSubmitBtn.textContent = "💾 Save Service Row";
-      admSrvCancelBtn.hidden = true;
-    }
-
-    admSrvCancelBtn.addEventListener("click", resetAdminServiceForm);
-
-    document.getElementById("admin-btn").addEventListener("click", () => {
-      if (adminUnlocked) {
-        adminUnlocked = false;
-        resetAdminServiceForm();
-        document.getElementById("admin-icon").textContent = "🔒";
-        document.getElementById("admin-label").textContent = "Admin";
-        document.getElementById("admin-tab-btn").hidden = true;
-        switchView("view-services");
-      } else if (prompt("Admin PIN:") === ADMIN_PIN) {
-        adminUnlocked = true;
-        document.getElementById("admin-icon").textContent = "🔓";
-        document.getElementById("admin-label").textContent = "ON";
-        document.getElementById("admin-tab-btn").hidden = false;
-        switchView("view-admin");
-        renderAdminServices();
-        renderAdminPending();
-      } else {
-        showToast("❌ తప్పు PIN");
-      }
-    });
-
-    admSrvForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = admSrvIdInput.value.trim();
-      const existing = editId ? servicesData.find((x) => x.id === editId) : null;
-      if (!existing && servicesData.length >= MAX_SERVICES) {
-        return showToast("గరిష్టంగా 16 సర్వీసులు మాత్రమే! ఉన్న వాటిలో Edit చేయండి.");
-      }
-      const id = existing ? existing.id : ("s_" + Date.now());
-      const order = existing ? (existing.order || 1) : (servicesData.length + 1);
-      set(ref(db, `services/${id}`), {
-        id,
-        order,
-        title: admSrvTitleInput.value.trim(),
-        price: admSrvPriceInput.value.trim(),
-        desc: admSrvDescInput.value.trim()
-      });
-      resetAdminServiceForm();
-      showToast(existing ? "✅ Service Updated" : "✅ Service Added");
-    });
-
-    function renderAdminServices() {
-      const box = document.getElementById("admin-services-list");
-      if (!box) return;
-      box.innerHTML = servicesData.map((s, idx) => `
-        <div style="padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;">
-          <div style="min-width:0;">
-            <strong style="color:#FDE68A;">${idx + 1}. ${escapeHtml(s.title)}</strong>
-            <span style="color:#6EE7B7;font-weight:800;margin-left:4px;">${escapeHtml(s.price)}</span>
+      $("rm-list").innerHTML = l.length ? l.map((r) => {
+        const cap = Number(r.capacity) === 4 ? 4 : 2, cnt = Number(r.onlineCount) || 1, full = cnt >= cap && r.creatorId !== myId;
+        return `<div class="ritem ${r.roomId === selRm ? "sel" : ""}" data-id="${esc(r.roomId)}">
+          <div>
+            <strong style="font-size:11.5px;">🔹 ${esc(r.name)}</strong> <span style="font-size:9.5px;color:#34D399;">${cnt}/${cap}</span>
+            ${r.note && !r.noteBurned ? `<div style="font-size:10px;color:#FDE68A;">💬 ${esc(r.note)}</div>` : ""}
           </div>
-          <div style="display:flex;gap:5px;flex-shrink:0;">
-            <button type="button" class="btn-amber srv-edit-btn" data-id="${escapeHtml(s.id)}" style="padding:4px 9px;font-size:10.5px;">Edit</button>
-            <button type="button" class="btn-danger srv-del-btn" data-id="${escapeHtml(s.id)}" style="padding:4px 8px;font-size:10.5px;">Del</button>
+          <button type="button" class="j-trig" data-id="${esc(r.roomId)}" ${full ? "disabled" : ""} style="padding:4px 8px;border-radius:99px;background:${full ? "#4B5563" : "#10B981"};color:#022C22;font-size:10px;font-weight:800;">${full ? "Full" : "Join"}</button>
+        </div>`;
+      }).join("") : `<div style="font-size:10.5px;color:#FBCFE8;text-align:center;padding:6px;">యాక్టివ్ రూమ్స్ లేవు</div>`;
+
+      document.querySelectorAll(".ritem").forEach((el) => el.addEventListener("click", () => { selRm = el.dataset.id; renderRooms(); }));
+      document.querySelectorAll(".j-trig").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); openJoin(b.dataset.id); }));
+    }
+
+    document.querySelectorAll(".cap-btn").forEach((b) => b.addEventListener("click", () => {
+      capChoice = Number(b.dataset.cap) === 4 ? 4 : 2;
+      document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("on", x === b));
+    }));
+
+    $("rm-create-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("rm-name").value.trim(), note = $("rm-note").value.trim(), word = $("rm-word").value.trim().toLowerCase(), pin = $("rm-pin").value.trim();
+      if (!name || pin.length < 4) return toast("పేరు & 4+ అంకెల PIN ఇవ్వండి");
+      const roomId = "rm_" + Date.now();
+      const obj = { roomId, name, note, noteBurned: false, hasWord: Boolean(word), pinHash: hashStr(`${roomId}:${word}:${pin}`), creatorId: myId, capacity: capChoice, onlineCount: 1, mode: $("rm-mode").value, burned: false, expiresAt: Date.now() + ROOM_TTL };
+      await set(ref(db, `rooms/${roomId}`), obj);
+      actRm = obj; $("rm-pin").value = ""; $("rm-note").value = "";
+      openSecretRoom();
+    });
+
+    const joinDlg = $("join-dlg");
+    $("rm-login-sel").addEventListener("click", () => selRm && rooms[selRm] ? openJoin(selRm) : toast("ముందు రూమ్ ఎంచుకోండి"));
+    function openJoin(id) {
+      const r = rooms[id]; if (!r) return;
+      targetRm = r; $("join-dlg-title").textContent = `🔓 Join ${r.name}`;
+      $("j-word").hidden = !r.hasWord; $("j-word").value = ""; $("j-pin").value = "";
+      joinDlg.showModal();
+    }
+    $("close-join-dlg").addEventListener("click", () => joinDlg.close());
+
+    $("join-form").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!targetRm) return;
+      const word = $("j-word").value.trim().toLowerCase(), pin = $("j-pin").value.trim();
+      if (hashStr(`${targetRm.roomId}:${word}:${pin}`) !== targetRm.pinHash) return toast("❌ తప్పు PIN");
+      const cap = Number(targetRm.capacity) === 4 ? 4 : 2;
+      const upd = { ...targetRm, note: "", noteBurned: true, onlineCount: Math.min(cap, (Number(targetRm.onlineCount) || 1) + 1), expiresAt: Date.now() + ROOM_TTL };
+      await set(ref(db, `rooms/${targetRm.roomId}`), upd);
+      actRm = upd; joinDlg.close(); openSecretRoom();
+    });
+
+    function openSecretRoom() {
+      const cap = Number(actRm.capacity) === 4 ? 4 : 2;
+      $("hdr").hidden = true; $("sec-lobby").hidden = true; $("sec-chat").hidden = false;
+      $("act-rm-title").textContent = `🔓 ${actRm.name}`;
+      $("act-rm-meta").textContent = `🟢 ${actRm.onlineCount}/${cap} • 30s Auto-Wipe`;
+
+      if (unsubRm) unsubRm();
+      unsubRm = onValue(ref(db, `roomMessages/${actRm.roomId}`), (s) => {
+        const now = Date.now(); rmMsgs = [];
+        Object.entries(s.val() || {}).forEach(([id, m]) => {
+          if (!m?.text) return;
+          if (m.expiresAt && now >= m.expiresAt) { remove(ref(db, `roomMessages/${actRm.roomId}/${id}`)); return; }
+          rmMsgs.push(m);
+        });
+        rmMsgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        renderSecFeed();
+      });
+    }
+
+    function sendSecMsg(text) {
+      if (!actRm || !text) return;
+      const now = Date.now(), id = "sm_" + now + "_" + Math.random().toString(36).slice(2, 5);
+      set(ref(db, `roomMessages/${actRm.roomId}/${id}`), { id, senderId: myId, sender: myId.slice(2).toUpperCase(), text, ts: now, expiresAt: now + MSG_TTL });
+    }
+
+    document.querySelectorAll(".love-btn").forEach((b) => b.addEventListener("click", () => sendSecMsg(b.dataset.sym)));
+
+    function renderSecFeed() {
+      const f = $("sec-feed"), now = Date.now(), vis = rmMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
+      f.innerHTML = vis.length ? vis.map((m) => {
+        const mine = m.senderId === myId, sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+        return `<div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:84%;padding:6px 9px;border-radius:11px;background:${mine ? "#BE185D" : "#2A101D"};color:#FFF;">
+          <div style="font-size:9px;font-weight:800;color:#FBCFE8;display:flex;justify-content:space-between;gap:8px;"><span>${mine ? "You" : esc(m.sender)}</span><span>🔥 ${sec}s</span></div>
+          <div style="font-size:13px;margin-top:2px;word-break:break-word;">${esc(m.text)}</div>
+        </div>`;
+      }).join("") : `<div style="margin:auto;font-size:11px;color:#FBCFE8;text-align:center;">ప్రతి మెసేజ్ 30 సెకన్లలో డిలీట్ అవుతుంది</div>`;
+      f.scrollTop = f.scrollHeight;
+    }
+
+    $("sec-msg-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = $("sec-msg-inp").value.trim(); if (!text) return;
+      sendSecMsg(text); $("sec-msg-inp").value = "";
+    });
+
+    function leaveSecret(burn = false) {
+      if (unsubRm) { unsubRm(); unsubRm = null; }
+      if (actRm && burn) {
+        remove(ref(db, `rooms/${actRm.roomId}`));
+        remove(ref(db, `roomMessages/${actRm.roomId}`));
+        toast("💥 Room Cleared");
+      }
+      actRm = null; rmMsgs = [];
+      $("hdr").hidden = false; $("sec-chat").hidden = true; $("sec-lobby").hidden = false;
+    }
+
+    // Back & Exit పక్కపక్కనే (రెండూ లాబీకి తీసుకొస్తాయి, 💥 నొక్కితే రూమ్ డిలీట్ అవుతుంది)
+    $("rm-back-btn").addEventListener("click", () => leaveSecret(false));
+    $("rm-exit-btn").addEventListener("click", () => leaveSecret(false));
+    $("rm-burn-btn").addEventListener("click", () => leaveSecret(true));
+
+    // ================= 7. ADMIN CONTROL =================
+    function resetAdmSrv() {
+      $("adm-srv-id").value = ""; $("adm-srv-form").reset();
+      $("adm-srv-sub").textContent = "💾 Save Service"; $("adm-srv-can").hidden = true;
+    }
+    $("adm-srv-can").addEventListener("click", resetAdmSrv);
+
+    $("admin-btn").addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false; resetAdmSrv();
+        $("adm-ico").textContent = "🔒"; $("adm-lbl").textContent = "Admin"; $("adm-tab").hidden = true;
+        switchView("v-srv");
+      } else if (prompt("Admin PIN:") === PIN) {
+        isAdmin = true;
+        $("adm-ico").textContent = "🔓"; $("adm-lbl").textContent = "ON"; $("adm-tab").hidden = false;
+        switchView("v-adm"); renderAdmSrv(); renderAdmProj(); renderAdmPend();
+      } else toast("❌ తప్పు PIN");
+    });
+
+    $("adm-srv-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const eid = $("adm-srv-id").value.trim();
+      const ex = eid ? srvList.find((x) => x.id === eid) : null;
+      if (!ex && srvList.length >= MAX_SRV) return toast("గరిష్టంగా 16 సర్వీసులు మాత్రమే!");
+      const id = ex ? ex.id : ("s_" + Date.now());
+      set(ref(db, `services/${id}`), {
+        id, order: ex ? (ex.order || 1) : (srvList.length + 1),
+        title: $("adm-srv-title").value.trim(),
+        price: $("adm-srv-price").value.trim(),
+        lastDate: $("adm-srv-date").value.trim(),
+        pdfUrl: $("adm-srv-pdf").value.trim()
+      });
+      resetAdmSrv(); toast("✅ Service Saved");
+    });
+
+    function renderAdmSrv() {
+      $("adm-srv-list").innerHTML = srvList.map((s, i) => `
+        <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;">
+          <div style="min-width:0;">
+            <strong style="color:#FDE68A;">${i + 1}. ${esc(s.title)}</strong> <span style="color:#6EE7B7;">${esc(s.price)}</span>
+            ${s.lastDate ? `<span style="font-size:9.5px;color:#FCD34D;"> • 📅 ${esc(s.lastDate)}</span>` : ""}
+            ${s.pdfUrl ? `<span style="font-size:9.5px;color:#38BDF8;"> • 📄 PDF</span>` : ""}
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="btn-y s-ed" data-id="${esc(s.id)}" style="padding:3px 8px;font-size:10px;">Edit</button>
+            <button type="button" class="btn-r s-dl" data-id="${esc(s.id)}" style="padding:3px 7px;font-size:10px;">Del</button>
           </div>
         </div>
       `).join("");
 
-      box.querySelectorAll(".srv-edit-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = servicesData.find((x) => x.id === btn.dataset.id);
-          if (!item) return;
-          admSrvIdInput.value = item.id;
-          admSrvTitleInput.value = item.title;
-          admSrvPriceInput.value = item.price;
-          admSrvDescInput.value = item.desc || "";
-          admSrvSubmitBtn.textContent = "💾 Update Service";
-          admSrvCancelBtn.hidden = false;
-          admSrvTitleInput.focus();
-        });
-      });
-
-      box.querySelectorAll(".srv-del-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          remove(ref(db, `services/${btn.dataset.id}`));
-          if (admSrvIdInput.value === btn.dataset.id) resetAdminServiceForm();
-          showToast("🗑️ Service Deleted");
-        });
-      });
+      document.querySelectorAll(".s-ed").forEach((b) => b.addEventListener("click", () => {
+        const it = srvList.find((x) => x.id === b.dataset.id); if (!it) return;
+        $("adm-srv-id").value = it.id; $("adm-srv-title").value = it.title; $("adm-srv-price").value = it.price;
+        $("adm-srv-date").value = it.lastDate || ""; $("adm-srv-pdf").value = it.pdfUrl || "";
+        $("adm-srv-sub").textContent = "💾 Update Service"; $("adm-srv-can").hidden = false;
+      }));
+      document.querySelectorAll(".s-dl").forEach((b) => b.addEventListener("click", () => {
+        remove(ref(db, `services/${b.dataset.id}`)); toast("🗑️ Deleted");
+      }));
     }
 
-    function renderAdminPending() {
-      const box = document.getElementById("admin-pending-list");
-      if (!box) return;
-      box.innerHTML = pendingData.length
-        ? pendingData.map((p) => `
-            <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;">
-              <div><strong>[${escapeHtml(p.cat)}]</strong> ${escapeHtml(p.f1)} (${escapeHtml(p.f2)})</div>
-              <div style="display:flex;gap:5px;">
-                <button type="button" class="btn-primary app-ok" data-id="${escapeHtml(p.id)}">✅</button>
-                <button type="button" class="btn-danger app-no" data-id="${escapeHtml(p.id)}">✖</button>
-              </div>
-            </div>
-          `).join("")
-        : `<span style="font-size:11px;opacity:0.7;">Pending items లేవు</span>`;
-
-      box.querySelectorAll(".app-ok").forEach((b) => {
-        b.addEventListener("click", () => {
-          const item = pendingData.find((x) => x.id === b.dataset.id);
-          if (!item) return;
-          remove(ref(db, `pendingApprovals/${item.id}`));
-          if (item.cat === "job") {
-            set(ref(db, `publicJobs/${item.id}`), {
-              id: item.id, title: item.f1, pay: item.f2, area: item.f3, expiresAt: Date.now() + POST_TTL_MS
-            });
-          } else {
-            set(ref(db, `publicOlx/${item.id}`), {
-              id: item.id, title: item.f1, price: item.f2, area: item.f3, photo: item.photo || "", expiresAt: Date.now() + POST_TTL_MS
-            });
-          }
-          showToast("✅ Approved");
-        });
+    $("adm-proj-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const eid = $("adm-proj-id").value.trim();
+      const id = eid || ("pr_" + Date.now());
+      set(ref(db, `projectCards/${id}`), {
+        id, title: $("adm-proj-title").value.trim(), tag: $("adm-proj-tag").value.trim(), desc: $("adm-proj-desc").value.trim()
       });
-
-      box.querySelectorAll(".app-no").forEach((b) => {
-        b.addEventListener("click", () => {
-          remove(ref(db, `pendingApprovals/${b.dataset.id}`));
-          showToast("🗑️ Rejected");
-        });
-      });
-    }
-
-    document.getElementById("wipe-all-chats-btn").addEventListener("click", () => {
-      remove(ref(db, "liveChat"));
-      remove(ref(db, "rooms"));
-      remove(ref(db, "roomMessages"));
-      showToast("🧹 Chats Wiped");
+      $("adm-proj-id").value = ""; e.target.reset(); toast("✅ Project Card Saved");
     });
 
-    setInterval(() => {
-      renderLiveFeed();
-      if (activeRoom) renderSecretFeed();
-    }, 3000);
+    function renderAdmProj() {
+      $("adm-proj-list").innerHTML = projList.map((p) => `
+        <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;">
+          <div style="min-width:0;"><strong style="color:#FDE68A;">${esc(p.title)}</strong> <span style="color:#6EE7B7;">[${esc(p.tag)}]</span></div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn-y p-ed" data-id="${esc(p.id)}" style="padding:3px 8px;font-size:10px;">Edit</button>
+            <button type="button" class="btn-r p-dl" data-id="${esc(p.id)}" style="padding:3px 7px;font-size:10px;">Del</button>
+          </div>
+        </div>
+      `).join("");
 
-    renderServices();
-    renderJobs();
-    renderOlx();
+      document.querySelectorAll(".p-ed").forEach((b) => b.addEventListener("click", () => {
+        const it = projList.find((x) => x.id === b.dataset.id); if (!it) return;
+        $("adm-proj-id").value = it.id; $("adm-proj-title").value = it.title; $("adm-proj-tag").value = it.tag; $("adm-proj-desc").value = it.desc;
+      }));
+      document.querySelectorAll(".p-dl").forEach((b) => b.addEventListener("click", () => {
+        remove(ref(db, `projectCards/${b.dataset.id}`)); toast("🗑️ Deleted");
+      }));
+    }
+
+    function renderAdmPend() {
+      $("adm-pend-list").innerHTML = pend.length ? pend.map((p) => `
+        <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;">
+          <div><strong>[${esc(p.cat)}]</strong> ${esc(p.f1)} (${esc(p.f2)})</div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn-g a-ok" data-id="${esc(p.id)}">✅</button>
+            <button type="button" class="btn-r a-no" data-id="${esc(p.id)}">✖</button>
+          </div>
+        </div>
+      `).join("") : `<span style="font-size:10.5px;opacity:0.7;">Pending items లేవు</span>`;
+
+      document.querySelectorAll(".a-ok").forEach((b) => b.addEventListener("click", () => {
+        const it = pend.find((x) => x.id === b.dataset.id); if (!it) return;
+        remove(ref(db, `pendingApprovals/${it.id}`));
+        set(ref(db, `${it.cat === "job" ? "publicJobs" : "publicOlx"}/${it.id}`), {
+          id: it.id, title: it.f1, [it.cat === "job" ? "pay" : "price"]: it.f2, area: it.f3, photo: it.photo || "", expiresAt: Date.now() + POST_TTL
+        });
+        toast("✅ Approved");
+      }));
+      document.querySelectorAll(".a-no").forEach((b) => b.addEventListener("click", () => {
+        remove(ref(db, `pendingApprovals/${b.dataset.id}`)); toast("🗑️ Rejected");
+      }));
+    }
+
+    $("wipe-chats-btn").addEventListener("click", () => {
+      remove(ref(db, "liveChat")); remove(ref(db, "rooms")); remove(ref(db, "roomMessages")); toast("🧹 Wiped");
+    });
+
+    setInterval(() => { renderLive(); if (actRm) renderSecFeed(); }, 3000);
+    renderServices(); renderProjCards(); renderJobs(); renderOlx();
   </script>
 </body>
 </html>
