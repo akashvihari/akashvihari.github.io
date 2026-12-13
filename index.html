@@ -107,7 +107,7 @@
     .sinput { width: 100%; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--soft); margin-bottom: 8px; }
 
     /* =====================================================================
-       4. SERVICES INTERFACE (Equal columns + clean scroll + 1-8 / 9-16)
+       4. SERVICES INTERFACE (Balanced 16-block loop + clean scroll)
        ===================================================================== */
     .srv-box {
       background: #FFF; border: 1.5px solid var(--blue);
@@ -123,12 +123,11 @@
     .srv-swrap { padding: 5px 7px; background: #EFF6FF; border-bottom: 1px solid #BFDBFE; }
     .srv-sinput { width: 100%; padding: 5px 10px; border-radius: 99px; border: 1px solid #93C5FD; background: #FFF; font-size: 11px; }
 
-    /* Equal height columns & smooth scroll so one side never dangles lower */
+    .srv-blocks { display: flex; flex-direction: column; gap: 4px; padding: 3px; background: var(--blue); }
     .rgrid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3px;
-      padding: 3px;
       background: var(--blue);
       align-items: stretch;
     }
@@ -215,7 +214,6 @@
     .sec-box { background: var(--sec-card); border: 1px solid rgba(251,113,133,0.25); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
     .s-inp { width: 100%; border-radius: 8px; border: 1px solid rgba(251,113,133,0.3); background: #12060C; color: #FFF; padding: 6px 8px; }
     .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .col3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .cap-btn { padding: 5px 0; border-radius: 7px; background: rgba(255,255,255,0.12); color: #FBCFE8; font-size: 11px; font-weight: 700; }
     .cap-btn.on { background: var(--rose); color: #FFF; }
     .ritem { padding: 7px 9px; border-radius: 9px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -229,6 +227,10 @@
       flex-shrink: 0; padding: 2px 8px; border-radius: 99px;
       background: rgba(225,29,72,0.2); border: 1px solid rgba(251,113,133,0.35);
       color: #FFF; font-size: 13px;
+    }
+    .sec-photo-img {
+      max-width: 190px; max-height: 150px; border-radius: 8px;
+      display: block; margin-top: 4px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2);
     }
 
     dialog { border: none; border-radius: 14px; padding: 12px; margin: auto; max-width: 350px; width: calc(100% - 24px); }
@@ -279,20 +281,7 @@
         <div class="srv-swrap">
           <input id="srv-search" type="search" class="srv-sinput" placeholder="🔍 సర్వీస్ వెతకండి..." />
         </div>
-        <div class="rgrid">
-          <div class="col-pane no-sb">
-            <table class="rtbl">
-              <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
-              <tbody id="r-left"></tbody>
-            </table>
-          </div>
-          <div class="col-pane no-sb">
-            <table class="rtbl">
-              <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
-              <tbody id="r-right"></tbody>
-            </table>
-          </div>
-        </div>
+        <div id="srv-blocks" class="srv-blocks"></div>
       </div>
 
       <!-- DOWN 2 CARDS: Project Sand/Bricks & Own Digital Marketing -->
@@ -384,12 +373,12 @@
       </div>
     </section>
 
-    <!-- 6. SECRET ROOM (Max 50 limit + Love symbols + Back right next to Exit) -->
+    <!-- 6. SECRET ROOM (2 or 4 member limit + 30s Back timer + Photo support) -->
     <section id="v-sec" class="view">
       <div id="sec-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="sbar sec-bar">
           <span style="font-size:11.5px;font-weight:700;color:#FDA4AF;">Secret Room</span>
-          <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;">Max 50 Members • 30s Wipe</span>
+          <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;">2 / 4 Members • 30s Back</span>
         </div>
         <div class="sec-scroll no-sb">
           <div class="sec-box">
@@ -410,10 +399,9 @@
                 <input id="rm-pin" type="password" inputmode="numeric" required maxlength="8" placeholder="Secret PIN (4+)" class="s-inp" />
               </div>
               <div class="col2" style="align-items:center;">
-                <div class="col3">
-                  <button type="button" class="cap-btn" data-cap="10">10</button>
-                  <button type="button" class="cap-btn" data-cap="25">25</button>
-                  <button type="button" class="cap-btn on" data-cap="50">50</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <button type="button" class="cap-btn on" data-cap="2">2</button>
+                  <button type="button" class="cap-btn" data-cap="4">4</button>
                 </div>
                 <select id="rm-mode" class="s-inp" style="padding:5px 7px;font-size:11px;">
                   <option value="mutual">Active (15m)</option>
@@ -433,10 +421,10 @@
         <div class="sbar sec-bar">
           <div style="min-width:0;flex:1;">
             <div id="act-rm-title" style="font-size:11.5px;font-weight:700;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Room</div>
-            <div id="act-rm-meta" style="font-size:9.5px;color:#34D399;">1/50 • 30s Wipe</div>
+            <div id="act-rm-meta" style="font-size:9.5px;color:#34D399;">1/2 • 30s Back</div>
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-            <button type="button" id="rm-back-btn" style="padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.16);color:#FFF;font-size:10px;font-weight:700;">← Back</button>
+            <button type="button" id="rm-back-btn" style="padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.16);color:#FFF;font-size:10px;font-weight:700;">← Back (30s)</button>
             <button type="button" id="rm-exit-btn" class="btn-r" style="padding:4px 8px;font-size:10px;">Exit</button>
             <button type="button" id="rm-burn-btn" class="btn-y" style="padding:4px 7px;font-size:10px;">Clear</button>
           </div>
@@ -457,8 +445,10 @@
         </div>
 
         <div class="ibar" style="background:#190911;border-top-color:rgba(244,63,94,0.25);">
+          <input id="sec-photo-inp" type="file" accept="image/*" hidden />
           <form id="sec-msg-form" class="cform" style="background:#2A101D;border-color:rgba(251,113,133,0.35);color:#FFF;">
-            <input id="sec-msg-inp" type="text" autocomplete="off" placeholder="Secret message (30s auto-delete)..." />
+            <button type="button" id="sec-photo-btn" style="background:transparent;color:#FBCFE8;font-size:13px;padding:0 4px;">📷</button>
+            <input id="sec-msg-inp" type="text" autocomplete="off" placeholder="Secret message / photo (30s auto-delete)..." />
             <button type="submit" style="padding:4px 10px;border-radius:99px;background:var(--rose);color:#FFF;font-weight:700;">➤</button>
           </form>
         </div>
@@ -553,15 +543,34 @@
 
     const OWNER = "918985240287";
     const PIN = "1430";
-    const MAX_SRV = 16;
-    const MAX_SECRET_USERS = 50;
+    const MAX_SRV = 64;
+    const ALLOWED_CAPS = [2, 4];
     const MSG_TTL = 30000;
+    const BACK_TTL = 30000;
     const ROOM_TTL = 900000;
     const POST_TTL = 604800000;
 
     let isAdmin = false, postCat = "olx", compPhoto = "";
     const $ = (id) => document.getElementById(id);
     const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const normCap = (c) => (Number(c) === 4 ? 4 : 2);
+
+    function compressImg(file, maxW = 240, q = 0.42, cb) {
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const sc = Math.min(1, maxW / (img.width || maxW));
+          const c = document.createElement("canvas");
+          c.width = Math.round((img.width || maxW) * sc);
+          c.height = Math.round((img.height || maxW) * sc);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL("image/jpeg", q));
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(file);
+    }
 
     function toast(m) {
       const t = $("toast"); t.textContent = m; t.hidden = false;
@@ -583,7 +592,7 @@
     $("share-btn").addEventListener("click", () => goUrl(`https://wa.me/?text=${encodeURIComponent(location.href)}`));
     $("call-btn").addEventListener("click", () => goUrl(`tel:+${OWNER}`));
 
-    // 1. SERVICES + DOWN 2 CARDS
+    // 1. SERVICES (Balanced 16-item loop so >16 items stay balanced without dangling gaps) + DOWN 2 CARDS
     const DEF_SRV = [
       { id: "s01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", note: "Last date 23.04.2026", pdfUrl: "" },
       { id: "s02", order: 2, title: "SSGD Constable", price: "₹150", note: "Last date 20.20.27", pdfUrl: "" },
@@ -633,7 +642,7 @@
       if (isAdmin) renderAdmProj();
     });
 
-    function buildRows(items, start) {
+    function buildRows(items, startSr) {
       return items.map((s, i) => {
         const hasNote = Boolean(s.note && s.note.trim());
         const hasPdf = Boolean(s.pdfUrl && s.pdfUrl.trim());
@@ -642,7 +651,7 @@
           : "";
         return `
           <tr class="rrow" data-t="${esc(s.title)}" data-p="${esc(s.price)}" data-n="${esc(s.note || "")}">
-            <td class="csr">${start + i}</td>
+            <td class="csr">${startSr + i}</td>
             <td class="csrv">${esc(s.title)}${subLine}</td>
             <td class="crt">${esc(s.price)}</td>
           </tr>
@@ -653,9 +662,36 @@
     function renderServices() {
       const q = $("srv-search").value.trim().toLowerCase();
       const list = q ? srvList.filter((s) => `${s.title} ${s.price} ${s.note || ""}`.toLowerCase().includes(q)) : srvList;
-      // 1..8 left, 9..16 right (starts at SR 9 once left 8 are filled)
-      $("r-left").innerHTML = buildRows(list.slice(0, 8), 1);
-      $("r-right").innerHTML = buildRows(list.slice(8, 16), 9);
+
+      // Loop in 16-item blocks so left (8) & right (8) stay balanced as count grows past 16
+      let html = "";
+      for (let offset = 0; offset < list.length; offset += 16) {
+        const chunk = list.slice(offset, offset + 16);
+        const half = Math.ceil(chunk.length / 2);
+        const leftItems = chunk.slice(0, half);
+        const rightItems = chunk.slice(half);
+        const leftStart = offset + 1;
+        const rightStart = offset + half + 1;
+
+        html += `
+          <div class="rgrid">
+            <div class="col-pane no-sb">
+              <table class="rtbl">
+                <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
+                <tbody>${buildRows(leftItems, leftStart)}</tbody>
+              </table>
+            </div>
+            <div class="col-pane no-sb">
+              <table class="rtbl">
+                <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
+                <tbody>${buildRows(rightItems, rightStart)}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      $("srv-blocks").innerHTML = html || `<div style="background:#FFF;padding:12px;text-align:center;font-size:11px;color:var(--muted);">No matching services</div>`;
 
       document.querySelectorAll(".cpdf-link").forEach((el) => {
         el.addEventListener("click", (e) => { e.stopPropagation(); goUrl(el.dataset.pdf); });
@@ -747,20 +783,7 @@
 
     $("p-photo").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const sc = Math.min(1, 240 / (img.width || 240));
-          const c = document.createElement("canvas");
-          c.width = Math.round((img.width || 240) * sc); c.height = Math.round((img.height || 240) * sc);
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-          compPhoto = c.toDataURL("image/jpeg", 0.42);
-          toast("Photo ready");
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
+      compressImg(f, 240, 0.42, (dataUrl) => { compPhoto = dataUrl; toast("Photo ready"); });
     });
 
     $("post-form").addEventListener("submit", (e) => {
@@ -880,8 +903,9 @@
       sendLiveMsg(text); $("live-inp").value = "";
     });
 
-    // 6. SECRET ROOM
-    let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, rmMsgs = [], capChoice = MAX_SECRET_USERS;
+    // 6. SECRET ROOM (2 or 4 members + 30s Back timer + Photo support)
+    let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, rmMsgs = [];
+    let capChoice = 2, backDeadline = 0;
     const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0); };
 
     onValue(ref(db, "rooms"), (s) => {
@@ -902,8 +926,8 @@
       else if (!l.length) selRm = "";
 
       $("rm-list").innerHTML = l.length ? l.map((r) => {
-        const cap = Math.min(MAX_SECRET_USERS, Number(r.capacity) || MAX_SECRET_USERS);
-        const cnt = Number(r.onlineCount) || 1;
+        const cap = normCap(r.capacity);
+        const cnt = Math.min(cap, Number(r.onlineCount) || 1);
         const full = cnt >= cap && r.creatorId !== myId;
         return `<div class="ritem ${r.roomId === selRm ? "sel" : ""}" data-id="${esc(r.roomId)}">
           <div>
@@ -919,16 +943,18 @@
     }
 
     document.querySelectorAll(".cap-btn").forEach((b) => b.addEventListener("click", () => {
-      capChoice = Math.min(MAX_SECRET_USERS, Number(b.dataset.cap) || MAX_SECRET_USERS);
-      document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("on", x === b));
+      const c = Number(b.dataset.cap);
+      capChoice = ALLOWED_CAPS.includes(c) ? c : 2;
+      document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("on", Number(x.dataset.cap) === capChoice));
     }));
 
     $("rm-create-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("rm-name").value.trim(), note = $("rm-note").value.trim(), word = $("rm-word").value.trim().toLowerCase(), pin = $("rm-pin").value.trim();
       if (!name || pin.length < 4) return toast("Name & 4+ digit PIN required");
+      const cap = normCap(capChoice);
       const roomId = "rm_" + Date.now();
-      const obj = { roomId, name, note, noteBurned: false, hasWord: Boolean(word), pinHash: hashStr(`${roomId}:${word}:${pin}`), creatorId: myId, capacity: capChoice, onlineCount: 1, mode: $("rm-mode").value, burned: false, expiresAt: Date.now() + ROOM_TTL };
+      const obj = { roomId, name, note, noteBurned: false, hasWord: Boolean(word), pinHash: hashStr(`${roomId}:${word}:${pin}`), creatorId: myId, capacity: cap, onlineCount: 1, mode: $("rm-mode").value, burned: false, expiresAt: Date.now() + ROOM_TTL };
       await set(ref(db, `rooms/${roomId}`), obj);
       actRm = obj; $("rm-pin").value = ""; $("rm-note").value = "";
       openSecretRoom();
@@ -948,23 +974,35 @@
       e.preventDefault(); if (!targetRm) return;
       const word = $("j-word").value.trim().toLowerCase(), pin = $("j-pin").value.trim();
       if (hashStr(`${targetRm.roomId}:${word}:${pin}`) !== targetRm.pinHash) return toast("Wrong PIN");
-      const cap = Math.min(MAX_SECRET_USERS, Number(targetRm.capacity) || MAX_SECRET_USERS);
-      const upd = { ...targetRm, note: "", noteBurned: true, onlineCount: Math.min(cap, (Number(targetRm.onlineCount) || 1) + 1), expiresAt: Date.now() + ROOM_TTL };
+      const cap = normCap(targetRm.capacity);
+      const curCnt = Number(targetRm.onlineCount) || 1;
+      if (curCnt >= cap && targetRm.creatorId !== myId) return toast(`Room full (Max ${cap})`);
+      const upd = { ...targetRm, note: "", noteBurned: true, onlineCount: Math.min(cap, curCnt + 1), expiresAt: Date.now() + ROOM_TTL };
       await set(ref(db, `rooms/${targetRm.roomId}`), upd);
       actRm = upd; joinDlg.close(); openSecretRoom();
     });
 
+    function updSecMeta() {
+      if (!actRm) return;
+      const cap = normCap(actRm.capacity);
+      const cnt = Math.min(cap, Number(actRm.onlineCount) || 1);
+      const backTxt = backDeadline > Date.now()
+        ? ` • Back ${Math.max(1, Math.ceil((backDeadline - Date.now()) / 1000))}s`
+        : " • 30s Back";
+      $("act-rm-meta").textContent = `${cnt}/${cap} • 30s Photo${backTxt}`;
+    }
+
     function openSecretRoom() {
-      const cap = Math.min(MAX_SECRET_USERS, Number(actRm.capacity) || MAX_SECRET_USERS);
+      backDeadline = 0;
       $("hdr").hidden = true; $("sec-lobby").hidden = true; $("sec-chat").hidden = false;
       $("act-rm-title").textContent = actRm.name;
-      $("act-rm-meta").textContent = `${actRm.onlineCount}/${cap} • 30s Wipe`;
+      updSecMeta();
 
       if (unsubRm) unsubRm();
       unsubRm = onValue(ref(db, `roomMessages/${actRm.roomId}`), (s) => {
         const now = Date.now(); rmMsgs = [];
         Object.entries(s.val() || {}).forEach(([id, m]) => {
-          if (!m?.text) return;
+          if (!m || (!m.text && !m.photo)) return;
           if (m.expiresAt && now >= m.expiresAt) { remove(ref(db, `roomMessages/${actRm.roomId}/${id}`)); return; }
           rmMsgs.push(m);
         });
@@ -973,13 +1011,25 @@
       });
     }
 
-    function sendSecMsg(text) {
-      if (!actRm || !text) return;
+    function sendSecMsg({ text = "", photo = "" }) {
+      if (!actRm || (!text && !photo)) return;
       const now = Date.now(), id = "sm_" + now + "_" + Math.random().toString(36).slice(2, 5);
-      set(ref(db, `roomMessages/${actRm.roomId}/${id}`), { id, senderId: myId, sender: myId.slice(2).toUpperCase(), text, ts: now, expiresAt: now + MSG_TTL });
+      set(ref(db, `roomMessages/${actRm.roomId}/${id}`), {
+        id, senderId: myId, sender: myId.slice(2).toUpperCase(), text, photo, ts: now, expiresAt: now + MSG_TTL
+      });
     }
 
-    document.querySelectorAll(".love-btn").forEach((b) => b.addEventListener("click", () => sendSecMsg(b.dataset.sym)));
+    document.querySelectorAll(".love-btn").forEach((b) => b.addEventListener("click", () => sendSecMsg({ text: b.dataset.sym })));
+
+    $("sec-photo-btn").addEventListener("click", () => $("sec-photo-inp").click());
+    $("sec-photo-inp").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      compressImg(f, 240, 0.42, (dataUrl) => {
+        sendSecMsg({ photo: dataUrl });
+        e.target.value = "";
+        toast("Photo sent (30s)");
+      });
+    });
 
     function renderSecFeed() {
       const f = $("sec-feed"), now = Date.now(), vis = rmMsgs.filter((m) => !m.expiresAt || now < m.expiresAt);
@@ -987,19 +1037,21 @@
         const mine = m.senderId === myId, sec = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
         return `<div style="align-self:${mine ? "flex-end" : "flex-start"};max-width:84%;padding:6px 9px;border-radius:11px;background:${mine ? "#BE185D" : "#2A101D"};color:#FFF;">
           <div style="font-size:9px;font-weight:700;color:#FBCFE8;display:flex;justify-content:space-between;gap:8px;"><span>${mine ? "You" : esc(m.sender)}</span><span>${sec}s</span></div>
-          <div style="font-size:13px;margin-top:2px;word-break:break-word;">${esc(m.text)}</div>
+          ${m.photo ? `<img src="${m.photo}" alt="" class="sec-photo-img" />` : ""}
+          ${m.text ? `<div style="font-size:13px;margin-top:2px;word-break:break-word;">${esc(m.text)}</div>` : ""}
         </div>`;
-      }).join("") : `<div style="margin:auto;font-size:11px;color:#FBCFE8;text-align:center;">30s auto-delete</div>`;
+      }).join("") : `<div style="margin:auto;font-size:11px;color:#FBCFE8;text-align:center;">30s auto-delete • Photo ready</div>`;
       f.scrollTop = f.scrollHeight;
     }
 
     $("sec-msg-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const text = $("sec-msg-inp").value.trim(); if (!text) return;
-      sendSecMsg(text); $("sec-msg-inp").value = "";
+      sendSecMsg({ text }); $("sec-msg-inp").value = "";
     });
 
     function leaveSecret(burn = false) {
+      backDeadline = 0;
       if (unsubRm) { unsubRm(); unsubRm = null; }
       if (actRm && burn) {
         remove(ref(db, `rooms/${actRm.roomId}`));
@@ -1010,7 +1062,18 @@
       $("hdr").hidden = false; $("sec-chat").hidden = true; $("sec-lobby").hidden = false;
     }
 
-    $("rm-back-btn").addEventListener("click", () => leaveSecret(false));
+    // Back button starts 30s timer; after 30s (or if clicked again) it exits back to lobby
+    $("rm-back-btn").addEventListener("click", () => {
+      if (!actRm) return leaveSecret(false);
+      if (backDeadline && Date.now() >= backDeadline) return leaveSecret(false);
+      if (backDeadline > Date.now()) {
+        toast("30s timer running...");
+        return;
+      }
+      backDeadline = Date.now() + BACK_TTL;
+      updSecMeta();
+      toast("30s Back timer started");
+    });
     $("rm-exit-btn").addEventListener("click", () => leaveSecret(false));
     $("rm-burn-btn").addEventListener("click", () => leaveSecret(true));
 
@@ -1037,7 +1100,7 @@
       e.preventDefault();
       const eid = $("adm-srv-id").value.trim();
       const ex = eid ? srvList.find((x) => x.id === eid) : null;
-      if (!ex && srvList.length >= MAX_SRV) return toast("Max 16 services");
+      if (!ex && srvList.length >= MAX_SRV) return toast(`Max ${MAX_SRV} services`);
       const id = ex ? ex.id : ("s_" + Date.now());
       set(ref(db, `services/${id}`), {
         id, order: ex ? (ex.order || 1) : (srvList.length + 1),
@@ -1132,7 +1195,18 @@
       remove(ref(db, "liveChat")); remove(ref(db, "rooms")); remove(ref(db, "roomMessages")); toast("Wiped");
     });
 
-    setInterval(() => { renderLive(); if (actRm) renderSecFeed(); }, 3000);
+    setInterval(() => {
+      renderLive();
+      if (actRm) {
+        if (backDeadline && Date.now() >= backDeadline) {
+          leaveSecret(false);
+          toast("30s Back timer ended");
+        } else {
+          updSecMeta();
+          renderSecFeed();
+        }
+      }
+    }, 1000);
     renderServices(); renderProjCards(); renderJobs(); renderOlx();
   </script>
 </body>
