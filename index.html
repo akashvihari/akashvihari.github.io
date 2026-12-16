@@ -107,11 +107,11 @@
     .sinput { width: 100%; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--soft); margin-bottom: 8px; }
 
     /* =====================================================================
-       4. SERVICES INTERFACE (Strict 1-8 Left, 9-16 Right + Zoom Ready)
+       4. SERVICES TABLE (1 Left / 2 Right Paired Equal-Height Rows)
        ===================================================================== */
     .srv-box {
       background: #FFF; border: 1.5px solid var(--blue);
-      border-radius: 14px; overflow: hidden; margin-bottom: 8px;
+      border-radius: 14px; overflow: hidden; margin-bottom: 10px;
     }
     .srv-bar {
       background: var(--blue); color: #FFF; padding: 6px 10px;
@@ -123,33 +123,30 @@
     .srv-swrap { padding: 5px 7px; background: #EFF6FF; border-bottom: 1px solid #BFDBFE; }
     .srv-sinput { width: 100%; padding: 5px 10px; border-radius: 99px; border: 1px solid #93C5FD; background: #FFF; font-size: 11px; }
 
-    .srv-blocks { display: flex; flex-direction: column; gap: 4px; padding: 3px; background: var(--blue); }
-    .rgrid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      background: var(--blue);
-      align-items: start;
+    .rtbl-wrap { background: var(--blue); padding: 2px; }
+    .rtbl {
+      width: 100%; border-collapse: collapse; background: #FFF; table-layout: fixed;
     }
-    .col-pane {
-      background: #FFF;
-      display: flex;
-      flex-direction: column;
-    }
-    .rtbl { width: 100%; border-collapse: collapse; background: #FFF; table-layout: fixed; }
     .rtbl th {
       font-size: 8.5px; font-weight: 700; padding: 4px 2px;
       border: 1px solid #CBD5E1; color: #FFF; background: var(--blue);
     }
     .rtbl th.sr { width: 22px; }
     .rtbl th.rt { background: var(--red); width: 52px; }
+    .rtbl th.mid-gap { width: 3px; background: var(--blue); border: none; padding: 0; }
 
-    .rrow { cursor: pointer; }
-    .rrow:nth-child(even) { background: #F8FAFC; }
-    .rrow:active { background: #DBEAFE; }
-    .rtbl td { border: 1px solid #E2E8F0; padding: 4.5px 3px; vertical-align: middle; line-height: 1.2; }
+    .rtbl tr.pair-row:nth-child(even) td.cell-blk { background: #F8FAFC; }
+    .rtbl td {
+      border: 1px solid #E2E8F0; padding: 5px 3px;
+      vertical-align: middle; line-height: 1.2;
+    }
+    .rtbl td.mid-gap {
+      width: 3px; background: var(--blue); border: none; padding: 0;
+    }
+    .cell-tap { cursor: pointer; }
+    .cell-tap:active { background: #DBEAFE !important; }
 
-    .csr { text-align: center; font-weight: 700; font-size: 8.5px; color: var(--blue); background: #EFF6FF; }
+    .csr { text-align: center; font-weight: 700; font-size: 8.5px; color: var(--blue); background: #EFF6FF !important; }
     .csrv { font-size: 8.8px; font-weight: 600; color: var(--ink); word-break: break-word; }
     .cnote { display: block; font-size: 7.4px; font-weight: 400; color: var(--muted); margin-top: 1px; word-break: break-word; }
     .cpdf-link { color: #1D4ED8; text-decoration: underline; font-weight: 600; margin-left: 3px; }
@@ -157,26 +154,46 @@
     .crt::after { content: " ›"; color: #64748B; }
 
     /* =====================================================================
-       5. VERSATILE IDEA SLOTS (Clean, minimal, swappable via Admin)
+       5. CORPORATE CONSULTANCY & MEDIATOR SECTION (Full-Width Clean Rows)
        ===================================================================== */
-    .slot-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+    .corp-box {
+      background: #FFF; border: 1.5px solid var(--green-d);
+      border-radius: 14px; overflow: hidden; margin-bottom: 10px;
     }
-    .slot-item {
-      background: #FFF; border: 1px solid #93C5FD; border-left: 3.5px solid var(--green);
-      border-radius: 10px; padding: 7px 8px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
-      cursor: pointer;
+    .corp-bar {
+      background: linear-gradient(90deg, var(--green-d), #0F766E);
+      color: #FFF; padding: 7px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .slot-item:active { background: #F0FDF4; }
-    .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .slot-tag {
-      padding: 1px 6px; border-radius: 99px;
-      background: #FEF3C7; color: #92400E; font-size: 8.5px; font-weight: 700;
+    .corp-bar h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1px; }
+    .corp-bar span {
+      padding: 2px 7px; border-radius: 99px;
+      background: rgba(255,255,255,0.16); color: #FDE68A;
+      font-size: 9px; font-weight: 700; flex-shrink: 0;
     }
-    .slot-go { font-size: 10px; font-weight: 700; color: var(--green); }
-    .slot-title { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .slot-sub { font-size: 9.5px; color: var(--muted); line-height: 1.25; }
+    .corp-list { display: flex; flex-direction: column; }
+    .corp-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; border-bottom: 1px solid #E2E8F0;
+      background: #FFF; cursor: pointer; transition: background 0.12s;
+    }
+    .corp-row:last-child { border-bottom: none; }
+    .corp-row:nth-child(even) { background: #F8FAFC; }
+    .corp-row:active { background: #ECFDF5; }
+    .corp-main { min-width: 0; flex: 1; }
+    .corp-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+    .corp-badge {
+      padding: 1.5px 6px; border-radius: 4px;
+      background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A;
+      font-size: 8.5px; font-weight: 700; text-transform: uppercase;
+    }
+    .corp-title { font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .corp-desc { font-size: 10px; color: var(--muted); line-height: 1.35; }
+    .corp-cta {
+      flex-shrink: 0; padding: 5px 10px; border-radius: 99px;
+      background: var(--green); color: #FFF;
+      font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
 
     /* =====================================================================
        6. JOBS, OLX, GAME
@@ -275,7 +292,7 @@
       </nav>
     </header>
 
-    <!-- 1. SERVICES + VERSATILE IDEA SLOTS -->
+    <!-- 1. SERVICES + SPECIAL CONSULTANCY & MEDIATOR SECTION -->
     <section id="v-srv" class="view scroll on">
       <div class="srv-box">
         <div class="srv-bar">
@@ -285,11 +302,17 @@
         <div class="srv-swrap">
           <input id="srv-search" type="search" class="srv-sinput" placeholder="🔍 సర్వీస్ వెతకండి..." />
         </div>
-        <div id="srv-blocks" class="srv-blocks"></div>
+        <div id="srv-blocks" class="rtbl-wrap"></div>
       </div>
 
-      <!-- 2 VERSATILE IDEA SLOTS (Swappable anytime from Admin) -->
-      <div id="slot-bar" class="slot-bar"></div>
+      <!-- SECTION 2: CORPORATE CONSULTANCY, MARKETING & MEDIATOR ROWS -->
+      <div class="corp-box">
+        <div class="corp-bar">
+          <h3>Special Consultancy &amp; Direct Deals</h3>
+          <span>Mediator • Solutions</span>
+        </div>
+        <div id="corp-list" class="corp-list"></div>
+      </div>
     </section>
 
     <!-- 2. JOBS -->
@@ -321,7 +344,7 @@
       </div>
     </section>
 
-    <!-- 4. GAME (Tic-Tac-Toe Unbeatable Hard Bot + 2 Players with Player Names) -->
+    <!-- 4. GAME -->
     <section id="v-gam" class="view scroll">
       <div class="card">
         <div class="chdr">
@@ -379,7 +402,7 @@
       </div>
     </section>
 
-    <!-- 6. SECRET ROOM (Single Word+PIN Password + Login-First + Mutual Exit Auto-Remove) -->
+    <!-- 6. SECRET ROOM -->
     <section id="v-sec" class="view">
       <div id="sec-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="sbar sec-bar">
@@ -466,6 +489,7 @@
           <button type="button" id="wipe-chats-btn" class="btn-r">Wipe Chats</button>
         </div>
 
+        <!-- 1. SERVICES EDITOR -->
         <form id="adm-srv-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.14);">
           <input id="adm-srv-id" type="hidden" />
           <div class="col2">
@@ -484,15 +508,19 @@
 
         <div id="adm-srv-list" style="display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto;margin-bottom:12px;"></div>
 
-        <!-- VERSATILE IDEA SLOTS EDITOR -->
-        <form id="adm-slot-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
+        <!-- 2. SPECIAL CONSULTANCY & DIRECT DEALS EDITOR -->
+        <div style="font-size:11.5px;font-weight:700;color:#6EE7B7;margin-bottom:5px;">Special Consultancy &amp; Direct Deals (Full Rows)</div>
+        <form id="adm-slot-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.14);">
           <input id="adm-slot-id" type="hidden" />
           <div class="col2">
-            <input id="adm-slot-tag" type="text" required placeholder="Tag / Rate (e.g. Offer / ₹67,00)" class="s-inp" />
-            <input id="adm-slot-title" type="text" required placeholder="Idea Title (e.g. Sand & Bricks)" class="s-inp" />
+            <input id="adm-slot-tag" type="text" required placeholder="Badge (e.g. Supply / Consultancy)" class="s-inp" />
+            <input id="adm-slot-title" type="text" required placeholder="Corporate Deal Title" class="s-inp" />
           </div>
-          <input id="adm-slot-sub" type="text" required placeholder="Short subtitle / WhatsApp note" class="s-inp" />
-          <button type="submit" class="btn-y">Save Idea Slot</button>
+          <input id="adm-slot-sub" type="text" required placeholder="Details (e.g. Direct transport, wiring advice & supply)" class="s-inp" />
+          <div style="display:flex;gap:5px;">
+            <button type="submit" id="adm-slot-sub-btn" class="btn-y" style="flex:1;">Save Consultancy Row</button>
+            <button type="button" id="adm-slot-can" hidden style="padding:5px 9px;border-radius:99px;background:#475569;color:#FFF;font-size:10.5px;">Cancel</button>
+          </div>
         </form>
 
         <div id="adm-slot-list" style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;"></div>
@@ -515,7 +543,7 @@
       </form>
     </dialog>
 
-    <!-- LOGIN ROOM MODAL (Single Secret Password) -->
+    <!-- LOGIN ROOM MODAL -->
     <dialog id="join-dlg" style="background:#24101A;color:#FFF;border:1px solid rgba(52,211,153,0.5);">
       <form id="join-form" style="display:flex;flex-direction:column;gap:7px;">
         <div id="join-dlg-title" style="font-size:13px;font-weight:700;color:#6EE7B7;">Login Room</div>
@@ -595,12 +623,15 @@
     $("share-btn").addEventListener("click", () => goUrl(`https://wa.me/?text=${encodeURIComponent(location.href)}`));
     $("call-btn").addEventListener("click", () => goUrl(`tel:+${OWNER}`));
 
-    // 1. SERVICES (Strict 1-8 Left, 9-16 Right) + 2 VERSATILE IDEA SLOTS
+    // =====================================================================
+    // 1. SERVICES (1 Left / 2 Right, 3 Left / 4 Right Equal-Height Rows)
+    //    + SPECIAL CONSULTANCY & DIRECT DEALS (Corporate Full-Row List)
+    // =====================================================================
     const DEF_SRV = [
       { id: "s01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", note: "Last date 23.04.2026", pdfUrl: "" },
       { id: "s02", order: 2, title: "SSGD Constable", price: "₹150", note: "Last date 20.20.27", pdfUrl: "" },
       { id: "s03", order: 3, title: "Sachi Akayam", price: "₹40", note: "Last date 23.20.27", pdfUrl: "" },
-      { id: "s04", order: 4, title: "PAN CARD", price: "₹50", note: "[Aadhaar Redacted], photo attached", pdfUrl: "" },
+      { id: "s04", order: 4, title: "PAN CARD", price: "₹50", note: "Aadhaar, photo attached", pdfUrl: "" },
       { id: "s05", order: 5, title: "ID PDF", price: "₹50", note: "", pdfUrl: "" },
       { id: "s06", order: 6, title: "DSC", price: "₹50", note: "", pdfUrl: "" },
       { id: "s07", order: 7, title: "Voter", price: "₹50", note: "", pdfUrl: "" },
@@ -616,8 +647,18 @@
     ];
 
     const DEF_SLOTS = [
-      { id: "sl1", tag: "₹67,00", title: "Sand & Bricks Supply", sub: "Direct site delivery • Tap to order" },
-      { id: "sl2", tag: "Direct", title: "Own Items & Promo", sub: "Local deals & marketing • Tap now" }
+      {
+        id: "sl1",
+        tag: "Supply & Transport",
+        title: "Sand & Bricks Direct Supply (Transport Included)",
+        sub: "Quality river sand & red bricks available with direct site delivery coordination."
+      },
+      {
+        id: "sl2",
+        tag: "Consultancy & Sales",
+        title: "Electrical Wiring Advice & Material Supply",
+        sub: "Complete house & commercial wiring planning, load guidance & direct branded material supply."
+      }
     ];
 
     let srvList = [...DEF_SRV], slotList = [...DEF_SLOTS];
@@ -639,86 +680,93 @@
       const val = snap.val();
       if (val && typeof val === "object") {
         const arr = Object.values(val).filter((x) => x && x.title);
-        if (arr.length) slotList = arr.slice(0, 2);
+        if (arr.length) slotList = arr;
       }
       renderSlots();
       if (isAdmin) renderAdmSlots();
     });
 
-    function buildRows(items, startSr) {
-      return items.map((s, i) => {
-        const hasNote = Boolean(s.note && s.note.trim());
-        const hasPdf = Boolean(s.pdfUrl && s.pdfUrl.trim());
-        const subLine = (hasNote || hasPdf)
-          ? `<span class="cnote">${hasNote ? esc(s.note) : ""}${hasPdf ? `<span class="cpdf-link" data-pdf="${esc(s.pdfUrl)}">[PDF]</span>` : ""}</span>`
-          : "";
-        return `
-          <tr class="rrow" data-t="${esc(s.title)}" data-p="${esc(s.price)}" data-n="${esc(s.note || "")}">
-            <td class="csr">${startSr + i}</td>
-            <td class="csrv">${esc(s.title)}${subLine}</td>
-            <td class="crt">${esc(s.price)}</td>
-          </tr>
-        `;
-      }).join("");
+    function buildHalfCells(s, srNo) {
+      if (!s) {
+        return `<td class="csr">—</td><td class="csrv" style="color:#94A3B8;">—</td><td class="crt" style="color:#94A3B8;">—</td>`;
+      }
+      const hasNote = Boolean(s.note && s.note.trim());
+      const hasPdf = Boolean(s.pdfUrl && s.pdfUrl.trim());
+      const subLine = (hasNote || hasPdf)
+        ? `<span class="cnote">${hasNote ? esc(s.note) : ""}${hasPdf ? `<span class="cpdf-link" data-pdf="${esc(s.pdfUrl)}">[PDF]</span>` : ""}</span>`
+        : "";
+      const attrs = `data-t="${esc(s.title)}" data-p="${esc(s.price)}" data-n="${esc(s.note || "")}"`;
+      return `
+        <td class="csr cell-tap" ${attrs}>${srNo}</td>
+        <td class="csrv cell-blk cell-tap" ${attrs}>${esc(s.title)}${subLine}</td>
+        <td class="crt cell-blk cell-tap" ${attrs}>${esc(s.price)}</td>
+      `;
     }
 
     function renderServices() {
       const q = $("srv-search").value.trim().toLowerCase();
       const list = q ? srvList.filter((s) => `${s.title} ${s.price} ${s.note || ""}`.toLowerCase().includes(q)) : srvList;
 
-      // Strict 8-left / 8-right split per 16-item block (1-8 left without gap, 9-16 right)
-      let html = "";
-      for (let offset = 0; offset < list.length; offset += 16) {
-        const leftItems = list.slice(offset, offset + 8);
-        const rightItems = list.slice(offset + 8, offset + 16);
-        const leftStart = offset + 1;
-        const rightStart = offset + 9;
+      if (!list.length) {
+        $("srv-blocks").innerHTML = `<div style="background:#FFF;padding:12px;text-align:center;font-size:11px;color:var(--muted);">No matching services</div>`;
+        return;
+      }
 
-        html += `
-          <div class="rgrid">
-            <div class="col-pane">
-              <table class="rtbl">
-                <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
-                <tbody>${buildRows(leftItems, leftStart)}</tbody>
-              </table>
-            </div>
-            <div class="col-pane">
-              <table class="rtbl">
-                <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
-                <tbody>${rightItems.length ? buildRows(rightItems, rightStart) : `<tr><td colspan="3" style="text-align:center;font-size:8.5px;color:#94A3B8;padding:8px;">—</td></tr>`}</tbody>
-              </table>
-            </div>
-          </div>
+      // Paired rows: Left = 1, 3, 5... | Right = 2, 4, 6... (equal row alignment)
+      let rowsHtml = "";
+      for (let i = 0; i < list.length; i += 2) {
+        const leftItem = list[i];
+        const rightItem = list[i + 1] || null;
+        rowsHtml += `
+          <tr class="pair-row">
+            ${buildHalfCells(leftItem, i + 1)}
+            <td class="mid-gap"></td>
+            ${buildHalfCells(rightItem, i + 2)}
+          </tr>
         `;
       }
 
-      $("srv-blocks").innerHTML = html || `<div style="background:#FFF;padding:12px;text-align:center;font-size:11px;color:var(--muted);">No matching services</div>`;
+      $("srv-blocks").innerHTML = `
+        <table class="rtbl">
+          <thead>
+            <tr>
+              <th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th>
+              <th class="mid-gap"></th>
+              <th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
 
       document.querySelectorAll(".cpdf-link").forEach((el) => {
         el.addEventListener("click", (e) => { e.stopPropagation(); goUrl(el.dataset.pdf); });
       });
 
-      document.querySelectorAll(".rrow").forEach((r) => {
-        r.addEventListener("click", () => {
-          const extra = r.dataset.n ? ` (${r.dataset.n})` : "";
-          goWa(`Service: ${r.dataset.t}${extra} — ${r.dataset.p}`);
+      document.querySelectorAll(".cell-tap").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const extra = cell.dataset.n ? ` (${cell.dataset.n})` : "";
+          goWa(`Service Inquiry: ${cell.dataset.t}${extra} — ${cell.dataset.p}`);
         });
       });
     }
     $("srv-search").addEventListener("input", renderServices);
 
     function renderSlots() {
-      $("slot-bar").innerHTML = slotList.slice(0, 2).map((sl) => `
-        <div class="slot-item" data-msg="${esc(sl.title)} (${esc(sl.tag || "")}) — ${esc(sl.sub || "")}">
-          <div class="slot-top">
-            <span class="slot-tag">${esc(sl.tag || "New")}</span>
-            <span class="slot-go">Ask ›</span>
+      $("corp-list").innerHTML = slotList.map((sl) => `
+        <div class="corp-row" data-msg="Consultancy / Direct Deal Inquiry: ${esc(sl.title)} [${esc(sl.tag || "")}] — ${esc(sl.sub || "")}">
+          <div class="corp-main">
+            <div class="corp-top">
+              <span class="corp-badge">${esc(sl.tag || "Consultancy")}</span>
+              <span class="corp-title">${esc(sl.title)}</span>
+            </div>
+            <div class="corp-desc">${esc(sl.sub || "")}</div>
           </div>
-          <div class="slot-title">${esc(sl.title)}</div>
-          <div class="slot-sub">${esc(sl.sub || "")}</div>
+          <span class="corp-cta">Enquire ›</span>
         </div>
       `).join("");
-      document.querySelectorAll(".slot-item").forEach((el) => {
+
+      document.querySelectorAll(".corp-row").forEach((el) => {
         el.addEventListener("click", () => goWa(el.dataset.msg));
       });
     }
@@ -797,7 +845,7 @@
       e.target.reset(); compPhoto = ""; postDlg.close(); toast("Sent for approval");
     });
 
-    // 4. GAME (Unbeatable Minimax Hard Bot + 2 Players with Custom Player Names)
+    // 4. GAME (Unbeatable Minimax Hard Bot + 2 Players)
     let board = Array(9).fill(""), turn = "X", vsBot = true, over = false, winLine = [], streak = 0, score = 0;
     const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 
@@ -959,7 +1007,7 @@
       sendLiveMsg(text); $("live-inp").value = "";
     });
 
-    // 6. SECRET ROOM (Single Word+PIN Password + Login-First + Mutual Exit Auto-Remove)
+    // 6. SECRET ROOM
     let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, unsubRmDoc = null, rmMsgs = [];
     let capChoice = 2, backDeadline = 0;
     const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0); };
@@ -1004,7 +1052,6 @@
       document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("on", Number(x.dataset.cap) === capChoice));
     }));
 
-    // Create room stays in lobby; requires Login with Secret Password to enter
     $("rm-create-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("rm-name").value.trim();
@@ -1182,9 +1229,15 @@
     }
     $("adm-srv-can").addEventListener("click", resetAdmSrv);
 
+    function resetAdmSlot() {
+      $("adm-slot-id").value = ""; $("adm-slot-form").reset();
+      $("adm-slot-sub-btn").textContent = "Save Consultancy Row"; $("adm-slot-can").hidden = true;
+    }
+    $("adm-slot-can").addEventListener("click", resetAdmSlot);
+
     $("admin-btn").addEventListener("click", () => {
       if (isAdmin) {
-        isAdmin = false; resetAdmSrv();
+        isAdmin = false; resetAdmSrv(); resetAdmSlot();
         $("adm-ico").textContent = "🔒"; $("adm-lbl").textContent = "Admin"; $("adm-tab").hidden = true;
         switchView("v-srv");
       } else if (prompt("Admin PIN:") === PIN) {
@@ -1242,14 +1295,14 @@
       set(ref(db, `ideaSlots/${id}`), {
         id, tag: $("adm-slot-tag").value.trim(), title: $("adm-slot-title").value.trim(), sub: $("adm-slot-sub").value.trim()
       });
-      $("adm-slot-id").value = ""; e.target.reset(); toast("Idea slot saved");
+      resetAdmSlot(); toast("Consultancy row saved");
     });
 
     function renderAdmSlots() {
       $("adm-slot-list").innerHTML = slotList.map((sl) => `
         <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;">
           <div style="min-width:0;"><span style="color:#FDE68A;font-weight:700;">[${esc(sl.tag || "")}] ${esc(sl.title)}</span> — <span style="color:#CBD5E1;">${esc(sl.sub)}</span></div>
-          <div style="display:flex;gap:4px;">
+          <div style="display:flex;gap:4px;flex-shrink:0;">
             <button type="button" class="btn-y sl-ed" data-id="${esc(sl.id)}" style="padding:3px 8px;font-size:10px;">Edit</button>
             <button type="button" class="btn-r sl-dl" data-id="${esc(sl.id)}" style="padding:3px 7px;font-size:10px;">Del</button>
           </div>
@@ -1259,6 +1312,7 @@
       document.querySelectorAll(".sl-ed").forEach((b) => b.addEventListener("click", () => {
         const it = slotList.find((x) => x.id === b.dataset.id); if (!it) return;
         $("adm-slot-id").value = it.id; $("adm-slot-tag").value = it.tag || ""; $("adm-slot-title").value = it.title; $("adm-slot-sub").value = it.sub || "";
+        $("adm-slot-sub-btn").textContent = "Update Consultancy Row"; $("adm-slot-can").hidden = false;
       }));
       document.querySelectorAll(".sl-dl").forEach((b) => b.addEventListener("click", () => {
         remove(ref(db, `ideaSlots/${b.dataset.id}`)); toast("Deleted");
