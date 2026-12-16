@@ -2,11 +2,11 @@
 <html lang="te">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>Mana Seva Hub</title>
   <style>
     /* =====================================================================
-       1. LIGHTWEIGHT BASE (System font = 0KB download, clean weights)
+       1. LIGHTWEIGHT BASE (Zoom enabled, 0KB system font, clean weights)
        ===================================================================== */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -29,7 +29,7 @@
     }
 
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      margin: 0; padding: 0; width: 100%; height: 100%;
       background: #0F172A; color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-weight: 400;
@@ -91,7 +91,7 @@
        ===================================================================== */
     .view { display: none; flex: 1; min-height: 0; width: 100%; }
     .view.on { display: flex; flex-direction: column; }
-    .scroll.on { display: block; overflow-y: auto; padding: 8px; }
+    .scroll.on { display: block; overflow-y: auto; padding: 8px; touch-action: pan-x pan-y pinch-zoom; }
 
     .card {
       background: var(--card); border: 1px solid var(--line);
@@ -107,11 +107,11 @@
     .sinput { width: 100%; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--soft); margin-bottom: 8px; }
 
     /* =====================================================================
-       4. SERVICES INTERFACE (Balanced 16-block loop + clean scroll)
+       4. SERVICES INTERFACE (Strict 1-8 Left, 9-16 Right + Zoom Ready)
        ===================================================================== */
     .srv-box {
       background: #FFF; border: 1.5px solid var(--blue);
-      border-radius: 14px; overflow: hidden; margin-bottom: 9px;
+      border-radius: 14px; overflow: hidden; margin-bottom: 8px;
     }
     .srv-bar {
       background: var(--blue); color: #FFF; padding: 6px 10px;
@@ -129,23 +129,20 @@
       grid-template-columns: 1fr 1fr;
       gap: 3px;
       background: var(--blue);
-      align-items: stretch;
+      align-items: start;
     }
     .col-pane {
       background: #FFF;
-      max-height: 292px;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
     }
     .rtbl { width: 100%; border-collapse: collapse; background: #FFF; table-layout: fixed; }
     .rtbl th {
-      position: sticky; top: 0; z-index: 2;
       font-size: 8.5px; font-weight: 700; padding: 4px 2px;
       border: 1px solid #CBD5E1; color: #FFF; background: var(--blue);
     }
     .rtbl th.sr { width: 22px; }
-    .rtbl th.rt { background: var(--red); width: 54px; }
+    .rtbl th.rt { background: var(--red); width: 52px; }
 
     .rrow { cursor: pointer; }
     .rrow:nth-child(even) { background: #F8FAFC; }
@@ -160,21 +157,26 @@
     .crt::after { content: " ›"; color: #64748B; }
 
     /* =====================================================================
-       5. DOWN 2 CARDS: PROJECT HEAD SAND/BRICKS & OWN DIGITAL MARKETING
+       5. VERSATILE IDEA SLOTS (Clean, minimal, swappable via Admin)
        ===================================================================== */
-    .proj-wrap {
-      background: #ECFDF5; border: 1px solid #6EE7B7;
-      border-radius: 13px; padding: 8px; margin-bottom: 8px;
+    .slot-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
     }
-    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: stretch; }
-    .proj-card {
-      background: #FFF; border: 1px solid #A7F3D0; border-radius: 10px;
-      padding: 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+    .slot-item {
+      background: #FFF; border: 1px solid #93C5FD; border-left: 3.5px solid var(--green);
+      border-radius: 10px; padding: 7px 8px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      cursor: pointer;
     }
-    .proj-val {
-      align-self: flex-start; padding: 1.5px 6px; border-radius: 99px;
-      background: #FEF3C7; color: #92400E; font-size: 9px; font-weight: 700;
+    .slot-item:active { background: #F0FDF4; }
+    .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .slot-tag {
+      padding: 1px 6px; border-radius: 99px;
+      background: #FEF3C7; color: #92400E; font-size: 8.5px; font-weight: 700;
     }
+    .slot-go { font-size: 10px; font-weight: 700; color: var(--green); }
+    .slot-title { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .slot-sub { font-size: 9.5px; color: var(--muted); line-height: 1.25; }
 
     /* =====================================================================
        6. JOBS, OLX, GAME
@@ -185,8 +187,10 @@
     .iph { width: 100%; height: 78px; border-radius: 7px; background: #ECFDF5; border: 1px dashed #6EE7B7; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
     .gbox { margin-top: 6px; border-radius: 12px; padding: 11px; background: #111827; color: #FFF; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    #ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 165px; height: 165px; }
-    .tcell { border-radius: 10px; background: #1F2937; border: 1px solid rgba(255,255,255,0.2); font-size: 22px; font-weight: 700; color: #FFF; }
+    .g-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .g-inp { width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #1F2937; color: #FFF; font-size: 11px; }
+    #ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 174px; height: 174px; }
+    .tcell { border-radius: 10px; background: #1F2937; border: 1px solid rgba(255,255,255,0.22); font-size: 23px; font-weight: 700; color: #FFF; }
     .tcell.win { background: var(--green); border-color: #34D399; }
 
     /* =====================================================================
@@ -271,12 +275,12 @@
       </nav>
     </header>
 
-    <!-- 1. SERVICES + DOWN 2 CARDS -->
+    <!-- 1. SERVICES + VERSATILE IDEA SLOTS -->
     <section id="v-srv" class="view scroll on">
       <div class="srv-box">
         <div class="srv-bar">
           <h2>Mana Seva — Services</h2>
-          <span>Tap Row → WhatsApp</span>
+          <span>Pinch Zoom • Tap → WhatsApp</span>
         </div>
         <div class="srv-swrap">
           <input id="srv-search" type="search" class="srv-sinput" placeholder="🔍 సర్వీస్ వెతకండి..." />
@@ -284,10 +288,8 @@
         <div id="srv-blocks" class="srv-blocks"></div>
       </div>
 
-      <!-- DOWN 2 CARDS: Project Sand/Bricks & Own Digital Marketing -->
-      <div class="proj-wrap">
-        <div id="proj-cards-grid" class="proj-grid"></div>
-      </div>
+      <!-- 2 VERSATILE IDEA SLOTS (Swappable anytime from Admin) -->
+      <div id="slot-bar" class="slot-bar"></div>
     </section>
 
     <!-- 2. JOBS -->
@@ -319,20 +321,24 @@
       </div>
     </section>
 
-    <!-- 4. GAME -->
+    <!-- 4. GAME (Tic-Tac-Toe Unbeatable Hard Bot + 2 Players with Player Names) -->
     <section id="v-gam" class="view scroll">
       <div class="card">
         <div class="chdr">
-          <div class="ctitle">Tic-Tac-Toe</div>
+          <div class="ctitle">Tic-Tac-Toe (Hard)</div>
           <span id="ttt-badge" style="padding:3px 8px;border-radius:99px;background:#FEF3C7;color:#92400E;font-size:10.5px;font-weight:700;">Streak: 0 • Score: 0</span>
         </div>
         <div class="gbox">
           <div style="width:100%;display:flex;justify-content:space-between;gap:6px;">
-            <button type="button" id="ttt-mode" class="btn-g" style="padding:4px 9px;font-size:10.5px;">vs Bot</button>
+            <button type="button" id="ttt-mode" class="btn-r" style="padding:4px 9px;font-size:10.5px;">vs Hard Bot</button>
             <button type="button" id="ttt-reset" class="btn-y" style="padding:4px 9px;font-size:10.5px;">Reset</button>
           </div>
+          <div class="g-players">
+            <input id="p1-name" type="text" maxlength="12" placeholder="Player X Name" value="You" class="g-inp" />
+            <input id="p2-name" type="text" maxlength="12" placeholder="Player O Name" value="Hard Bot" disabled class="g-inp" />
+          </div>
           <div id="ttt-grid"></div>
-          <div id="ttt-status" style="font-size:11.5px;font-weight:700;color:#FDE68A;">Your Turn (X)</div>
+          <div id="ttt-status" style="font-size:11.5px;font-weight:700;color:#FDE68A;">You (X) Turn</div>
         </div>
       </div>
     </section>
@@ -373,12 +379,12 @@
       </div>
     </section>
 
-    <!-- 6. SECRET ROOM (2 or 4 member limit + 30s Back timer + Photo support) -->
+    <!-- 6. SECRET ROOM (Single Word+PIN Password + Login-First + Mutual Exit Auto-Remove) -->
     <section id="v-sec" class="view">
       <div id="sec-lobby" style="display:flex;flex-direction:column;flex:1;min-height:0;">
         <div class="sbar sec-bar">
           <span style="font-size:11.5px;font-weight:700;color:#FDA4AF;">Secret Room</span>
-          <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;">2 / 4 Members • 30s Back</span>
+          <span style="font-size:9.5px;color:#6EE7B7;font-weight:600;">Login Required • Mutual Auto-Clear</span>
         </div>
         <div class="sec-scroll no-sb">
           <div class="sec-box">
@@ -392,25 +398,22 @@
 
           <div class="sec-box">
             <form id="rm-create-form" style="display:flex;flex-direction:column;gap:6px;">
-              <input id="rm-name" type="text" required maxlength="18" placeholder="మీ పేరు" class="s-inp" />
-              <input id="rm-note" type="text" maxlength="40" placeholder="చిన్న నోట్ (Join అవ్వగానే క్లియర్ అవుతుంది)" class="s-inp" />
-              <div class="col2">
-                <input id="rm-word" type="text" maxlength="16" placeholder="Secret Word (Opt)" class="s-inp" />
-                <input id="rm-pin" type="password" inputmode="numeric" required maxlength="8" placeholder="Secret PIN (4+)" class="s-inp" />
-              </div>
+              <input id="rm-name" type="text" required maxlength="18" placeholder="రూమ్ పేరు (Room Name)" class="s-inp" />
+              <input id="rm-note" type="text" maxlength="40" placeholder="చిన్న నోట్ (ఇద్దరు ఆన్‌లైన్ అవ్వగానే క్లియర్ అవుతుంది)" class="s-inp" />
+              <input id="rm-pass" type="password" required maxlength="20" placeholder="Secret Password (Word + PIN mix, 4+)" class="s-inp" />
               <div class="col2" style="align-items:center;">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
                   <button type="button" class="cap-btn on" data-cap="2">2</button>
                   <button type="button" class="cap-btn" data-cap="4">4</button>
                 </div>
                 <select id="rm-mode" class="s-inp" style="padding:5px 7px;font-size:11px;">
-                  <option value="mutual">Active (15m)</option>
+                  <option value="mutual">Mutual Exit Clear</option>
                   <option value="1time">1-Time Clear</option>
                 </select>
               </div>
               <div class="col2">
                 <button type="submit" style="padding:7px;border-radius:8px;background:var(--rose);color:#FFF;font-size:11px;font-weight:700;">Create Room</button>
-                <button type="button" id="rm-login-sel" style="padding:7px;border-radius:8px;background:#10B981;color:#022C22;font-size:11px;font-weight:700;">Login PIN</button>
+                <button type="button" id="rm-login-sel" style="padding:7px;border-radius:8px;background:#10B981;color:#022C22;font-size:11px;font-weight:700;">Login Room</button>
               </div>
             </form>
           </div>
@@ -421,7 +424,7 @@
         <div class="sbar sec-bar">
           <div style="min-width:0;flex:1;">
             <div id="act-rm-title" style="font-size:11.5px;font-weight:700;color:#FBCFE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Room</div>
-            <div id="act-rm-meta" style="font-size:9.5px;color:#34D399;">1/2 • 30s Back</div>
+            <div id="act-rm-meta" style="font-size:9.5px;color:#34D399;">1/2 • Mutual Room</div>
           </div>
           <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
             <button type="button" id="rm-back-btn" style="padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.16);color:#FFF;font-size:10px;font-weight:700;">← Back (30s)</button>
@@ -481,17 +484,18 @@
 
         <div id="adm-srv-list" style="display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto;margin-bottom:12px;"></div>
 
-        <form id="adm-proj-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
-          <input id="adm-proj-id" type="hidden" />
+        <!-- VERSATILE IDEA SLOTS EDITOR -->
+        <form id="adm-slot-form" style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.14);">
+          <input id="adm-slot-id" type="hidden" />
           <div class="col2">
-            <input id="adm-proj-title" type="text" required placeholder="Card Title (e.g. Sand / ఇసుక Supply)" class="s-inp" />
-            <input id="adm-proj-val" type="text" required placeholder="Value / Rate (e.g. ₹67,00)" class="s-inp" />
+            <input id="adm-slot-tag" type="text" required placeholder="Tag / Rate (e.g. Offer / ₹67,00)" class="s-inp" />
+            <input id="adm-slot-title" type="text" required placeholder="Idea Title (e.g. Sand & Bricks)" class="s-inp" />
           </div>
-          <input id="adm-proj-desc" type="text" required placeholder="Details (Project supply / Own marketing)" class="s-inp" />
-          <button type="submit" class="btn-y">Save Card</button>
+          <input id="adm-slot-sub" type="text" required placeholder="Short subtitle / WhatsApp note" class="s-inp" />
+          <button type="submit" class="btn-y">Save Idea Slot</button>
         </form>
 
-        <div id="adm-proj-list" style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;"></div>
+        <div id="adm-slot-list" style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px;"></div>
         <div id="adm-pend-list" style="display:flex;flex-direction:column;gap:5px;"></div>
       </div>
     </section>
@@ -511,12 +515,11 @@
       </form>
     </dialog>
 
-    <!-- JOIN ROOM MODAL -->
+    <!-- LOGIN ROOM MODAL (Single Secret Password) -->
     <dialog id="join-dlg" style="background:#24101A;color:#FFF;border:1px solid rgba(52,211,153,0.5);">
       <form id="join-form" style="display:flex;flex-direction:column;gap:7px;">
-        <div id="join-dlg-title" style="font-size:13px;font-weight:700;color:#6EE7B7;">Join Room</div>
-        <input id="j-word" type="text" placeholder="Secret Word" class="s-inp" hidden />
-        <input id="j-pin" type="password" inputmode="numeric" required maxlength="8" placeholder="Secret PIN" class="s-inp" />
+        <div id="join-dlg-title" style="font-size:13px;font-weight:700;color:#6EE7B7;">Login Room</div>
+        <input id="j-pass" type="password" required maxlength="20" placeholder="Secret Password (Word + PIN)" class="s-inp" />
         <div style="display:flex;gap:6px;">
           <button type="submit" style="flex:1;padding:6px;border-radius:99px;background:#10B981;color:#022C22;font-weight:700;">Enter</button>
           <button type="button" id="close-join-dlg" style="padding:6px 10px;border-radius:99px;background:#374151;color:#FFF;font-weight:600;">Cancel</button>
@@ -592,7 +595,7 @@
     $("share-btn").addEventListener("click", () => goUrl(`https://wa.me/?text=${encodeURIComponent(location.href)}`));
     $("call-btn").addEventListener("click", () => goUrl(`tel:+${OWNER}`));
 
-    // 1. SERVICES (Balanced 16-item loop so >16 items stay balanced without dangling gaps) + DOWN 2 CARDS
+    // 1. SERVICES (Strict 1-8 Left, 9-16 Right) + 2 VERSATILE IDEA SLOTS
     const DEF_SRV = [
       { id: "s01", order: 1, title: "RRB RAILWAY Applications", price: "₹150", note: "Last date 23.04.2026", pdfUrl: "" },
       { id: "s02", order: 2, title: "SSGD Constable", price: "₹150", note: "Last date 20.20.27", pdfUrl: "" },
@@ -612,12 +615,12 @@
       { id: "s16", order: 16, title: "Bus / Train Ticket", price: "₹40", note: "", pdfUrl: "" }
     ];
 
-    const DEF_PROJ = [
-      { id: "pr1", title: "Sand & Bricks Project", val: "₹67,00", desc: "Project site direct sand & bricks supply for customers" },
-      { id: "pr2", title: "Own Marketing & Items", val: "Direct Deal", desc: "My own items & local digital marketing supply" }
+    const DEF_SLOTS = [
+      { id: "sl1", tag: "₹67,00", title: "Sand & Bricks Supply", sub: "Direct site delivery • Tap to order" },
+      { id: "sl2", tag: "Direct", title: "Own Items & Promo", sub: "Local deals & marketing • Tap now" }
     ];
 
-    let srvList = [...DEF_SRV], projList = [...DEF_PROJ];
+    let srvList = [...DEF_SRV], slotList = [...DEF_SLOTS];
 
     onValue(ref(db, "services"), (snap) => {
       const val = snap.val();
@@ -632,14 +635,14 @@
       if (isAdmin) renderAdmSrv();
     });
 
-    onValue(ref(db, "projectCards"), (snap) => {
+    onValue(ref(db, "ideaSlots"), (snap) => {
       const val = snap.val();
       if (val && typeof val === "object") {
         const arr = Object.values(val).filter((x) => x && x.title);
-        if (arr.length) projList = arr.slice(0, 2);
+        if (arr.length) slotList = arr.slice(0, 2);
       }
-      renderProjCards();
-      if (isAdmin) renderAdmProj();
+      renderSlots();
+      if (isAdmin) renderAdmSlots();
     });
 
     function buildRows(items, startSr) {
@@ -663,28 +666,26 @@
       const q = $("srv-search").value.trim().toLowerCase();
       const list = q ? srvList.filter((s) => `${s.title} ${s.price} ${s.note || ""}`.toLowerCase().includes(q)) : srvList;
 
-      // Loop in 16-item blocks so left (8) & right (8) stay balanced as count grows past 16
+      // Strict 8-left / 8-right split per 16-item block (1-8 left without gap, 9-16 right)
       let html = "";
       for (let offset = 0; offset < list.length; offset += 16) {
-        const chunk = list.slice(offset, offset + 16);
-        const half = Math.ceil(chunk.length / 2);
-        const leftItems = chunk.slice(0, half);
-        const rightItems = chunk.slice(half);
+        const leftItems = list.slice(offset, offset + 8);
+        const rightItems = list.slice(offset + 8, offset + 16);
         const leftStart = offset + 1;
-        const rightStart = offset + half + 1;
+        const rightStart = offset + 9;
 
         html += `
           <div class="rgrid">
-            <div class="col-pane no-sb">
+            <div class="col-pane">
               <table class="rtbl">
                 <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
                 <tbody>${buildRows(leftItems, leftStart)}</tbody>
               </table>
             </div>
-            <div class="col-pane no-sb">
+            <div class="col-pane">
               <table class="rtbl">
                 <thead><tr><th class="sr">SR</th><th>SERVICE</th><th class="rt">RATE</th></tr></thead>
-                <tbody>${buildRows(rightItems, rightStart)}</tbody>
+                <tbody>${rightItems.length ? buildRows(rightItems, rightStart) : `<tr><td colspan="3" style="text-align:center;font-size:8.5px;color:#94A3B8;padding:8px;">—</td></tr>`}</tbody>
               </table>
             </div>
           </div>
@@ -706,19 +707,19 @@
     }
     $("srv-search").addEventListener("input", renderServices);
 
-    function renderProjCards() {
-      $("proj-cards-grid").innerHTML = projList.slice(0, 2).map((p) => `
-        <div class="proj-card">
-          <div>
-            <span class="proj-val">${esc(p.val || "Direct")}</span>
-            <div style="font-size:12px;font-weight:700;color:var(--ink);margin-top:4px;">${esc(p.title)}</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;">${esc(p.desc)}</div>
+    function renderSlots() {
+      $("slot-bar").innerHTML = slotList.slice(0, 2).map((sl) => `
+        <div class="slot-item" data-msg="${esc(sl.title)} (${esc(sl.tag || "")}) — ${esc(sl.sub || "")}">
+          <div class="slot-top">
+            <span class="slot-tag">${esc(sl.tag || "New")}</span>
+            <span class="slot-go">Ask ›</span>
           </div>
-          <button type="button" class="btn-g proj-ask" data-t="${esc(p.title)} (${esc(p.val || "")})" style="width:100%;padding:5px;">Order</button>
+          <div class="slot-title">${esc(sl.title)}</div>
+          <div class="slot-sub">${esc(sl.sub || "")}</div>
         </div>
       `).join("");
-      document.querySelectorAll(".proj-ask").forEach((b) => {
-        b.addEventListener("click", () => goWa("Project Order: " + b.dataset.t));
+      document.querySelectorAll(".slot-item").forEach((el) => {
+        el.addEventListener("click", () => goWa(el.dataset.msg));
       });
     }
 
@@ -796,42 +797,86 @@
       e.target.reset(); compPhoto = ""; postDlg.close(); toast("Sent for approval");
     });
 
-    // 4. GAME
+    // 4. GAME (Unbeatable Minimax Hard Bot + 2 Players with Custom Player Names)
     let board = Array(9).fill(""), turn = "X", vsBot = true, over = false, winLine = [], streak = 0, score = 0;
     const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    const getP1 = () => $("p1-name").value.trim() || "Player X";
+    const getP2 = () => vsBot ? "Hard Bot" : ($("p2-name").value.trim() || "Player O");
 
     function checkWin(b) {
       for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { w: b[l[0]], l };
       return b.every((x) => x) ? { w: "D", l: [] } : null;
     }
 
-    function botPick(b) {
-      for (const m of ["O", "X"]) {
-        for (let i = 0; i < 9; i++) if (!b[i]) { const c = [...b]; c[i] = m; if (checkWin(c)?.w === m) return i; }
+    function minimax(b, depth, isMax) {
+      const res = checkWin(b);
+      if (res) {
+        if (res.w === "O") return 10 - depth;
+        if (res.w === "X") return depth - 10;
+        return 0;
       }
-      if (!b[4]) return 4;
-      const open = b.map((v, i) => v ? -1 : i).filter((i) => i >= 0);
-      return open[Math.floor(Math.random() * open.length)];
+      if (isMax) {
+        let best = -99;
+        for (let i = 0; i < 9; i++) {
+          if (!b[i]) {
+            b[i] = "O";
+            best = Math.max(best, minimax(b, depth + 1, false));
+            b[i] = "";
+          }
+        }
+        return best;
+      } else {
+        let best = 99;
+        for (let i = 0; i < 9; i++) {
+          if (!b[i]) {
+            b[i] = "X";
+            best = Math.min(best, minimax(b, depth + 1, true));
+            b[i] = "";
+          }
+        }
+        return best;
+      }
+    }
+
+    function hardBotPick(b) {
+      let bestScore = -99, move = -1;
+      for (let i = 0; i < 9; i++) {
+        if (!b[i]) {
+          b[i] = "O";
+          const sc = minimax(b, 0, false);
+          b[i] = "";
+          if (sc > bestScore) { bestScore = sc; move = i; }
+        }
+      }
+      return move;
+    }
+
+    function updTurnLabel() {
+      if (over) return;
+      $("ttt-status").textContent = turn === "X" ? `${getP1()} (X) Turn` : `${getP2()} (O) Turn`;
     }
 
     function initTtt() {
       board = Array(9).fill(""); turn = "X"; over = false; winLine = [];
-      $("ttt-status").textContent = vsBot ? "Your Turn (X)" : "Player X Turn";
+      updTurnLabel();
       renderTtt();
     }
 
     function endTtt(res) {
       if (!res) return false;
       over = true; winLine = res.l; renderTtt();
-      if (res.w === "D") $("ttt-status").textContent = "Draw";
-      else if (res.w === "X" || !vsBot) {
-        streak++; score += 100;
+      if (res.w === "D") {
+        $("ttt-status").textContent = vsBot ? "Draw vs Hard Bot!" : "Draw!";
+      } else if (res.w === "X" || !vsBot) {
+        const winner = res.w === "X" ? getP1() : getP2();
+        streak++; score += vsBot ? 250 : 100;
         $("ttt-badge").textContent = `Streak: ${streak} • Score: ${score}`;
-        $("ttt-status").textContent = `${res.w} Wins (+100)`;
+        $("ttt-status").textContent = `${winner} (${res.w}) Wins!`;
       } else {
         streak = 0;
         $("ttt-badge").textContent = `Streak: 0 • Score: ${score}`;
-        $("ttt-status").textContent = "Bot Wins";
+        $("ttt-status").textContent = "Hard Bot Wins!";
       }
       return true;
     }
@@ -844,14 +889,25 @@
         const i = +b.dataset.i; if (over || board[i]) return;
         board[i] = turn; renderTtt(); if (endTtt(checkWin(board))) return;
         if (vsBot) {
-          const bi = botPick(board); if (bi >= 0) { board[bi] = "O"; renderTtt(); if (endTtt(checkWin(board))) return; }
-          $("ttt-status").textContent = "Your Turn (X)";
+          const bi = hardBotPick(board);
+          if (bi >= 0) { board[bi] = "O"; renderTtt(); if (endTtt(checkWin(board))) return; }
+          turn = "X"; updTurnLabel();
         } else {
-          turn = turn === "X" ? "O" : "X"; $("ttt-status").textContent = `Player ${turn} Turn`;
+          turn = turn === "X" ? "O" : "X"; updTurnLabel();
         }
       }));
     }
-    $("ttt-mode").addEventListener("click", (e) => { vsBot = !vsBot; e.target.textContent = vsBot ? "vs Bot" : "2 Players"; initTtt(); });
+
+    $("p1-name").addEventListener("input", updTurnLabel);
+    $("p2-name").addEventListener("input", updTurnLabel);
+    $("ttt-mode").addEventListener("click", (e) => {
+      vsBot = !vsBot;
+      e.target.textContent = vsBot ? "vs Hard Bot" : "2 Players";
+      e.target.className = vsBot ? "btn-r" : "btn-g";
+      $("p2-name").disabled = vsBot;
+      $("p2-name").value = vsBot ? "Hard Bot" : "Player 2";
+      initTtt();
+    });
     $("ttt-reset").addEventListener("click", initTtt);
     initTtt();
 
@@ -903,8 +959,8 @@
       sendLiveMsg(text); $("live-inp").value = "";
     });
 
-    // 6. SECRET ROOM (2 or 4 members + 30s Back timer + Photo support)
-    let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, rmMsgs = [];
+    // 6. SECRET ROOM (Single Word+PIN Password + Login-First + Mutual Exit Auto-Remove)
+    let rooms = {}, selRm = "", targetRm = null, actRm = null, unsubRm = null, unsubRmDoc = null, rmMsgs = [];
     let capChoice = 2, backDeadline = 0;
     const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0); };
 
@@ -927,14 +983,14 @@
 
       $("rm-list").innerHTML = l.length ? l.map((r) => {
         const cap = normCap(r.capacity);
-        const cnt = Math.min(cap, Number(r.onlineCount) || 1);
-        const full = cnt >= cap && r.creatorId !== myId;
+        const cnt = Math.min(cap, Number(r.onlineCount) || 0);
+        const full = cnt >= cap;
         return `<div class="ritem ${r.roomId === selRm ? "sel" : ""}" data-id="${esc(r.roomId)}">
           <div>
-            <span style="font-size:11.5px;font-weight:700;">${esc(r.name)}</span> <span style="font-size:9.5px;color:#34D399;">${cnt}/${cap}</span>
+            <span style="font-size:11.5px;font-weight:700;">${esc(r.name)}</span> <span style="font-size:9.5px;color:#34D399;">${cnt}/${cap} online</span>
             ${r.note && !r.noteBurned ? `<div style="font-size:10px;color:#FDE68A;">${esc(r.note)}</div>` : ""}
           </div>
-          <button type="button" class="j-trig" data-id="${esc(r.roomId)}" ${full ? "disabled" : ""} style="padding:4px 8px;border-radius:99px;background:${full ? "#4B5563" : "#10B981"};color:#022C22;font-size:10px;font-weight:700;">${full ? "Full" : "Join"}</button>
+          <button type="button" class="j-trig" data-id="${esc(r.roomId)}" ${full ? "disabled" : ""} style="padding:4px 8px;border-radius:99px;background:${full ? "#4B5563" : "#10B981"};color:#022C22;font-size:10px;font-weight:700;">${full ? "Full" : "Login"}</button>
         </div>`;
       }).join("") : `<div style="font-size:10.5px;color:#FBCFE8;text-align:center;padding:6px;">No active rooms</div>`;
 
@@ -948,36 +1004,54 @@
       document.querySelectorAll(".cap-btn").forEach((x) => x.classList.toggle("on", Number(x.dataset.cap) === capChoice));
     }));
 
+    // Create room stays in lobby; requires Login with Secret Password to enter
     $("rm-create-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = $("rm-name").value.trim(), note = $("rm-note").value.trim(), word = $("rm-word").value.trim().toLowerCase(), pin = $("rm-pin").value.trim();
-      if (!name || pin.length < 4) return toast("Name & 4+ digit PIN required");
+      const name = $("rm-name").value.trim();
+      const note = $("rm-note").value.trim();
+      const pass = $("rm-pass").value.trim();
+      if (!name || pass.length < 4) return toast("Room Name & 4+ char Secret Password required");
       const cap = normCap(capChoice);
       const roomId = "rm_" + Date.now();
-      const obj = { roomId, name, note, noteBurned: false, hasWord: Boolean(word), pinHash: hashStr(`${roomId}:${word}:${pin}`), creatorId: myId, capacity: cap, onlineCount: 1, mode: $("rm-mode").value, burned: false, expiresAt: Date.now() + ROOM_TTL };
+      const obj = {
+        roomId, name, note, noteBurned: false,
+        passHash: hashStr(`${roomId}:${pass.toLowerCase()}`),
+        creatorId: myId, capacity: cap, onlineCount: 0, mutualActive: false,
+        mode: $("rm-mode").value, burned: false, expiresAt: Date.now() + ROOM_TTL
+      };
       await set(ref(db, `rooms/${roomId}`), obj);
-      actRm = obj; $("rm-pin").value = ""; $("rm-note").value = "";
-      openSecretRoom();
+      selRm = roomId;
+      $("rm-name").value = ""; $("rm-note").value = ""; $("rm-pass").value = "";
+      toast("Room created — tap Login to enter");
     });
 
     const joinDlg = $("join-dlg");
     $("rm-login-sel").addEventListener("click", () => selRm && rooms[selRm] ? openJoin(selRm) : toast("Select room first"));
     function openJoin(id) {
       const r = rooms[id]; if (!r) return;
-      targetRm = r; $("join-dlg-title").textContent = `Join ${r.name}`;
-      $("j-word").hidden = !r.hasWord; $("j-word").value = ""; $("j-pin").value = "";
+      targetRm = r; $("join-dlg-title").textContent = `Login: ${r.name}`;
+      $("j-pass").value = "";
       joinDlg.showModal();
     }
     $("close-join-dlg").addEventListener("click", () => joinDlg.close());
 
     $("join-form").addEventListener("submit", async (e) => {
       e.preventDefault(); if (!targetRm) return;
-      const word = $("j-word").value.trim().toLowerCase(), pin = $("j-pin").value.trim();
-      if (hashStr(`${targetRm.roomId}:${word}:${pin}`) !== targetRm.pinHash) return toast("Wrong PIN");
+      const pass = $("j-pass").value.trim().toLowerCase();
+      if (hashStr(`${targetRm.roomId}:${pass}`) !== targetRm.passHash) return toast("Wrong Secret Password");
       const cap = normCap(targetRm.capacity);
-      const curCnt = Number(targetRm.onlineCount) || 1;
-      if (curCnt >= cap && targetRm.creatorId !== myId) return toast(`Room full (Max ${cap})`);
-      const upd = { ...targetRm, note: "", noteBurned: true, onlineCount: Math.min(cap, curCnt + 1), expiresAt: Date.now() + ROOM_TTL };
+      const curCnt = Number(targetRm.onlineCount) || 0;
+      if (curCnt >= cap) return toast(`Room full (Max ${cap})`);
+      const nextCnt = curCnt + 1;
+      const reachedMutual = nextCnt >= 2 || Boolean(targetRm.mutualActive);
+      const upd = {
+        ...targetRm,
+        note: reachedMutual ? "" : (targetRm.note || ""),
+        noteBurned: reachedMutual ? true : Boolean(targetRm.noteBurned),
+        onlineCount: nextCnt,
+        mutualActive: reachedMutual,
+        expiresAt: Date.now() + ROOM_TTL
+      };
       await set(ref(db, `rooms/${targetRm.roomId}`), upd);
       actRm = upd; joinDlg.close(); openSecretRoom();
     });
@@ -989,7 +1063,7 @@
       const backTxt = backDeadline > Date.now()
         ? ` • Back ${Math.max(1, Math.ceil((backDeadline - Date.now()) / 1000))}s`
         : " • 30s Back";
-      $("act-rm-meta").textContent = `${cnt}/${cap} • 30s Photo${backTxt}`;
+      $("act-rm-meta").textContent = `${cnt}/${cap} online • 30s Photo${backTxt}`;
     }
 
     function openSecretRoom() {
@@ -997,6 +1071,20 @@
       $("hdr").hidden = true; $("sec-lobby").hidden = true; $("sec-chat").hidden = false;
       $("act-rm-title").textContent = actRm.name;
       updSecMeta();
+
+      if (unsubRmDoc) unsubRmDoc();
+      unsubRmDoc = onValue(ref(db, `rooms/${actRm.roomId}`), (s) => {
+        const latest = s.val();
+        if (!latest || latest.burned) {
+          if (actRm) {
+            leaveSecret(false, true);
+            toast("Room closed");
+          }
+          return;
+        }
+        actRm = latest;
+        updSecMeta();
+      });
 
       if (unsubRm) unsubRm();
       unsubRm = onValue(ref(db, `roomMessages/${actRm.roomId}`), (s) => {
@@ -1050,19 +1138,29 @@
       sendSecMsg({ text }); $("sec-msg-inp").value = "";
     });
 
-    function leaveSecret(burn = false) {
+    function leaveSecret(forceBurn = false, alreadyClosed = false) {
       backDeadline = 0;
-      if (unsubRm) { unsubRm(); unsubRm = null; }
-      if (actRm && burn) {
-        remove(ref(db, `rooms/${actRm.roomId}`));
-        remove(ref(db, `roomMessages/${actRm.roomId}`));
-        toast("Room cleared");
-      }
+      const leaving = actRm;
       actRm = null; rmMsgs = [];
+      if (unsubRm) { unsubRm(); unsubRm = null; }
+      if (unsubRmDoc) { unsubRmDoc(); unsubRmDoc = null; }
+
+      if (leaving && !alreadyClosed) {
+        const shouldRemove = forceBurn || Boolean(leaving.mutualActive) || (Number(leaving.onlineCount) || 0) <= 1;
+        if (shouldRemove) {
+          remove(ref(db, `rooms/${leaving.roomId}`));
+          remove(ref(db, `roomMessages/${leaving.roomId}`));
+          toast("Room removed");
+        } else {
+          set(ref(db, `rooms/${leaving.roomId}`), {
+            ...leaving,
+            onlineCount: Math.max(0, (Number(leaving.onlineCount) || 1) - 1)
+          });
+        }
+      }
       $("hdr").hidden = false; $("sec-chat").hidden = true; $("sec-lobby").hidden = false;
     }
 
-    // Back button starts 30s timer; after 30s (or if clicked again) it exits back to lobby
     $("rm-back-btn").addEventListener("click", () => {
       if (!actRm) return leaveSecret(false);
       if (backDeadline && Date.now() >= backDeadline) return leaveSecret(false);
@@ -1092,7 +1190,7 @@
       } else if (prompt("Admin PIN:") === PIN) {
         isAdmin = true;
         $("adm-ico").textContent = "🔓"; $("adm-lbl").textContent = "ON"; $("adm-tab").hidden = false;
-        switchView("v-adm"); renderAdmSrv(); renderAdmProj(); renderAdmPend();
+        switchView("v-adm"); renderAdmSrv(); renderAdmSlots(); renderAdmPend();
       } else toast("Wrong PIN");
     });
 
@@ -1137,33 +1235,33 @@
       }));
     }
 
-    $("adm-proj-form").addEventListener("submit", (e) => {
+    $("adm-slot-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const eid = $("adm-proj-id").value.trim();
-      const id = eid || ("pr_" + Date.now());
-      set(ref(db, `projectCards/${id}`), {
-        id, title: $("adm-proj-title").value.trim(), val: $("adm-proj-val").value.trim(), desc: $("adm-proj-desc").value.trim()
+      const eid = $("adm-slot-id").value.trim();
+      const id = eid || ("sl_" + Date.now());
+      set(ref(db, `ideaSlots/${id}`), {
+        id, tag: $("adm-slot-tag").value.trim(), title: $("adm-slot-title").value.trim(), sub: $("adm-slot-sub").value.trim()
       });
-      $("adm-proj-id").value = ""; e.target.reset(); toast("Card saved");
+      $("adm-slot-id").value = ""; e.target.reset(); toast("Idea slot saved");
     });
 
-    function renderAdmProj() {
-      $("adm-proj-list").innerHTML = projList.map((p) => `
+    function renderAdmSlots() {
+      $("adm-slot-list").innerHTML = slotList.map((sl) => `
         <div style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;">
-          <div style="min-width:0;"><span style="color:#FDE68A;font-weight:700;">${esc(p.title)}</span> — <span style="color:#6EE7B7;">${esc(p.val || "")}</span></div>
+          <div style="min-width:0;"><span style="color:#FDE68A;font-weight:700;">[${esc(sl.tag || "")}] ${esc(sl.title)}</span> — <span style="color:#CBD5E1;">${esc(sl.sub)}</span></div>
           <div style="display:flex;gap:4px;">
-            <button type="button" class="btn-y p-ed" data-id="${esc(p.id)}" style="padding:3px 8px;font-size:10px;">Edit</button>
-            <button type="button" class="btn-r p-dl" data-id="${esc(p.id)}" style="padding:3px 7px;font-size:10px;">Del</button>
+            <button type="button" class="btn-y sl-ed" data-id="${esc(sl.id)}" style="padding:3px 8px;font-size:10px;">Edit</button>
+            <button type="button" class="btn-r sl-dl" data-id="${esc(sl.id)}" style="padding:3px 7px;font-size:10px;">Del</button>
           </div>
         </div>
       `).join("");
 
-      document.querySelectorAll(".p-ed").forEach((b) => b.addEventListener("click", () => {
-        const it = projList.find((x) => x.id === b.dataset.id); if (!it) return;
-        $("adm-proj-id").value = it.id; $("adm-proj-title").value = it.title; $("adm-proj-val").value = it.val || ""; $("adm-proj-desc").value = it.desc;
+      document.querySelectorAll(".sl-ed").forEach((b) => b.addEventListener("click", () => {
+        const it = slotList.find((x) => x.id === b.dataset.id); if (!it) return;
+        $("adm-slot-id").value = it.id; $("adm-slot-tag").value = it.tag || ""; $("adm-slot-title").value = it.title; $("adm-slot-sub").value = it.sub || "";
       }));
-      document.querySelectorAll(".p-dl").forEach((b) => b.addEventListener("click", () => {
-        remove(ref(db, `projectCards/${b.dataset.id}`)); toast("Deleted");
+      document.querySelectorAll(".sl-dl").forEach((b) => b.addEventListener("click", () => {
+        remove(ref(db, `ideaSlots/${b.dataset.id}`)); toast("Deleted");
       }));
     }
 
@@ -1207,7 +1305,7 @@
         }
       }
     }, 1000);
-    renderServices(); renderProjCards(); renderJobs(); renderOlx();
+    renderServices(); renderSlots(); renderJobs(); renderOlx();
   </script>
 </body>
 </html>
